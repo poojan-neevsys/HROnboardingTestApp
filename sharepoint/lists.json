@@ -1,0 +1,13 @@
+{
+  "lists": [
+    {
+      "name": "Candidates",
+      "columns": [
+        { "name": "PreferredName", "type": "text" },
+        { "name": "PersonalEmail", "type": "text" },
+        { "name": "Phone", "type": "text" },
+        { "name": "PhoneDigits", "type": "text" }
+      ]
+    }
+  ]
+}

@@ -51,8 +51,9 @@ Screens:
                 Variant: AutoLayout
                 Properties:
                   Fill: =RGBA(255, 255, 255, 1)
-                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
                   LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =4
                   LayoutMinHeight: =16
                   LayoutMinWidth: =16
                   PaddingBottom: =8
@@ -63,6 +64,136 @@ Screens:
                   RadiusBottomRight: =8
                   RadiusTopLeft: =8
                   RadiusTopRight: =8
+                Children:
+                  - LegalNameLabel:
+                      Control: Label
+                      Properties:
+                        Height: =24
+                        Text: ="Legal name (required)"
+                  - LegalNameInput:
+                      Control: TextInput
+                      Properties:
+                        Height: =40
+                        AccessibleLabel: |-
+                          ="Legal name" & If(LegalNameError.Text <> "", ". " & LegalNameError.Text, "")
+                        HintText: ="Legal name"
+                  - LegalNameError:
+                      Control: Label
+                      Properties:
+                        Color: =RGBA(168, 0, 0, 1)
+                        Height: =24
+                        Text: |-
+                          =If(varSubmitted && IsBlank(Trim(LegalNameInput.Text)), "Legal name is required.", "")
+                  - PreferredNameLabel:
+                      Control: Label
+                      Properties:
+                        Height: =24
+                        Text: ="Preferred name (required)"
+                  - PreferredNameInput:
+                      Control: TextInput
+                      Properties:
+                        Height: =40
+                        AccessibleLabel: |-
+                          ="Preferred name" & If(PreferredNameError.Text <> "", ". " & PreferredNameError.Text, "")
+                        HintText: ="Preferred name"
+                  - PreferredNameError:
+                      Control: Label
+                      Properties:
+                        Color: =RGBA(168, 0, 0, 1)
+                        Height: =24
+                        Text: |-
+                          =If(varSubmitted && IsBlank(Trim(PreferredNameInput.Text)), "Preferred name is required.", "")
+                  - EmailLabel:
+                      Control: Label
+                      Properties:
+                        Height: =24
+                        Text: ="Personal email (required)"
+                  - EmailInput:
+                      Control: TextInput
+                      Properties:
+                        Height: =40
+                        AccessibleLabel: |-
+                          ="Personal email" & If(EmailError.Text <> "", ". " & EmailError.Text, "")
+                        HintText: ="name@example.com"
+                  - EmailError:
+                      Control: Label
+                      Properties:
+                        Color: =RGBA(168, 0, 0, 1)
+                        Height: =24
+                        Text: |-
+                          =If(!varSubmitted, "", IsBlank(Trim(EmailInput.Text)), "Personal email is required.", !IsMatch(Trim(EmailInput.Text), Match.Email), "Enter a valid email address.", "")
+                  - EmailWarning:
+                      Control: Label
+                      Properties:
+                        Color: =RGBA(138, 90, 0, 1)
+                        Height: =24
+                        Text: |-
+                          =If(!IsBlank(Trim(EmailInput.Text)) && !IsBlank(LookUp(Candidates, PersonalEmail = Trim(EmailInput.Text))), "Warning: a candidate with this email already exists (" & LookUp(Candidates, PersonalEmail = Trim(EmailInput.Text)).Title & ").", "")
+                  - PhoneLabel:
+                      Control: Label
+                      Properties:
+                        Height: =24
+                        Text: ="Phone number (required)"
+                  - PhoneInput:
+                      Control: TextInput
+                      Properties:
+                        Height: =40
+                        AccessibleLabel: |-
+                          ="Phone number" & If(PhoneError.Text <> "", ". " & PhoneError.Text, "")
+                        HintText: ="+1 555 123 4567"
+                  - PhoneError:
+                      Control: Label
+                      Properties:
+                        Color: =RGBA(168, 0, 0, 1)
+                        Height: =24
+                        Text: |-
+                          =If(!varSubmitted, "", IsBlank(Trim(PhoneInput.Text)), "Phone number is required.", !IsMatch(Trim(PhoneInput.Text), "^\+?(\([0-9]{1,4}\)[ \-]?)?[0-9]+([ \-][0-9]+)*$") || !IsMatch(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), "+", ""), "(", ""), ")", ""), "-", ""), " ", ""), "^[0-9]{7,15}$"), "Enter a valid phone number.", "")
+                  - PhoneWarning:
+                      Control: Label
+                      Properties:
+                        Color: =RGBA(138, 90, 0, 1)
+                        Height: =24
+                        Text: |-
+                          =With({key: Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), "+", ""), "(", ""), ")", ""), "-", ""), " ", "")}, If(!IsBlank(key) && !IsBlank(LookUp(Candidates, PhoneDigits = key)), "Warning: a candidate with this phone number already exists (" & LookUp(Candidates, PhoneDigits = key).Title & ").", ""))
+                  - SaveButton:
+                      Control: Button
+                      Properties:
+                        Height: =40
+                        OnSelect: |-
+                          =Set(varSubmitted, true);
+                          If(
+                              !IsBlank(Trim(LegalNameInput.Text)) &&
+                              !IsBlank(Trim(PreferredNameInput.Text)) &&
+                              IsMatch(Trim(EmailInput.Text), Match.Email) &&
+                              IsMatch(Trim(PhoneInput.Text), "^\+?(\([0-9]{1,4}\)[ \-]?)?[0-9]+([ \-][0-9]+)*$") &&
+                              IsMatch(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), "+", ""), "(", ""), ")", ""), "-", ""), " ", ""), "^[0-9]{7,15}$"),
+                              IfError(
+                                  Patch(Candidates, Defaults(Candidates), {
+                                      Title: Trim(LegalNameInput.Text),
+                                      PreferredName: Trim(PreferredNameInput.Text),
+                                      PersonalEmail: Trim(EmailInput.Text),
+                                      Phone: Trim(PhoneInput.Text),
+                                      PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), "+", ""), "(", ""), ")", ""), "-", ""), " ", "")
+                                  }),
+                                  Set(varStatus, "Candidate could not be saved. Your entries are kept; try again."),
+                                  Set(varSubmitted, false);
+                                  Reset(LegalNameInput);
+                                  Reset(PreferredNameInput);
+                                  Reset(EmailInput);
+                                  Reset(PhoneInput);
+                                  Set(varStatus, "Candidate saved.")
+                              )
+                              ,
+                              Set(varStatus, "Candidate not saved. Fix the errors above.")
+                          )
+                        Text: ="Save candidate"
+                  - StatusLabel:
+                      Control: Label
+                      Properties:
+                        Height: =24
+                        Live: =Live.Polite
+                        Text: |-
+                          =varStatus
             - FooterContainer1:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
