@@ -26,7 +26,8 @@
         { "name": "OfferTemplateVersion", "type": "text" },
         { "name": "OfferFileName", "type": "text" },
         { "name": "OfferDocumentVersion", "type": "text" },
-        { "name": "OfferLetterBody", "type": "note" }
+        { "name": "OfferLetterBody", "type": "note" },
+        { "name": "IsDraft", "type": "boolean" }
       ]
     }
   ]
