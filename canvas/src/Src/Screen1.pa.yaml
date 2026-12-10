@@ -312,20 +312,93 @@ Screens:
                           =40
                         Width: |-
                           =Parent.Width - 16
+                  - StartDateLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Start date"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - StartDatePicker:
+                      Control: DatePicker
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Start date" & If(StartDateError.Visible, ". " & StartDateError.Text, "")
+                        DefaultDate: |-
+                          =Today()
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - StartDateError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Start date cannot be in the past."
+                        Color: |-
+                          =RGBA(168, 0, 0, 1)
+                        Visible: |-
+                          =StartDatePicker.SelectedDate < Today()
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - ReportingManagerLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Reporting manager"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - ReportingManagerInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Reporting manager"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - SaveButton:
                       Control: Button
                       Properties:
                         Text: |-
                           ="Save candidate"
                         DisplayMode: |-
-                          =If(LegalNameError.Visible || EmailError.Visible || PhoneError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                          =If(LegalNameError.Visible || EmailError.Visible || PhoneError.Visible || StartDateError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
                         OnSelect: |-
-                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value)});
-                          If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput), Notify("The candidate could not be saved.", NotificationType.Error))
+                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)});
+                          If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput), Notify("The candidate could not be saved.", NotificationType.Error))
                         Height: |-
                           =40
                         Width: |-
                           =200
+                  - ChangeStartDateButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Change start date of existing candidate (matched by email)"
+                        AccessibleLabel: |-
+                          ="Change start date of existing candidate, matched by email"
+                        DisplayMode: |-
+                          =If(EmailError.Visible || StartDateError.Visible || IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Value))), DisplayMode.Disabled, DisplayMode.Edit)
+                        OnSelect: |-
+                          =// ST-003-AC2: a changed start date on an approved offer clears both approvals and reschedules activation
+                          With({existing: LookUp(Candidates, Email = Trim(EmailInput.Value))},
+                          If(existing.StartDate <> StartDatePicker.SelectedDate,
+                          If(existing.HRApproved = true || existing.ManagerApproved = true,
+                          Patch(Candidates, existing, {StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value), HRApproved: false, ManagerApproved: false, ActivationDate: StartDatePicker.SelectedDate}),
+                          Patch(Candidates, existing, {StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)}));
+                          If(IsEmpty(Errors(Candidates)), Notify(If(existing.HRApproved = true || existing.ManagerApproved = true, "Start date changed. Both approvals are required again and account activation is rescheduled.", "Start date changed."), NotificationType.Success), Notify("The start date could not be changed.", NotificationType.Error)),
+                          Notify("The start date is unchanged.", NotificationType.Information)))
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
             - FooterContainer1:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout

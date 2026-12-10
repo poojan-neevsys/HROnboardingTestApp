@@ -12,7 +12,12 @@
         { "name": "Department", "type": "text" },
         { "name": "EmploymentType", "type": "text" },
         { "name": "WorkLocation", "type": "text" },
-        { "name": "RequisitionRef", "type": "text" }
+        { "name": "RequisitionRef", "type": "text" },
+        { "name": "StartDate", "type": "dateTime" },
+        { "name": "ReportingManager", "type": "text" },
+        { "name": "HRApproved", "type": "boolean" },
+        { "name": "ManagerApproved", "type": "boolean" },
+        { "name": "ActivationDate", "type": "dateTime" }
       ]
     }
   ]
