@@ -1,0 +1,173 @@
+Screens:
+  ResumeScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - ResumeContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            VerticalOverflow: |-
+              =Overflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - ResumeBackButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Back to candidate details"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - ResumeAccessError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Only HR can upload or replace resumes."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =UserRole <> "HR"
+                  Height: |-
+                    =24
+            - ResumeEmailLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate email (required)"
+                  Visible: |-
+                    =UserRole = "HR"
+                  Height: |-
+                    =24
+            - ResumeEmailInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate email" & If(ResumeCandidateError.Visible, ". " & ResumeCandidateError.Text, "")
+                  Visible: |-
+                    =UserRole = "HR"
+                  Height: |-
+                    =40
+            - ResumeCandidateError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="No existing candidate has this email."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =UserRole = "HR" && IsBlank(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)))
+                  Height: |-
+                    =24
+            - ResumeCurrentLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Current resume: " & Coalesce(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeFileName, "none") & " (version " & Coalesce(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeVersion, "0") & ")"
+                  Visible: |-
+                    =UserRole = "HR"
+                  Height: |-
+                    =24
+            - ResumeFileLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Resume file, PDF or DOCX only (required)"
+                  Visible: |-
+                    =UserRole = "HR"
+                  Height: |-
+                    =24
+            - ResumeFilePicker:
+                Control: Attachments
+                Properties:
+                  MaxAttachments: |-
+                    =1
+                  Items: |-
+                    =Table()
+                  AccessibleLabel: |-
+                    ="Select resume file, PDF or DOCX only"
+                  Visible: |-
+                    =UserRole = "HR"
+                  Height: |-
+                    =120
+            - ResumeSelectedLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Selected file: " & Coalesce(First(ResumeFilePicker.Attachments).Name, "none")
+                  Visible: |-
+                    =UserRole = "HR"
+                  Height: |-
+                    =24
+            - ResumeFileError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =If(IsBlank(First(ResumeFilePicker.Attachments).Name), "Select a PDF or DOCX file.", "Only PDF and DOCX files are accepted.")
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =UserRole = "HR" && !IsMatch(Coalesce(First(ResumeFilePicker.Attachments).Name, ""), "^.+\.(pdf|docx)$", MatchOptions.IgnoreCase)
+                  Height: |-
+                    =24
+            - UploadResumeButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Upload or replace resume"
+                  Visible: |-
+                    =UserRole = "HR"
+                  DisplayMode: |-
+                    =If(ResumeCandidateError.Visible || ResumeFileError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                  OnSelect: |-
+                    =// ST-007 AC1 and AC2: HR only; selected file must be PDF/DOCX; only bounded version metadata is kept in the list (file bytes belong in an HR-restricted library, not available to this app)
+                    If(UserRole <> "HR" || ResumeCandidateError.Visible || ResumeFileError.Visible,
+                    Notify("Choose a candidate and a PDF or DOCX file.", NotificationType.Error),
+                    With({c: LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)), v: Coalesce(Value(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeVersion), 0) + 1, f: First(ResumeFilePicker.Attachments).Name},
+                    Patch(Candidates, c, {ResumeFileName: f, ResumeVersion: Text(v), ResumeHistory: Coalesce(c.ResumeHistory, "") & "v" & Text(v) & ": " & f & " (" & Text(Now(), "yyyy-mm-dd hh:mm") & ")" & Char(10)});
+                    If(IsEmpty(Errors(Candidates)), Notify("Resume saved.", NotificationType.Success), Notify("The resume could not be saved.", NotificationType.Error))))
+                  Height: |-
+                    =40
+            - ResumeHistoryLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Version history"
+                  Visible: |-
+                    =UserRole = "HR"
+                  Height: |-
+                    =24
+            - ResumeHistoryText:
+                Control: Label
+                Properties:
+                  AccessibleLabel: |-
+                    ="Resume version history"
+                  Text: |-
+                    =Coalesce(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeHistory, "(no versions yet)")
+                  Visible: |-
+                    =UserRole = "HR"
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =160
