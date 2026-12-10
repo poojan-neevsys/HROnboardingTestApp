@@ -26,8 +26,8 @@ Screens:
               =16
             PaddingTop: |-
               =16
-            VerticalOverflow: |-
-              =Overflow.Scroll
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
             Width: |-
               =Parent.Width
           Children:
@@ -161,8 +161,6 @@ Screens:
             - ResumeHistoryText:
                 Control: Label
                 Properties:
-                  AccessibleLabel: |-
-                    ="Resume version history"
                   Text: |-
                     =Coalesce(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeHistory, "(no versions yet)")
                   Visible: |-

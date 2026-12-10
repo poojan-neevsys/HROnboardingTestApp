@@ -26,8 +26,8 @@ Screens:
               =16
             PaddingTop: |-
               =16
-            VerticalOverflow: |-
-              =Overflow.Scroll
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
             Width: |-
               =Parent.Width
           Children:
@@ -79,8 +79,6 @@ Screens:
                     ="Offer template" & If(OfferTemplateError.Visible, ". " & OfferTemplateError.Text, "")
                   Items: |-
                     =ForAll(OfferTemplates, {Value: Value & " v" & Version, Name: Value, Version: Version, Body: Body})
-                  DefaultSelectedItems: |-
-                    =Blank()
                   Height: |-
                     =40
             - OfferTemplateError:
@@ -100,7 +98,7 @@ Screens:
                   Text: |-
                     ="Generate offer letter from template"
                   DisplayMode: |-
-                    =If(OfferTemplateError.Visible || OfferCandidateError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                    =If(OfferTemplateError.Visible || OfferCandidateError.Visible || OfferLockedNotice.Visible, DisplayMode.Disabled, DisplayMode.Edit)
                   OnSelect: |-
                     =// ST-005 AC1: generate the letter body and a new document version for this candidate
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
@@ -136,8 +134,6 @@ Screens:
             - OfferPreview:
                 Control: Label
                 Properties:
-                  AccessibleLabel: |-
-                    ="Offer letter preview"
                   Text: |-
                     =If(OfferFileError.Visible, "(no offer letter generated yet)", "File: " & OfferGenerated.FileName & " (document version " & OfferGenerated.DocVersion & ")" & Char(10) & Char(10) & OfferGenerated.Body)
                   Fill: |-
@@ -150,12 +146,52 @@ Screens:
                   Text: |-
                     ="Save offer"
                   DisplayMode: |-
-                    =If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                    =If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible || OfferLockedNotice.Visible, DisplayMode.Disabled, DisplayMode.Edit)
                   OnSelect: |-
                     =// ST-005 AC1 and AC2: record exact template and document version; block when template or generated letter is missing
-                    If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible,
+                    If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible || OfferLockedNotice.Visible,
                     Notify("Select a template and generate the offer letter before submitting.", NotificationType.Error),
                     Patch(Candidates, LookUp(Candidates, Email = Trim(OfferEmailInput.Value)), {OfferTemplateName: OfferGenerated.TemplateName, OfferTemplateVersion: OfferGenerated.TemplateVersion, OfferFileName: OfferGenerated.FileName, OfferDocumentVersion: OfferGenerated.DocVersion, OfferLetterBody: OfferGenerated.Body});
                     If(IsEmpty(Errors(Candidates)), Notify("Offer saved.", NotificationType.Success), Notify("The offer could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - OfferLockedNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="This offer version is locked and awaiting DOO review."
+                  Visible: |-
+                    =LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).OfferLocked = true
+                  Height: |-
+                    =24
+            - OfferIncompleteNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="The draft is not complete. Candidate details, compensation and a saved offer letter are required before submitting."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =!OfferCandidateError.Visible && !OfferLockedNotice.Visible && With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency) || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody))
+                  Height: |-
+                    =24
+            - SubmitForDooReviewButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Submit for DOO review"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !OfferCandidateError.Visible && !OfferLockedNotice.Visible && !OfferIncompleteNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-008 AC1 and AC2: create exactly one DOO approval request per candidate and version (skipped when one exists), then lock the offer version
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || c.OfferLocked = true || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
+                    Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
+                    If(IsBlank(LookUp(DooApprovalRequests, RequestKey = c.Email & "|" & c.OfferDocumentVersion)),
+                    Patch(DooApprovalRequests, Defaults(DooApprovalRequests), {Title: c.Email, RequestKey: c.Email & "|" & c.OfferDocumentVersion, CandidateEmail: c.Email, OfferVersion: c.OfferDocumentVersion, Status: "Pending"}));
+                    If(IsEmpty(Errors(DooApprovalRequests)),
+                    Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion});
+                    If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error)),
+                    Notify("The approval request could not be created.", NotificationType.Error))))
                   Height: |-
                     =40
