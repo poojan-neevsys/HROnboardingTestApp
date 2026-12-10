@@ -1,0 +1,161 @@
+Screens:
+  OfferScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - OfferContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            VerticalOverflow: |-
+              =Overflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - BackToCandidateButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Back to candidate details"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - OfferEmailLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate email (required)"
+                  Height: |-
+                    =24
+            - OfferEmailInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate email" & If(OfferCandidateError.Visible, ". " & OfferCandidateError.Text, "")
+                  Height: |-
+                    =40
+            - OfferCandidateError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="No existing candidate has this email."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =IsBlank(LookUp(Candidates, Email = Trim(OfferEmailInput.Value)))
+                  Height: |-
+                    =24
+            - OfferTemplateLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Offer template and version (required)"
+                  Height: |-
+                    =24
+            - OfferTemplateDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Offer template" & If(OfferTemplateError.Visible, ". " & OfferTemplateError.Text, "")
+                  Items: |-
+                    =ForAll(OfferTemplates, {Value: Value & " v" & Version, Name: Value, Version: Version, Body: Body})
+                  DefaultSelectedItems: |-
+                    =Blank()
+                  Height: |-
+                    =40
+            - OfferTemplateError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Select a template."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =IsBlank(OfferTemplateDropdown.Selected.Version)
+                  Height: |-
+                    =24
+            - GenerateOfferButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Generate offer letter from template"
+                  DisplayMode: |-
+                    =If(OfferTemplateError.Visible || OfferCandidateError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                  OnSelect: |-
+                    =// ST-005 AC1: generate the letter body and a new document version for this candidate
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    Set(OfferGenerated, {
+                      Email: Trim(OfferEmailInput.Value),
+                      TemplateName: OfferTemplateDropdown.Selected.Name,
+                      TemplateVersion: OfferTemplateDropdown.Selected.Version,
+                      DocVersion: Text(Coalesce(Value(c.OfferDocumentVersion), 0) + 1),
+                      FileName: "Offer-" & Trim(OfferEmailInput.Value) & "-" & OfferTemplateDropdown.Selected.Version & ".txt",
+                      Body: Substitute(Substitute(Substitute(Substitute(Substitute(OfferTemplateDropdown.Selected.Body, "{Name}", Coalesce(c.PreferredName, c.LegalName)), "{Role}", c.Role), "{Department}", c.Department), "{StartDate}", Text(c.StartDate, "yyyy-mm-dd")), "{Manager}", c.ReportingManager)
+                    }));
+                    Notify("Offer letter generated. Review the preview.", NotificationType.Success)
+                  Height: |-
+                    =40
+            - OfferFileError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Generate the offer letter for the selected candidate and template."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =IsBlank(OfferGenerated.Body) || OfferGenerated.Email <> Trim(OfferEmailInput.Value) || OfferGenerated.TemplateVersion <> OfferTemplateDropdown.Selected.Version || OfferGenerated.TemplateName <> OfferTemplateDropdown.Selected.Name
+                  Height: |-
+                    =24
+            - OfferPreviewLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Preview"
+                  Height: |-
+                    =24
+            - OfferPreview:
+                Control: Label
+                Properties:
+                  AccessibleLabel: |-
+                    ="Offer letter preview"
+                  Text: |-
+                    =If(OfferFileError.Visible, "(no offer letter generated yet)", "File: " & OfferGenerated.FileName & " (document version " & OfferGenerated.DocVersion & ")" & Char(10) & Char(10) & OfferGenerated.Body)
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =200
+            - SubmitOfferButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Save offer"
+                  DisplayMode: |-
+                    =If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                  OnSelect: |-
+                    =// ST-005 AC1 and AC2: record exact template and document version; block when template or generated letter is missing
+                    If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible,
+                    Notify("Select a template and generate the offer letter before submitting.", NotificationType.Error),
+                    Patch(Candidates, LookUp(Candidates, Email = Trim(OfferEmailInput.Value)), {OfferTemplateName: OfferGenerated.TemplateName, OfferTemplateVersion: OfferGenerated.TemplateVersion, OfferFileName: OfferGenerated.FileName, OfferDocumentVersion: OfferGenerated.DocVersion, OfferLetterBody: OfferGenerated.Body});
+                    If(IsEmpty(Errors(Candidates)), Notify("Offer saved.", NotificationType.Success), Notify("The offer could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40
