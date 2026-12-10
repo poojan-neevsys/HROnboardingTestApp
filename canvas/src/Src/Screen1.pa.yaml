@@ -1,0 +1,270 @@
+Screens:
+  Screen1:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: |-
+        =RGBA(0, 120, 212, 1)
+    Children:
+      - ScreenContainer1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =16
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            Width: |-
+              =Parent.Width
+          Children:
+            - HeaderContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  FillPortions: |-
+                    =0
+                  Height: |-
+                    =75
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutMinHeight: |-
+                    =16
+                  LayoutMinWidth: |-
+                    =16
+                  PaddingBottom: |-
+                    =8
+                  PaddingLeft: |-
+                    =8
+                  PaddingRight: |-
+                    =8
+                  PaddingTop: |-
+                    =8
+                  RadiusBottomLeft: |-
+                    =8
+                  RadiusBottomRight: |-
+                    =8
+                  RadiusTopLeft: |-
+                    =8
+                  RadiusTopRight: |-
+                    =8
+            - MainContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutMinHeight: |-
+                    =16
+                  LayoutMinWidth: |-
+                    =16
+                  PaddingBottom: |-
+                    =8
+                  PaddingLeft: |-
+                    =8
+                  PaddingRight: |-
+                    =8
+                  PaddingTop: |-
+                    =8
+                  RadiusBottomLeft: |-
+                    =8
+                  RadiusBottomRight: |-
+                    =8
+                  RadiusTopLeft: |-
+                    =8
+                  RadiusTopRight: |-
+                    =8
+                Children:
+                  - LegalNameLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Legal name (required)"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - LegalNameInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Legal name" & If(LegalNameError.Visible, ". " & LegalNameError.Text, "")
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - LegalNameError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Legal name is required."
+                        Color: |-
+                          =RGBA(168, 0, 0, 1)
+                        Visible: |-
+                          =IsBlank(Trim(LegalNameInput.Text))
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - PreferredNameLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Preferred name"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - PreferredNameInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Preferred name"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - EmailLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Personal email (required)"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - EmailInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Personal email" & If(EmailError.Visible, ". " & EmailError.Text, "")
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - EmailError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(IsBlank(Trim(EmailInput.Text)), "Email is required.", "Enter a valid email address.")
+                        Color: |-
+                          =RGBA(168, 0, 0, 1)
+                        Visible: |-
+                          =!IsMatch(Trim(EmailInput.Text), Match.Email)
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - PhoneLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Phone number (required)"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - PhoneInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Phone number" & If(PhoneError.Visible, ". " & PhoneError.Text, "")
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - PhoneError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(IsBlank(Trim(PhoneInput.Text)), "Phone is required.", "Enter a phone number with 10 to 15 digits.")
+                        Color: |-
+                          =RGBA(168, 0, 0, 1)
+                        Visible: |-
+                          =!IsMatch(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "^\+?[0-9]{10,15}$")
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - DuplicateWarning:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Warning: a candidate with this email or phone already exists."
+                        Color: |-
+                          =RGBA(138, 76, 0, 1)
+                        Visible: |-
+                          =(IsMatch(Trim(EmailInput.Text), Match.Email) && !IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Text)))) || (!PhoneError.Visible && !IsBlank(LookUp(Candidates, PhoneDigits = Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""))))
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - SaveButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Save candidate"
+                        DisplayMode: |-
+                          =If(LegalNameError.Visible || EmailError.Visible || PhoneError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                        OnSelect: |-
+                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Text), LegalName: Trim(LegalNameInput.Text), PreferredName: Trim(PreferredNameInput.Text), Email: Trim(EmailInput.Text), Phone: PhoneInput.Text,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", "")});
+                          If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput), Notify("The candidate could not be saved.", NotificationType.Error))
+                        Height: |-
+                          =40
+                        Width: |-
+                          =200
+            - FooterContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  FillPortions: |-
+                    =0
+                  Height: |-
+                    =75
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutMinHeight: |-
+                    =16
+                  LayoutMinWidth: |-
+                    =16
+                  PaddingBottom: |-
+                    =8
+                  PaddingLeft: |-
+                    =8
+                  PaddingRight: |-
+                    =8
+                  PaddingTop: |-
+                    =8
+                  RadiusBottomLeft: |-
+                    =8
+                  RadiusBottomRight: |-
+                    =8
+                  RadiusTopLeft: |-
+                    =8
+                  RadiusTopRight: |-
+                    =8
