@@ -122,7 +122,7 @@ Screens:
                         Color: |-
                           =RGBA(168, 0, 0, 1)
                         Visible: |-
-                          =IsBlank(Trim(LegalNameInput.Text))
+                          =IsBlank(Trim(LegalNameInput.Value))
                         Height: |-
                           =24
                         Width: |-
@@ -167,11 +167,11 @@ Screens:
                       Control: Label
                       Properties:
                         Text: |-
-                          =If(IsBlank(Trim(EmailInput.Text)), "Email is required.", "Enter a valid email address.")
+                          =If(IsBlank(Trim(EmailInput.Value)), "Email is required.", "Enter a valid email address.")
                         Color: |-
                           =RGBA(168, 0, 0, 1)
                         Visible: |-
-                          =!IsMatch(Trim(EmailInput.Text), Match.Email)
+                          =!IsMatch(Trim(EmailInput.Value), Match.Email)
                         Height: |-
                           =24
                         Width: |-
@@ -198,11 +198,11 @@ Screens:
                       Control: Label
                       Properties:
                         Text: |-
-                          =If(IsBlank(Trim(PhoneInput.Text)), "Phone is required.", "Enter a phone number with 10 to 15 digits.")
+                          =If(IsBlank(Trim(PhoneInput.Value)), "Phone is required.", "Enter a phone number with 10 to 15 digits.")
                         Color: |-
                           =RGBA(168, 0, 0, 1)
                         Visible: |-
-                          =!IsMatch(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "^\+?[0-9]{10,15}$")
+                          =!IsMatch(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "^\+?[0-9]{10,15}$")
                         Height: |-
                           =24
                         Width: |-
@@ -215,7 +215,7 @@ Screens:
                         Color: |-
                           =RGBA(138, 76, 0, 1)
                         Visible: |-
-                          =(IsMatch(Trim(EmailInput.Text), Match.Email) && !IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Text)))) || (!PhoneError.Visible && !IsBlank(LookUp(Candidates, PhoneDigits = Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""))))
+                          =(IsMatch(Trim(EmailInput.Value), Match.Email) && !IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Value)))) || (!PhoneError.Visible && !IsBlank(LookUp(Candidates, PhoneDigits = Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""))))
                         Height: |-
                           =24
                         Width: |-
@@ -228,7 +228,7 @@ Screens:
                         DisplayMode: |-
                           =If(LegalNameError.Visible || EmailError.Visible || PhoneError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
                         OnSelect: |-
-                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Text), LegalName: Trim(LegalNameInput.Text), PreferredName: Trim(PreferredNameInput.Text), Email: Trim(EmailInput.Text), Phone: PhoneInput.Text,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", "")});
+                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", "")});
                           If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput), Notify("The candidate could not be saved.", NotificationType.Error))
                         Height: |-
                           =40
