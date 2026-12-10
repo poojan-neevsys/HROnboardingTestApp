@@ -11,6 +11,8 @@ Screens:
     Properties:
       Fill: =RGBA(255, 255, 255, 1)
       LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =Set(varSubmitted, false); Set(varStatus, ""); ClearCollect(colCandidates, Table({LegalName: "", PreferredName: "", Email: "", Phone: ""})); Clear(colCandidates)
     Children:
       - ScreenContainer1:
           Control: GroupContainer@1.5.0
@@ -63,6 +65,125 @@ Screens:
                   RadiusBottomRight: =8
                   RadiusTopLeft: =8
                   RadiusTopRight: =8
+                Children:
+                  - LegalNameLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Legal name (required)"
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - LegalNameInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Legal name"
+                        Width: =Parent.Width - 16
+                  - LegalNameError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Legal name is required."
+                        Visible: |-
+                          =varSubmitted && IsBlank(Trim(LegalNameInput.Text))
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - PreferredNameLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Preferred name (required)"
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - PreferredNameInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Preferred name"
+                        Width: =Parent.Width - 16
+                  - PreferredNameError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Preferred name is required."
+                        Visible: |-
+                          =varSubmitted && IsBlank(Trim(PreferredNameInput.Text))
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - EmailLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Personal email (required)"
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - EmailInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Personal email"
+                        Width: =Parent.Width - 16
+                  - EmailError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(IsBlank(Trim(EmailInput.Text)), "Email is required.", "Enter a valid email address.")
+                        Visible: |-
+                          =varSubmitted && !IsMatch(Trim(EmailInput.Text), Match.Email)
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - EmailWarning:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Warning: a candidate with this email already exists (" & LookUp(colCandidates, Email = Trim(EmailInput.Text)).LegalName & ")."
+                        Visible: |-
+                          =!IsBlank(Trim(EmailInput.Text)) && !IsBlank(LookUp(colCandidates, Email = Trim(EmailInput.Text)))
+                        Color: =RGBA(138, 90, 0, 1)
+                        Live: =Live.Polite
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - PhoneLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Phone number (required)"
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - PhoneInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Phone number"
+                        Width: =Parent.Width - 16
+                  - PhoneError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(IsBlank(Trim(PhoneInput.Text)), "Phone number is required.", "Enter a valid phone number (digits, with optional spaces, dashes, brackets and a leading +).")
+                        Visible: |-
+                          =varSubmitted && !IsMatch(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), "(", ""), ")", ""), "^\+?[0-9]+$")
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Width: =Parent.Width - 16
+                        Height: =24
+                  - PhoneWarning:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Warning: a candidate with this phone number already exists (" & LookUp(colCandidates, Phone = Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), "(", ""), ")", "")).LegalName & ")."
+                        Visible: |-
+                          =!IsBlank(Trim(PhoneInput.Text)) && !IsBlank(LookUp(colCandidates, Phone = Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), "(", ""), ")", "")))
+                        Color: =RGBA(138, 90, 0, 1)
+                        Live: =Live.Polite
+                        Width: =Parent.Width - 16
+                        Height: =24
             - FooterContainer1:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
@@ -82,3 +203,40 @@ Screens:
                   RadiusBottomRight: =8
                   RadiusTopLeft: =8
                   RadiusTopRight: =8
+                Children:
+                  - SaveButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Save candidate"
+                        OnSelect: |-
+                          =// ST-001 AC1: reject the record when a field is empty or email/phone is invalid
+                          Set(varSubmitted, true);
+                          If(
+                              !IsBlank(Trim(LegalNameInput.Text)) && !IsBlank(Trim(PreferredNameInput.Text)) && IsMatch(Trim(EmailInput.Text), Match.Email) && IsMatch(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), "(", ""), ")", ""), "^\+?[0-9]+$"),
+                              IfError(
+                                  Collect(
+                                      colCandidates,
+                                      {
+                                          LegalName: Trim(LegalNameInput.Text),
+                                          PreferredName: Trim(PreferredNameInput.Text),
+                                          Email: Trim(EmailInput.Text),
+                                          Phone: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Text), " ", ""), "-", ""), "(", ""), ")", "")
+                                      }
+                                  );
+                                  Set(varSubmitted, false);
+                                  Reset(LegalNameInput);
+                                  Reset(PreferredNameInput);
+                                  Reset(EmailInput);
+                                  Reset(PhoneInput);
+                                  Set(varStatus, "Candidate saved."),
+                                  Set(varStatus, "Candidate could not be saved. Your details are kept; try again.")
+                              ),
+                              Set(varStatus, "Candidate not saved. Correct the errors shown.")
+                          )
+                  - StatusLabel:
+                      Control: Label
+                      Properties:
+                        Text: =varStatus
+                        Live: =Live.Polite
+                        Width: =400
