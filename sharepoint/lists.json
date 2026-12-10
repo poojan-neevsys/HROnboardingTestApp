@@ -21,7 +21,12 @@
         { "name": "Compensation", "type": "number" },
         { "name": "PayBasis", "type": "text" },
         { "name": "Currency", "type": "text" },
-        { "name": "ApprovedTerms", "type": "note" }
+        { "name": "ApprovedTerms", "type": "note" },
+        { "name": "OfferTemplateName", "type": "text" },
+        { "name": "OfferTemplateVersion", "type": "text" },
+        { "name": "OfferFileName", "type": "text" },
+        { "name": "OfferDocumentVersion", "type": "text" },
+        { "name": "OfferLetterBody", "type": "note" }
       ]
     }
   ]

@@ -537,6 +537,21 @@ Screens:
                           =40
                         Width: |-
                           =200
+                  - GoToOfferButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Select template and preview offer letter"
+                        AccessibleLabel: |-
+                          ="Go to the offer letter screen to select a template and preview the offer letter"
+                        Visible: |-
+                          =UserRole = "HR"
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - ChangeStartDateButton:
                       Control: Button
                       Properties:
