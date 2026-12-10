@@ -110,6 +110,8 @@ Screens:
                   - LegalNameInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.LegalName
                         AccessibleLabel: |-
                           ="Legal name" & If(LegalNameError.Visible, ". " & LegalNameError.Text, "")
                         Height: |-
@@ -141,6 +143,8 @@ Screens:
                   - PreferredNameInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.PreferredName
                         AccessibleLabel: |-
                           ="Preferred name"
                         Height: |-
@@ -159,6 +163,8 @@ Screens:
                   - EmailInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.Email
                         AccessibleLabel: |-
                           ="Personal email" & If(EmailError.Visible, ". " & EmailError.Text, "")
                         Height: |-
@@ -190,6 +196,8 @@ Screens:
                   - PhoneInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.Phone
                         AccessibleLabel: |-
                           ="Phone number" & If(PhoneError.Visible, ". " & PhoneError.Text, "")
                         Height: |-
@@ -234,6 +242,8 @@ Screens:
                   - RoleInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.Role
                         AccessibleLabel: |-
                           ="Role"
                         Height: |-
@@ -252,6 +262,8 @@ Screens:
                   - DepartmentInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.Department
                         AccessibleLabel: |-
                           ="Department or project"
                         Height: |-
@@ -270,6 +282,8 @@ Screens:
                   - EmploymentTypeInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.EmploymentType
                         AccessibleLabel: |-
                           ="Employment type"
                         Height: |-
@@ -288,6 +302,8 @@ Screens:
                   - WorkLocationInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.WorkLocation
                         AccessibleLabel: |-
                           ="Work location"
                         Height: |-
@@ -306,6 +322,8 @@ Screens:
                   - RequisitionRefInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.RequisitionRef
                         AccessibleLabel: |-
                           ="Requisition reference (optional)"
                         Height: |-
@@ -327,7 +345,7 @@ Screens:
                         AccessibleLabel: |-
                           ="Start date" & If(StartDateError.Visible, ". " & StartDateError.Text, "")
                         DefaultDate: |-
-                          =Today()
+                          =If(IsBlank(CurrentDraft.StartDate), Today(), CurrentDraft.StartDate)
                         Height: |-
                           =40
                         Width: |-
@@ -357,6 +375,8 @@ Screens:
                   - ReportingManagerInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.ReportingManager
                         AccessibleLabel: |-
                           ="Reporting manager"
                         Height: |-
@@ -377,8 +397,10 @@ Screens:
                   - CompensationInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =If(IsBlank(CurrentDraft.Compensation), "", Text(CurrentDraft.Compensation))
                         AccessibleLabel: |-
-                          ="Compensation amount" & If(CompensationError.Visible, ". " & CompensationError.Text, "")
+                          ="Compensation amount" &If(CompensationError.Visible, ". " & CompensationError.Text, "")
                         Visible: |-
                           =UserRole in ["HR", "DOO", "MD"]
                         DisplayMode: |-
@@ -419,7 +441,7 @@ Screens:
                         Items: |-
                           =Table({Value: "Hourly"}, {Value: "Monthly"}, {Value: "Annual"})
                         DefaultSelectedItems: |-
-                          =Blank()
+                          =If(IsBlank(CurrentDraft.PayBasis), Blank(), {Value: CurrentDraft.PayBasis})
                         Visible: |-
                           =UserRole in ["HR", "DOO", "MD"]
                         DisplayMode: |-
@@ -455,6 +477,8 @@ Screens:
                   - CurrencyInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.Currency
                         AccessibleLabel: |-
                           ="Currency, three-letter code such as USD" & If(CurrencyError.Visible, ". " & CurrencyError.Text, "")
                         Visible: |-
@@ -492,6 +516,8 @@ Screens:
                   - ApprovedTermsInput:
                       Control: TextInput
                       Properties:
+                        Default: |-
+                          =CurrentDraft.ApprovedTerms
                         AccessibleLabel: |-
                           ="Approved terms"
                         Visible: |-
@@ -523,6 +549,59 @@ Screens:
                           =40
                         Width: |-
                           =Parent.Width - 16
+                  - SaveDraftButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Save draft"
+                        AccessibleLabel: |-
+                          ="Save the candidate as a draft to resume later"
+                        OnSelect: |-
+                          =// ST-006 AC1: saving again patches the draft already in CurrentDraft, so no duplicate record is created
+                          Set(CurrentDraft, Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {Title: Coalesce(Trim(LegalNameInput.Value), "Draft"), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value, PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value), Compensation: If(UserRole = "HR", If(IsNumeric(Trim(CompensationInput.Value)), Value(Trim(CompensationInput.Value)), Blank()), CurrentDraft.Compensation), PayBasis: If(UserRole = "HR", PayBasisDropdown.Selected.Value, CurrentDraft.PayBasis), Currency: If(UserRole = "HR", Upper(Trim(CurrencyInput.Value)), CurrentDraft.Currency), ApprovedTerms: If(UserRole = "HR", Trim(ApprovedTermsInput.Value), CurrentDraft.ApprovedTerms), IsDraft: true}));
+                          If(IsEmpty(Errors(Candidates)), Notify("Draft saved.", NotificationType.Success), Notify("The draft could not be saved.", NotificationType.Error))
+                        Height: |-
+                          =40
+                        Width: |-
+                          =200
+                  - DraftLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Saved drafts"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - DraftDropdown:
+                      Control: ModernDropdown
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Saved drafts"
+                        Items: |-
+                          =AddColumns(Filter(Candidates, IsDraft = true), "Value", Title)
+                        DefaultSelectedItems: |-
+                          =Blank()
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - ResumeDraftButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Resume selected draft"
+                        DisplayMode: |-
+                          =If(IsBlank(DraftDropdown.Selected.ID), DisplayMode.Disabled, DisplayMode.Edit)
+                        OnSelect: |-
+                          =// ST-006: load the chosen draft; later saves update this same record
+                          Set(CurrentDraft, LookUp(Candidates, ID = DraftDropdown.Selected.ID));
+                          Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput); Reset(CompensationInput); Reset(PayBasisDropdown); Reset(CurrencyInput); Reset(ApprovedTermsInput);
+                          Notify("Draft loaded.", NotificationType.Success)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - SaveButton:
                       Control: Button
                       Properties:
@@ -531,8 +610,8 @@ Screens:
                         DisplayMode: |-
                           =If(LegalNameError.Visible || EmailError.Visible || PhoneError.Visible || StartDateError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
                         OnSelect: |-
-                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)});
-                          If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput), Notify("The candidate could not be saved.", NotificationType.Error))
+                          =Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {IsDraft: false, Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)});
+                          If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Set(CurrentDraft, Blank()); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput), Notify("The candidate could not be saved.", NotificationType.Error))
                         Height: |-
                           =40
                         Width: |-
