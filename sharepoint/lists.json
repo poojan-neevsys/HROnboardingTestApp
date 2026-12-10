@@ -17,7 +17,11 @@
         { "name": "ReportingManager", "type": "text" },
         { "name": "HRApproved", "type": "boolean" },
         { "name": "ManagerApproved", "type": "boolean" },
-        { "name": "ActivationDate", "type": "dateTime" }
+        { "name": "ActivationDate", "type": "dateTime" },
+        { "name": "Compensation", "type": "number" },
+        { "name": "PayBasis", "type": "text" },
+        { "name": "Currency", "type": "text" },
+        { "name": "ApprovedTerms", "type": "note" }
       ]
     }
   ]

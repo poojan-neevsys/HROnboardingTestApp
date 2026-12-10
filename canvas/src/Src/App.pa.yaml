@@ -7,6 +7,14 @@
 # For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
 # ************************************************************************************************
 App:
+  Formulas: |-
+    =// ST-004: edit these rows to the real HR, DOO and MD sign-in emails (lower case) before publishing.
+    RoleAssignments = Table(
+        {Email: "replace-with-hr-user@example.invalid", Role: "HR"},
+        {Email: "replace-with-doo-user@example.invalid", Role: "DOO"},
+        {Email: "replace-with-md-user@example.invalid", Role: "MD"}
+    );
+    UserRole = Coalesce(LookUp(RoleAssignments, Email = Lower(User().Email)).Role, "Other");
   Properties:
     StartScreen: |-
       =Screen1
