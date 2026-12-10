@@ -95,6 +95,8 @@ Screens:
                     =8
                   RadiusTopRight: |-
                     =8
+                  VerticalOverflow: |-
+                    =Overflow.Scroll
                 Children:
                   - LegalNameLabel:
                       Control: Label
@@ -220,6 +222,96 @@ Screens:
                           =24
                         Width: |-
                           =Parent.Width - 16
+                  - RoleLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Role"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - RoleInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Role"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - DepartmentLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Department or project"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - DepartmentInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Department or project"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - EmploymentTypeLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Employment type"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - EmploymentTypeInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Employment type"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - WorkLocationLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Work location"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - WorkLocationInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Work location"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - RequisitionRefLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Requisition reference (optional)"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - RequisitionRefInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Requisition reference (optional)"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - SaveButton:
                       Control: Button
                       Properties:
@@ -228,8 +320,8 @@ Screens:
                         DisplayMode: |-
                           =If(LegalNameError.Visible || EmailError.Visible || PhoneError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
                         OnSelect: |-
-                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", "")});
-                          If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput), Notify("The candidate could not be saved.", NotificationType.Error))
+                          =Patch(Candidates, Defaults(Candidates), {Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value)});
+                          If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput), Notify("The candidate could not be saved.", NotificationType.Error))
                         Height: |-
                           =40
                         Width: |-
