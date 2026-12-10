@@ -7,19 +7,18 @@
 # For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
 # ************************************************************************************************
 App:
-  Formulas: |-
-    =// ST-004: edit these rows to the real HR, DOO and MD sign-in emails (lower case) before publishing.
-    RoleAssignments = Table(
-        {Email: "replace-with-hr-user@example.invalid", Role: "HR"},
-        {Email: "replace-with-doo-user@example.invalid", Role: "DOO"},
-        {Email: "replace-with-md-user@example.invalid", Role: "MD"}
-    );
-    // ST-005: versioned offer templates. Body holds the letter text; {Name}, {Role}, {Department}, {StartDate} and {Manager} are filled in from the candidate.
-    OfferTemplates = Table(
-        {Value: "Standard offer letter", Version: "1.0", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the role of {Role} in {Department}, starting on {StartDate}." & Char(10) & "Reporting manager: {Manager}"},
-        {Value: "Standard offer letter", Version: "1.1", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager}." & Char(10) & "Please confirm your acceptance in writing."}
-    );
-    UserRole = Coalesce(LookUp(RoleAssignments, Email = Lower(User().Email)).Role, "Other");
   Properties:
+    Formulas: |-
+      =// ST-005: versioned offer templates. Body holds the letter text; {Name}, {Role}, {Department}, {StartDate} and {Manager} are filled in from the candidate.
+      OfferTemplates = Table(
+          {Value: "Standard offer letter", Version: "1.0", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the role of {Role} in {Department}, starting on {StartDate}." & Char(10) & "Reporting manager: {Manager}"},
+          {Value: "Standard offer letter", Version: "1.1", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager}." & Char(10) & "Please confirm your acceptance in writing."}
+      );
+      // ST-004: edit these rows to the real HR, DOO and MD sign-in emails (lower case) before publishing.
+      UserRole = Coalesce(LookUp(Table(
+          {Email: "replace-with-hr-user@example.invalid", Role: "HR"},
+          {Email: "replace-with-doo-user@example.invalid", Role: "DOO"},
+          {Email: "replace-with-md-user@example.invalid", Role: "MD"}
+      ), Email = Lower(User().Email)).Role, "Other");
     StartScreen: |-
       =Screen1

@@ -95,8 +95,8 @@ Screens:
                     =8
                   RadiusTopRight: |-
                     =8
-                  VerticalOverflow: |-
-                    =Overflow.Scroll
+                  LayoutOverflowY: |-
+                    =LayoutOverflow.Scroll
                 Children:
                   - LegalNameLabel:
                       Control: Label
@@ -110,7 +110,7 @@ Screens:
                   - LegalNameInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.LegalName
                         AccessibleLabel: |-
                           ="Legal name" & If(LegalNameError.Visible, ". " & LegalNameError.Text, "")
@@ -143,7 +143,7 @@ Screens:
                   - PreferredNameInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.PreferredName
                         AccessibleLabel: |-
                           ="Preferred name"
@@ -163,7 +163,7 @@ Screens:
                   - EmailInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.Email
                         AccessibleLabel: |-
                           ="Personal email" & If(EmailError.Visible, ". " & EmailError.Text, "")
@@ -196,7 +196,7 @@ Screens:
                   - PhoneInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.Phone
                         AccessibleLabel: |-
                           ="Phone number" & If(PhoneError.Visible, ". " & PhoneError.Text, "")
@@ -242,7 +242,7 @@ Screens:
                   - RoleInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.Role
                         AccessibleLabel: |-
                           ="Role"
@@ -262,7 +262,7 @@ Screens:
                   - DepartmentInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.Department
                         AccessibleLabel: |-
                           ="Department or project"
@@ -282,7 +282,7 @@ Screens:
                   - EmploymentTypeInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.EmploymentType
                         AccessibleLabel: |-
                           ="Employment type"
@@ -302,7 +302,7 @@ Screens:
                   - WorkLocationInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.WorkLocation
                         AccessibleLabel: |-
                           ="Work location"
@@ -322,7 +322,7 @@ Screens:
                   - RequisitionRefInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.RequisitionRef
                         AccessibleLabel: |-
                           ="Requisition reference (optional)"
@@ -344,7 +344,7 @@ Screens:
                       Properties:
                         AccessibleLabel: |-
                           ="Start date" & If(StartDateError.Visible, ". " & StartDateError.Text, "")
-                        DefaultDate: |-
+                        SelectedDate: |-
                           =If(IsBlank(CurrentDraft.StartDate), Today(), CurrentDraft.StartDate)
                         Height: |-
                           =40
@@ -375,7 +375,7 @@ Screens:
                   - ReportingManagerInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.ReportingManager
                         AccessibleLabel: |-
                           ="Reporting manager"
@@ -397,7 +397,7 @@ Screens:
                   - CompensationInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =If(IsBlank(CurrentDraft.Compensation), "", Text(CurrentDraft.Compensation))
                         AccessibleLabel: |-
                           ="Compensation amount" &If(CompensationError.Visible, ". " & CompensationError.Text, "")
@@ -440,8 +440,6 @@ Screens:
                           ="Pay basis" & If(PayBasisError.Visible, ". " & PayBasisError.Text, "")
                         Items: |-
                           =Table({Value: "Hourly"}, {Value: "Monthly"}, {Value: "Annual"})
-                        DefaultSelectedItems: |-
-                          =If(IsBlank(CurrentDraft.PayBasis), Blank(), {Value: CurrentDraft.PayBasis})
                         Visible: |-
                           =UserRole in ["HR", "DOO", "MD"]
                         DisplayMode: |-
@@ -477,7 +475,7 @@ Screens:
                   - CurrencyInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.Currency
                         AccessibleLabel: |-
                           ="Currency, three-letter code such as USD" & If(CurrencyError.Visible, ". " & CurrencyError.Text, "")
@@ -516,7 +514,7 @@ Screens:
                   - ApprovedTermsInput:
                       Control: TextInput
                       Properties:
-                        Default: |-
+                        Value: |-
                           =CurrentDraft.ApprovedTerms
                         AccessibleLabel: |-
                           ="Approved terms"
@@ -580,8 +578,6 @@ Screens:
                           ="Saved drafts"
                         Items: |-
                           =AddColumns(Filter(Candidates, IsDraft = true), "Value", Title)
-                        DefaultSelectedItems: |-
-                          =Blank()
                         Height: |-
                           =40
                         Width: |-
