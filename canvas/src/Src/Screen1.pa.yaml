@@ -63,6 +63,147 @@ Screens:
                   RadiusBottomRight: =8
                   RadiusTopLeft: =8
                   RadiusTopRight: =8
+                Children:
+                  - LegalNameLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Legal name (required)"
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - LegalNameInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Legal name"
+                        Height: =36
+                        Width: =Parent.Width - 32
+                  - LegalNameError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(varShowErrors && IsBlank(Trim(LegalNameInput.Text)), "Legal name is required.", "")
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - PreferredNameLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Preferred name (required)"
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - PreferredNameInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Preferred name"
+                        Height: =36
+                        Width: =Parent.Width - 32
+                  - PreferredNameError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(varShowErrors && IsBlank(Trim(PreferredNameInput.Text)), "Preferred name is required.", "")
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - EmailLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Personal email (required)"
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - EmailInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Personal email"
+                        Height: =36
+                        Width: =Parent.Width - 32
+                  - EmailError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(varShowErrors && IsBlank(Trim(EmailInput.Text)), "Email is required.", If(varShowErrors && !IsMatch(Trim(EmailInput.Text), Match.Email), "Enter a valid email address.", ""))
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - EmailWarning:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(!IsBlank(Trim(EmailInput.Text)) && !IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Text), ID)), "Warning: a candidate with this email already exists.", "")
+                        Color: =RGBA(138, 80, 0, 1)
+                        Live: =Live.Polite
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - PhoneLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Phone number (required)"
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - PhoneInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Phone number"
+                        Height: =36
+                        Width: =Parent.Width - 32
+                  - PhoneError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(varShowErrors && IsBlank(Trim(PhoneInput.Text)), "Phone number is required.", If(varShowErrors && !IsMatch(Trim(PhoneInput.Text), "^\+?[ ()\-]*([0-9][ ()\-]*){7,15}$"), "Enter a valid phone number.", ""))
+                        Color: =RGBA(164, 38, 44, 1)
+                        Live: =Live.Assertive
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - PhoneWarning:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(!IsBlank(Trim(PhoneInput.Text)) && !IsBlank(LookUp(Candidates, Phone = Trim(PhoneInput.Text), ID)), "Warning: a candidate with this phone number already exists.", "")
+                        Color: =RGBA(138, 80, 0, 1)
+                        Live: =Live.Polite
+                        Height: =24
+                        Width: =Parent.Width - 32
+                  - SaveButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Save candidate"
+                        Height: =40
+                        Width: =200
+                        OnSelect: |-
+                          =Set(varShowErrors, true);
+                          If(
+                              !IsBlank(Trim(LegalNameInput.Text)) &&
+                              !IsBlank(Trim(PreferredNameInput.Text)) &&
+                              IsMatch(Trim(EmailInput.Text), Match.Email) &&
+                              IsMatch(Trim(PhoneInput.Text), "^\+?[ ()\-]*([0-9][ ()\-]*){7,15}$"),
+                              IfError(
+                                  Patch(Candidates, Defaults(Candidates), {
+                                      Title: Trim(LegalNameInput.Text),
+                                      PreferredName: Trim(PreferredNameInput.Text),
+                                      Email: Trim(EmailInput.Text),
+                                      Phone: Trim(PhoneInput.Text)
+                                  }),
+                                  Notify("Candidate could not be saved. Your entries are kept; please try again.", NotificationType.Error),
+                                  Reset(LegalNameInput);
+                                  Reset(PreferredNameInput);
+                                  Reset(EmailInput);
+                                  Reset(PhoneInput);
+                                  Set(varShowErrors, false);
+                                  Notify("Candidate saved.", NotificationType.Success)
+                              )
+                          )
             - FooterContainer1:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout

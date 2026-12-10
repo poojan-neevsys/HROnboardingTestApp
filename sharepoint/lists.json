@@ -1,0 +1,5 @@
+{ "lists": [ { "name": "Candidates", "columns": [
+  { "name": "PreferredName", "type": "text" },
+  { "name": "Email", "type": "text" },
+  { "name": "Phone", "type": "text" }
+] } ] }
