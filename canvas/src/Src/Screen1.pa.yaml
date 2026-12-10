@@ -363,6 +363,166 @@ Screens:
                           =40
                         Width: |-
                           =Parent.Width - 16
+                  - CompensationLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Compensation amount (required, positive number)"
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - CompensationInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Compensation amount" & If(CompensationError.Visible, ". " & CompensationError.Text, "")
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        DisplayMode: |-
+                          =If(UserRole = "HR", DisplayMode.Edit, DisplayMode.View)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - CompensationError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Enter an amount greater than zero."
+                        Color: |-
+                          =RGBA(168, 0, 0, 1)
+                        Visible: |-
+                          =UserRole = "HR" && (!IsNumeric(Trim(CompensationInput.Value)) || Value(Trim(CompensationInput.Value)) <= 0)
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - PayBasisLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Pay basis (required)"
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - PayBasisDropdown:
+                      Control: ModernDropdown
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Pay basis" & If(PayBasisError.Visible, ". " & PayBasisError.Text, "")
+                        Items: |-
+                          =Table({Value: "Hourly"}, {Value: "Monthly"}, {Value: "Annual"})
+                        DefaultSelectedItems: |-
+                          =Blank()
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        DisplayMode: |-
+                          =If(UserRole = "HR", DisplayMode.Edit, DisplayMode.View)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - PayBasisError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Choose a pay basis from the list."
+                        Color: |-
+                          =RGBA(168, 0, 0, 1)
+                        Visible: |-
+                          =UserRole = "HR" && !(PayBasisDropdown.Selected.Value in ["Hourly", "Monthly", "Annual"])
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - CurrencyLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Currency (required)"
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - CurrencyInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Currency, three-letter code such as USD" & If(CurrencyError.Visible, ". " & CurrencyError.Text, "")
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        DisplayMode: |-
+                          =If(UserRole = "HR", DisplayMode.Edit, DisplayMode.View)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - CurrencyError:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Enter a three-letter currency code."
+                        Color: |-
+                          =RGBA(168, 0, 0, 1)
+                        Visible: |-
+                          =UserRole = "HR" && !IsMatch(Upper(Trim(CurrencyInput.Value)), "^[A-Z]{3}$")
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - ApprovedTermsLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Approved terms"
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - ApprovedTermsInput:
+                      Control: TextInput
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Approved terms"
+                        Visible: |-
+                          =UserRole in ["HR", "DOO", "MD"]
+                        DisplayMode: |-
+                          =If(UserRole = "HR", DisplayMode.Edit, DisplayMode.View)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - SaveCompensationButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Save compensation for existing candidate (matched by email)"
+                        AccessibleLabel: |-
+                          ="Save compensation for existing candidate, matched by email"
+                        Visible: |-
+                          =UserRole = "HR"
+                        DisplayMode: |-
+                          =If(CompensationError.Visible || PayBasisError.Visible || CurrencyError.Visible || EmailError.Visible || IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Value))), DisplayMode.Disabled, DisplayMode.Edit)
+                        OnSelect: |-
+                          =// ST-004-AC1: only a positive amount and listed pay basis/currency are saved
+                          If(UserRole = "HR" && IsNumeric(Trim(CompensationInput.Value)) && Value(Trim(CompensationInput.Value)) > 0 && PayBasisDropdown.Selected.Value in ["Hourly", "Monthly", "Annual"] && IsMatch(Upper(Trim(CurrencyInput.Value)), "^[A-Z]{3}$"),
+                          Patch(Candidates, LookUp(Candidates, Email = Trim(EmailInput.Value)), {Compensation: Value(Trim(CompensationInput.Value)), PayBasis: PayBasisDropdown.Selected.Value, Currency: Upper(Trim(CurrencyInput.Value)), ApprovedTerms: Trim(ApprovedTermsInput.Value)});
+                          If(IsEmpty(Errors(Candidates)), Notify("Compensation saved.", NotificationType.Success), Notify("The compensation could not be saved.", NotificationType.Error)),
+                          Notify("Enter a positive amount and choose a listed pay basis and currency.", NotificationType.Error))
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - SaveButton:
                       Control: Button
                       Properties:
