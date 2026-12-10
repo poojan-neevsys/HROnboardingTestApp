@@ -8,4 +8,7 @@
 # ************************************************************************************************
 App:
   Properties:
-    Theme: =PowerAppsTheme
+    Theme: |-
+      =PowerAppsTheme
+    StartScreen: |-
+      =Screen1
