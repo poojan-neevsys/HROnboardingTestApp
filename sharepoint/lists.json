@@ -7,7 +7,12 @@
         { "name": "PreferredName", "type": "text" },
         { "name": "Email", "type": "text" },
         { "name": "Phone", "type": "text" },
-        { "name": "PhoneDigits", "type": "text" }
+        { "name": "PhoneDigits", "type": "text" },
+        { "name": "Role", "type": "text" },
+        { "name": "Department", "type": "text" },
+        { "name": "EmploymentType", "type": "text" },
+        { "name": "WorkLocation", "type": "text" },
+        { "name": "RequisitionRef", "type": "text" }
       ]
     }
   ]
