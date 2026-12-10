@@ -27,7 +27,10 @@
         { "name": "OfferFileName", "type": "text" },
         { "name": "OfferDocumentVersion", "type": "text" },
         { "name": "OfferLetterBody", "type": "note" },
-        { "name": "IsDraft", "type": "boolean" }
+        { "name": "IsDraft", "type": "boolean" },
+        { "name": "ResumeFileName", "type": "text" },
+        { "name": "ResumeVersion", "type": "text" },
+        { "name": "ResumeHistory", "type": "note" }
       ]
     }
   ]

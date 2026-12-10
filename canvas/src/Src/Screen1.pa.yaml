@@ -631,6 +631,21 @@ Screens:
                           =40
                         Width: |-
                           =Parent.Width - 16
+                  - GoToResumeButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Upload or replace resume"
+                        AccessibleLabel: |-
+                          ="Go to the resume screen to upload or replace the candidate resume"
+                        Visible: |-
+                          =UserRole = "HR"
+                        OnSelect: |-
+                          =Navigate(ResumeScreen, ScreenTransition.None)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - ChangeStartDateButton:
                       Control: Button
                       Properties:
