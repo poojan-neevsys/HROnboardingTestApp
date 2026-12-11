@@ -1,0 +1,151 @@
+Screens:
+  AcceptanceReviewScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - AcceptanceContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - AcceptanceBackButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Back to candidate details"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - AcceptanceRoleNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Only HR can review acceptances."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =UserRole <> "HR"
+                  Height: |-
+                    =24
+            - AcceptanceCandidateLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate who accepted the offer"
+                  Height: |-
+                    =24
+            - AcceptanceCandidateDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate who accepted the offer"
+                  Items: |-
+                    =If(UserRole = "HR", AddColumns(Filter(Candidates, AcceptanceDate <> Blank() && IsInactive <> true), "Value", Coalesce(PreferredName, LegalName) & " - " & Email), Table({Value: ""}))
+                  Height: |-
+                    =40
+            - AcceptanceSummary:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =If(IsBlank(AcceptanceCandidateDropdown.Selected.Email), "(select a candidate)", "Accepted on " & Text(AcceptanceCandidateDropdown.Selected.AcceptanceDate, "yyyy-mm-dd") & " for offer version " & AcceptanceCandidateDropdown.Selected.AcceptanceVersion & Char(10) & "Evidence: " & AcceptanceCandidateDropdown.Selected.AcceptanceEvidence)
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =60
+            - AcceptanceDocumentsLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =If(IsBlank(AcceptanceCandidateDropdown.Selected.Email), "", "Returned documents: " & If(AcceptanceCandidateDropdown.Selected.DocumentsStatus = "Resolved", "resolved", "unresolved") & Char(10) & AcceptanceCandidateDropdown.Selected.PacketDocuments)
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =120
+            - AcceptanceConditionsLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =If(IsBlank(AcceptanceCandidateDropdown.Selected.Email), "", "Conditions: " & If(IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions), "none", If(AcceptanceCandidateDropdown.Selected.ConditionsStatus = "Resolved", "resolved", "unresolved") & Char(10) & AcceptanceCandidateDropdown.Selected.AcceptanceConditions))
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =80
+            - ResolveDocumentsButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Mark returned documents as resolved"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved", DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =If(UserRole = "HR",
+                    Patch(Candidates, LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID), {DocumentsStatus: "Resolved"});
+                    If(IsEmpty(Errors(Candidates)), Notify("Documents marked as resolved.", NotificationType.Success), Notify("The documents could not be updated.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - ResolveConditionsButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Mark conditions as resolved"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && !IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved", DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =If(UserRole = "HR",
+                    Patch(Candidates, LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID), {ConditionsStatus: "Resolved"});
+                    If(IsEmpty(Errors(Candidates)), Notify("Conditions marked as resolved.", NotificationType.Success), Notify("The conditions could not be updated.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - ConversionBlockedMessage:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Conversion is blocked: resolve all returned documents and conditions first."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =!IsBlank(AcceptanceCandidateDropdown.Selected.Email) && (AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved" || (!IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved"))
+                  Height: |-
+                    =24
+            - ConvertToEmployeeButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Convert to employee"
+                  AccessibleLabel: |-
+                    ="Convert to employee" & If(ConversionBlockedMessage.Visible, ". " & ConversionBlockedMessage.Text, "")
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && !ConversionBlockedMessage.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-023 AC1: re-check the stored record, so conversion is blocked while documents or conditions are unresolved
+                    With({c: LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID)},
+                    If(UserRole <> "HR" || IsBlank(c.ID) || c.DocumentsStatus <> "Resolved" || (!IsBlank(c.AcceptanceConditions) && c.ConditionsStatus <> "Resolved"),
+                    Notify("Conversion is blocked: resolve all returned documents and conditions first.", NotificationType.Error),
+                    Patch(Candidates, c, {ConvertedToEmployee: true});
+                    If(IsEmpty(Errors(Candidates)), Notify("Candidate converted to employee.", NotificationType.Success), Notify("The candidate could not be converted.", NotificationType.Error))))
+                  Height: |-
+                    =40

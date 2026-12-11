@@ -657,6 +657,19 @@ Screens:
                           =40
                         Width: |-
                           =Parent.Width - 16
+                  - GoToAcceptanceButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Review acceptance, documents and conditions"
+                        Visible: |-
+                          =UserRole = "HR"
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - ChangeStartDateButton:
                       Control: Button
                       Properties:
