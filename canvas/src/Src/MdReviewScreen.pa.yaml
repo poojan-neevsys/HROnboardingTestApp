@@ -40,6 +40,15 @@ Screens:
                     =Navigate(Screen1, ScreenTransition.None)
                   Height: |-
                     =40
+            - MdToHrTasksButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Open HR release tasks"
+                  OnSelect: |-
+                    =Navigate(HrReleaseScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
             - MdRoleNotice:
                 Control: Label
                 Properties:
@@ -130,11 +139,12 @@ Screens:
                   DisplayMode: |-
                     =If(!MdNotAssignedNotice.Visible && !IsBlank(MdQueueDropdown.Selected.Email) && !MdVersionNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
                   OnSelect: |-
-                    =// ST-013 AC1, AC2, AC3: only the assigned MD decides, only on the current DOO-approved version; re-checked on the saved record
+                    =// ST-014 AC1: approval creates an open release task assigned to HR (shown on HrReleaseScreen). AC2: no email is sent to the candidate here.
+                    // ST-013 AC1, AC2, AC3: only the assigned MD decides, only on the current DOO-approved version; re-checked on the saved record
                     With({c: LookUp(Candidates, Email = MdQueueDropdown.Selected.Email)},
                     If(UserRole <> "MD" || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
                     Notify("The decision is not allowed. Only the assigned MD can decide on the current DOO-approved version.", NotificationType.Error),
-                    Patch(Candidates, c, {MdApprovalStatus: "Approved", MdApprovalVersion: c.OfferDocumentVersion});
+                    Patch(Candidates, c, {MdApprovalStatus: "Approved", MdApprovalVersion: c.OfferDocumentVersion, ReleaseTaskStatus: "Open", ReleaseTaskVersion: c.OfferDocumentVersion, ReleaseTaskAssignee: Lower(HrUserEmail), ReleaseTaskCreatedOn: Now()});
                     If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: approved.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40

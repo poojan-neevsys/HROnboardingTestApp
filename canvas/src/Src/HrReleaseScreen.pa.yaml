@@ -1,0 +1,74 @@
+Screens:
+  HrReleaseScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - HrReleaseContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - HrBackButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Back to candidate details"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HrRoleNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Only HR can open the release task queue."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =UserRole <> "HR"
+                  Height: |-
+                    =24
+            - HrQueueLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Release tasks: MD-approved offers waiting for HR to release"
+                  Height: |-
+                    =24
+            - HrReleaseDropdown:
+                Control: ModernDropdown
+                Properties:
+                  Items: |-
+                    =If(UserRole = "HR", AddColumns(Filter(Candidates, ReleaseTaskStatus = "Open" && ReleaseTaskAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email & " - offer version " & ReleaseTaskVersion), Table({Value: ""}))
+                  Height: |-
+                    =40
+            - HrReleaseNote:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="The candidate has not been emailed. HR releases the approved offer manually."
+                  Height: |-
+                    =24
