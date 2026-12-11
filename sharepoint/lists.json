@@ -46,7 +46,12 @@
         { "name": "ReleaseTaskStatus", "type": "text" },
         { "name": "ReleaseTaskVersion", "type": "text" },
         { "name": "ReleaseTaskAssignee", "type": "text" },
-        { "name": "ReleaseTaskCreatedOn", "type": "dateTime" }
+        { "name": "ReleaseTaskCreatedOn", "type": "dateTime" },
+        { "name": "CorrectionStatus", "type": "text" },
+        { "name": "CorrectionComments", "type": "note" },
+        { "name": "CorrectionAssignee", "type": "text" },
+        { "name": "CorrectionReturnedBy", "type": "text" },
+        { "name": "CorrectionCreatedOn", "type": "dateTime" }
       ]
     }
   ]

@@ -130,6 +130,36 @@ Screens:
                     If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: approved and routed to the MD.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error)))
                   Height: |-
                     =40
+            - DooReturnCommentsLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Correction comments (required to return the offer)"
+                  Height: |-
+                    =24
+            - DooReturnCommentsInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Correction comments"
+                  Height: |-
+                    =40
+            - DooReturnButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Return offer to HR"
+                  DisplayMode: |-
+                    =If(UserRole = "DOO" && !IsBlank(DooQueueDropdown.Selected.Email) && !DooNotAssignedNotice.Visible && !IsBlank(Trim(DooReturnCommentsInput.Value)), DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-015 AC1: return with comments creates an HR correction task; no offer is sent
+                    With({c: LookUp(Candidates, Email = DooQueueDropdown.Selected.Email)},
+                    If(UserRole <> "DOO" || IsBlank(Trim(DooReturnCommentsInput.Value)) || Lower(Coalesce(c.DooAssignee, "")) <> Lower(User().Email) || c.DooApprovalStatus <> "Pending",
+                    Notify("The offer cannot be returned. Enter correction comments; only the assigned DOO can return it.", NotificationType.Error),
+                    Patch(Candidates, c, {DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(DooReturnCommentsInput.Value), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "DOO", CorrectionCreatedOn: Now()});
+                    If(IsEmpty(Errors(Candidates)), Reset(DooReturnCommentsInput); Notify("Offer returned to HR with comments.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
+                  Height: |-
+                    =40
             - DooRejectButton:
                 Control: Button
                 Properties:
