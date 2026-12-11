@@ -120,9 +120,10 @@ Screens:
                   Text: |-
                     ="Generate offer letter from template"
                   DisplayMode: |-
-                    =If(OfferTemplateError.Visible || OfferCandidateError.Visible || OfferLockedNotice.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                    =If(OfferTemplateError.Visible || OfferCandidateError.Visible || OfferLockedNotice.Visible || LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive = true, DisplayMode.Disabled, DisplayMode.Edit)
                   OnSelect: |-
-                    =// ST-005 AC1: generate the letter body and a new document version for this candidate
+                    =// ST-019 AC1: the button is disabled for inactive cases
+                    // ST-005 AC1: generate the letter body and a new document version for this candidate
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
                     Set(OfferGenerated, {
                       Email: Trim(OfferEmailInput.Value),
@@ -168,10 +169,11 @@ Screens:
                   Text: |-
                     ="Save offer"
                   DisplayMode: |-
-                    =If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible || OfferLockedNotice.Visible, DisplayMode.Disabled, DisplayMode.Edit)
+                    =If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible || OfferLockedNotice.Visible || LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive = true, DisplayMode.Disabled, DisplayMode.Edit)
                   OnSelect: |-
                     =// ST-005 AC1 and AC2: record exact template and document version; block when template or generated letter is missing
-                    If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible || OfferLockedNotice.Visible,
+                    // ST-019 AC1: inactive cases cannot be changed
+                    If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible || OfferLockedNotice.Visible || LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive = true,
                     Notify("Select a template and generate the offer letter before submitting.", NotificationType.Error),
                     Patch(Candidates, LookUp(Candidates, Email = Trim(OfferEmailInput.Value)), {OfferTemplateName: OfferGenerated.TemplateName, OfferTemplateVersion: OfferGenerated.TemplateVersion, OfferFileName: OfferGenerated.FileName, OfferDocumentVersion: OfferGenerated.DocVersion, OfferLetterBody: OfferGenerated.Body});
                     If(IsEmpty(Errors(Candidates)), Notify("Offer saved.", NotificationType.Success), Notify("The offer could not be saved.", NotificationType.Error)))
@@ -203,12 +205,12 @@ Screens:
                   Text: |-
                     ="Submit for DOO review"
                   DisplayMode: |-
-                    =If(UserRole = "HR" && !OfferCandidateError.Visible && !OfferLockedNotice.Visible && !OfferIncompleteNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                    =If(UserRole = "HR" && !OfferCandidateError.Visible && !OfferLockedNotice.Visible && !OfferIncompleteNotice.Visible && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled)
                   OnSelect: |-
                     =// ST-015 AC2: a corrected resubmission resets the approvals, so it starts again at the DOO
                     // ST-008 AC1 and AC2: record one pending DOO approval per candidate and version on the candidate (blocked once locked), then lock the offer version
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
-                    If(UserRole <> "HR" || c.OfferLocked = true || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
+                    If(UserRole <> "HR" || c.IsInactive = true || c.OfferLocked = true || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
                     Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
                     Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: "", CorrectionStatus: If(c.CorrectionStatus = "Open", "Done", c.CorrectionStatus)});
                     If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
@@ -231,13 +233,14 @@ Screens:
                   Text: |-
                     ="Send packet to candidate"
                   DisplayMode: |-
-                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !OfferCandidateError.Visible && !IsBlank(c.OfferDocumentVersion) && c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.MdApprovalVersion = c.OfferDocumentVersion && !IsBlank(c.PacketDocuments) && IsBlank(c.OfferMessageId), DisplayMode.Edit, DisplayMode.Disabled))
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && c.IsInactive <> true && !OfferCandidateError.Visible && !IsBlank(c.OfferDocumentVersion) && c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.MdApprovalVersion = c.OfferDocumentVersion && !IsBlank(c.PacketDocuments) && IsBlank(c.OfferMessageId), DisplayMode.Edit, DisplayMode.Disabled))
                   OnSelect: |-
                     =// ST-010 AC1: send only when DOO and MD approved the exact, nonblank current version
                     // ST-010 AC2: on failure nothing is recorded, so the offer stays unsent
                     // ST-010 AC3: on success record the returned message ID
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
-                    If(UserRole <> "HR" || IsBlank(c.OfferDocumentVersion) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion || IsBlank(c.PacketDocuments) || !IsBlank(c.OfferMessageId),
+                    // ST-019 AC1: an inactive (declined) case never starts the send task
+                    If(UserRole <> "HR" || c.IsInactive = true || IsBlank(c.OfferDocumentVersion) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion || IsBlank(c.PacketDocuments) || !IsBlank(c.OfferMessageId),
                     Notify("The packet cannot be sent. Both the DOO and the MD must approve the current offer version, and a saved packet is required.", NotificationType.Error),
                     // A retained ID is reused only for the same candidate, offer version and packet content
                     If(PendingOfferMessage.Email <> c.Email || PendingOfferMessage.Version <> c.OfferDocumentVersion || PendingOfferMessage.Packet <> c.PacketDocuments || IsBlank(PendingOfferMessage.Id),
@@ -288,7 +291,7 @@ Screens:
                     =// ST-018 AC1: the attachment is saved on the list item; now record date, version and file name
                     // ST-018 AC2 and AC3: re-read the latest record and recheck version and prior acceptance before recording
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
-                    If(!IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || c.OfferDocumentVersion <> AcceptSubmitVersion,
+                    If(c.IsInactive = true || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || c.OfferDocumentVersion <> AcceptSubmitVersion,
                     Notify("Acceptance was not recorded. An acceptance already exists or the offer version is outdated.", NotificationType.Error),
                     Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: AcceptSubmitVersion, AcceptanceEvidence: First(AcceptEvidenceInput.Attachments).Name});
                     If(IsEmpty(Errors(Candidates)), Notify("Acceptance recorded.", NotificationType.Success), Notify("The acceptance could not be saved.", NotificationType.Error))))
@@ -334,14 +337,53 @@ Screens:
                   Text: |-
                     ="Record candidate acceptance"
                   DisplayMode: |-
-                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && IsBlank(c.AcceptanceDate) && !IsBlank(c.OfferDocumentVersion) && Trim(AcceptVersionInput.Value) = c.OfferDocumentVersion && !IsBlank(First(AcceptEvidenceInput.Attachments).Name), DisplayMode.Edit, DisplayMode.Disabled))
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && IsBlank(c.AcceptanceDate) && !IsBlank(c.OfferDocumentVersion) && Trim(AcceptVersionInput.Value) = c.OfferDocumentVersion && !IsBlank(First(AcceptEvidenceInput.Attachments).Name), DisplayMode.Edit, DisplayMode.Disabled))
                   OnSelect: |-
                     =// ST-018 AC1: save the evidence as a list attachment via the form; the form's OnSuccess records date and version
                     // ST-018 AC2: block an outdated version; AC3: block a second acceptance
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value)), f: First(AcceptEvidenceInput.Attachments)},
-                    If(UserRole <> "HR" || IsBlank(c.Email) || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || Trim(AcceptVersionInput.Value) <> c.OfferDocumentVersion || IsBlank(f.Name),
+                    If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || Trim(AcceptVersionInput.Value) <> c.OfferDocumentVersion || IsBlank(f.Name),
                     Notify("Acceptance cannot be recorded. It is already recorded, the version is outdated, or the evidence is missing.", NotificationType.Error),
                     Set(AcceptSubmitVersion, Trim(AcceptVersionInput.Value));
                     SubmitForm(AcceptanceForm)))
+                  Height: |-
+                    =40
+            - DeclineReasonLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Decline reason (optional)"
+                  Height: |-
+                    =24
+            - DeclineReasonInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Decline reason (optional)"
+                  Height: |-
+                    =40
+            - DeclineStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(IsBlank(c.Email), "Select an existing candidate to record a decline.",
+                    If(c.IsInactive = true, "Candidate declined on " & Text(c.DeclineDate, "yyyy-mm-dd") & ". The case is inactive and no further tasks will start.", "The candidate has not declined.")))
+                  Height: |-
+                    =48
+            - RecordDeclineButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record candidate decline"
+                  DisplayMode: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled))
+                  OnSelect: |-
+                    =// ST-019 AC1: a decline (reason optional) marks the case inactive; inactive cases cannot start new tasks
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true,
+                    Notify("The decline cannot be recorded.", NotificationType.Error),
+                    Patch(Candidates, c, {IsInactive: true, DeclineDate: Today(), DeclineReason: Trim(DeclineReasonInput.Value), OfferLocked: true});
+                    If(IsEmpty(Errors(Candidates)), Notify("Decline recorded. The case is inactive.", NotificationType.Success), Notify("The decline could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40

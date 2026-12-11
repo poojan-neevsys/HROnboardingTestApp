@@ -62,7 +62,7 @@ Screens:
                 Control: ModernDropdown
                 Properties:
                   Items: |-
-                    =If(UserRole = "HR", AddColumns(Filter(Candidates, ReleaseTaskStatus = "Open" && ReleaseTaskAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email & " - offer version " & ReleaseTaskVersion), Table({Value: ""}))
+                    =If(UserRole = "HR", AddColumns(Filter(Candidates, ReleaseTaskStatus = "Open" && IsInactive <> true &&ReleaseTaskAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email & " - offer version " & ReleaseTaskVersion), Table({Value: ""}))
                   Height: |-
                     =40
             - HrCorrectionLabel:
@@ -78,7 +78,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Correction tasks"
                   Items: |-
-                    =If(UserRole = "HR", AddColumns(Filter(Candidates, CorrectionStatus = "Open" && CorrectionAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email), Table({Value: ""}))
+                    =If(UserRole = "HR", AddColumns(Filter(Candidates, CorrectionStatus = "Open" && IsInactive <> true &&CorrectionAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email), Table({Value: ""}))
                   Height: |-
                     =40
             - HrCorrectionComments:
