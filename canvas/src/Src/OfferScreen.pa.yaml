@@ -523,3 +523,37 @@ Screens:
                     If(IsEmpty(Errors(Candidates)), Notify("Conditions approved. The acceptance is final.", NotificationType.Success), Notify("The approval could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40
+            - RevisedOfferStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-022 AC1: a revised version is the next generated document version; it needs DOO then MD approval
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(IsBlank(c.Email), "Select an existing candidate to issue a revised offer.",
+                    If(IsBlank(c.SubmittedOfferVersion), "There is no submitted offer to revise.",
+                    If(c.DooApprovalStatus = "Pending" || (c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Pending"), "The current version is still in approval and cannot be revised yet.",
+                    If(OfferFileError.Visible || OfferGenerated.DocVersion <> Text(Coalesce(Value(c.OfferDocumentVersion), 0) + 1), "Generate the revised offer letter above first. It becomes version " & Text(Coalesce(Value(c.OfferDocumentVersion), 0) + 1) & ".",
+                    "Ready. Issuing version " & OfferGenerated.DocVersion & " supersedes version " & c.OfferDocumentVersion & " and requires DOO then MD approval.")))))
+                  Height: |-
+                    =48
+            - IssueRevisedOfferButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Issue revised offer"
+                  DisplayMode: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && !IsBlank(c.SubmittedOfferVersion) && c.DooApprovalStatus <> "Pending" && c.MdApprovalStatus <> "Pending" && !OfferFileError.Visible && OfferGenerated.DocVersion = Text(Coalesce(Value(c.OfferDocumentVersion), 0) + 1), DisplayMode.Edit, DisplayMode.Disabled))
+                  OnSelect: |-
+                    =// ST-022 AC1: the old version becomes superseded and the new version restarts approval at the DOO, then the MD
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || IsBlank(c.SubmittedOfferVersion) || c.DooApprovalStatus = "Pending" || c.MdApprovalStatus = "Pending" || OfferFileError.Visible || OfferGenerated.DocVersion <> Text(Coalesce(Value(c.OfferDocumentVersion), 0) + 1),
+                    Notify("The revised offer cannot be issued. Generate the next version for this candidate first.", NotificationType.Error),
+                    Patch(Candidates, c, {
+                      SupersededVersions: Coalesce(c.SupersededVersions, "") & "v" & c.OfferDocumentVersion & " superseded by v" & OfferGenerated.DocVersion & " on " & Text(Today(), "yyyy-mm-dd") & Char(10),
+                      OfferTemplateName: OfferGenerated.TemplateName, OfferTemplateVersion: OfferGenerated.TemplateVersion, OfferFileName: OfferGenerated.FileName, OfferDocumentVersion: OfferGenerated.DocVersion, OfferLetterBody: OfferGenerated.Body,
+                      OfferLocked: true, SubmittedOfferVersion: OfferGenerated.DocVersion,
+                      DooApprovalStatus: "Pending", DooApprovalVersion: OfferGenerated.DocVersion, DooAssignee: DooAssigneeEmail,
+                      MdApprovalStatus: "", MdApprovalVersion: "", OfferMessageId: ""});
+                    If(IsEmpty(Errors(Candidates)), Notify("Revised offer issued. The previous version is superseded and DOO then MD approval is required.", NotificationType.Success), Notify("The revised offer could not be saved.", NotificationType.Error))))
+                  Height: |-
+                    =40
