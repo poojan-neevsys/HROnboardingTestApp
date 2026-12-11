@@ -40,6 +40,17 @@ Screens:
                     =Navigate(Screen1, ScreenTransition.None)
                   Height: |-
                     =40
+            - OpenDooReviewButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Open DOO review queue"
+                  DisplayMode: |-
+                    =If(UserRole = "DOO", DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =Navigate(DooReviewScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
             - OfferEmailLabel:
                 Control: Label
                 Properties:
@@ -187,7 +198,7 @@ Screens:
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
                     If(UserRole <> "HR" || c.OfferLocked = true || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
                     Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
-                    Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion});
+                    Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail});
                     If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
                   Height: |-
                     =40

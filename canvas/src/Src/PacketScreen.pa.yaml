@@ -130,9 +130,9 @@ Screens:
                 Control: Label
                 Properties:
                   Text: |-
-                    =// ST-009 AC1 and AC2: each document is: name | template | version, followed by its content
+                    =// ST-009 AC1 and AC2 - each document shows name, template and version, then its content
                     With({c: LookUp(Candidates, Email = Trim(PacketEmailInput.Value))},
-                    With({nm: Coalesce(c.PreferredName, c.LegalName), tax: LookUp(PacketForms, Key = PacketTaxDropdown.Selected.Value), nda: LookUp(PacketForms, Key = "NDA"), adp: LookUp(PacketForms, Key = "ADP"), i9: LookUp(PacketForms, Key = "I-9")},
+                    With({nm: Coalesce(c.PreferredName, c.LegalName), tax: If(PacketTaxDropdown.Selected.Value = "W-9", PacketFormW9, PacketFormW4), nda: PacketFormNda, adp: PacketFormAdp, i9: PacketFormI9},
                     "1. Offer letter | " & c.OfferTemplateName & " | " & c.OfferTemplateVersion & Char(10) & c.OfferLetterBody & Char(10) &
                     "2. " & nda.Value & " | " & nda.Template & " | " & nda.Version & Char(10) & Substitute(nda.Body, "{Name}", nm) & Char(10) &
                     "3. " & adp.Value & " | " & adp.Template & " | " & adp.Version & Char(10) & Substitute(adp.Body, "{Name}", nm) & Char(10) &
