@@ -61,6 +61,8 @@ Screens:
             - DooQueueDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Review queue"
                   Items: |-

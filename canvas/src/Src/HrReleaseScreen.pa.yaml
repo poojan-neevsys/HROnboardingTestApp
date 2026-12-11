@@ -61,6 +61,8 @@ Screens:
             - HrReleaseDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   Items: |-
                     =If(UserRole = "HR", AddColumns(Filter(Candidates, ReleaseTaskStatus = "Open" && IsInactive <> true &&ReleaseTaskAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email & " - offer version " & ReleaseTaskVersion), Table({Value: ""}))
                   Height: |-
@@ -75,6 +77,8 @@ Screens:
             - HrCorrectionDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Correction tasks"
                   Items: |-

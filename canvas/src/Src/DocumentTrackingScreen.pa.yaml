@@ -61,6 +61,8 @@ Screens:
             - TrackingCandidateDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Candidate"
                   Items: |-
@@ -106,6 +108,8 @@ Screens:
             - TrackingDocumentDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Document"
                   Items: |-
@@ -122,6 +126,8 @@ Screens:
             - TrackingStatusDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Status"
                   Items: |-

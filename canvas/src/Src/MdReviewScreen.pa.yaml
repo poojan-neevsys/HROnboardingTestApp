@@ -70,6 +70,8 @@ Screens:
             - MdQueueDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="MD review queue"
                   Items: |-

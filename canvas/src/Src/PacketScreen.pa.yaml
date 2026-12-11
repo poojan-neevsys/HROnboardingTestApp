@@ -75,6 +75,8 @@ Screens:
             - PacketTaxDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Tax form" & If(PacketTaxError.Visible, ". " & PacketTaxError.Text, "")
                   Items: |-
@@ -102,6 +104,8 @@ Screens:
             - PacketOtherDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Other HR-approved form"
                   Items: |-

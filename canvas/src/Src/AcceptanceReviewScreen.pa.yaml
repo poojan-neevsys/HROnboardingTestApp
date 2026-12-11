@@ -70,6 +70,8 @@ Screens:
             - AcceptanceCandidateDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Candidate who accepted the offer"
                   Items: |-

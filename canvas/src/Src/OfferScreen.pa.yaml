@@ -97,6 +97,8 @@ Screens:
             - OfferTemplateDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   AccessibleLabel: |-
                     ="Offer template" & If(OfferTemplateError.Visible, ". " & OfferTemplateError.Text, "")
                   Items: |-
@@ -414,6 +416,8 @@ Screens:
             - RequestedCorrectionTypeDropdown:
                 Control: ModernDropdown
                 Properties:
+                  ItemDisplayText: |-
+                    =ThisItem.Value
                   Items: |-
                     =Table({Value: "Material change"}, {Value: "Not a material change"})
                   Height: |-

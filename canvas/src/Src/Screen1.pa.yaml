@@ -436,6 +436,8 @@ Screens:
                   - PayBasisDropdown:
                       Control: ModernDropdown
                       Properties:
+                        ItemDisplayText: |-
+                          =ThisItem.Value
                         AccessibleLabel: |-
                           ="Pay basis" & If(PayBasisError.Visible, ". " & PayBasisError.Text, "")
                         Items: |-
@@ -619,6 +621,8 @@ Screens:
                   - DraftDropdown:
                       Control: ModernDropdown
                       Properties:
+                        ItemDisplayText: |-
+                          =ThisItem.Value
                         AccessibleLabel: |-
                           ="Saved drafts"
                         Items: |-

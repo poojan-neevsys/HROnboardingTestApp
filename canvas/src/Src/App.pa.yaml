@@ -25,9 +25,9 @@ App:
           {Value: "Emergency contact form", Template: "Emergency contact form", Version: "1.0", Body: "Emergency contact form for {Name}."}
       );
       // ST-004: edit these rows to the real HR, DOO and MD sign-in emails (lower case) before publishing.
-      HrUserEmail = "replace-with-hr-user@example.invalid";
-      DooAssigneeEmail = "replace-with-doo-user@example.invalid";
-      MdUserEmail = "replace-with-md-user@example.invalid";
+      HrUserEmail = "hr@neevsys.com";
+      DooAssigneeEmail = "doo@neevsys.com";
+      MdUserEmail = "md@neevsys.com";
       // ST-011: the DOO assigned to every submitted offer is the DOO email above.
       UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", "Other");
     StartScreen: |-
