@@ -41,6 +41,7 @@
         { "name": "PacketDocuments", "type": "note" },
         { "name": "MdApprovalStatus", "type": "text" },
         { "name": "MdApprovalVersion", "type": "text" },
+        { "name": "MdAssignee", "type": "text" },
         { "name": "OfferMessageId", "type": "text" }
       ]
     }

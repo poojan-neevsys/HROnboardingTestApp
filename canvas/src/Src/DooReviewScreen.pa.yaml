@@ -126,7 +126,7 @@ Screens:
                     Notify("Only the assigned DOO can decide on this offer.", NotificationType.Error),
                     // ST-012 AC1: route to the MD with the same submitted offer version
                     // ST-012 AC2: MD status stays Pending, so a DOO approval alone never allows sending
-                    Patch(Candidates, LookUp(Candidates, Email = DooQueueDropdown.Selected.Email), {DooApprovalStatus: "Approved", MdApprovalStatus: "Pending", MdApprovalVersion: LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).SubmittedOfferVersion});
+                    Patch(Candidates, LookUp(Candidates, Email = DooQueueDropdown.Selected.Email), {DooApprovalStatus: "Approved", MdApprovalStatus: "Pending", MdAssignee: Lower(MdUserEmail),MdApprovalVersion: LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).SubmittedOfferVersion});
                     If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: approved and routed to the MD.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error)))
                   Height: |-
                     =40

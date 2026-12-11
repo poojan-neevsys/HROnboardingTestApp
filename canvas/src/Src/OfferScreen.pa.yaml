@@ -51,6 +51,17 @@ Screens:
                     =Navigate(DooReviewScreen, ScreenTransition.None)
                   Height: |-
                     =40
+            - OpenMdReviewButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Open MD review queue"
+                  DisplayMode: |-
+                    =If(UserRole = "MD", DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =Navigate(MdReviewScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
             - OfferEmailLabel:
                 Control: Label
                 Properties:
