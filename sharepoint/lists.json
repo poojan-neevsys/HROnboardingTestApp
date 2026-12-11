@@ -55,7 +55,10 @@
         { "name": "DecisionHistory", "type": "note" },
         { "name": "AcceptanceDate", "type": "dateTime" },
         { "name": "AcceptanceVersion", "type": "text" },
-        { "name": "AcceptanceEvidence", "type": "text" }
+        { "name": "AcceptanceEvidence", "type": "text" },
+        { "name": "IsInactive", "type": "boolean" },
+        { "name": "DeclineDate", "type": "dateTime" },
+        { "name": "DeclineReason", "type": "note" }
       ]
     }
   ]

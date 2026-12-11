@@ -73,7 +73,7 @@ Screens:
                   AccessibleLabel: |-
                     ="MD review queue"
                   Items: |-
-                    =AddColumns(Filter(Candidates, MdApprovalStatus = "Pending" && MdAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email)
+                    =AddColumns(Filter(Candidates, MdApprovalStatus = "Pending" && IsInactive <> true &&MdAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email)
                   Height: |-
                     =40
             - MdEmptyNotice:
@@ -142,7 +142,8 @@ Screens:
                     =// ST-014 AC1: approval creates an open release task assigned to HR (shown on HrReleaseScreen). AC2: no email is sent to the candidate here.
                     // ST-013 AC1, AC2, AC3: only the assigned MD decides, only on the current DOO-approved version; re-checked on the saved record
                     With({c: LookUp(Candidates, Email = MdQueueDropdown.Selected.Email)},
-                    If(UserRole <> "MD" || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
+                    // ST-019 AC1: an inactive case starts no release task
+                    If(c.IsInactive = true || UserRole <> "MD" || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
                     Notify("The decision is not allowed. Only the assigned MD can decide on the current DOO-approved version.", NotificationType.Error),
                     Patch(Candidates, c, {MdApprovalStatus: "Approved", MdApprovalVersion: c.OfferDocumentVersion, ReleaseTaskStatus: "Open", ReleaseTaskVersion: c.OfferDocumentVersion, ReleaseTaskAssignee: Lower(HrUserEmail), ReleaseTaskCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm:ss") & " | MD | Approved | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | " & Trim(MdReturnCommentsInput.Value) & Char(10)});
                     If(IsEmpty(Errors(Candidates)), Reset(MdReturnCommentsInput); Notify("Decision recorded: approved.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
@@ -172,7 +173,7 @@ Screens:
                   OnSelect: |-
                     =// ST-015 AC1: return with comments creates an HR correction task; the approvals are no longer Approved, so nothing can be sent
                     With({c: LookUp(Candidates, Email = MdQueueDropdown.Selected.Email)},
-                    If(UserRole <> "MD" || IsBlank(Trim(MdReturnCommentsInput.Value)) || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
+                    If(c.IsInactive = true || UserRole <> "MD" || IsBlank(Trim(MdReturnCommentsInput.Value)) || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
                     Notify("The offer cannot be returned. Enter correction comments; only the assigned MD can return the current offer.", NotificationType.Error),
                     Patch(Candidates, c, {MdApprovalStatus: "Returned", MdApprovalVersion: c.OfferDocumentVersion, DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(MdReturnCommentsInput.Value), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "MD", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm:ss") & " | MD | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | " & Trim(MdReturnCommentsInput.Value) & Char(10)});
                     If(IsEmpty(Errors(Candidates)), Reset(MdReturnCommentsInput); Notify("Offer returned to HR with comments.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))

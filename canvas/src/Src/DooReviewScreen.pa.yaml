@@ -64,7 +64,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Review queue"
                   Items: |-
-                    =AddColumns(Filter(Candidates, DooApprovalStatus = "Pending" && UserRole = "DOO"), "Value", Coalesce(PreferredName, LegalName) & " - " & Email)
+                    =AddColumns(Filter(Candidates, DooApprovalStatus = "Pending" && IsInactive <> true &&UserRole = "DOO"), "Value", Coalesce(PreferredName, LegalName) & " - " & Email)
                   Height: |-
                     =40
             - DooEmptyNotice:
@@ -124,7 +124,8 @@ Screens:
                     =// ST-011 AC1: only the assigned DOO may decide; re-checked on the current record here, not only in DisplayMode
                     // ST-017 AC1: reload first so a replay of an already decided offer sees the new status; Patch on the reloaded record fails on a concurrent change
                     Refresh(Candidates);
-                    If(UserRole <> "DOO" || Lower(Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooAssignee, "")) <> Lower(User().Email) || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooApprovalStatus <> "Pending" || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).SubmittedOfferVersion <> LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).OfferDocumentVersion,
+                    // ST-019 AC1: an inactive case starts no MD task
+                    If(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).IsInactive = true || UserRole <> "DOO" || Lower(Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooAssignee, "")) <> Lower(User().Email) || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooApprovalStatus <> "Pending" || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).SubmittedOfferVersion <> LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).OfferDocumentVersion,
                     Notify("Only the assigned DOO can decide on this offer.", NotificationType.Error),
                     // ST-012 AC1: route to the MD with the same submitted offer version
                     // ST-012 AC2: MD status stays Pending, so a DOO approval alone never allows sending
@@ -158,7 +159,7 @@ Screens:
                     // ST-017 AC1: reload first so a replayed return sees the current status
                     Refresh(Candidates);
                     With({c: LookUp(Candidates, Email = DooQueueDropdown.Selected.Email)},
-                    If(UserRole <> "DOO" || IsBlank(Trim(DooReturnCommentsInput.Value)) || Lower(Coalesce(c.DooAssignee, "")) <> Lower(User().Email) || c.DooApprovalStatus <> "Pending" || c.SubmittedOfferVersion <> c.OfferDocumentVersion,
+                    If(c.IsInactive = true || UserRole <> "DOO" || IsBlank(Trim(DooReturnCommentsInput.Value)) || Lower(Coalesce(c.DooAssignee, "")) <> Lower(User().Email) || c.DooApprovalStatus <> "Pending" || c.SubmittedOfferVersion <> c.OfferDocumentVersion,
                     Notify("The offer cannot be returned. Enter correction comments; only the assigned DOO can return it.", NotificationType.Error),
                     Patch(Candidates, c, {DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(DooReturnCommentsInput.Value), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "DOO", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm:ss") & " | DOO | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | " & Trim(DooReturnCommentsInput.Value) & Char(10)});
                     If(IsEmpty(Errors(Candidates)), Reset(DooReturnCommentsInput); Notify("Offer returned to HR with comments.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
