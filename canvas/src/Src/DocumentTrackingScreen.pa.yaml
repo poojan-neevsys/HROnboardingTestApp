@@ -125,7 +125,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Status"
                   Items: |-
-                    =Table({Value: "Sent"}, {Value: "Received"}, {Value: "Reviewed"}, {Value: "Corrected"}, {Value: "Verified"})
+                    =Table({Value: "Sent"}, {Value: "Received"}, {Value: "Reviewed"}, {Value: "Corrected"}, {Value: "Re-reviewed"}, {Value: "Verified"})
                   Height: |-
                     =40
             - TrackingReceivedLabel:
@@ -168,15 +168,26 @@ Screens:
                     ="Evidence"
                   Height: |-
                     =40
+            - ReReviewNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="A replacement for this document is waiting for re-review. Save the status Re-reviewed with reviewer and evidence to complete it."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =!IsBlank(TrackingDocumentDropdown.Selected.Value) && StartsWith(Coalesce(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Result, TrackingDocumentDropdown.Selected.Value & "|"))).Result, ""), TrackingDocumentDropdown.Selected.Value & "|Re-review required|")
+                  Height: |-
+                    =48
             - TrackingError:
                 Control: Label
                 Properties:
                   Text: |-
-                    ="Select a candidate, document and status, and enter the received date, reviewer and evidence."
+                    =If(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed", "Only the status Re-reviewed can be saved until the replacement is re-reviewed.", "Select a candidate, document and status, and enter the received date, reviewer and evidence.")
                   Color: |-
                     =RGBA(168, 0, 0, 1)
                   Visible: |-
-                    =IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(TrackingStatusDropdown.Selected.Value) || IsBlank(TrackingReceivedDate.SelectedDate) || IsBlank(Trim(TrackingReviewerInput.Value)) || IsBlank(Trim(TrackingEvidenceInput.Value))
+                    =(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed") || IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(TrackingStatusDropdown.Selected.Value) || IsBlank(TrackingReceivedDate.SelectedDate) || IsBlank(Trim(TrackingReviewerInput.Value)) || IsBlank(Trim(TrackingEvidenceInput.Value))
                   Height: |-
                     =48
             - SaveTrackingButton:
@@ -195,6 +206,65 @@ Screens:
                     With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
                     Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|" & TrackingStatusDropdown.Selected.Value & "|" & Text(TrackingReceivedDate.SelectedDate, "yyyy-mm-dd") & "|" & Substitute(Substitute(Trim(TrackingReviewerInput.Value), "|", "/"), Char(10), " ") & "|" & Substitute(Substitute(Trim(TrackingEvidenceInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
                     If(IsEmpty(Errors(Candidates)), Notify("Document status saved.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - CorrectionReasonLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Reason for correction or missing paperwork (required for the selected document)"
+                  Height: |-
+                    =24
+            - CorrectionReasonInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Reason for correction or missing paperwork"
+                  Height: |-
+                    =40
+            - CorrectionReasonError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Select a candidate and document, and enter a reason."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(Trim(CorrectionReasonInput.Value))
+                  Height: |-
+                    =24
+            - RequestCorrectionButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Request correction"
+                  AccessibleLabel: |-
+                    ="Request correction" & If(CorrectionReasonError.Visible, ". " & CorrectionReasonError.Text, "")
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !CorrectionReasonError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-025 AC1: record the reason for the document as a tracking line with status "Correction requested".
+                    If(UserRole <> "HR" || CorrectionReasonError.Visible,
+                    Notify("The correction request cannot be saved. Check the fields.", NotificationType.Error),
+                    With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                    Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Correction requested|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Reason - " & Substitute(Substitute(Trim(CorrectionReasonInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
+                    If(IsEmpty(Errors(Candidates)), Notify("Correction request saved.", NotificationType.Success), Notify("The correction request could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - ReceiveReplacementButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record replacement received (re-review required)"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email) && !IsBlank(TrackingDocumentDropdown.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-025 AC2: a received replacement is not accepted until it is re-reviewed, so it is recorded as "Re-review required".
+                    If(UserRole <> "HR",
+                    Notify("Only HR can record a replacement.", NotificationType.Error),
+                    With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                    Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Re-review required|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Replacement received" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
+                    If(IsEmpty(Errors(Candidates)), Notify("Replacement recorded. Re-review is required.", NotificationType.Success), Notify("The replacement could not be recorded.", NotificationType.Error)))
                   Height: |-
                     =40
             - TrackingHistoryLabel:
