@@ -252,3 +252,96 @@ Screens:
                     Notify("The message ID could not be saved, so the offer is not marked as sent. Select Send again to retry saving.", NotificationType.Error)))))
                   Height: |-
                     =40
+            - AcceptVersionLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Accepted offer document version (required)"
+                  Height: |-
+                    =24
+            - AcceptVersionInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Accepted offer document version"
+                  Height: |-
+                    =40
+            - AcceptEvidenceLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Signed evidence file (required)"
+                  Height: |-
+                    =24
+            - AcceptanceForm:
+                Control: Form
+                Properties:
+                  DataSource: |-
+                    =Candidates
+                  Item: |-
+                    =LookUp(Candidates, Email = Trim(OfferEmailInput.Value))
+                  DefaultMode: |-
+                    =FormMode.Edit
+                  Height: |-
+                    =140
+                  OnSuccess: |-
+                    =// ST-018 AC1: the attachment is saved on the list item; now record date, version and file name
+                    // ST-018 AC2 and AC3: re-read the latest record and recheck version and prior acceptance before recording
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(!IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || c.OfferDocumentVersion <> AcceptSubmitVersion,
+                    Notify("Acceptance was not recorded. An acceptance already exists or the offer version is outdated.", NotificationType.Error),
+                    Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: AcceptSubmitVersion, AcceptanceEvidence: First(AcceptEvidenceInput.Attachments).Name});
+                    If(IsEmpty(Errors(Candidates)), Notify("Acceptance recorded.", NotificationType.Success), Notify("The acceptance could not be saved.", NotificationType.Error))))
+                  OnFailure: |-
+                    =Notify("The signed evidence could not be saved. Acceptance was not recorded.", NotificationType.Error)
+                Children:
+                  - AcceptanceAttachmentsCard:
+                      Control: TypedDataCard
+                      Variant: blankPolymorphicEditCard
+                      Properties:
+                        DataField: |-
+                          ="Attachments"
+                        Update: |-
+                          =AcceptEvidenceInput.Attachments
+                      Children:
+                        - AcceptEvidenceInput:
+                            Control: Attachments
+                            Properties:
+                              MaxAttachments: |-
+                                =1
+                              Items: |-
+                                =Parent.Default
+                              AccessibleLabel: |-
+                                ="Attach signed evidence file"
+                              Height: |-
+                                =120
+            - AcceptanceStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-018 AC2 and AC3: explain why acceptance is blocked
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(IsBlank(c.Email), "Select an existing candidate to record acceptance.",
+                    If(!IsBlank(c.AcceptanceDate), "Acceptance already recorded on " & Text(c.AcceptanceDate, "yyyy-mm-dd") & " for offer version " & c.AcceptanceVersion & ". A second acceptance is blocked.",
+                    If(IsBlank(c.OfferDocumentVersion), "There is no current offer to accept.",
+                    If(Trim(AcceptVersionInput.Value) <> c.OfferDocumentVersion, "Enter the current offer version (" & c.OfferDocumentVersion & "). An outdated version cannot be accepted.",
+                    If(IsBlank(First(AcceptEvidenceInput.Attachments).Name), "Attach the signed evidence file.","Ready to record acceptance."))))))
+                  Height: |-
+                    =48
+            - RecordAcceptanceButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record candidate acceptance"
+                  DisplayMode: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && IsBlank(c.AcceptanceDate) && !IsBlank(c.OfferDocumentVersion) && Trim(AcceptVersionInput.Value) = c.OfferDocumentVersion && !IsBlank(First(AcceptEvidenceInput.Attachments).Name), DisplayMode.Edit, DisplayMode.Disabled))
+                  OnSelect: |-
+                    =// ST-018 AC1: save the evidence as a list attachment via the form; the form's OnSuccess records date and version
+                    // ST-018 AC2: block an outdated version; AC3: block a second acceptance
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value)), f: First(AcceptEvidenceInput.Attachments)},
+                    If(UserRole <> "HR" || IsBlank(c.Email) || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || Trim(AcceptVersionInput.Value) <> c.OfferDocumentVersion || IsBlank(f.Name),
+                    Notify("Acceptance cannot be recorded. It is already recorded, the version is outdated, or the evidence is missing.", NotificationType.Error),
+                    Set(AcceptSubmitVersion, Trim(AcceptVersionInput.Value));
+                    SubmitForm(AcceptanceForm)))
+                  Height: |-
+                    =40

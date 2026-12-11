@@ -52,7 +52,10 @@
         { "name": "CorrectionAssignee", "type": "text" },
         { "name": "CorrectionReturnedBy", "type": "text" },
         { "name": "CorrectionCreatedOn", "type": "dateTime" },
-        { "name": "DecisionHistory", "type": "note" }
+        { "name": "DecisionHistory", "type": "note" },
+        { "name": "AcceptanceDate", "type": "dateTime" },
+        { "name": "AcceptanceVersion", "type": "text" },
+        { "name": "AcceptanceEvidence", "type": "text" }
       ]
     }
   ]
