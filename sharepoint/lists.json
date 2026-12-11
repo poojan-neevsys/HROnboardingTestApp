@@ -42,7 +42,11 @@
         { "name": "MdApprovalStatus", "type": "text" },
         { "name": "MdApprovalVersion", "type": "text" },
         { "name": "MdAssignee", "type": "text" },
-        { "name": "OfferMessageId", "type": "text" }
+        { "name": "OfferMessageId", "type": "text" },
+        { "name": "ReleaseTaskStatus", "type": "text" },
+        { "name": "ReleaseTaskVersion", "type": "text" },
+        { "name": "ReleaseTaskAssignee", "type": "text" },
+        { "name": "ReleaseTaskCreatedOn", "type": "dateTime" }
       ]
     }
   ]
