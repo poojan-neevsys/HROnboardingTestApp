@@ -9,7 +9,18 @@
 App:
   Properties:
     Formulas: |-
-      =// ST-005: versioned offer templates. Body holds the letter text; {Name}, {Role}, {Department}, {StartDate} and {Manager} are filled in from the candidate.
+      =// Design theme (HR Onboarding Portal mockup): use these instead of hard-coded colours.
+      ThemeNavy = ColorValue("#14284B");
+      ThemeBlue = ColorValue("#2563EB");
+      ThemeBg = ColorValue("#F3F5F9");
+      ThemeCard = ColorValue("#FFFFFF");
+      ThemeBorder = ColorValue("#E3E8EF");
+      ThemeText = ColorValue("#1F2937");
+      ThemeMuted = ColorValue("#6B7280");
+      ThemeGreen = ColorValue("#16A34A");
+      ThemeAmber = ColorValue("#EAB308");
+      ThemeRed = ColorValue("#DC2626");
+      // ST-005: versioned offer templates. Body holds the letter text; {Name}, {Role}, {Department}, {StartDate} and {Manager} are filled in from the candidate.
       OfferTemplates = Table(
           {Value: "Standard offer letter", Version: "1.0", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the role of {Role} in {Department}, starting on {StartDate}." & Char(10) & "Reporting manager: {Manager}"},
           {Value: "Standard offer letter", Version: "1.1", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager}." & Char(10) & "Please confirm your acceptance in writing."}

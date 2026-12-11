@@ -2,201 +2,696 @@ Screens:
   PacketScreen:
     Properties:
       Fill: |-
-        =RGBA(255, 255, 255, 1)
+        =ColorFade(ThemeBg, 0)
     Children:
-      - PacketContainer:
+      - Root_Packet:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             Fill: |-
-              =RGBA(245, 245, 245, 1)
+              =ColorFade(ThemeBg, 0)
             Height: |-
               =Parent.Height
             LayoutAlignItems: |-
               =LayoutAlignItems.Stretch
             LayoutDirection: |-
-              =LayoutDirection.Vertical
+              =LayoutDirection.Horizontal
             LayoutGap: |-
-              =8
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
-            LayoutOverflowY: |-
-              =LayoutOverflow.Scroll
+              =0
             Width: |-
               =Parent.Width
           Children:
-            - PacketHeader:
+            - Sidebar_Packet:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   Fill: |-
-                    =RGBA(0, 120, 212, 0.1)
-                  Height: |-
-                    =48
+                    =ColorFade(ThemeNavy, 0)
+                  FillPortions: |-
+                    =0
                   LayoutAlignItems: |-
-                    =LayoutAlignItems.Center
+                    =LayoutAlignItems.Stretch
                   LayoutDirection: |-
-                    =LayoutDirection.Horizontal
+                    =LayoutDirection.Vertical
                   LayoutGap: |-
+                    =4
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
                     =16
                   Width: |-
-                    =Parent.Width
+                    =240
                 Children:
-                  - PacketHomeButton:
+                  - AppTitle_Packet:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="HR Onboarding Portal"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Height: |-
+                          =56
+                        Size: |-
+                          =20
+                  - NavHome_Packet:
                       Control: Button
                       Properties:
                         Text: |-
                           ="Home"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
                         OnSelect: |-
                           =Navigate(HomeScreen, ScreenTransition.None)
-                        Width: |-
-                          =100
+                  - NavIntake_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Candidate intake"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
                         Height: |-
-                          =40
-                  - PacketTitleLabel:
-                      Control: Label
+                          =44
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavOffer_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Offer"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavResume_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Resume"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(ResumeScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavPacket_Packet:
+                      Control: Button
                       Properties:
                         Text: |-
                           ="Packet"
-                        Width: |-
-                          =300
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =ColorFade(ThemeBlue, 0)
                         Height: |-
-                          =32
-            - PacketBackButton:
-                Control: Button
+                          =44
+                        OnSelect: |-
+                          =Navigate(PacketScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavDoo_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="DOO review"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DooReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "DOO"
+                  - NavMd_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="MD review"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(MdReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "MD"
+                  - NavAccept_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Acceptance review"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavTrack_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Document tracking"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DocumentTrackingScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavRelease_Packet:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="HR release"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HrReleaseScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+            - Main_Packet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
                 Properties:
-                  Text: |-
-                    ="Back to candidate details"
-                  OnSelect: |-
-                    =Navigate(Screen1, ScreenTransition.None)
-                  Height: |-
-                    =40
-            - PacketEmailLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Candidate email (required)"
-                  Height: |-
-                    =24
-            - PacketEmailInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Candidate email" & If(PacketCandidateError.Visible, ". " & PacketCandidateError.Text, "")
-                  Height: |-
-                    =40
-            - PacketCandidateError:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="No existing candidate has this email."
-                  Color: |-
-                    =RGBA(168, 0, 0, 1)
-                  Visible: |-
-                    =IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)))
-                  Height: |-
-                    =24
-            - PacketTaxLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Tax form that applies (W-4 or W-9)"
-                  Height: |-
-                    =24
-            - PacketTaxDropdown:
-                Control: ModernDropdown
-                Properties:
-                  ItemDisplayText: |-
-                    =ThisItem.Value
-                  AccessibleLabel: |-
-                    ="Tax form" & If(PacketTaxError.Visible, ". " & PacketTaxError.Text, "")
-                  Items: |-
-                    =Table({Value: "W-4"}, {Value: "W-9"})
-                  Height: |-
-                    =40
-            - PacketTaxError:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Select the tax form."
-                  Color: |-
-                    =RGBA(168, 0, 0, 1)
-                  Visible: |-
-                    =IsBlank(PacketTaxDropdown.Selected.Value)
-                  Height: |-
-                    =24
-            - PacketOtherLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Other HR-approved form (optional)"
-                  Height: |-
-                    =24
-            - PacketOtherDropdown:
-                Control: ModernDropdown
-                Properties:
-                  ItemDisplayText: |-
-                    =ThisItem.Value
-                  AccessibleLabel: |-
-                    ="Other HR-approved form"
-                  Items: |-
-                    =ForAll(PacketOtherForms, ThisRecord)
-                  Height: |-
-                    =40
-            - PacketOfferError:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="The candidate has no saved offer letter, so the packet cannot be completed."
-                  Color: |-
-                    =RGBA(168, 0, 0, 1)
-                  Visible: |-
-                    =!PacketCandidateError.Visible && (IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)).OfferTemplateVersion) || IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)).OfferLetterBody))
-                  Height: |-
-                    =24
-            - PacketPreviewLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Packet preview: each document with its template, version and content"
-                  Height: |-
-                    =24
-            - PacketPreview:
-                Control: Label
-                Properties:
-                  Text: |-
-                    =// ST-009 AC1 and AC2 - each document shows name, template and version, then its content
-                    With({c: LookUp(Candidates, Email = Trim(PacketEmailInput.Value))},
-                    With({nm: Coalesce(c.PreferredName, c.LegalName), tax: If(PacketTaxDropdown.Selected.Value = "W-9", PacketFormW9, PacketFormW4), nda: PacketFormNda, adp: PacketFormAdp, i9: PacketFormI9},
-                    "1. Offer letter | " & c.OfferTemplateName & " | " & c.OfferTemplateVersion & Char(10) & c.OfferLetterBody & Char(10) &
-                    "2. " & nda.Value & " | " & nda.Template & " | " & nda.Version & Char(10) & Substitute(nda.Body, "{Name}", nm) & Char(10) &
-                    "3. " & adp.Value & " | " & adp.Template & " | " & adp.Version & Char(10) & Substitute(adp.Body, "{Name}", nm) & Char(10) &
-                    "4. " & tax.Value & " | " & tax.Template & " | " & tax.Version & Char(10) & Substitute(tax.Body, "{Name}", nm) & Char(10) &
-                    "5. " & i9.Value & " | " & i9.Template & " | " & i9.Version & Char(10) & Substitute(i9.Body, "{Name}", nm) &
-                    If(PacketOtherDropdown.Selected.Value = "None" || IsBlank(PacketOtherDropdown.Selected.Value), "", Char(10) & "6. " & PacketOtherDropdown.Selected.Value & " | " & PacketOtherDropdown.Selected.Template & " | " & PacketOtherDropdown.Selected.Version & Char(10) & Substitute(PacketOtherDropdown.Selected.Body, "{Name}", nm))))
-                  Fill: |-
-                    =RGBA(255, 255, 255, 1)
-                  Height: |-
-                    =300
-            - SavePacketButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Save packet"
-                  DisplayMode: |-
-                    =If(UserRole = "HR" && !PacketCandidateError.Visible && !PacketTaxError.Visible && !PacketOfferError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
-                  OnSelect: |-
-                    =// ST-009 AC1 and AC2: save the assembled packet (content, template and version of every document)
-                    If(UserRole <> "HR" || PacketCandidateError.Visible || PacketTaxError.Visible || PacketOfferError.Visible,
-                    Notify("The packet cannot be saved. Check the candidate, tax form and offer letter.", NotificationType.Error),
-                    With({other: If(PacketOtherDropdown.Selected.Value = "None", Blank(), PacketOtherDropdown.Selected.Value)},
-                    Patch(Candidates, LookUp(Candidates, Email = Trim(PacketEmailInput.Value)), {PacketTaxForm: PacketTaxDropdown.Selected.Value, PacketOtherForms: other, PacketDocuments: PacketPreview.Text}));
-                    If(IsEmpty(Errors(Candidates)), Notify("Packet saved.", NotificationType.Success), Notify("The packet could not be saved.", NotificationType.Error)))
-                  Height: |-
-                    =40
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =0
+                Children:
+                  - TopBar_Packet:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                      Children:
+                        - PacketTitleLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Packet"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FillPortions: |-
+                                =1
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Height: |-
+                                =32
+                              Size: |-
+                                =22
+                        - TopUser_Packet:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                =User().FullName & " - " & UserRole
+                              Align: |-
+                                =Align.Right
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              Height: |-
+                                =32
+                              Width: |-
+                                =320
+                  - Content_Packet:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: |-
+                          =1
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =16
+                        LayoutOverflowY: |-
+                          =LayoutOverflow.Scroll
+                        PaddingBottom: |-
+                          =24
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                        PaddingTop: |-
+                          =24
+                      Children:
+                        - CardDetails_Packet:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =270
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - CardDetailsTitle_Packet:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Packet details"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - Row1_Packet:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =84
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - FieldEmail_Packet:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - PacketEmailLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Candidate email *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - PacketEmailInput:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Candidate email" & If(PacketCandidateError.Visible, ". " & PacketCandidateError.Text, "")
+                                                Height: |-
+                                                  =36
+                                          - PacketCandidateError:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="No existing candidate has this email."
+                                                Color: |-
+                                                  =ColorFade(ThemeRed, 0)
+                                                Height: |-
+                                                  =18
+                                                Size: |-
+                                                  =12
+                                                Visible: |-
+                                                  =IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)))
+                                    - FieldTax_Packet:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - PacketTaxLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Tax form that applies (W-4 or W-9) *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - PacketTaxDropdown:
+                                              Control: ModernDropdown
+                                              Properties:
+                                                ItemDisplayText: |-
+                                                  =ThisItem.Value
+                                                AccessibleLabel: |-
+                                                  ="Tax form" & If(PacketTaxError.Visible, ". " & PacketTaxError.Text, "")
+                                                Height: |-
+                                                  =36
+                                                Items: |-
+                                                  =Table({Value: "W-4"}, {Value: "W-9"})
+                                          - PacketTaxError:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Select the tax form."
+                                                Color: |-
+                                                  =ColorFade(ThemeRed, 0)
+                                                Height: |-
+                                                  =18
+                                                Size: |-
+                                                  =12
+                                                Visible: |-
+                                                  =IsBlank(PacketTaxDropdown.Selected.Value)
+                                    - FieldOther_Packet:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - PacketOtherLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Other HR-approved form (optional)"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - PacketOtherDropdown:
+                                              Control: ModernDropdown
+                                              Properties:
+                                                ItemDisplayText: |-
+                                                  =ThisItem.Value
+                                                AccessibleLabel: |-
+                                                  ="Other HR-approved form"
+                                                Height: |-
+                                                  =36
+                                                Items: |-
+                                                  =ForAll(PacketOtherForms, ThisRecord)
+                                    - FieldSpacer_Packet:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                              - PacketOfferError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="The candidate has no saved offer letter, so the packet cannot be completed."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =!PacketCandidateError.Visible && (IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)).OfferTemplateVersion) || IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)).OfferLetterBody))
+                              - BtnRowBack_Packet:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =12
+                                    LayoutJustifyContent: |-
+                                      =LayoutJustifyContent.End
+                                  Children:
+                                    - PacketBackButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Back to candidate details"
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Fill: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =Navigate(Screen1, ScreenTransition.None)
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =220
+                        - CardPreview_Packet:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =460
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - PacketPreviewLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Packet preview: each document with its template, version and content"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - PacketPreview:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =// ST-009 AC1 and AC2 - each document shows name, template and version, then its content
+                                      With({c: LookUp(Candidates, Email = Trim(PacketEmailInput.Value))},
+                                      With({nm: Coalesce(c.PreferredName, c.LegalName), tax: If(PacketTaxDropdown.Selected.Value = "W-9", PacketFormW9, PacketFormW4), nda: PacketFormNda, adp: PacketFormAdp, i9: PacketFormI9},
+                                      "1. Offer letter | " & c.OfferTemplateName & " | " & c.OfferTemplateVersion & Char(10) & c.OfferLetterBody & Char(10) &
+                                      "2. " & nda.Value & " | " & nda.Template & " | " & nda.Version & Char(10) & Substitute(nda.Body, "{Name}", nm) & Char(10) &
+                                      "3. " & adp.Value & " | " & adp.Template & " | " & adp.Version & Char(10) & Substitute(adp.Body, "{Name}", nm) & Char(10) &
+                                      "4. " & tax.Value & " | " & tax.Template & " | " & tax.Version & Char(10) & Substitute(tax.Body, "{Name}", nm) & Char(10) &
+                                      "5. " & i9.Value & " | " & i9.Template & " | " & i9.Version & Char(10) & Substitute(i9.Body, "{Name}", nm) &
+                                      If(PacketOtherDropdown.Selected.Value = "None" || IsBlank(PacketOtherDropdown.Selected.Value), "", Char(10) & "6. " & PacketOtherDropdown.Selected.Value & " | " & PacketOtherDropdown.Selected.Template & " | " & PacketOtherDropdown.Selected.Version & Char(10) & Substitute(PacketOtherDropdown.Selected.Body, "{Name}", nm))))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Fill: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    Height: |-
+                                      =300
+                              - BtnRowSave_Packet:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =12
+                                    LayoutJustifyContent: |-
+                                      =LayoutJustifyContent.End
+                                  Children:
+                                    - SavePacketButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Save packet"
+                                          Color: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !PacketCandidateError.Visible && !PacketTaxError.Visible && !PacketOfferError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                                          Fill: |-
+                                            =ColorFade(ThemeBlue, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-009 AC1 and AC2: save the assembled packet (content, template and version of every document)
+                                            If(UserRole <> "HR" || PacketCandidateError.Visible || PacketTaxError.Visible || PacketOfferError.Visible,
+                                            Notify("The packet cannot be saved. Check the candidate, tax form and offer letter.", NotificationType.Error),
+                                            With({other: If(PacketOtherDropdown.Selected.Value = "None", Blank(), PacketOtherDropdown.Selected.Value)},
+                                            Patch(Candidates, LookUp(Candidates, Email = Trim(PacketEmailInput.Value)), {PacketTaxForm: PacketTaxDropdown.Selected.Value, PacketOtherForms: other, PacketDocuments: PacketPreview.Text}));
+                                            If(IsEmpty(Errors(Candidates)), Notify("Packet saved.", NotificationType.Success), Notify("The packet could not be saved.", NotificationType.Error)))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =160
