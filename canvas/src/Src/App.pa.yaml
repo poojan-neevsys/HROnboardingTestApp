@@ -31,4 +31,4 @@ App:
       // ST-011: the DOO assigned to every submitted offer is the DOO email above.
       UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", "Other");
     StartScreen: |-
-      =Screen1
+      =HomeScreen
