@@ -144,15 +144,15 @@ Screens:
                     With({c: LookUp(Candidates, Email = MdQueueDropdown.Selected.Email)},
                     If(UserRole <> "MD" || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
                     Notify("The decision is not allowed. Only the assigned MD can decide on the current DOO-approved version.", NotificationType.Error),
-                    Patch(Candidates, c, {MdApprovalStatus: "Approved", MdApprovalVersion: c.OfferDocumentVersion, ReleaseTaskStatus: "Open", ReleaseTaskVersion: c.OfferDocumentVersion, ReleaseTaskAssignee: Lower(HrUserEmail), ReleaseTaskCreatedOn: Now()});
-                    If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: approved.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
+                    Patch(Candidates, c, {MdApprovalStatus: "Approved", MdApprovalVersion: c.OfferDocumentVersion, ReleaseTaskStatus: "Open", ReleaseTaskVersion: c.OfferDocumentVersion, ReleaseTaskAssignee: Lower(HrUserEmail), ReleaseTaskCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm:ss") & " | MD | Approved | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | " & Trim(MdReturnCommentsInput.Value) & Char(10)});
+                    If(IsEmpty(Errors(Candidates)), Reset(MdReturnCommentsInput); Notify("Decision recorded: approved.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40
             - MdReturnCommentsLabel:
                 Control: Label
                 Properties:
                   Text: |-
-                    ="Correction comments (required to return the offer)"
+                    ="Comments (recorded with every decision; required to return the offer)"
                   Height: |-
                     =24
             - MdReturnCommentsInput:
@@ -174,7 +174,7 @@ Screens:
                     With({c: LookUp(Candidates, Email = MdQueueDropdown.Selected.Email)},
                     If(UserRole <> "MD" || IsBlank(Trim(MdReturnCommentsInput.Value)) || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
                     Notify("The offer cannot be returned. Enter correction comments; only the assigned MD can return the current offer.", NotificationType.Error),
-                    Patch(Candidates, c, {MdApprovalStatus: "Returned", MdApprovalVersion: c.OfferDocumentVersion, DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(MdReturnCommentsInput.Value), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "MD", CorrectionCreatedOn: Now()});
+                    Patch(Candidates, c, {MdApprovalStatus: "Returned", MdApprovalVersion: c.OfferDocumentVersion, DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(MdReturnCommentsInput.Value), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "MD", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm:ss") & " | MD | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | " & Trim(MdReturnCommentsInput.Value) & Char(10)});
                     If(IsEmpty(Errors(Candidates)), Reset(MdReturnCommentsInput); Notify("Offer returned to HR with comments.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40
@@ -190,7 +190,7 @@ Screens:
                     With({c: LookUp(Candidates, Email = MdQueueDropdown.Selected.Email)},
                     If(UserRole <> "MD" || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
                     Notify("The decision is not allowed. Only the assigned MD can decide on the current DOO-approved version.", NotificationType.Error),
-                    Patch(Candidates, c, {MdApprovalStatus: "Rejected", MdApprovalVersion: c.OfferDocumentVersion});
-                    If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: rejected.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
+                    Patch(Candidates, c, {MdApprovalStatus: "Rejected", MdApprovalVersion: c.OfferDocumentVersion, DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm:ss") & " | MD | Rejected | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | " & Trim(MdReturnCommentsInput.Value) & Char(10)});
+                    If(IsEmpty(Errors(Candidates)), Reset(MdReturnCommentsInput); Notify("Decision recorded: rejected.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40

@@ -51,7 +51,8 @@
         { "name": "CorrectionComments", "type": "note" },
         { "name": "CorrectionAssignee", "type": "text" },
         { "name": "CorrectionReturnedBy", "type": "text" },
-        { "name": "CorrectionCreatedOn", "type": "dateTime" }
+        { "name": "CorrectionCreatedOn", "type": "dateTime" },
+        { "name": "DecisionHistory", "type": "note" }
       ]
     }
   ]
