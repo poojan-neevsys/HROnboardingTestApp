@@ -34,16 +34,10 @@
         { "name": "OfferLocked", "type": "boolean" },
         { "name": "SubmittedOfferVersion", "type": "text" },
         { "name": "DooApprovalStatus", "type": "text" },
-        { "name": "DooApprovalVersion", "type": "text" }
-      ]
-    },
-    {
-      "name": "DooApprovalRequests",
-      "columns": [
-        { "name": "RequestKey", "type": "text" },
-        { "name": "CandidateEmail", "type": "text" },
-        { "name": "OfferVersion", "type": "text" },
-        { "name": "Status", "type": "text" }
+        { "name": "DooApprovalVersion", "type": "text" },
+        { "name": "PacketTaxForm", "type": "text" },
+        { "name": "PacketOtherForms", "type": "text" },
+        { "name": "PacketDocuments", "type": "note" }
       ]
     }
   ]
