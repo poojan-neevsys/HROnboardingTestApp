@@ -15,22 +15,20 @@ App:
           {Value: "Standard offer letter", Version: "1.1", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager}." & Char(10) & "Please confirm your acceptance in writing."}
       );
       // ST-009: HR-approved packet documents with template, version and the document text included in the packet. Edit to the real approved content.
-      PacketForms = Table(
-          {Key: "NDA", Value: "NDA", Template: "Standard NDA", Version: "1.0", Body: "Non-disclosure agreement for {Name}. Standard NDA template, version 1.0."},
-          {Key: "ADP", Value: "ADP onboarding", Template: "ADP onboarding form", Version: "1.0", Body: "ADP onboarding form for {Name}. Complete in ADP."},
-          {Key: "W-9", Value: "W-9", Template: "IRS Form W-9", Version: "1.0", Body: "IRS Form W-9 for {Name}."},
-          {Key: "W-4", Value: "W-4", Template: "IRS Form W-4", Version: "1.0", Body: "IRS Form W-4 for {Name}."},
-          {Key: "I-9", Value: "I-9", Template: "USCIS Form I-9", Version: "1.0", Body: "USCIS Form I-9 for {Name}."}
-      );
+      PacketFormNda = {Value: "NDA", Template: "Standard NDA", Version: "1.0", Body: "Non-disclosure agreement for {Name}. Standard NDA template, version 1.0."};
+      PacketFormAdp = {Value: "ADP onboarding", Template: "ADP onboarding form", Version: "1.0", Body: "ADP onboarding form for {Name}. Complete in ADP."};
+      PacketFormW9 = {Value: "W-9", Template: "IRS Form W-9", Version: "1.0", Body: "IRS Form W-9 for {Name}."};
+      PacketFormW4 = {Value: "W-4", Template: "IRS Form W-4", Version: "1.0", Body: "IRS Form W-4 for {Name}."};
+      PacketFormI9 = {Value: "I-9", Template: "USCIS Form I-9", Version: "1.0", Body: "USCIS Form I-9 for {Name}."};
       PacketOtherForms = Table(
           {Value: "None", Template: "", Version: "", Body: ""},
           {Value: "Emergency contact form", Template: "Emergency contact form", Version: "1.0", Body: "Emergency contact form for {Name}."}
       );
       // ST-004: edit these rows to the real HR, DOO and MD sign-in emails (lower case) before publishing.
-      UserRole = Coalesce(LookUp(Table(
-          {Email: "replace-with-hr-user@example.invalid", Role: "HR"},
-          {Email: "replace-with-doo-user@example.invalid", Role: "DOO"},
-          {Email: "replace-with-md-user@example.invalid", Role: "MD"}
-      ), Email = Lower(User().Email)).Role, "Other");
+      HrUserEmail = "replace-with-hr-user@example.invalid";
+      DooAssigneeEmail = "replace-with-doo-user@example.invalid";
+      MdUserEmail = "replace-with-md-user@example.invalid";
+      // ST-011: the DOO assigned to every submitted offer is the DOO email above.
+      UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", "Other");
     StartScreen: |-
       =Screen1

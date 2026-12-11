@@ -1,0 +1,145 @@
+Screens:
+  DooReviewScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - DooReviewContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - DooBackButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Back to candidate details"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - DooRoleNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Only a DOO can open the review queue."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =UserRole <> "DOO"
+                  Height: |-
+                    =24
+            - DooQueueLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Review queue: offers submitted for DOO review"
+                  Height: |-
+                    =24
+            - DooQueueDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Review queue"
+                  Items: |-
+                    =AddColumns(Filter(Candidates, DooApprovalStatus = "Pending" && UserRole = "DOO"), "Value", Coalesce(PreferredName, LegalName) & " - " & Email)
+                  Height: |-
+                    =40
+            - DooEmptyNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="No offers are waiting for review, or none is selected."
+                  Visible: |-
+                    =IsBlank(DooQueueDropdown.Selected.Email)
+                  Height: |-
+                    =24
+            - DooDetailsLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Offer and supporting details"
+                  Height: |-
+                    =24
+            - DooDetails:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-011 AC2 - show the submitted offer with its supporting details
+                    If(IsBlank(DooQueueDropdown.Selected.Email), "(select an offer from the queue)",
+                    With({c: LookUp(Candidates, Email = DooQueueDropdown.Selected.Email)},
+                    "Candidate - " & c.LegalName & " - " & c.Email & Char(10) &
+                    "Role - " & c.Role & " - Department - " & c.Department & Char(10) &
+                    "Start date - " & Text(c.StartDate, "yyyy-mm-dd") & " - Reporting manager - " & c.ReportingManager & Char(10) &
+                    "Compensation - " & c.Compensation & " " & c.Currency & " " & c.PayBasis & Char(10) &
+                    "Approved terms - " & c.ApprovedTerms & Char(10) &
+                    "Offer template - " & c.OfferTemplateName & " v" & c.OfferTemplateVersion & " - document version " & c.OfferDocumentVersion & Char(10) &
+                    "Assigned DOO - " & c.DooAssignee & Char(10) & Char(10) &
+                    c.OfferLetterBody))
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =300
+            - DooNotAssignedNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="You are not the assigned DOO for this offer, so you cannot decide."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =!IsBlank(DooQueueDropdown.Selected.Email) && Lower(Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooAssignee, "")) <> Lower(User().Email)
+                  Height: |-
+                    =24
+            - DooApproveButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Approve offer"
+                  DisplayMode: |-
+                    =If(UserRole = "DOO" && !IsBlank(DooQueueDropdown.Selected.Email) && !DooNotAssignedNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-011 AC1: only the assigned DOO may decide; re-checked on the current record here, not only in DisplayMode
+                    If(UserRole <> "DOO" || Lower(Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooAssignee, "")) <> Lower(User().Email) || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooApprovalStatus <> "Pending",
+                    Notify("Only the assigned DOO can decide on this offer.", NotificationType.Error),
+                    Patch(Candidates, LookUp(Candidates, Email = DooQueueDropdown.Selected.Email), {DooApprovalStatus: "Approved"});
+                    If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: approved.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - DooRejectButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Reject offer"
+                  DisplayMode: |-
+                    =If(UserRole = "DOO" && !IsBlank(DooQueueDropdown.Selected.Email) && !DooNotAssignedNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-011 AC1: only the assigned DOO may decide
+                    If(UserRole <> "DOO" || Lower(Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooAssignee, "")) <> Lower(User().Email) || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooApprovalStatus <> "Pending",
+                    Notify("Only the assigned DOO can decide on this offer.", NotificationType.Error),
+                    Patch(Candidates, LookUp(Candidates, Email = DooQueueDropdown.Selected.Email), {DooApprovalStatus: "Rejected"});
+                    If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: rejected.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40

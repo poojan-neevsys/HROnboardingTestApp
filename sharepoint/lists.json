@@ -35,6 +35,7 @@
         { "name": "SubmittedOfferVersion", "type": "text" },
         { "name": "DooApprovalStatus", "type": "text" },
         { "name": "DooApprovalVersion", "type": "text" },
+        { "name": "DooAssignee", "type": "text" },
         { "name": "PacketTaxForm", "type": "text" },
         { "name": "PacketOtherForms", "type": "text" },
         { "name": "PacketDocuments", "type": "note" },
