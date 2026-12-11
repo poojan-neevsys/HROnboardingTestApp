@@ -118,7 +118,7 @@ Screens:
                     If(IsEmpty(Errors(Candidates)), Notify("Documents marked as resolved.", NotificationType.Success), Notify("The documents could not be updated.", NotificationType.Error)))
                   Height: |-
                     =40
-            - ResolveConditionsButton:
+            - AcceptanceResolveConditionsButton:
                 Control: Button
                 Properties:
                   Text: |-

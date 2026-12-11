@@ -280,6 +280,7 @@ Screens:
                     =24
             - AcceptanceForm:
                 Control: Form
+                Layout: Vertical
                 Properties:
                   DataSource: |-
                     =Candidates
