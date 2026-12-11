@@ -191,3 +191,41 @@ Screens:
                     If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
                   Height: |-
                     =40
+            - SendEligibilityNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-010 AC1: sending needs DOO and MD approval of the exact current version
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(!OfferCandidateError.Visible && !IsBlank(c.OfferDocumentVersion) && c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.MdApprovalVersion = c.OfferDocumentVersion,
+                    If(IsBlank(c.OfferMessageId), "Approved by DOO and MD for this version. The packet is ready to send but has not been sent.", "Sent. Message ID: " & c.OfferMessageId),
+                    "The packet cannot be sent: both the DOO and the MD must approve the current offer version."))
+                  Height: |-
+                    =48
+            - SendPacketButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Send packet to candidate"
+                  DisplayMode: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !OfferCandidateError.Visible && !IsBlank(c.OfferDocumentVersion) && c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.MdApprovalVersion = c.OfferDocumentVersion && !IsBlank(c.PacketDocuments) && IsBlank(c.OfferMessageId), DisplayMode.Edit, DisplayMode.Disabled))
+                  OnSelect: |-
+                    =// ST-010 AC1: send only when DOO and MD approved the exact, nonblank current version
+                    // ST-010 AC2: on failure nothing is recorded, so the offer stays unsent
+                    // ST-010 AC3: on success record the returned message ID
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || IsBlank(c.OfferDocumentVersion) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion || IsBlank(c.PacketDocuments) || !IsBlank(c.OfferMessageId),
+                    Notify("The packet cannot be sent. Both the DOO and the MD must approve the current offer version, and a saved packet is required.", NotificationType.Error),
+                    // A retained ID is reused only for the same candidate, offer version and packet content
+                    If(PendingOfferMessage.Email <> c.Email || PendingOfferMessage.Version <> c.OfferDocumentVersion || PendingOfferMessage.Packet <> c.PacketDocuments || IsBlank(PendingOfferMessage.Id),
+                    Set(SentMessageId, IfError(SendOfferPacketFlow.Run(c.Email, "Your offer packet", c.PacketDocuments).messageid, ""));
+                    Set(PendingOfferMessage, {Email: c.Email, Version: c.OfferDocumentVersion, Packet: c.PacketDocuments, Id: SentMessageId}));
+                    If(IsBlank(PendingOfferMessage.Id),
+                    Notify("The packet could not be sent. The offer remains unsent.", NotificationType.Error),
+                    Patch(Candidates, c, {OfferMessageId: PendingOfferMessage.Id});
+                    If(IsEmpty(Errors(Candidates)),
+                    Set(PendingOfferMessage, {Email: "", Version: "", Packet: "", Id: ""});
+                    Notify("Packet sent and message ID recorded.", NotificationType.Success),
+                    Notify("The message ID could not be saved, so the offer is not marked as sent. Select Send again to retry saving.", NotificationType.Error)))))
+                  Height: |-
+                    =40
