@@ -75,7 +75,7 @@ Screens:
                   AccessibleLabel: |-
                     ="MD review queue"
                   Items: |-
-                    =AddColumns(Filter(Candidates, MdApprovalStatus = "Pending" && IsInactive <> true &&MdAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email)
+                    =AddColumns(Filter(Candidates, MdApprovalStatus = "Pending" && IsInactive <> true &&MdAssignee = Lower(User().Email)), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
                   Height: |-
                     =40
             - MdEmptyNotice:

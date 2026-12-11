@@ -246,7 +246,7 @@ Screens:
                     Notify("The packet cannot be sent. Both the DOO and the MD must approve the current offer version, and a saved packet is required.", NotificationType.Error),
                     // A retained ID is reused only for the same candidate, offer version and packet content
                     If(PendingOfferMessage.Email <> c.Email || PendingOfferMessage.Version <> c.OfferDocumentVersion || PendingOfferMessage.Packet <> c.PacketDocuments || IsBlank(PendingOfferMessage.Id),
-                    Set(SentMessageId, IfError(SendOfferPacketFlow.Run(c.Email, "Your offer packet", c.PacketDocuments).messageid, ""));
+                    Set(SentMessageId, IfError(Office365Outlook.SendEmailV2(c.Email, "Your offer packet", c.PacketDocuments); "sent-" & Text(GUID()), ""));
                     Set(PendingOfferMessage, {Email: c.Email, Version: c.OfferDocumentVersion, Packet: c.PacketDocuments, Id: SentMessageId}));
                     If(IsBlank(PendingOfferMessage.Id),
                     Notify("The packet could not be sent. The offer remains unsent.", NotificationType.Error),
@@ -304,7 +304,7 @@ Screens:
                 Children:
                   - AcceptanceAttachmentsCard:
                       Control: TypedDataCard
-                      Variant: blankPolymorphicEditCard
+                      Variant: ClassicAttachmentsEdit
                       Properties:
                         DataField: |-
                           ="Attachments"

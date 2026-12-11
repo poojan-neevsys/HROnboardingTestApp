@@ -64,7 +64,7 @@ Screens:
                   ItemDisplayText: |-
                     =ThisItem.Value
                   Items: |-
-                    =If(UserRole = "HR", AddColumns(Filter(Candidates, ReleaseTaskStatus = "Open" && IsInactive <> true &&ReleaseTaskAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email & " - offer version " & ReleaseTaskVersion), Table({Value: ""}))
+                    =AddColumns(Filter(Candidates, UserRole = "HR" && ReleaseTaskStatus = "Open" && IsInactive <> true &&ReleaseTaskAssignee = Lower(User().Email)), Value, Coalesce(PreferredName, LegalName) & " - " & Email & " - offer version " & ReleaseTaskVersion)
                   Height: |-
                     =40
             - HrCorrectionLabel:
@@ -82,7 +82,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Correction tasks"
                   Items: |-
-                    =If(UserRole = "HR", AddColumns(Filter(Candidates, CorrectionStatus = "Open" && IsInactive <> true &&CorrectionAssignee = Lower(User().Email)),"Value", Coalesce(PreferredName, LegalName) & " - " & Email), Table({Value: ""}))
+                    =AddColumns(Filter(Candidates, UserRole = "HR" && CorrectionStatus = "Open" && IsInactive <> true &&CorrectionAssignee = Lower(User().Email)), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
                   Height: |-
                     =40
             - HrCorrectionComments:

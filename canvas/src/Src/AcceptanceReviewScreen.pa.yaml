@@ -75,7 +75,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Candidate who accepted the offer"
                   Items: |-
-                    =If(UserRole = "HR", AddColumns(Filter(Candidates, AcceptanceDate <> Blank() && IsInactive <> true), "Value", Coalesce(PreferredName, LegalName) & " - " & Email), Table({Value: ""}))
+                    =AddColumns(Filter(Candidates, UserRole = "HR" && AcceptanceDate <> Blank() && IsInactive <> true), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
                   Height: |-
                     =40
             - AcceptanceSummary:
@@ -139,7 +139,7 @@ Screens:
                   Color: |-
                     =RGBA(168, 0, 0, 1)
                   Visible: |-
-                    =!IsBlank(AcceptanceCandidateDropdown.Selected.Email) && (!IsEmpty(Filter(Filter(Split(AcceptanceCandidateDropdown.Selected.RequiredDocuments, ";"), !IsBlank(Trim(Result))) As d, With({l: LookUp(Split(AcceptanceCandidateDropdown.Selected.DocumentTracking, Char(10)), StartsWith(Result, Trim(d.Result) & "|"))}, IsBlank(l.Result) || StartsWith(l.Result, Trim(d.Result) & "|Sent|")))) || AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved" || (!IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved"))
+                    =!IsBlank(AcceptanceCandidateDropdown.Selected.Email) && (!IsEmpty(Filter(Filter(Split(AcceptanceCandidateDropdown.Selected.RequiredDocuments, ";"), !IsBlank(Trim(Value))) As d, With({l: LookUp(Split(AcceptanceCandidateDropdown.Selected.DocumentTracking, Char(10)), StartsWith(Value, Trim(d.Value) & "|"))}, IsBlank(l.Value) || StartsWith(l.Value, Trim(d.Value) & "|Sent|")))) || AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved" || (!IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved"))
                   Height: |-
                     =24
             - ConvertToEmployeeButton:
@@ -155,7 +155,7 @@ Screens:
                     =// ST-023 AC1: re-check the stored record, so conversion is blocked while documents or conditions are unresolved
                     // ST-024 AC2: also blocked while a required pre-start document (listed by HR on the candidate) is missing: no status, or its newest line is still Sent
                     With({c: LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID)},
-                    If(UserRole <> "HR" || IsBlank(c.ID) || !IsEmpty(Filter(Filter(Split(c.RequiredDocuments, ";"), !IsBlank(Trim(Result))) As d, With({l: LookUp(Split(c.DocumentTracking, Char(10)), StartsWith(Result, Trim(d.Result) & "|"))}, IsBlank(l.Result) || StartsWith(l.Result, Trim(d.Result) & "|Sent|")))) || c.DocumentsStatus <> "Resolved" || (!IsBlank(c.AcceptanceConditions) && c.ConditionsStatus <> "Resolved"),
+                    If(UserRole <> "HR" || IsBlank(c.ID) || !IsEmpty(Filter(Filter(Split(c.RequiredDocuments, ";"), !IsBlank(Trim(Value))) As d, With({l: LookUp(Split(c.DocumentTracking, Char(10)), StartsWith(Value, Trim(d.Value) & "|"))}, IsBlank(l.Value) || StartsWith(l.Value, Trim(d.Value) & "|Sent|")))) || c.DocumentsStatus <> "Resolved" || (!IsBlank(c.AcceptanceConditions) && c.ConditionsStatus <> "Resolved"),
                     Notify("Conversion is blocked: resolve all returned documents and conditions, and receive every required pre-start document, first.", NotificationType.Error),
                     Patch(Candidates, c, {ConvertedToEmployee: true});
                     If(IsEmpty(Errors(Candidates)), Notify("Candidate converted to employee.", NotificationType.Success), Notify("The candidate could not be converted.", NotificationType.Error))))

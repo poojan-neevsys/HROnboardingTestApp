@@ -66,7 +66,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Candidate"
                   Items: |-
-                    =If(UserRole = "HR", AddColumns(Filter(Candidates, IsInactive <> true), "Value", Coalesce(PreferredName, LegalName) & " - " & Email), Table({Value: ""}))
+                    =AddColumns(Filter(Candidates, UserRole = "HR" && IsInactive <> true), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
                   Height: |-
                     =40
             - RequiredDocsLabel:
@@ -113,7 +113,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Document"
                   Items: |-
-                    =AddColumns(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), !IsBlank(Trim(Result))), "Value", Trim(Result))
+                    =Filter(ForAll(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), {Value: Trim(Value)}), !IsBlank(Value))
                   Height: |-
                     =40
             - TrackingStatusLabel:
@@ -182,7 +182,7 @@ Screens:
                   Color: |-
                     =RGBA(168, 0, 0, 1)
                   Visible: |-
-                    =!IsBlank(TrackingDocumentDropdown.Selected.Value) && StartsWith(Coalesce(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Result, TrackingDocumentDropdown.Selected.Value & "|"))).Result, ""), TrackingDocumentDropdown.Selected.Value & "|Re-review required|")
+                    =!IsBlank(TrackingDocumentDropdown.Selected.Value) && StartsWith(Coalesce(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Value, TrackingDocumentDropdown.Selected.Value & "|"))).Value, ""), TrackingDocumentDropdown.Selected.Value & "|Re-review required|")
                   Height: |-
                     =48
             - TrackingError:

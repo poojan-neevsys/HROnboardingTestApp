@@ -66,7 +66,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Review queue"
                   Items: |-
-                    =AddColumns(Filter(Candidates, DooApprovalStatus = "Pending" && IsInactive <> true &&UserRole = "DOO"), "Value", Coalesce(PreferredName, LegalName) & " - " & Email)
+                    =AddColumns(Filter(Candidates, DooApprovalStatus = "Pending" && IsInactive <> true &&UserRole = "DOO"), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
                   Height: |-
                     =40
             - DooEmptyNotice:

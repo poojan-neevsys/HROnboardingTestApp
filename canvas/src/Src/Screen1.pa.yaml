@@ -626,7 +626,7 @@ Screens:
                         AccessibleLabel: |-
                           ="Saved drafts"
                         Items: |-
-                          =AddColumns(Filter(Candidates, IsDraft = true), "Value", Title)
+                          =AddColumns(Filter(Candidates, IsDraft = true), Value, Title)
                         Height: |-
                           =40
                         Width: |-
