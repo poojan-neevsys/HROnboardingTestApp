@@ -148,20 +148,34 @@ Screens:
                     If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: approved.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40
+            - MdReturnCommentsLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Correction comments (required to return the offer)"
+                  Height: |-
+                    =24
+            - MdReturnCommentsInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Correction comments"
+                  Height: |-
+                    =40
             - MdReturnButton:
                 Control: Button
                 Properties:
                   Text: |-
-                    ="Return offer"
+                    ="Return offer to HR"
                   DisplayMode: |-
-                    =If(!MdNotAssignedNotice.Visible && !IsBlank(MdQueueDropdown.Selected.Email) && !MdVersionNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                    =If(!MdNotAssignedNotice.Visible && !IsBlank(MdQueueDropdown.Selected.Email) && !MdVersionNotice.Visible && !IsBlank(Trim(MdReturnCommentsInput.Value)), DisplayMode.Edit, DisplayMode.Disabled)
                   OnSelect: |-
-                    =// ST-013 AC1, AC2, AC3
+                    =// ST-015 AC1: return with comments creates an HR correction task; the approvals are no longer Approved, so nothing can be sent
                     With({c: LookUp(Candidates, Email = MdQueueDropdown.Selected.Email)},
-                    If(UserRole <> "MD" || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
-                    Notify("The decision is not allowed. Only the assigned MD can decide on the current DOO-approved version.", NotificationType.Error),
-                    Patch(Candidates, c, {MdApprovalStatus: "Returned", MdApprovalVersion: c.OfferDocumentVersion});
-                    If(IsEmpty(Errors(Candidates)), Notify("Decision recorded: returned.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
+                    If(UserRole <> "MD" || IsBlank(Trim(MdReturnCommentsInput.Value)) || Lower(Coalesce(c.MdAssignee, "")) <> Lower(User().Email) ||c.DooApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.SubmittedOfferVersion <> c.OfferDocumentVersion || c.MdApprovalStatus <> "Pending",
+                    Notify("The offer cannot be returned. Enter correction comments; only the assigned MD can return the current offer.", NotificationType.Error),
+                    Patch(Candidates, c, {MdApprovalStatus: "Returned", MdApprovalVersion: c.OfferDocumentVersion, DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(MdReturnCommentsInput.Value), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "MD", CorrectionCreatedOn: Now()});
+                    If(IsEmpty(Errors(Candidates)), Reset(MdReturnCommentsInput); Notify("Offer returned to HR with comments.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40
             - MdRejectButton:

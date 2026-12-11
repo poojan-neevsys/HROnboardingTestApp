@@ -205,11 +205,12 @@ Screens:
                   DisplayMode: |-
                     =If(UserRole = "HR" && !OfferCandidateError.Visible && !OfferLockedNotice.Visible && !OfferIncompleteNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
                   OnSelect: |-
-                    =// ST-008 AC1 and AC2: record one pending DOO approval per candidate and version on the candidate (blocked once locked), then lock the offer version
+                    =// ST-015 AC2: a corrected resubmission resets the approvals, so it starts again at the DOO
+                    // ST-008 AC1 and AC2: record one pending DOO approval per candidate and version on the candidate (blocked once locked), then lock the offer version
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
                     If(UserRole <> "HR" || c.OfferLocked = true || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
                     Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
-                    Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail});
+                    Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: "", CorrectionStatus: If(c.CorrectionStatus = "Open", "Done", c.CorrectionStatus)});
                     If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
                   Height: |-
                     =40
