@@ -2,320 +2,1205 @@ Screens:
   DocumentTrackingScreen:
     Properties:
       Fill: |-
-        =RGBA(255, 255, 255, 1)
+        =ColorFade(ThemeBg, 0)
     Children:
-      - TrackingContainer:
+      - Root_Track:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             Fill: |-
-              =RGBA(245, 245, 245, 1)
+              =ColorFade(ThemeBg, 0)
             Height: |-
               =Parent.Height
             LayoutAlignItems: |-
               =LayoutAlignItems.Stretch
             LayoutDirection: |-
-              =LayoutDirection.Vertical
+              =LayoutDirection.Horizontal
             LayoutGap: |-
-              =8
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
-            LayoutOverflowY: |-
-              =LayoutOverflow.Scroll
+              =0
             Width: |-
               =Parent.Width
           Children:
-            - TrackingHeader:
+            - Sidebar_Track:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
                   Fill: |-
-                    =RGBA(0, 120, 212, 0.1)
-                  Height: |-
-                    =48
+                    =ColorFade(ThemeNavy, 0)
+                  FillPortions: |-
+                    =0
                   LayoutAlignItems: |-
-                    =LayoutAlignItems.Center
+                    =LayoutAlignItems.Stretch
                   LayoutDirection: |-
-                    =LayoutDirection.Horizontal
+                    =LayoutDirection.Vertical
                   LayoutGap: |-
+                    =4
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
                     =16
                   Width: |-
-                    =Parent.Width
+                    =240
                 Children:
-                  - TrackingHomeButton:
+                  - AppTitle_Track:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="HR Onboarding Portal"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Height: |-
+                          =56
+                        Size: |-
+                          =20
+                  - NavHome_Track:
                       Control: Button
                       Properties:
                         Text: |-
                           ="Home"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
                         OnSelect: |-
                           =Navigate(HomeScreen, ScreenTransition.None)
-                        Width: |-
-                          =100
+                  - NavIntake_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Candidate intake"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
                         Height: |-
-                          =40
-                  - TrackingTitleLabel:
-                      Control: Label
+                          =44
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavOffer_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Offer"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavResume_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Resume"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(ResumeScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavPacket_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Packet"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(PacketScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavDoo_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="DOO review"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DooReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "DOO"
+                  - NavMd_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="MD review"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(MdReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "MD"
+                  - NavAccept_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Acceptance review"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavTrack_Track:
+                      Control: Button
                       Properties:
                         Text: |-
                           ="Document tracking"
-                        Width: |-
-                          =300
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =ColorFade(ThemeBlue, 0)
                         Height: |-
-                          =32
-            - TrackingBackButton:
-                Control: Button
+                          =44
+                        OnSelect: |-
+                          =Navigate(DocumentTrackingScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavRelease_Track:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="HR release"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HrReleaseScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+            - Main_Track:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
                 Properties:
-                  Text: |-
-                    ="Back to candidate details"
-                  OnSelect: |-
-                    =Navigate(Screen1, ScreenTransition.None)
-                  Height: |-
-                    =40
-            - TrackingRoleNotice:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Only HR can track documents."
-                  Color: |-
-                    =RGBA(168, 0, 0, 1)
-                  Visible: |-
-                    =UserRole <> "HR"
-                  Height: |-
-                    =24
-            - TrackingCandidateLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Candidate"
-                  Height: |-
-                    =24
-            - TrackingCandidateDropdown:
-                Control: ModernDropdown
-                Properties:
-                  ItemDisplayText: |-
-                    =ThisItem.Value
-                  AccessibleLabel: |-
-                    ="Candidate"
-                  Items: |-
-                    =AddColumns(Filter(Candidates, UserRole = "HR" && IsInactive <> true), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
-                  Height: |-
-                    =40
-            - RequiredDocsLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Required pre-start documents for this candidate (separate with semicolons)"
-                  Height: |-
-                    =24
-            - RequiredDocsInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Required pre-start documents, separated with semicolons"
-                  Value: |-
-                    =Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, "")
-                  Height: |-
-                    =40
-            - SaveRequiredDocsButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Save required documents"
-                  DisplayMode: |-
-                    =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
-                  OnSelect: |-
-                    =If(UserRole = "HR",
-                    Patch(Candidates, LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID), {RequiredDocuments: Substitute(Substitute(Trim(RequiredDocsInput.Value), "|", "/"), Char(10), ";")});
-                    If(IsEmpty(Errors(Candidates)), Notify("Required documents saved.", NotificationType.Success), Notify("The required documents could not be saved.", NotificationType.Error)))
-                  Height: |-
-                    =40
-            - TrackingDocumentLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Document"
-                  Height: |-
-                    =24
-            - TrackingDocumentDropdown:
-                Control: ModernDropdown
-                Properties:
-                  ItemDisplayText: |-
-                    =ThisItem.Value
-                  AccessibleLabel: |-
-                    ="Document"
-                  Items: |-
-                    =Filter(ForAll(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), {Value: Trim(Value)}), !IsBlank(Value))
-                  Height: |-
-                    =40
-            - TrackingStatusLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Status"
-                  Height: |-
-                    =24
-            - TrackingStatusDropdown:
-                Control: ModernDropdown
-                Properties:
-                  ItemDisplayText: |-
-                    =ThisItem.Value
-                  AccessibleLabel: |-
-                    ="Status"
-                  Items: |-
-                    =Table({Value: "Sent"}, {Value: "Received"}, {Value: "Reviewed"}, {Value: "Corrected"}, {Value: "Re-reviewed"}, {Value: "Verified"})
-                  Height: |-
-                    =40
-            - TrackingReceivedLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Received date (required)"
-                  Height: |-
-                    =24
-            - TrackingReceivedDate:
-                Control: DatePicker
-                Properties:
-                  Height: |-
-                    =40
-            - TrackingReviewerLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Reviewer (required)"
-                  Height: |-
-                    =24
-            - TrackingReviewerInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Reviewer"
-                  Height: |-
-                    =40
-            - TrackingEvidenceLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Evidence, for example a file name or reference (required)"
-                  Height: |-
-                    =24
-            - TrackingEvidenceInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Evidence"
-                  Height: |-
-                    =40
-            - ReReviewNotice:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="A replacement for this document is waiting for re-review. Save the status Re-reviewed with reviewer and evidence to complete it."
-                  Color: |-
-                    =RGBA(168, 0, 0, 1)
-                  Visible: |-
-                    =!IsBlank(TrackingDocumentDropdown.Selected.Value) && StartsWith(Coalesce(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Value, TrackingDocumentDropdown.Selected.Value & "|"))).Value, ""), TrackingDocumentDropdown.Selected.Value & "|Re-review required|")
-                  Height: |-
-                    =48
-            - TrackingError:
-                Control: Label
-                Properties:
-                  Text: |-
-                    =If(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed", "Only the status Re-reviewed can be saved until the replacement is re-reviewed.", "Select a candidate, document and status, and enter the received date, reviewer and evidence.")
-                  Color: |-
-                    =RGBA(168, 0, 0, 1)
-                  Visible: |-
-                    =(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed") || IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(TrackingStatusDropdown.Selected.Value) || IsBlank(TrackingReceivedDate.SelectedDate) || IsBlank(Trim(TrackingReviewerInput.Value)) || IsBlank(Trim(TrackingEvidenceInput.Value))
-                  Height: |-
-                    =48
-            - SaveTrackingButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Save document status"
-                  AccessibleLabel: |-
-                    ="Save document status" & If(TrackingError.Visible, ". " & TrackingError.Text, "")
-                  DisplayMode: |-
-                    =If(UserRole = "HR" && !TrackingError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
-                  OnSelect: |-
-                    =// ST-024 AC1: record received date, reviewer, status and evidence. The newest line for a document is first, older lines are kept as history.
-                    If(UserRole <> "HR" || TrackingError.Visible,
-                    Notify("The document status cannot be saved. Check the fields.", NotificationType.Error),
-                    With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
-                    Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|" & TrackingStatusDropdown.Selected.Value & "|" & Text(TrackingReceivedDate.SelectedDate, "yyyy-mm-dd") & "|" & Substitute(Substitute(Trim(TrackingReviewerInput.Value), "|", "/"), Char(10), " ") & "|" & Substitute(Substitute(Trim(TrackingEvidenceInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
-                    If(IsEmpty(Errors(Candidates)), Notify("Document status saved.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error)))
-                  Height: |-
-                    =40
-            - CorrectionReasonLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Reason for correction or missing paperwork (required for the selected document)"
-                  Height: |-
-                    =24
-            - CorrectionReasonInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Reason for correction or missing paperwork"
-                  Height: |-
-                    =40
-            - CorrectionReasonError:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Select a candidate and document, and enter a reason."
-                  Color: |-
-                    =RGBA(168, 0, 0, 1)
-                  Visible: |-
-                    =IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(Trim(CorrectionReasonInput.Value))
-                  Height: |-
-                    =24
-            - RequestCorrectionButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Request correction"
-                  AccessibleLabel: |-
-                    ="Request correction" & If(CorrectionReasonError.Visible, ". " & CorrectionReasonError.Text, "")
-                  DisplayMode: |-
-                    =If(UserRole = "HR" && !CorrectionReasonError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
-                  OnSelect: |-
-                    =// ST-025 AC1: record the reason for the document as a tracking line with status "Correction requested".
-                    If(UserRole <> "HR" || CorrectionReasonError.Visible,
-                    Notify("The correction request cannot be saved. Check the fields.", NotificationType.Error),
-                    With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
-                    Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Correction requested|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Reason - " & Substitute(Substitute(Trim(CorrectionReasonInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
-                    If(IsEmpty(Errors(Candidates)), Notify("Correction request saved.", NotificationType.Success), Notify("The correction request could not be saved.", NotificationType.Error)))
-                  Height: |-
-                    =40
-            - ReceiveReplacementButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Record replacement received (re-review required)"
-                  DisplayMode: |-
-                    =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email) && !IsBlank(TrackingDocumentDropdown.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled)
-                  OnSelect: |-
-                    =// ST-025 AC2: a received replacement is not accepted until it is re-reviewed, so it is recorded as "Re-review required".
-                    If(UserRole <> "HR",
-                    Notify("Only HR can record a replacement.", NotificationType.Error),
-                    With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
-                    Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Re-review required|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Replacement received" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
-                    If(IsEmpty(Errors(Candidates)), Notify("Replacement recorded. Re-review is required.", NotificationType.Success), Notify("The replacement could not be recorded.", NotificationType.Error)))
-                  Height: |-
-                    =40
-            - TrackingHistoryLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    =If(IsBlank(TrackingCandidateDropdown.Selected.Email), "", "Tracked documents (document | status | received date | reviewer | evidence, newest first)" & Char(10) & Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, "none yet"))
-                  Fill: |-
-                    =RGBA(255, 255, 255, 1)
-                  Height: |-
-                    =160
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =0
+                Children:
+                  - TopBar_Track:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                      Children:
+                        - TrackingTitleLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Document tracking"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FillPortions: |-
+                                =1
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Height: |-
+                                =32
+                              Size: |-
+                                =22
+                        - TopUser_Track:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                =User().FullName & " - " & UserRole
+                              Align: |-
+                                =Align.Right
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              Height: |-
+                                =32
+                              Width: |-
+                                =320
+                  - Content_Track:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: |-
+                          =1
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =16
+                        LayoutOverflowY: |-
+                          =LayoutOverflow.Scroll
+                        PaddingBottom: |-
+                          =24
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                        PaddingTop: |-
+                          =24
+                      Children:
+                        - CardCandidate_Track:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =270
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - CardCandidateTitle_Track:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate and required documents"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - TrackingRoleNotice:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Only HR can track documents."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =UserRole <> "HR"
+                              - Row1_Track:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - FieldCandidate_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - TrackingCandidateLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Candidate *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - TrackingCandidateDropdown:
+                                              Control: ModernDropdown
+                                              Properties:
+                                                ItemDisplayText: |-
+                                                  =ThisItem.Value
+                                                AccessibleLabel: |-
+                                                  ="Candidate"
+                                                Height: |-
+                                                  =36
+                                                Items: |-
+                                                  =AddColumns(Filter(Candidates, UserRole = "HR" && IsInactive <> true), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
+                                    - FieldRequiredDocs_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =2
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - RequiredDocsLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Required pre-start documents for this candidate (separate with semicolons)"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - RequiredDocsInput:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Required pre-start documents, separated with semicolons"
+                                                Height: |-
+                                                  =36
+                                                Value: |-
+                                                  =Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, "")
+                              - BtnRowReq_Track:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =12
+                                    LayoutJustifyContent: |-
+                                      =LayoutJustifyContent.End
+                                  Children:
+                                    - TrackingBackButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Back to candidate details"
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Fill: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =Navigate(Screen1, ScreenTransition.None)
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =220
+                                    - SaveRequiredDocsButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Save required documents"
+                                          Color: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                          Fill: |-
+                                            =ColorFade(ThemeBlue, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =If(UserRole = "HR",
+                                            Patch(Candidates, LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID), {RequiredDocuments: Substitute(Substitute(Trim(RequiredDocsInput.Value), "|", "/"), Char(10), ";")});
+                                            If(IsEmpty(Errors(Candidates)), Notify("Required documents saved.", NotificationType.Success), Notify("The required documents could not be saved.", NotificationType.Error)))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =220
+                        - CardStatus_Track:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =430
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - CardStatusTitle_Track:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Document status"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - Row2_Track:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - FieldDocument_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - TrackingDocumentLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Document *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - TrackingDocumentDropdown:
+                                              Control: ModernDropdown
+                                              Properties:
+                                                ItemDisplayText: |-
+                                                  =ThisItem.Value
+                                                AccessibleLabel: |-
+                                                  ="Document"
+                                                Height: |-
+                                                  =36
+                                                Items: |-
+                                                  =Filter(ForAll(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), {Value: Trim(Value)}), !IsBlank(Value))
+                                    - FieldStatus_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - TrackingStatusLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Status *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - TrackingStatusDropdown:
+                                              Control: ModernDropdown
+                                              Properties:
+                                                ItemDisplayText: |-
+                                                  =ThisItem.Value
+                                                AccessibleLabel: |-
+                                                  ="Status"
+                                                Height: |-
+                                                  =36
+                                                Items: |-
+                                                  =Table({Value: "Sent"}, {Value: "Received"}, {Value: "Reviewed"}, {Value: "Corrected"}, {Value: "Re-reviewed"}, {Value: "Verified"})
+                                    - FieldReceived_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - TrackingReceivedLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Received date *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - TrackingReceivedDate:
+                                              Control: DatePicker
+                                              Properties:
+                                                Height: |-
+                                                  =36
+                                    - FieldReviewer_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - TrackingReviewerLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Reviewer *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - TrackingReviewerInput:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Reviewer"
+                                                Height: |-
+                                                  =36
+                              - Row3_Track:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - FieldEvidence_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =2
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - TrackingEvidenceLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Evidence, for example a file name or reference *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - TrackingEvidenceInput:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Evidence"
+                                                Height: |-
+                                                  =36
+                                    - FieldSpacer_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =2
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                              - ReReviewNotice:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="A replacement for this document is waiting for re-review. Save the status Re-reviewed with reviewer and evidence to complete it."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =40
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =!IsBlank(TrackingDocumentDropdown.Selected.Value) && StartsWith(Coalesce(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Value, TrackingDocumentDropdown.Selected.Value & "|"))).Value, ""), TrackingDocumentDropdown.Selected.Value & "|Re-review required|")
+                              - TrackingError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =If(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed", "Only the status Re-reviewed can be saved until the replacement is re-reviewed.", "Select a candidate, document and status, and enter the received date, reviewer and evidence.")
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =40
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed") || IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(TrackingStatusDropdown.Selected.Value) || IsBlank(TrackingReceivedDate.SelectedDate) || IsBlank(Trim(TrackingReviewerInput.Value)) || IsBlank(Trim(TrackingEvidenceInput.Value))
+                              - BtnRowStatus_Track:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =12
+                                    LayoutJustifyContent: |-
+                                      =LayoutJustifyContent.End
+                                  Children:
+                                    - ReceiveReplacementButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Record replacement received (re-review required)"
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email) && !IsBlank(TrackingDocumentDropdown.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled)
+                                          Fill: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-025 AC2: a received replacement is not accepted until it is re-reviewed, so it is recorded as "Re-review required".
+                                            If(UserRole <> "HR",
+                                            Notify("Only HR can record a replacement.", NotificationType.Error),
+                                            With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                            Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Re-review required|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Replacement received" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
+                                            If(IsEmpty(Errors(Candidates)), Notify("Replacement recorded. Re-review is required.", NotificationType.Success), Notify("The replacement could not be recorded.", NotificationType.Error)))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =380
+                                    - SaveTrackingButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Save document status"
+                                          AccessibleLabel: |-
+                                            ="Save document status" & If(TrackingError.Visible, ". " & TrackingError.Text, "")
+                                          Color: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !TrackingError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                                          Fill: |-
+                                            =ColorFade(ThemeBlue, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-024 AC1: record received date, reviewer, status and evidence. The newest line for a document is first, older lines are kept as history.
+                                            If(UserRole <> "HR" || TrackingError.Visible,
+                                            Notify("The document status cannot be saved. Check the fields.", NotificationType.Error),
+                                            With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                            Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|" & TrackingStatusDropdown.Selected.Value & "|" & Text(TrackingReceivedDate.SelectedDate, "yyyy-mm-dd") & "|" & Substitute(Substitute(Trim(TrackingReviewerInput.Value), "|", "/"), Char(10), " ") & "|" & Substitute(Substitute(Trim(TrackingEvidenceInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
+                                            If(IsEmpty(Errors(Candidates)), Notify("Document status saved.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error)))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =200
+                        - CardCorrection_Track:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =230
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - CardCorrectionTitle_Track:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Correction request"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - Row4_Track:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =84
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - FieldReason_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =2
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - CorrectionReasonLabel:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Reason for correction or missing paperwork (required for the selected document) *"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - CorrectionReasonInput:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Reason for correction or missing paperwork"
+                                                Height: |-
+                                                  =36
+                                          - CorrectionReasonError:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Select a candidate and document, and enter a reason."
+                                                Color: |-
+                                                  =ColorFade(ThemeRed, 0)
+                                                Height: |-
+                                                  =18
+                                                Size: |-
+                                                  =12
+                                                Visible: |-
+                                                  =IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(Trim(CorrectionReasonInput.Value))
+                                    - FieldSpacer2_Track:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =2
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                              - BtnRowCorrection_Track:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =12
+                                    LayoutJustifyContent: |-
+                                      =LayoutJustifyContent.End
+                                  Children:
+                                    - RequestCorrectionButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Request correction"
+                                          AccessibleLabel: |-
+                                            ="Request correction" & If(CorrectionReasonError.Visible, ". " & CorrectionReasonError.Text, "")
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !CorrectionReasonError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                                          Fill: |-
+                                            =ColorFade(ThemeAmber, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-025 AC1: record the reason for the document as a tracking line with status "Correction requested".
+                                            If(UserRole <> "HR" || CorrectionReasonError.Visible,
+                                            Notify("The correction request cannot be saved. Check the fields.", NotificationType.Error),
+                                            With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                            Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Correction requested|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Reason - " & Substitute(Substitute(Trim(CorrectionReasonInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
+                                            If(IsEmpty(Errors(Candidates)), Notify("Correction request saved.", NotificationType.Success), Notify("The correction request could not be saved.", NotificationType.Error)))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =200
+                        - CardHistory_Track:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =300
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - CardHistoryTitle_Track:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Tracked documents"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - TrackingHistoryLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =If(IsBlank(TrackingCandidateDropdown.Selected.Email), "", "Tracked documents (document | status | received date | reviewer | evidence, newest first)" & Char(10) & Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, "none yet"))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Fill: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    Height: |-
+                                      =160
+                              - TrackStatusPillRow:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =28
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =8
+                                  Children:
+                                    - TrackStatusPillCaption:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Latest status of the selected document:"
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                          Height: |-
+                                            =24
+                                          Size: |-
+                                            =12
+                                          Width: |-
+                                            =240
+                                    - TrackStatusPill:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: |-
+                                            =ColorFade(If(TrackStatusPillText.Text = "Verified", ThemeGreen, TrackStatusPillText.Text in ["Re-review required", "Correction requested"], ThemeAmber, ThemeBlue), 85%)
+                                          FillPortions: |-
+                                            =0
+                                          Height: |-
+                                            =24
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Center
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Horizontal
+                                          RadiusBottomLeft: |-
+                                            =10
+                                          RadiusBottomRight: |-
+                                            =10
+                                          RadiusTopLeft: |-
+                                            =10
+                                          RadiusTopRight: |-
+                                            =10
+                                          Visible: |-
+                                            =!IsBlank(TrackStatusPillText.Text)
+                                          Width: |-
+                                            =170
+                                        Children:
+                                          - TrackStatusPillText:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  =IfError(Index(Split(Coalesce(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Value, TrackingDocumentDropdown.Selected.Value & "|"))).Value, ""), "|"), 2).Value, "")
+                                                Align: |-
+                                                  =Align.Center
+                                                Color: |-
+                                                  =ColorFade(If(TrackStatusPillText.Text = "Verified", ThemeGreen, TrackStatusPillText.Text in ["Re-review required", "Correction requested"], ThemeAmber, ThemeBlue), -40%)
+                                                FillPortions: |-
+                                                  =1
+                                                Height: |-
+                                                  =24
+                                                Size: |-
+                                                  =12
