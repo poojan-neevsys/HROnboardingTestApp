@@ -291,8 +291,9 @@ Screens:
                     =// ST-018 AC1: the attachment is saved on the list item; now record date, version and file name
                     // ST-018 AC2 and AC3: re-read the latest record and recheck version and prior acceptance before recording
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
-                    If(c.IsInactive = true || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || c.OfferDocumentVersion <> AcceptSubmitVersion,
-                    Notify("Acceptance was not recorded. An acceptance already exists or the offer version is outdated.", NotificationType.Error),
+                    // ST-021 AC1: no final acceptance while conditions exist and are not approved
+                    If(c.IsInactive = true || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || c.OfferDocumentVersion <> AcceptSubmitVersion || (!IsBlank(c.ConditionsStatus) && c.ConditionsStatus <> "Approved"),
+                    Notify("Acceptance was not recorded. An acceptance already exists, the offer version is outdated, or conditions are not yet approved.", NotificationType.Error),
                     Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: AcceptSubmitVersion, AcceptanceEvidence: First(AcceptEvidenceInput.Attachments).Name});
                     If(IsEmpty(Errors(Candidates)), Notify("Acceptance recorded.", NotificationType.Success), Notify("The acceptance could not be saved.", NotificationType.Error))))
                   OnFailure: |-
@@ -325,10 +326,12 @@ Screens:
                     =// ST-018 AC2 and AC3: explain why acceptance is blocked
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
                     If(IsBlank(c.Email), "Select an existing candidate to record acceptance.",
+                    If(!IsBlank(c.AcceptanceDate) && !IsBlank(c.ConditionsStatus) && c.ConditionsStatus <> "Approved", "A conditional acceptance is recorded but is not final. Resolve and approve the conditions.",
                     If(!IsBlank(c.AcceptanceDate), "Acceptance already recorded on " & Text(c.AcceptanceDate, "yyyy-mm-dd") & " for offer version " & c.AcceptanceVersion & ". A second acceptance is blocked.",
+                    If(!IsBlank(c.ConditionsStatus) && c.ConditionsStatus <> "Approved", "The acceptance is conditional and not final. Resolve and approve the conditions before recording acceptance.",
                     If(IsBlank(c.OfferDocumentVersion), "There is no current offer to accept.",
                     If(Trim(AcceptVersionInput.Value) <> c.OfferDocumentVersion, "Enter the current offer version (" & c.OfferDocumentVersion & "). An outdated version cannot be accepted.",
-                    If(IsBlank(First(AcceptEvidenceInput.Attachments).Name), "Attach the signed evidence file.","Ready to record acceptance."))))))
+                    If(IsBlank(First(AcceptEvidenceInput.Attachments).Name), "Attach the signed evidence file.","Ready to record acceptance."))))))))
                   Height: |-
                     =48
             - RecordAcceptanceButton:
@@ -337,13 +340,13 @@ Screens:
                   Text: |-
                     ="Record candidate acceptance"
                   DisplayMode: |-
-                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && IsBlank(c.AcceptanceDate) && !IsBlank(c.OfferDocumentVersion) && Trim(AcceptVersionInput.Value) = c.OfferDocumentVersion && !IsBlank(First(AcceptEvidenceInput.Attachments).Name), DisplayMode.Edit, DisplayMode.Disabled))
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && IsBlank(c.AcceptanceDate) && (IsBlank(c.ConditionsStatus) || c.ConditionsStatus = "Approved") && !IsBlank(c.OfferDocumentVersion) && Trim(AcceptVersionInput.Value) = c.OfferDocumentVersion && !IsBlank(First(AcceptEvidenceInput.Attachments).Name), DisplayMode.Edit, DisplayMode.Disabled))
                   OnSelect: |-
                     =// ST-018 AC1: save the evidence as a list attachment via the form; the form's OnSuccess records date and version
                     // ST-018 AC2: block an outdated version; AC3: block a second acceptance
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value)), f: First(AcceptEvidenceInput.Attachments)},
-                    If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || Trim(AcceptVersionInput.Value) <> c.OfferDocumentVersion || IsBlank(f.Name),
-                    Notify("Acceptance cannot be recorded. It is already recorded, the version is outdated, or the evidence is missing.", NotificationType.Error),
+                    If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || !IsBlank(c.AcceptanceDate) || (!IsBlank(c.ConditionsStatus) && c.ConditionsStatus <> "Approved") || IsBlank(c.OfferDocumentVersion) || Trim(AcceptVersionInput.Value) <> c.OfferDocumentVersion || IsBlank(f.Name),
+                    Notify("Acceptance cannot be recorded. It is already recorded, conditions are not approved, the version is outdated, or the evidence is missing.", NotificationType.Error),
                     Set(AcceptSubmitVersion, Trim(AcceptVersionInput.Value));
                     SubmitForm(AcceptanceForm)))
                   Height: |-
@@ -442,5 +445,81 @@ Screens:
                     Patch(Candidates, c, {CorrectionRequests: Coalesce(c.CorrectionRequests, "") & Text(Today(), "yyyy-mm-dd") & " [" & RequestedCorrectionTypeDropdown.Selected.Value & "] " & Trim(RequestedCorrectionInput.Value) & Char(10), OfferLocked: true, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: ""}),
                     Patch(Candidates, c, {CorrectionRequests: Coalesce(c.CorrectionRequests, "") & Text(Today(), "yyyy-mm-dd") & " [" & RequestedCorrectionTypeDropdown.Selected.Value & "] " & Trim(RequestedCorrectionInput.Value) & Char(10)}));
                     If(IsEmpty(Errors(Candidates)), Notify("Correction recorded." & If(RequestedCorrectionTypeDropdown.Selected.Value = "Material change", " DOO and MD approval is required again.", ""), NotificationType.Success), Notify("The correction could not be saved.", NotificationType.Error))))
+                  Height: |-
+                    =40
+            - ConditionsLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Conditions of the conditional acceptance (required)"
+                  Height: |-
+                    =24
+            - ConditionsInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Conditions of the conditional acceptance"
+                  Height: |-
+                    =40
+            - ConditionsStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-021 AC1: a conditional acceptance is final only when its conditions are resolved and approved
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(IsBlank(c.Email), "Select an existing candidate to record conditions.",
+                    If(IsBlank(c.ConditionsStatus) || IsBlank(c.AcceptanceDate), "No conditional acceptance recorded.",
+                    If(c.ConditionsStatus = "Approved", "Conditions resolved and approved. The acceptance is final.",
+                    If(c.ConditionsStatus = "Resolved", "Conditions resolved, awaiting approval. The acceptance is not final.",
+                    "Conditions unresolved. The acceptance is not final.  Conditions: " & c.AcceptanceConditions)))))
+                  Height: |-
+                    =48
+            - RecordConditionsButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record conditional acceptance"
+                  DisplayMode: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && IsBlank(c.ConditionsStatus) && IsBlank(c.AcceptanceDate) && !IsBlank(c.OfferDocumentVersion) && !IsBlank(Trim(ConditionsInput.Value)), DisplayMode.Edit, DisplayMode.Disabled))
+                  OnSelect: |-
+                    =// ST-021 AC1: record the conditional acceptance (date and offer version) with its conditions; it stays not final (Unresolved)
+                    // Blocked when an acceptance already exists, so conditions are never added to a recorded acceptance
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || !IsBlank(c.ConditionsStatus) || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || IsBlank(Trim(ConditionsInput.Value)),
+                    Notify("The conditional acceptance cannot be recorded. An acceptance may already exist or there is no current offer.", NotificationType.Error),
+                    Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: c.OfferDocumentVersion, AcceptanceConditions: Trim(ConditionsInput.Value), ConditionsStatus: "Unresolved"});
+                    If(IsEmpty(Errors(Candidates)), Notify("Conditional acceptance recorded. It is not final until the conditions are resolved and approved.", NotificationType.Success), Notify("The conditions could not be saved.", NotificationType.Error))))
+                  Height: |-
+                    =40
+            - ResolveConditionsButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Mark conditions resolved"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).ConditionsStatus = "Unresolved" && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-021 AC1: resolved is not yet final; approval is still needed
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || c.IsInactive = true || c.ConditionsStatus <> "Unresolved",
+                    Notify("The conditions cannot be marked resolved.", NotificationType.Error),
+                    Patch(Candidates, c, {ConditionsStatus: "Resolved"});
+                    If(IsEmpty(Errors(Candidates)), Notify("Conditions marked resolved. Approval is still required.", NotificationType.Success), Notify("The change could not be saved.", NotificationType.Error))))
+                  Height: |-
+                    =40
+            - ApproveConditionsButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Approve resolved conditions"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).ConditionsStatus = "Resolved" && !IsBlank(LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).AcceptanceDate) && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-021 AC1: only resolved conditions can be approved, which makes the acceptance final
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || c.IsInactive = true || IsBlank(c.AcceptanceDate) || c.ConditionsStatus <> "Resolved",
+                    Notify("The conditions cannot be approved until they are resolved.", NotificationType.Error),
+                    Patch(Candidates, c, {ConditionsStatus: "Approved"});
+                    If(IsEmpty(Errors(Candidates)), Notify("Conditions approved. The acceptance is final.", NotificationType.Success), Notify("The approval could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40

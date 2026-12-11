@@ -59,7 +59,9 @@
         { "name": "AcceptanceEvidence", "type": "text" },
         { "name": "IsInactive", "type": "boolean" },
         { "name": "DeclineDate", "type": "dateTime" },
-        { "name": "DeclineReason", "type": "note" }
+        { "name": "DeclineReason", "type": "note" },
+        { "name": "AcceptanceConditions", "type": "note" },
+        { "name": "ConditionsStatus", "type": "text" }
       ]
     }
   ]
