@@ -62,6 +62,8 @@
         { "name": "DeclineReason", "type": "note" },
         { "name": "AcceptanceConditions", "type": "note" },
         { "name": "ConditionsStatus", "type": "text" },
+        { "name": "DocumentsStatus", "type": "text" },
+        { "name": "ConvertedToEmployee", "type": "boolean" },
         { "name": "SupersededVersions", "type": "note" }
       ]
     }
