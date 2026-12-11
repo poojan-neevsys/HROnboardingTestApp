@@ -40,6 +40,15 @@ Screens:
                     =Navigate(Screen1, ScreenTransition.None)
                   Height: |-
                     =40
+            - OpenTrackingButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Track documents"
+                  OnSelect: |-
+                    =Navigate(DocumentTrackingScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
             - AcceptanceRoleNotice:
                 Control: Label
                 Properties:
@@ -124,11 +133,11 @@ Screens:
                 Control: Label
                 Properties:
                   Text: |-
-                    ="Conversion is blocked: resolve all returned documents and conditions first."
+                    ="Conversion is blocked: resolve all returned documents and conditions, and receive every required pre-start document, first."
                   Color: |-
                     =RGBA(168, 0, 0, 1)
                   Visible: |-
-                    =!IsBlank(AcceptanceCandidateDropdown.Selected.Email) && (AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved" || (!IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved"))
+                    =!IsBlank(AcceptanceCandidateDropdown.Selected.Email) && (!IsEmpty(Filter(Filter(Split(AcceptanceCandidateDropdown.Selected.RequiredDocuments, ";"), !IsBlank(Trim(Result))) As d, With({l: LookUp(Split(AcceptanceCandidateDropdown.Selected.DocumentTracking, Char(10)), StartsWith(Result, Trim(d.Result) & "|"))}, IsBlank(l.Result) || StartsWith(l.Result, Trim(d.Result) & "|Sent|")))) || AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved" || (!IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved"))
                   Height: |-
                     =24
             - ConvertToEmployeeButton:
@@ -142,9 +151,10 @@ Screens:
                     =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && !ConversionBlockedMessage.Visible, DisplayMode.Edit, DisplayMode.Disabled)
                   OnSelect: |-
                     =// ST-023 AC1: re-check the stored record, so conversion is blocked while documents or conditions are unresolved
+                    // ST-024 AC2: also blocked while a required pre-start document (listed by HR on the candidate) is missing: no status, or its newest line is still Sent
                     With({c: LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID)},
-                    If(UserRole <> "HR" || IsBlank(c.ID) || c.DocumentsStatus <> "Resolved" || (!IsBlank(c.AcceptanceConditions) && c.ConditionsStatus <> "Resolved"),
-                    Notify("Conversion is blocked: resolve all returned documents and conditions first.", NotificationType.Error),
+                    If(UserRole <> "HR" || IsBlank(c.ID) || !IsEmpty(Filter(Filter(Split(c.RequiredDocuments, ";"), !IsBlank(Trim(Result))) As d, With({l: LookUp(Split(c.DocumentTracking, Char(10)), StartsWith(Result, Trim(d.Result) & "|"))}, IsBlank(l.Result) || StartsWith(l.Result, Trim(d.Result) & "|Sent|")))) || c.DocumentsStatus <> "Resolved" || (!IsBlank(c.AcceptanceConditions) && c.ConditionsStatus <> "Resolved"),
+                    Notify("Conversion is blocked: resolve all returned documents and conditions, and receive every required pre-start document, first.", NotificationType.Error),
                     Patch(Candidates, c, {ConvertedToEmployee: true});
                     If(IsEmpty(Errors(Candidates)), Notify("Candidate converted to employee.", NotificationType.Success), Notify("The candidate could not be converted.", NotificationType.Error))))
                   Height: |-

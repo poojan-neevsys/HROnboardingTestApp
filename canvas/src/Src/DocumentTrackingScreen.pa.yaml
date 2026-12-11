@@ -1,0 +1,208 @@
+Screens:
+  DocumentTrackingScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - TrackingContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - TrackingBackButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Back to candidate details"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - TrackingRoleNotice:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Only HR can track documents."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =UserRole <> "HR"
+                  Height: |-
+                    =24
+            - TrackingCandidateLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate"
+                  Height: |-
+                    =24
+            - TrackingCandidateDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate"
+                  Items: |-
+                    =If(UserRole = "HR", AddColumns(Filter(Candidates, IsInactive <> true), "Value", Coalesce(PreferredName, LegalName) & " - " & Email), Table({Value: ""}))
+                  Height: |-
+                    =40
+            - RequiredDocsLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Required pre-start documents for this candidate (separate with semicolons)"
+                  Height: |-
+                    =24
+            - RequiredDocsInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Required pre-start documents, separated with semicolons"
+                  Value: |-
+                    =Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, "")
+                  Height: |-
+                    =40
+            - SaveRequiredDocsButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Save required documents"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =If(UserRole = "HR",
+                    Patch(Candidates, LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID), {RequiredDocuments: Substitute(Substitute(Trim(RequiredDocsInput.Value), "|", "/"), Char(10), ";")});
+                    If(IsEmpty(Errors(Candidates)), Notify("Required documents saved.", NotificationType.Success), Notify("The required documents could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - TrackingDocumentLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Document"
+                  Height: |-
+                    =24
+            - TrackingDocumentDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Document"
+                  Items: |-
+                    =AddColumns(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), !IsBlank(Trim(Result))), "Value", Trim(Result))
+                  Height: |-
+                    =40
+            - TrackingStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Status"
+                  Height: |-
+                    =24
+            - TrackingStatusDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Status"
+                  Items: |-
+                    =Table({Value: "Sent"}, {Value: "Received"}, {Value: "Reviewed"}, {Value: "Corrected"}, {Value: "Verified"})
+                  Height: |-
+                    =40
+            - TrackingReceivedLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Received date (required)"
+                  Height: |-
+                    =24
+            - TrackingReceivedDate:
+                Control: DatePicker
+                Properties:
+                  Height: |-
+                    =40
+            - TrackingReviewerLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Reviewer (required)"
+                  Height: |-
+                    =24
+            - TrackingReviewerInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Reviewer"
+                  Height: |-
+                    =40
+            - TrackingEvidenceLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Evidence, for example a file name or reference (required)"
+                  Height: |-
+                    =24
+            - TrackingEvidenceInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Evidence"
+                  Height: |-
+                    =40
+            - TrackingError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Select a candidate, document and status, and enter the received date, reviewer and evidence."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(TrackingStatusDropdown.Selected.Value) || IsBlank(TrackingReceivedDate.SelectedDate) || IsBlank(Trim(TrackingReviewerInput.Value)) || IsBlank(Trim(TrackingEvidenceInput.Value))
+                  Height: |-
+                    =48
+            - SaveTrackingButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Save document status"
+                  AccessibleLabel: |-
+                    ="Save document status" & If(TrackingError.Visible, ". " & TrackingError.Text, "")
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !TrackingError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-024 AC1: record received date, reviewer, status and evidence. The newest line for a document is first, older lines are kept as history.
+                    If(UserRole <> "HR" || TrackingError.Visible,
+                    Notify("The document status cannot be saved. Check the fields.", NotificationType.Error),
+                    With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                    Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|" & TrackingStatusDropdown.Selected.Value & "|" & Text(TrackingReceivedDate.SelectedDate, "yyyy-mm-dd") & "|" & Substitute(Substitute(Trim(TrackingReviewerInput.Value), "|", "/"), Char(10), " ") & "|" & Substitute(Substitute(Trim(TrackingEvidenceInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
+                    If(IsEmpty(Errors(Candidates)), Notify("Document status saved.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40
+            - TrackingHistoryLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =If(IsBlank(TrackingCandidateDropdown.Selected.Email), "", "Tracked documents (document | status | received date | reviewer | evidence, newest first)" & Char(10) & Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, "none yet"))
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =160
