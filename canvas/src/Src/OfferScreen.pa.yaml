@@ -387,3 +387,60 @@ Screens:
                     If(IsEmpty(Errors(Candidates)), Notify("Decline recorded. The case is inactive.", NotificationType.Success), Notify("The decline could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40
+            - RequestedCorrectionLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Correction requested by the candidate (required)"
+                  Height: |-
+                    =24
+            - RequestedCorrectionInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Correction requested by the candidate"
+                  Height: |-
+                    =40
+            - RequestedCorrectionTypeLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Type of change (required)"
+                  Height: |-
+                    =24
+            - RequestedCorrectionTypeDropdown:
+                Control: ModernDropdown
+                Properties:
+                  Items: |-
+                    =Table({Value: "Material change"}, {Value: "Not a material change"})
+                  Height: |-
+                    =40
+            - RequestedCorrectionStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(IsBlank(c.Email), "Select an existing candidate to record a correction.",
+                    If(IsBlank(Trim(RequestedCorrectionInput.Value)) || IsBlank(RequestedCorrectionTypeDropdown.Selected.Value), "Enter the correction and select the type of change.",
+                    If(RequestedCorrectionTypeDropdown.Selected.Value = "Material change", "Saving a material change requires DOO and MD approval again.", "Saving records the correction. Approvals stay as they are."))))
+                  Height: |-
+                    =48
+            - RecordCorrectionButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record requested correction"
+                  DisplayMode: |-
+                    =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && !IsBlank(Trim(RequestedCorrectionInput.Value)) && !IsBlank(RequestedCorrectionTypeDropdown.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled))
+                  OnSelect: |-
+                    =// ST-020 AC1: a material change resets the DOO and MD approvals so both are required again
+                    With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                    If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || IsBlank(Trim(RequestedCorrectionInput.Value)) || IsBlank(RequestedCorrectionTypeDropdown.Selected.Value),
+                    Notify("The correction cannot be recorded.", NotificationType.Error),
+                    // One Patch per case, so the correction and the approval reset are saved together or not at all
+                    If(RequestedCorrectionTypeDropdown.Selected.Value = "Material change",
+                    Patch(Candidates, c, {CorrectionRequests: Coalesce(c.CorrectionRequests, "") & Text(Today(), "yyyy-mm-dd") & " [" & RequestedCorrectionTypeDropdown.Selected.Value & "] " & Trim(RequestedCorrectionInput.Value) & Char(10), OfferLocked: true, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: ""}),
+                    Patch(Candidates, c, {CorrectionRequests: Coalesce(c.CorrectionRequests, "") & Text(Today(), "yyyy-mm-dd") & " [" & RequestedCorrectionTypeDropdown.Selected.Value & "] " & Trim(RequestedCorrectionInput.Value) & Char(10)}));
+                    If(IsEmpty(Errors(Candidates)), Notify("Correction recorded." & If(RequestedCorrectionTypeDropdown.Selected.Value = "Material change", " DOO and MD approval is required again.", ""), NotificationType.Success), Notify("The correction could not be saved.", NotificationType.Error))))
+                  Height: |-
+                    =40
