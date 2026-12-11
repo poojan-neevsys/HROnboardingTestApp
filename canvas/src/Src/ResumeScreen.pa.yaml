@@ -145,7 +145,7 @@ Screens:
                     If(UserRole <> "HR" || ResumeCandidateError.Visible || ResumeFileError.Visible,
                     Notify("Choose a candidate and a PDF or DOCX file.", NotificationType.Error),
                     With({c: LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)), v: Coalesce(Value(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeVersion), 0) + 1, f: First(ResumeFilePicker.Attachments).Name},
-                    Patch(Candidates, c, {ResumeFileName: f, ResumeVersion: Text(v), ResumeHistory: Coalesce(c.ResumeHistory, "") & "v" & Text(v) & ": " & f & " (" & Text(Now(), "yyyy-mm-dd hh:mm") & ")" & Char(10)});
+                    Patch(Candidates, c, {ResumeFileName: f, ResumeVersion: Text(v), ResumeHistory: Coalesce(c.ResumeHistory, "") & "v" & Text(v) & " - " & f & " (" & Text(Now(), "yyyy-mm-dd hh:mm") & ")" & Char(10)});
                     If(IsEmpty(Errors(Candidates)), Notify("Resume saved.", NotificationType.Success), Notify("The resume could not be saved.", NotificationType.Error))))
                   Height: |-
                     =40
