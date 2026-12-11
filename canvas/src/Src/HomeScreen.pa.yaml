@@ -1,0 +1,146 @@
+Screens:
+  HomeScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - HomeContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - HomeTitleLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Home"
+                  Height: |-
+                    =32
+            - HomeUserLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Signed in: " & User().FullName & " (" & User().Email & ") - Role: " & UserRole
+                  Height: |-
+                    =32
+            - HomeIntakeButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Candidate intake"
+                  Visible: |-
+                    =UserRole = "HR"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomeOfferButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Offer"
+                  Visible: |-
+                    =UserRole = "HR"
+                  OnSelect: |-
+                    =Navigate(OfferScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomeResumeButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Resume"
+                  Visible: |-
+                    =UserRole = "HR"
+                  OnSelect: |-
+                    =Navigate(ResumeScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomePacketButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Packet"
+                  Visible: |-
+                    =UserRole = "HR"
+                  OnSelect: |-
+                    =Navigate(PacketScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomeDooReviewButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="DOO review"
+                  Visible: |-
+                    =UserRole = "DOO"
+                  OnSelect: |-
+                    =Navigate(DooReviewScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomeMdReviewButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="MD review"
+                  Visible: |-
+                    =UserRole = "MD"
+                  OnSelect: |-
+                    =Navigate(MdReviewScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomeAcceptanceButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Acceptance review"
+                  Visible: |-
+                    =UserRole = "HR"
+                  OnSelect: |-
+                    =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomeDocumentsButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Document tracking"
+                  Visible: |-
+                    =UserRole = "HR"
+                  OnSelect: |-
+                    =Navigate(DocumentTrackingScreen, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - HomeReleaseButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="HR release"
+                  Visible: |-
+                    =UserRole = "HR"
+                  OnSelect: |-
+                    =Navigate(HrReleaseScreen, ScreenTransition.None)
+                  Height: |-
+                    =40

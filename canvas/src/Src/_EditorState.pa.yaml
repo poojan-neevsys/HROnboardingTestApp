@@ -8,6 +8,7 @@
 # ************************************************************************************************
 EditorState:
   ScreensOrder:
+    - HomeScreen
     - Screen1
     - OfferScreen
     - ResumeScreen
