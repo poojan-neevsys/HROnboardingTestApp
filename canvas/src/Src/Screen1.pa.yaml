@@ -526,6 +526,51 @@ Screens:
                           =40
                         Width: |-
                           =Parent.Width - 16
+                  - WorkAuthLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Work authorization details (HR only, capture only where HR policy allows)"
+                        Visible: |-
+                          =UserRole = "HR"
+                        Height: |-
+                          =24
+                        Width: |-
+                          =Parent.Width - 16
+                  - WorkAuthInput:
+                      Control: TextInput
+                      Properties:
+                        Value: |-
+                          =CurrentDraft.WorkAuthorization
+                        AccessibleLabel: |-
+                          ="Work authorization details, visible to HR only"
+                        Visible: |-
+                          =UserRole = "HR"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
+                  - SaveWorkAuthButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Save work authorization for existing candidate (matched by email)"
+                        AccessibleLabel: |-
+                          ="Save work authorization for existing candidate, matched by email"
+                        Visible: |-
+                          =UserRole = "HR"
+                        DisplayMode: |-
+                          =If(EmailError.Visible || IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Value))), DisplayMode.Disabled, DisplayMode.Edit)
+                        OnSelect: |-
+                          =// ST-026-AC1: only HR can capture or see work authorization details
+                          If(UserRole = "HR",
+                          Patch(Candidates, LookUp(Candidates, Email = Trim(EmailInput.Value)), {WorkAuthorization: Trim(WorkAuthInput.Value)});
+                          If(IsEmpty(Errors(Candidates)), Notify("Work authorization saved.", NotificationType.Success), Notify("The work authorization could not be saved.", NotificationType.Error)),
+                          Notify("Only HR can save work authorization details.", NotificationType.Error))
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - SaveCompensationButton:
                       Control: Button
                       Properties:
