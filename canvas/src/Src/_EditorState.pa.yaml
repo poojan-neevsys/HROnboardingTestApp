@@ -16,3 +16,4 @@ EditorState:
     - MdReviewScreen
     - HrReleaseScreen
     - AcceptanceReviewScreen
+    - DocumentTrackingScreen

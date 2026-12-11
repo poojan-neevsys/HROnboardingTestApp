@@ -64,7 +64,9 @@
         { "name": "ConditionsStatus", "type": "text" },
         { "name": "DocumentsStatus", "type": "text" },
         { "name": "ConvertedToEmployee", "type": "boolean" },
-        { "name": "SupersededVersions", "type": "note" }
+        { "name": "SupersededVersions", "type": "note" },
+        { "name": "DocumentTracking", "type": "note" },
+        { "name": "RequiredDocuments", "type": "text" }
       ]
     }
   ]
