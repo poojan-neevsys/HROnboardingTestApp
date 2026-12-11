@@ -37,7 +37,10 @@
         { "name": "DooApprovalVersion", "type": "text" },
         { "name": "PacketTaxForm", "type": "text" },
         { "name": "PacketOtherForms", "type": "text" },
-        { "name": "PacketDocuments", "type": "note" }
+        { "name": "PacketDocuments", "type": "note" },
+        { "name": "MdApprovalStatus", "type": "text" },
+        { "name": "MdApprovalVersion", "type": "text" },
+        { "name": "OfferMessageId", "type": "text" }
       ]
     }
   ]

@@ -105,7 +105,7 @@ Screens:
                   AccessibleLabel: |-
                     ="Other HR-approved form"
                   Items: |-
-                    =PacketOtherForms
+                    =ForAll(PacketOtherForms, ThisRecord)
                   Height: |-
                     =40
             - PacketOfferError:
@@ -132,12 +132,12 @@ Screens:
                   Text: |-
                     =// ST-009 AC1 and AC2: each document is: name | template | version, followed by its content
                     With({c: LookUp(Candidates, Email = Trim(PacketEmailInput.Value))},
-                    With({nm: Coalesce(c.PreferredName, c.LegalName), tax: LookUp(PacketForms, Key = PacketTaxDropdown.Selected.Value)},
+                    With({nm: Coalesce(c.PreferredName, c.LegalName), tax: LookUp(PacketForms, Key = PacketTaxDropdown.Selected.Value), nda: LookUp(PacketForms, Key = "NDA"), adp: LookUp(PacketForms, Key = "ADP"), i9: LookUp(PacketForms, Key = "I-9")},
                     "1. Offer letter | " & c.OfferTemplateName & " | " & c.OfferTemplateVersion & Char(10) & c.OfferLetterBody & Char(10) &
-                    "2. " & LookUp(PacketForms, Key = "NDA").Value & " | " & LookUp(PacketForms, Key = "NDA").Template & " | " & LookUp(PacketForms, Key = "NDA").Version & Char(10) & Substitute(LookUp(PacketForms, Key = "NDA").Body, "{Name}", nm) & Char(10) &
-                    "3. " & LookUp(PacketForms, Key = "ADP").Value & " | " & LookUp(PacketForms, Key = "ADP").Template & " | " & LookUp(PacketForms, Key = "ADP").Version & Char(10) & Substitute(LookUp(PacketForms, Key = "ADP").Body, "{Name}", nm) & Char(10) &
+                    "2. " & nda.Value & " | " & nda.Template & " | " & nda.Version & Char(10) & Substitute(nda.Body, "{Name}", nm) & Char(10) &
+                    "3. " & adp.Value & " | " & adp.Template & " | " & adp.Version & Char(10) & Substitute(adp.Body, "{Name}", nm) & Char(10) &
                     "4. " & tax.Value & " | " & tax.Template & " | " & tax.Version & Char(10) & Substitute(tax.Body, "{Name}", nm) & Char(10) &
-                    "5. " & LookUp(PacketForms, Key = "I-9").Value & " | " & LookUp(PacketForms, Key = "I-9").Template & " | " & LookUp(PacketForms, Key = "I-9").Version & Char(10) & Substitute(LookUp(PacketForms, Key = "I-9").Body, "{Name}", nm) &
+                    "5. " & i9.Value & " | " & i9.Template & " | " & i9.Version & Char(10) & Substitute(i9.Body, "{Name}", nm) &
                     If(PacketOtherDropdown.Selected.Value = "None" || IsBlank(PacketOtherDropdown.Selected.Value), "", Char(10) & "6. " & PacketOtherDropdown.Selected.Value & " | " & PacketOtherDropdown.Selected.Template & " | " & PacketOtherDropdown.Selected.Version & Char(10) & Substitute(PacketOtherDropdown.Selected.Body, "{Name}", nm))))
                   Fill: |-
                     =RGBA(255, 255, 255, 1)
@@ -154,7 +154,8 @@ Screens:
                     =// ST-009 AC1 and AC2: save the assembled packet (content, template and version of every document)
                     If(UserRole <> "HR" || PacketCandidateError.Visible || PacketTaxError.Visible || PacketOfferError.Visible,
                     Notify("The packet cannot be saved. Check the candidate, tax form and offer letter.", NotificationType.Error),
-                    Patch(Candidates, LookUp(Candidates, Email = Trim(PacketEmailInput.Value)), {PacketTaxForm: PacketTaxDropdown.Selected.Value, PacketOtherForms: If(PacketOtherDropdown.Selected.Value = "None", "", PacketOtherDropdown.Selected.Value), PacketDocuments: PacketPreview.Text});
+                    With({other: If(PacketOtherDropdown.Selected.Value = "None", Blank(), PacketOtherDropdown.Selected.Value)},
+                    Patch(Candidates, LookUp(Candidates, Email = Trim(PacketEmailInput.Value)), {PacketTaxForm: PacketTaxDropdown.Selected.Value, PacketOtherForms: other, PacketDocuments: PacketPreview.Text}));
                     If(IsEmpty(Errors(Candidates)), Notify("Packet saved.", NotificationType.Success), Notify("The packet could not be saved.", NotificationType.Error)))
                   Height: |-
                     =40
