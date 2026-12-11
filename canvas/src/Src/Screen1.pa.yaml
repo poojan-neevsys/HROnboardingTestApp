@@ -642,6 +642,21 @@ Screens:
                           =40
                         Width: |-
                           =Parent.Width - 16
+                  - GoToPacketButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Assemble document checklist and packet"
+                        AccessibleLabel: |-
+                          ="Go to the packet screen to assemble the document checklist and packet"
+                        Visible: |-
+                          =UserRole = "HR"
+                        OnSelect: |-
+                          =Navigate(PacketScreen, ScreenTransition.None)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Parent.Width - 16
                   - ChangeStartDateButton:
                       Control: Button
                       Properties:

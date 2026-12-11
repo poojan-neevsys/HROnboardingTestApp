@@ -1,0 +1,160 @@
+Screens:
+  PacketScreen:
+    Properties:
+      Fill: |-
+        =RGBA(255, 255, 255, 1)
+    Children:
+      - PacketContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =RGBA(245, 245, 245, 1)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =8
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            Width: |-
+              =Parent.Width
+          Children:
+            - PacketBackButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Back to candidate details"
+                  OnSelect: |-
+                    =Navigate(Screen1, ScreenTransition.None)
+                  Height: |-
+                    =40
+            - PacketEmailLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate email (required)"
+                  Height: |-
+                    =24
+            - PacketEmailInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate email" & If(PacketCandidateError.Visible, ". " & PacketCandidateError.Text, "")
+                  Height: |-
+                    =40
+            - PacketCandidateError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="No existing candidate has this email."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)))
+                  Height: |-
+                    =24
+            - PacketTaxLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Tax form that applies (W-4 or W-9)"
+                  Height: |-
+                    =24
+            - PacketTaxDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Tax form" & If(PacketTaxError.Visible, ". " & PacketTaxError.Text, "")
+                  Items: |-
+                    =Table({Value: "W-4"}, {Value: "W-9"})
+                  Height: |-
+                    =40
+            - PacketTaxError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Select the tax form."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =IsBlank(PacketTaxDropdown.Selected.Value)
+                  Height: |-
+                    =24
+            - PacketOtherLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Other HR-approved form (optional)"
+                  Height: |-
+                    =24
+            - PacketOtherDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Other HR-approved form"
+                  Items: |-
+                    =PacketOtherForms
+                  Height: |-
+                    =40
+            - PacketOfferError:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="The candidate has no saved offer letter, so the packet cannot be completed."
+                  Color: |-
+                    =RGBA(168, 0, 0, 1)
+                  Visible: |-
+                    =!PacketCandidateError.Visible && (IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)).OfferTemplateVersion) || IsBlank(LookUp(Candidates, Email = Trim(PacketEmailInput.Value)).OfferLetterBody))
+                  Height: |-
+                    =24
+            - PacketPreviewLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Packet preview: each document with its template, version and content"
+                  Height: |-
+                    =24
+            - PacketPreview:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-009 AC1 and AC2: each document is: name | template | version, followed by its content
+                    With({c: LookUp(Candidates, Email = Trim(PacketEmailInput.Value))},
+                    With({nm: Coalesce(c.PreferredName, c.LegalName), tax: LookUp(PacketForms, Key = PacketTaxDropdown.Selected.Value)},
+                    "1. Offer letter | " & c.OfferTemplateName & " | " & c.OfferTemplateVersion & Char(10) & c.OfferLetterBody & Char(10) &
+                    "2. " & LookUp(PacketForms, Key = "NDA").Value & " | " & LookUp(PacketForms, Key = "NDA").Template & " | " & LookUp(PacketForms, Key = "NDA").Version & Char(10) & Substitute(LookUp(PacketForms, Key = "NDA").Body, "{Name}", nm) & Char(10) &
+                    "3. " & LookUp(PacketForms, Key = "ADP").Value & " | " & LookUp(PacketForms, Key = "ADP").Template & " | " & LookUp(PacketForms, Key = "ADP").Version & Char(10) & Substitute(LookUp(PacketForms, Key = "ADP").Body, "{Name}", nm) & Char(10) &
+                    "4. " & tax.Value & " | " & tax.Template & " | " & tax.Version & Char(10) & Substitute(tax.Body, "{Name}", nm) & Char(10) &
+                    "5. " & LookUp(PacketForms, Key = "I-9").Value & " | " & LookUp(PacketForms, Key = "I-9").Template & " | " & LookUp(PacketForms, Key = "I-9").Version & Char(10) & Substitute(LookUp(PacketForms, Key = "I-9").Body, "{Name}", nm) &
+                    If(PacketOtherDropdown.Selected.Value = "None" || IsBlank(PacketOtherDropdown.Selected.Value), "", Char(10) & "6. " & PacketOtherDropdown.Selected.Value & " | " & PacketOtherDropdown.Selected.Template & " | " & PacketOtherDropdown.Selected.Version & Char(10) & Substitute(PacketOtherDropdown.Selected.Body, "{Name}", nm))))
+                  Fill: |-
+                    =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =300
+            - SavePacketButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Save packet"
+                  DisplayMode: |-
+                    =If(UserRole = "HR" && !PacketCandidateError.Visible && !PacketTaxError.Visible && !PacketOfferError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                  OnSelect: |-
+                    =// ST-009 AC1 and AC2: save the assembled packet (content, template and version of every document)
+                    If(UserRole <> "HR" || PacketCandidateError.Visible || PacketTaxError.Visible || PacketOfferError.Visible,
+                    Notify("The packet cannot be saved. Check the candidate, tax form and offer letter.", NotificationType.Error),
+                    Patch(Candidates, LookUp(Candidates, Email = Trim(PacketEmailInput.Value)), {PacketTaxForm: PacketTaxDropdown.Selected.Value, PacketOtherForms: If(PacketOtherDropdown.Selected.Value = "None", "", PacketOtherDropdown.Selected.Value), PacketDocuments: PacketPreview.Text});
+                    If(IsEmpty(Errors(Candidates)), Notify("Packet saved.", NotificationType.Success), Notify("The packet could not be saved.", NotificationType.Error)))
+                  Height: |-
+                    =40

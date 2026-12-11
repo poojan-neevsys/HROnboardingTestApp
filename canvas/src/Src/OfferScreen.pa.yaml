@@ -183,15 +183,11 @@ Screens:
                   DisplayMode: |-
                     =If(UserRole = "HR" && !OfferCandidateError.Visible && !OfferLockedNotice.Visible && !OfferIncompleteNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
                   OnSelect: |-
-                    =// ST-008 AC1 and AC2: create exactly one DOO approval request per candidate and version (skipped when one exists), then lock the offer version
+                    =// ST-008 AC1 and AC2: record one pending DOO approval per candidate and version on the candidate (blocked once locked), then lock the offer version
                     With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
                     If(UserRole <> "HR" || c.OfferLocked = true || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
                     Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
-                    If(IsBlank(LookUp(DooApprovalRequests, RequestKey = c.Email & "|" & c.OfferDocumentVersion)),
-                    Patch(DooApprovalRequests, Defaults(DooApprovalRequests), {Title: c.Email, RequestKey: c.Email & "|" & c.OfferDocumentVersion, CandidateEmail: c.Email, OfferVersion: c.OfferDocumentVersion, Status: "Pending"}));
-                    If(IsEmpty(Errors(DooApprovalRequests)),
                     Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion});
-                    If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error)),
-                    Notify("The approval request could not be created.", NotificationType.Error))))
+                    If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
                   Height: |-
                     =40
