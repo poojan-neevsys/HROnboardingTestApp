@@ -1,0 +1,467 @@
+Screens:
+  CaseTrackerScreen:
+    Properties:
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - Root_Tracker:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ColorFade(ThemeBg, 0)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Horizontal
+            LayoutGap: |-
+              =0
+            Width: |-
+              =Parent.Width
+          Children:
+            - Sidebar_Tracker:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: |-
+                    =ColorFade(ThemeNavy, 0)
+                  FillPortions: |-
+                    =0
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =4
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
+                    =16
+                  Width: |-
+                    =240
+                Children:
+                  - AppTitle_Tracker:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="HR Onboarding Portal"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Height: |-
+                          =56
+                        Size: |-
+                          =20
+                  - NavHome_Tracker:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Home"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HomeScreen, ScreenTransition.None)
+            - Main_Tracker:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =0
+                Children:
+                  - TopBar_Tracker:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                      Children:
+                        - TrackerTitleLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Case trackers"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FillPortions: |-
+                                =1
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Height: |-
+                                =32
+                              Size: |-
+                                =22
+                        - TrackerTopUser:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                =User().FullName & " - " & UserRole
+                              Align: |-
+                                =Align.Right
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              Height: |-
+                                =32
+                              Width: |-
+                                =320
+                  - Content_Tracker:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: |-
+                          =1
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =16
+                        LayoutOverflowY: |-
+                          =LayoutOverflow.Scroll
+                        PaddingBottom: |-
+                          =24
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                        PaddingTop: |-
+                          =24
+                      Children:
+                        - TrackerRoleNotice:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Only HR can view the case trackers."
+                              Color: |-
+                                =ColorFade(ThemeRed, 0)
+                              Height: |-
+                                =24
+                              Size: |-
+                                =12
+                              Visible: |-
+                                =UserRole <> "HR"
+                        - CandidateCard_Tracker:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =120
+                              Visible: |-
+                                =UserRole = "HR"
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =8
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - TrackerCandidateLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - TrackerCandidateDropdown:
+                                  Control: ModernDropdown
+                                  Properties:
+                                    ItemDisplayText: |-
+                                      =ThisItem.Value
+                                    AccessibleLabel: |-
+                                      ="Candidate"
+                                    Height: |-
+                                      =36
+                                    Items: |-
+                                      =Filter(AddColumns(Candidates, Value, Coalesce(PreferredName, LegalName) & " - " & Email), UserRole = "HR")
+                              - TrackerPrompt:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Select a candidate to see its lifecycle and per-task trackers."
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =IsBlank(TrackerCandidateDropdown.Selected.Email)
+                        - LifecycleCard_Tracker:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =350
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =10
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                              Visible: |-
+                                =UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email)
+                            Children:
+                              - LifecycleTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Lifecycle tracker"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - LifecycleStateLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Current state: " & If(s.ConvertedToEmployee = true, "Converted to employee", s.IsInactive = true, "Inactive", !IsBlank(s.DeclineDate), "Declined", !IsBlank(s.AcceptanceDate), "Accepted", !IsBlank(s.ReleaseTaskStatus), "HR release: " & s.ReleaseTaskStatus, !IsBlank(s.MdApprovalStatus), "MD review: " & s.MdApprovalStatus, !IsBlank(s.DooApprovalStatus), "DOO review: " & s.DooApprovalStatus, s.OfferLocked = true || !IsBlank(s.SubmittedOfferVersion), "Offer submitted", "Not started"))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =24
+                              - LifecycleOwnersLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Owners: DOO " & Coalesce(s.DooAssignee, "not assigned") & "; MD " & Coalesce(s.MdAssignee, "not assigned") & "; HR release " & Coalesce(s.ReleaseTaskAssignee, "not assigned") & "; correction " & Coalesce(s.CorrectionAssignee, "not assigned") & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
+                              - LifecycleDatesLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Dates: start " & If(IsBlank(s.StartDate), "not set", Text(s.StartDate, "yyyy-mm-dd")) & "; activation " & If(IsBlank(s.ActivationDate), "not set", Text(s.ActivationDate, "yyyy-mm-dd")) & "; acceptance " & If(IsBlank(s.AcceptanceDate), "not set", Text(s.AcceptanceDate, "yyyy-mm-dd")) & "; declined " & If(IsBlank(s.DeclineDate), "not set", Text(s.DeclineDate, "yyyy-mm-dd")) & "; release task created " & If(IsBlank(s.ReleaseTaskCreatedOn), "not set", Text(s.ReleaseTaskCreatedOn, "yyyy-mm-dd")) & "; correction created " & If(IsBlank(s.CorrectionCreatedOn), "not set", Text(s.CorrectionCreatedOn, "yyyy-mm-dd")) & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =56
+                              - LifecycleBlockersLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =// ST-028 AC1: blockers are only the unresolved values the app itself uses: correction "Open" (HR correction queue), conditions "Pending" and documents "Returned" (acceptance review pills). Completed statuses are not blockers.
+                                      With({s: TrackerCandidateDropdown.Selected}, With({corr: s.CorrectionStatus = "Open", cond: !IsBlank(s.AcceptanceConditions) && s.ConditionsStatus = "Pending", docs: s.DocumentsStatus = "Returned"}, "Blockers: " & If(corr || cond || docs, If(corr, "correction " & s.CorrectionStatus & " (unresolved); ", "") & If(cond, "acceptance conditions pending; ", "") & If(docs, "returned documents unresolved; ", ""), "none")))
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =40
+                              - LifecycleHoldLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Hold (inactive flag): " & If(s.IsInactive = true, "yes, on hold", "no"))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =24
+                              - LifecyclePendingLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Pending activation: " & If(s.ConvertedToEmployee = true, "no, already converted", IsBlank(s.ActivationDate), "no, no activation date set", "yes, activation date " & Text(s.ActivationDate, "yyyy-mm-dd")))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =24
+                        - TaskCard_Tracker:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =380
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =10
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                              Visible: |-
+                                =UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email)
+                            Children:
+                              - TaskTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Per-task tracker"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - TaskDooLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "DOO approval: " & Coalesce(s.DooApprovalStatus, "not started") & ". Owner: " & Coalesce(s.DooAssignee, "not assigned") & ". Version: " & Coalesce(s.DooApprovalVersion, "not set") & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
+                              - TaskMdLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "MD approval: " & Coalesce(s.MdApprovalStatus, "not started") & ". Owner: " & Coalesce(s.MdAssignee, "not assigned") & ". Version: " & Coalesce(s.MdApprovalVersion, "not set") & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
+                              - TaskReleaseLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "HR release: " & Coalesce(s.ReleaseTaskStatus, "not started") & ". Owner: " & Coalesce(s.ReleaseTaskAssignee, "not assigned") & ". Version: " & Coalesce(s.ReleaseTaskVersion, "not set") & ". Created: " & If(IsBlank(s.ReleaseTaskCreatedOn), "not set", Text(s.ReleaseTaskCreatedOn, "yyyy-mm-dd")) & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
+                              - TaskCorrectionLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Correction: " & Coalesce(s.CorrectionStatus, "none") & ". Owner: " & Coalesce(s.CorrectionAssignee, "not assigned") & ". Returned by: " & Coalesce(s.CorrectionReturnedBy, "not set") & ". Created: " & If(IsBlank(s.CorrectionCreatedOn), "not set", Text(s.CorrectionCreatedOn, "yyyy-mm-dd")) & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
+                              - TaskAcceptanceLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Acceptance: " & If(IsBlank(s.AcceptanceDate), "not accepted", "accepted " & Text(s.AcceptanceDate, "yyyy-mm-dd") & " (version " & Coalesce(s.AcceptanceVersion, "not set") & ")") & ". Declined: " & If(IsBlank(s.DeclineDate), "no", "yes, " & Text(s.DeclineDate, "yyyy-mm-dd")) & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
+                              - TaskDocumentsLabel:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Documents: " & Coalesce(s.DocumentsStatus, "not started") & ". Conditions: " & Coalesce(s.ConditionsStatus, "not started") & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
