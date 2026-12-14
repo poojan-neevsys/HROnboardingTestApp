@@ -820,7 +820,8 @@ Screens:
                                             // ST-017 AC1: reload first so a replay of an already decided offer sees the new status; Patch on the reloaded record fails on a concurrent change
                                             Refresh(Candidates);
                                             // ST-019 AC1: an inactive case starts no MD task
-                                            If(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).IsInactive = true || UserRole <> "DOO" || Lower(Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooAssignee, "")) <> Lower(User().Email) || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooApprovalStatus <> "Pending" || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).SubmittedOfferVersion <> LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).OfferDocumentVersion,
+                                            // ST-027 AC1: work authorization never drives the approval; blocked while WorkAuthAutoDecisionAllowed is set
+                                            If(WorkAuthAutoDecisionAllowed || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).IsInactive = true || UserRole <> "DOO" || Lower(Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooAssignee, "")) <> Lower(User().Email) || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DooApprovalStatus <> "Pending" || LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).SubmittedOfferVersion <> LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).OfferDocumentVersion,
                                             Notify("Only the assigned DOO can decide on this offer.", NotificationType.Error),
                                             // ST-012 AC1: route to the MD with the same submitted offer version
                                             // ST-012 AC2: MD status stays Pending, so a DOO approval alone never allows sending

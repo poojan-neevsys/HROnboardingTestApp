@@ -538,7 +538,8 @@ Screens:
                                           OnSelect: |-
                                             =// HR releases the MD-approved offer manually (the candidate is not emailed); release closes the task
                                             With({c: LookUp(Candidates, Email = HrReleaseDropdown.Selected.Email)},
-                                            If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || c.ReleaseTaskStatus <> "Open" || !IsBlank(c.OfferMessageId) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion,
+                                            // ST-027 AC1: work authorization never drives the release decision; blocked while WorkAuthAutoDecisionAllowed is set
+                                            If(WorkAuthAutoDecisionAllowed || UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || c.ReleaseTaskStatus <> "Open" || !IsBlank(c.OfferMessageId) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion,
                                             Notify("The offer cannot be released. It must be approved by the DOO and the MD for the current version and not already released.", NotificationType.Error),
                                             Patch(Candidates, c, {ReleaseTaskStatus: "Released", OfferMessageId: "released-" & Text(GUID())});
                                             If(IsEmpty(Errors(Candidates)), Notify("Offer released.", NotificationType.Success), Notify("The release could not be saved.", NotificationType.Error))))
