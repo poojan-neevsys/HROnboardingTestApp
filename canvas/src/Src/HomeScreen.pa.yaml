@@ -278,6 +278,23 @@ Screens:
                           =Navigate(HrReleaseScreen, ScreenTransition.None)
                         Visible: |-
                           =UserRole = "HR"
+                  - NavAscensus_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Ascensus 401(k)"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(Ascensus401kScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
             - NavPayroll_Home:
                 Control: Button
                 Properties:
