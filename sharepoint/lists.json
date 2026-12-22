@@ -81,7 +81,8 @@
         { "name": "WfTaskApplicability", "type": "note" },
         { "name": "WfDueDateOffsets", "type": "note" },
         { "name": "WfBusinessTimeZone", "type": "note" },
-        { "name": "WfContacts", "type": "note" }
+        { "name": "WfContacts", "type": "note" },
+        { "name": "EmployeeCaseId", "type": "number" }
       ]
     }
   ]
