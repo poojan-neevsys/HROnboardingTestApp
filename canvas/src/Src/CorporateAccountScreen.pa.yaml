@@ -150,3 +150,31 @@ Screens:
                     If(IsEmpty(Errors(Candidates)),
                     Notify("ADP payroll setup request recorded for " & PayrollAccountsEmail & ". It has not been sent: no mail connection is set up in this app.", NotificationType.Warning),
                     Notify("The payroll setup request could not be recorded.", NotificationType.Error))))))
+            - TimesheetRecordButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Create Hour Timesheet record"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =280
+                  OnSelect: |-
+                    =// ST-047 AC1 (FR-085): the Hour Timesheet employee record is stored on the candidate row. Its username is the assigned NeevSys email (CorporateUPN). The duplicate check on TimesheetUsername runs before the write, so no second record is created for the same username.
+                    If(!CanUseHrScreens || IsBlank(Trim(CandidateEmailInput.Value)),
+                    Notify("Enter the candidate email. Only HR can create the timesheet record.", NotificationType.Error),
+                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
+                    If(IsBlank(c),
+                    Notify("No candidate has that email.", NotificationType.Error),
+                    If(IsBlank(c.CorporateUPN),
+                    Notify("No NeevSys email is assigned. Create the corporate account first.", NotificationType.Error),
+                    If(!IsBlank(LookUp(Candidates, TimesheetUsername = c.CorporateUPN)),
+                    Notify("A timesheet record already exists for " & c.CorporateUPN & ". No record was created.", NotificationType.Error),
+                    Patch(Candidates, c, {TimesheetUsername: c.CorporateUPN, TimesheetStatus: "Record created"});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Timesheet record created for " & c.CorporateUPN & ".", NotificationType.Success),
+                    Notify("The timesheet record could not be created.", NotificationType.Error)))))))
