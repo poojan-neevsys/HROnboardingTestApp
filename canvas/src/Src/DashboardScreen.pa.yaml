@@ -816,6 +816,23 @@ Screens:
                                 =32
                               Size: |-
                                 =14
+                  - NotifyOwnersButton:
+                      Control: Button
+                      Properties:
+                        # ST-034 AC1 (FR-060): owner notice carries only the record ID, stage and owner email. No names, compensation or attachments.
+                        # ST-034 AC2: each notice is logged to Candidates.NotificationLog with the date, kind (Overdue, Candidate response, Handoff), recipient and delivery status. This app has no mail connector, so notices are queued; retry and escalation entries need a sender and are not written here.
+                        Text: |-
+                          ="Notify owners of overdue items"
+                        AccessibleLabel: |-
+                          ="Notify owners of overdue items"
+                        Visible: |-
+                          =UserRole = "HR"
+                        OnSelect: |-
+                          =ForAll(Filter(Candidates, ConvertedToEmployee <> true && (DooAssignee <> Blank() || MdAssignee <> Blank() || ReleaseTaskAssignee <> Blank() || CorrectionAssignee <> Blank())), Patch(Candidates, ThisRecord, {NotificationLog: If(IsBlank(ThisRecord.NotificationLog), "", ThisRecord.NotificationLog & Char(10)) & Text(Now(), "yyyy-mm-dd hh:mm") & " | " & If(ThisRecord.StartDate < Today() && ThisRecord.DeclineDate = Blank(), "Overdue", If(ThisRecord.AcceptanceDate <> Blank() || ThisRecord.DeclineDate <> Blank(), "Candidate response", "Handoff")) & " | Candidate ID " & Text(ThisRecord.ID) & " | To " & Coalesce(ThisRecord.DooAssignee, ThisRecord.MdAssignee, ThisRecord.ReleaseTaskAssignee, ThisRecord.CorrectionAssignee) & " | Delivery: queued, no attachments"}))
+                        Height: |-
+                          =40
+                        Width: |-
+                          =200
                   - CasesGallery:
                       Control: Gallery
                       Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
