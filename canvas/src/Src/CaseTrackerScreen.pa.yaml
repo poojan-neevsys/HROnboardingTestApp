@@ -254,6 +254,152 @@ Screens:
                                       =12
                                     Visible: |-
                                       =IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - GenerateChecklistButton:
+                                  Control: Button
+                                  Properties:
+                                    Text: |-
+                                      ="Generate setup checklist"
+                                    Color: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    Fill: |-
+                                      =ColorFade(ThemeBlue, 0)
+                                    Height: |-
+                                      =40
+                                    Visible: |-
+                                      =UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email)
+                                    OnSelect: |-
+                                      =// ST-051 AC1 (FR-088): the checklist is written once. If the candidate already has one, nothing is changed.
+                                      With({rec: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email)},
+                                      If(IsBlank(rec.SetupChecklist),
+                                      Patch(Candidates, rec, {SetupChecklist: SetupChecklistText, SetupChecklistCreatedOn: Now()});
+                                      If(IsEmpty(Errors(Candidates)), Notify("Setup checklist generated.", NotificationType.Success), Notify("The setup checklist could not be saved.", NotificationType.Error)),
+                                      Notify("The setup checklist already exists and was not changed.", NotificationType.Information)))
+                        - SetupCard_Tracker:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =380
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =8
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                              Visible: |-
+                                =UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email)
+                            Children:
+                              - SetupTitle_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Setup task checklist"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - SetupStatusLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =// ST-051 AC2 (FR-088): status is derived from the tasks marked done. A task is ready once its own prerequisite is done; ready tasks do not wait for each other.
+                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
+                                      If(IsBlank(s.SetupChecklist), "No checklist yet. Generate it once above.",
+                                      Concat(SetupTaskList, Task & ": " & If(!IsBlank(Find(Char(10) & Task & Char(10), done)), "Done", If(DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), "Ready to run", "Waiting for " & DependsOn)), Char(10))))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =140
+                                    Size: |-
+                                      =12
+                              - SetupTaskLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Task to mark done *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - SetupTaskDropdown:
+                                  Control: ModernDropdown
+                                  Properties:
+                                    ItemDisplayText: |-
+                                      =ThisItem.Task
+                                    AccessibleLabel: |-
+                                      ="Setup task to mark done"
+                                    Height: |-
+                                      =36
+                                    Items: |-
+                                      =// ST-051 AC2 (FR-088): only tasks that are not done yet and whose prerequisite is done (or that have none) are offered.
+                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
+                                      With({rows: AddColumns(SetupTaskList, IsDone, !IsBlank(Find(Char(10) & Task & Char(10), done)), IsReady, DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), HasChecklist, !IsBlank(s.SetupChecklist))},
+                                      Filter(rows, IsDone = false && IsReady = true && HasChecklist = true)))
+                              - SetupMarkDoneButton:
+                                  Control: Button
+                                  Properties:
+                                    Text: |-
+                                      ="Mark task done"
+                                    Color: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    DisplayMode: |-
+                                      =If(UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email) && !IsBlank(SetupTaskDropdown.Selected.Task), DisplayMode.Edit, DisplayMode.Disabled)
+                                    Fill: |-
+                                      =ColorFade(ThemeGreen, 0)
+                                    Height: |-
+                                      =40
+                                    OnSelect: |-
+                                      =// ST-051 AC2 (FR-088): a task is marked done only if it is not done yet and its prerequisite is done. Tasks whose prerequisites are met are not blocked by each other, so they can be marked in any order.
+                                      With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email), task: SetupTaskDropdown.Selected.Task},
+                                      If(UserRole <> "HR" || IsBlank(c.Email) || IsBlank(c.SetupChecklist) || IsBlank(task),
+                                      Notify("The task cannot be marked done. Generate the checklist and choose a task.", NotificationType.Error),
+                                      With({done: Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10), prereq: LookUp(SetupTaskList, Task = task).DependsOn},
+                                      If(!IsBlank(Find(Char(10) & task & Char(10), done)) || (prereq <> "" && IsBlank(Find(Char(10) & prereq & Char(10), done))),
+                                      Notify("This task is already done or its prerequisite is not done yet.", NotificationType.Error),
+                                      Patch(Candidates, c, {SetupTasksDone: If(IsBlank(c.SetupTasksDone), task, c.SetupTasksDone & Char(10) & task)});
+                                      If(IsEmpty(Errors(Candidates)), Notify("Setup task marked done.", NotificationType.Success), Notify("The setup task could not be saved.", NotificationType.Error))))))
+                                    RadiusBottomLeft: |-
+                                      =6
+                                    RadiusBottomRight: |-
+                                      =6
+                                    RadiusTopLeft: |-
+                                      =6
+                                    RadiusTopRight: |-
+                                      =6
+                                    Width: |-
+                                      =200
                         - LifecycleCard_Tracker:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout

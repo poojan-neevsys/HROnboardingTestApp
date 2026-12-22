@@ -111,7 +111,10 @@
         { "name": "LaptopStatus", "type": "text" },
         { "name": "LaptopStatusDate", "type": "dateTime" },
         { "name": "LaptopRoutedTo", "type": "text" },
-        { "name": "LaptopWaiverReason", "type": "note" }
+        { "name": "LaptopWaiverReason", "type": "note" },
+        { "name": "SetupChecklist", "type": "note" },
+        { "name": "SetupChecklistCreatedOn", "type": "dateTime" },
+        { "name": "SetupTasksDone", "type": "note" }
       ]
     }
   ]
