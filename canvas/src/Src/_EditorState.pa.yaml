@@ -25,3 +25,4 @@ EditorState:
     - PayrollConfirmScreen
     - Ascensus401kScreen
     - EmployeeNavigatorScreen
+    - LaptopRequestScreen
