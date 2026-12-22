@@ -41,6 +41,11 @@ App:
       MdUserEmail = "md@neevsys.com";
       // ST-011: the DOO assigned to every submitted offer is the DOO email above.
       UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", "Other");
+      // ST-033 AC1 (FR-043): role-based access at app level. Each restricted screen checks these in OnVisible and sends anyone else back to HomeScreen. Compensation (salary) is only shown to HR, DOO and MD.
+      CanUseHrScreens = UserRole = "HR";
+      CanUseDooScreen = UserRole = "DOO";
+      CanUseMdScreen = UserRole = "MD";
+      CanViewCompensation = UserRole in ["HR", "DOO", "MD"];
       // ST-027 AC1 (FR-063): no hiring decision is made automatically from work authorization status. This flag must stay false. When it is true, the DOO approval, MD approval and HR release decisions are blocked before any status is written, whatever WorkAuthorization holds. Decisions are only taken by the assigned user's button press.
       WorkAuthAutoDecisionAllowed = false;
     StartScreen: |-

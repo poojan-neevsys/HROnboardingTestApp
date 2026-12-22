@@ -1,6 +1,8 @@
 Screens:
   DashboardScreen:
     Properties:
+      OnVisible: |-
+        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:

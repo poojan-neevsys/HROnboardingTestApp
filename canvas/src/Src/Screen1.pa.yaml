@@ -1,6 +1,8 @@
 Screens:
   Screen1:
     Properties:
+      OnVisible: |-
+        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None))
       Fill: |-
         =ColorFade(ThemeBg, 0)
       LoadingSpinnerColor: |-
@@ -1712,13 +1714,16 @@ Screens:
                                             =40
                                           OnSelect: |-
                                             =// ST-003-AC2: a changed start date on an approved offer clears both approvals and reschedules activation
+                                            // ST-033 AC1: only HR can change start dates
+                                            If(CanUseHrScreens,
                                             With({existing: LookUp(Candidates, Email = Trim(EmailInput.Value))},
                                             If(existing.StartDate <> StartDatePicker.SelectedDate,
                                             If(existing.HRApproved = true || existing.ManagerApproved = true,
                                             Patch(Candidates, existing, {StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value), HRApproved: false, ManagerApproved: false, ActivationDate: StartDatePicker.SelectedDate}),
                                             Patch(Candidates, existing, {StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)}));
                                             If(IsEmpty(Errors(Candidates)), Notify(If(existing.HRApproved = true || existing.ManagerApproved = true, "Start date changed. Both approvals are required again and account activation is rescheduled.", "Start date changed."), NotificationType.Success), Notify("The start date could not be changed.", NotificationType.Error)),
-                                            Notify("The start date is unchanged.", NotificationType.Information)))
+                                            Notify("The start date is unchanged.", NotificationType.Information))),
+                                            Notify("Only HR can change start dates.", NotificationType.Error))
                                           RadiusBottomLeft: |-
                                             =6
                                           RadiusBottomRight: |-
@@ -1748,8 +1753,11 @@ Screens:
                                             =40
                                           OnSelect: |-
                                             =// ST-006 AC1: saving again patches the draft already in CurrentDraft, so no duplicate record is created
+                                            // ST-033 AC1: only HR can write candidate records (flow level check before any Patch)
+                                            If(CanUseHrScreens,
                                             Set(CurrentDraft, Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {Title: Coalesce(Trim(LegalNameInput.Value), "Draft"), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value, PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value), Compensation: If(UserRole = "HR", If(IsNumeric(Trim(CompensationInput.Value)), Value(Trim(CompensationInput.Value)), Blank()), CurrentDraft.Compensation), PayBasis: If(UserRole = "HR", PayBasisDropdown.Selected.Value, CurrentDraft.PayBasis), Currency: If(UserRole = "HR", Upper(Trim(CurrencyInput.Value)), CurrentDraft.Currency), ApprovedTerms: If(UserRole = "HR", Trim(ApprovedTermsInput.Value), CurrentDraft.ApprovedTerms), IsDraft: true}));
-                                            If(IsEmpty(Errors(Candidates)), Notify("Draft saved.", NotificationType.Success), Notify("The draft could not be saved.", NotificationType.Error))
+                                            If(IsEmpty(Errors(Candidates)), Notify("Draft saved.", NotificationType.Success), Notify("The draft could not be saved.", NotificationType.Error)),
+                                            Notify("Only HR can save candidate records.", NotificationType.Error))
                                           RadiusBottomLeft: |-
                                             =6
                                           RadiusBottomRight: |-
@@ -1774,8 +1782,11 @@ Screens:
                                           Height: |-
                                             =40
                                           OnSelect: |-
-                                            =Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {IsDraft: false, Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)});
-                                            If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Set(CurrentDraft, Blank()); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput), Notify("The candidate could not be saved.", NotificationType.Error))
+                                            =// ST-033 AC1: only HR can write candidate records
+                                            If(CanUseHrScreens,
+                                            Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {IsDraft: false, Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)});
+                                            If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Set(CurrentDraft, Blank()); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput), Notify("The candidate could not be saved.", NotificationType.Error)),
+                                            Notify("Only HR can save candidate records.", NotificationType.Error))
                                           RadiusBottomLeft: |-
                                             =6
                                           RadiusBottomRight: |-

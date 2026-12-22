@@ -1,6 +1,8 @@
 Screens:
   DooReviewScreen:
     Properties:
+      OnVisible: |-
+        =If(Not(CanUseDooScreen), Navigate(HomeScreen, ScreenTransition.None))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
