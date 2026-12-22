@@ -19,3 +19,4 @@ EditorState:
     - AcceptanceReviewScreen
     - DocumentTrackingScreen
     - CaseTrackerScreen
+    - DashboardScreen

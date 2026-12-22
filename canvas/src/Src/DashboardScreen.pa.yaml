@@ -1,0 +1,433 @@
+Screens:
+  DashboardScreen:
+    Properties:
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - Root_Dashboard:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ColorFade(ThemeBg, 0)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =0
+            Width: |-
+              =Parent.Width
+          Children:
+            - TopBar_Dashboard:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: |-
+                    =ColorFade(ThemeBorder, 0)
+                  BorderThickness: |-
+                    =1
+                  Fill: |-
+                    =ColorFade(ThemeCard, 0)
+                  FillPortions: |-
+                    =0
+                  Height: |-
+                    =64
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutGap: |-
+                    =16
+                  PaddingLeft: |-
+                    =24
+                  PaddingRight: |-
+                    =24
+                Children:
+                  - DashboardTitleLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Dashboard"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Height: |-
+                          =32
+                        Size: |-
+                          =22
+                  - DashboardUserLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =User().FullName & " - " & UserRole
+                        Align: |-
+                          =Align.Right
+                        Color: |-
+                          =ColorFade(ThemeMuted, 0)
+                        Height: |-
+                          =32
+                        Width: |-
+                          =320
+                  - BackHomeButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Back to home"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =ColorFade(ThemeBlue, 0)
+                        Height: |-
+                          =40
+                        OnSelect: |-
+                          =Navigate(HomeScreen, ScreenTransition.None)
+                        RadiusBottomLeft: |-
+                          =6
+                        RadiusBottomRight: |-
+                          =6
+                        RadiusTopLeft: |-
+                          =6
+                        RadiusTopRight: |-
+                          =6
+                        Width: |-
+                          =160
+            - DashboardContent:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =16
+                  LayoutOverflowY: |-
+                    =LayoutOverflow.Scroll
+                  PaddingBottom: |-
+                    =24
+                  PaddingLeft: |-
+                    =24
+                  PaddingRight: |-
+                    =24
+                  PaddingTop: |-
+                    =24
+                Children:
+                  - DashboardRoleNotice:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Only HR can view the dashboard."
+                        Color: |-
+                          =ColorFade(ThemeRed, 0)
+                        Height: |-
+                          =24
+                        Size: |-
+                          =12
+                        Visible: |-
+                          =UserRole <> "HR"
+                  - FilterCard_Dashboard:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =8
+                        PaddingBottom: |-
+                          =20
+                        PaddingLeft: |-
+                          =20
+                        PaddingRight: |-
+                          =20
+                        PaddingTop: |-
+                          =20
+                        RadiusBottomLeft: |-
+                          =8
+                        RadiusBottomRight: |-
+                          =8
+                        RadiusTopLeft: |-
+                          =8
+                        RadiusTopRight: |-
+                          =8
+                        Visible: |-
+                          =UserRole = "HR"
+                      Children:
+                        - FiltersTitle:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Filter cases"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Height: |-
+                                =28
+                              Size: |-
+                                =18
+                        - StageFilterLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Stage"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Height: |-
+                                =20
+                              Size: |-
+                                =13
+                        - CasesStageDropdown:
+                            Control: ModernDropdown
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Stage filter"
+                              ItemDisplayText: |-
+                                =ThisItem.Value
+                              Height: |-
+                                =36
+                              Items: |-
+                                =Table({Value: "All stages"}, {Value: "Not started"}, {Value: "Offer submitted"}, {Value: "DOO review"}, {Value: "MD review"}, {Value: "HR release"}, {Value: "Accepted"}, {Value: "Declined"}, {Value: "Inactive"}, {Value: "Converted to employee"})
+                        - OwnerFilterLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Owner (email)"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Height: |-
+                                =20
+                              Size: |-
+                                =13
+                        - CasesOwnerInput:
+                            Control: TextInput
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Owner filter, email of the DOO, MD, HR release or correction owner"
+                              Height: |-
+                                =36
+                        - StartFromLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Start date from"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Height: |-
+                                =20
+                              Size: |-
+                                =13
+                        - CasesFromDate:
+                            Control: DatePicker
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Start date from"
+                              Height: |-
+                                =36
+                        - StartToLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Start date to"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Height: |-
+                                =20
+                              Size: |-
+                                =13
+                        - CasesToDate:
+                            Control: DatePicker
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Start date to"
+                              Height: |-
+                                =36
+                        - OverdueFilterLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Overdue"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Height: |-
+                                =20
+                              Size: |-
+                                =13
+                        - CasesOverdueDropdown:
+                            Control: ModernDropdown
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Overdue filter"
+                              ItemDisplayText: |-
+                                =ThisItem.Value
+                              Height: |-
+                                =36
+                              Items: |-
+                                =Table({Value: "Any"}, {Value: "Overdue"}, {Value: "Not overdue"})
+                        - ExceptionFilterLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Exception"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Height: |-
+                                =20
+                              Size: |-
+                                =13
+                        - CasesExceptionDropdown:
+                            Control: ModernDropdown
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Exception filter"
+                              ItemDisplayText: |-
+                                =ThisItem.Value
+                              Height: |-
+                                =36
+                              Items: |-
+                                =Table({Value: "Any"}, {Value: "With exception"}, {Value: "No exception"})
+                        - NameFilterLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Name"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Height: |-
+                                =20
+                              Size: |-
+                                =13
+                        - CasesNameInput:
+                            Control: TextInput
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Name filter, start of legal or preferred name"
+                              Height: |-
+                                =36
+                        - ResetFiltersButton:
+                            Control: Button
+                            Properties:
+                              Text: |-
+                                ="Clear filters"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              Height: |-
+                                =40
+                              OnSelect: |-
+                                =Reset(CasesStageDropdown); Reset(CasesOwnerInput); Reset(CasesFromDate); Reset(CasesToDate); Reset(CasesOverdueDropdown); Reset(CasesExceptionDropdown); Reset(CasesNameInput)
+                              RadiusBottomLeft: |-
+                                =6
+                              RadiusBottomRight: |-
+                                =6
+                              RadiusTopLeft: |-
+                                =6
+                              RadiusTopRight: |-
+                                =6
+                              Width: |-
+                                =160
+                  - CountRow_Dashboard:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        Visible: |-
+                          =UserRole = "HR"
+                      Children:
+                        - MatchingCountLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Matching cases: " & CountRows(DashboardFilteredCases)
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Height: |-
+                                =32
+                              Size: |-
+                                =16
+                        - OverdueCountLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Overdue: " & CountRows(Filter(DashboardFilteredCases, StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank()))
+                              Color: |-
+                                =ColorFade(ThemeRed, 0)
+                              Height: |-
+                                =32
+                              Size: |-
+                                =14
+                        - ExceptionCountLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="With exception: " & CountRows(Filter(DashboardFilteredCases, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned"))
+                              Color: |-
+                                =ColorFade(ThemeAmber, 0)
+                              Height: |-
+                                =32
+                              Size: |-
+                                =14
+                  - CasesGallery:
+                      Control: Gallery
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                      Properties:
+                        Height: |-
+                          =400
+                        Items: |-
+                          =DashboardFilteredCases
+                        Visible: |-
+                          =UserRole = "HR"
+                      Children:
+                        - Title1:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - Subtitle1:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                =With({s: ThisItem}, "Stage: " & If(s.ConvertedToEmployee = true, "Converted to employee", s.IsInactive = true, "Inactive", !IsBlank(s.DeclineDate), "Declined", !IsBlank(s.AcceptanceDate), "Accepted", !IsBlank(s.ReleaseTaskStatus), "HR release", !IsBlank(s.MdApprovalStatus), "MD review", !IsBlank(s.DooApprovalStatus), "DOO review", s.OfferLocked = true || !IsBlank(s.SubmittedOfferVersion), "Offer submitted", "Not started") & ". Start: " & If(IsBlank(s.StartDate), "not set", Text(s.StartDate, "yyyy-mm-dd")) & ". Owners: DOO " & Coalesce(s.DooAssignee, "not assigned") & ", MD " & Coalesce(s.MdAssignee, "not assigned") & ".")
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              Height: |-
+                                =24
+                              Size: |-
+                                =12
