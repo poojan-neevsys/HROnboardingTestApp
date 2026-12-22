@@ -129,3 +129,65 @@ Screens:
                     If(IsEmpty(Errors(Candidates)),
                     Notify("Employee Navigator invitation recorded as completed.", NotificationType.Success),
                     Notify("The invitation status could not be recorded.", NotificationType.Error)))))
+            - EnrollmentFollowUpStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-049 AC1 (FR-096): enrollment follow-up is shown as its own item, separate from the invitation status above.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(EmployeeNavigatorEmailInput.Value)))},
+                    If(IsBlank(c), "Employee Navigator enrollment follow-up: no candidate selected",
+                    "Employee Navigator enrollment follow-up: " & If(IsBlank(c.EmployeeNavigatorEnrollmentStatus), "not recorded", c.EmployeeNavigatorEnrollmentStatus)))
+                  Color: |-
+                    =ColorFade(ThemeMuted, 0)
+                  Height: |-
+                    =24
+                  Size: |-
+                    =13
+            - RecordEnrollmentFollowUpButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record enrollment follow-up required"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =280
+                  OnSelect: |-
+                    =// ST-049 AC1 (FR-096): record enrollment follow-up separately from the invitation. Only the enrollment fields are written; the invitation status is not changed. Only HR can record it.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(EmployeeNavigatorEmailInput.Value)))},
+                    If(!CanUseHrScreens || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can record Employee Navigator enrollment follow-up.", NotificationType.Error),
+                    If(IsBlank(c.EmployeeNavigatorStatus),
+                    Notify("Record that the invitation was sent before recording enrollment follow-up.", NotificationType.Error),
+                    Patch(Candidates, c, {EmployeeNavigatorEnrollmentStatus: "Follow-up required", EmployeeNavigatorEnrollmentStatusDate: Now()});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Employee Navigator enrollment follow-up recorded.", NotificationType.Success),
+                    Notify("The enrollment follow-up status could not be recorded.", NotificationType.Error)))))
+            - CompleteEnrollmentFollowUpButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record enrollment follow-up completed"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =280
+                  OnSelect: |-
+                    =// ST-049 AC1 (FR-096): record that the enrollment follow-up was completed. Only the enrollment fields are written; the invitation status is not changed. Only HR can record it.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(EmployeeNavigatorEmailInput.Value)))},
+                    If(!CanUseHrScreens || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can record Employee Navigator enrollment follow-up.", NotificationType.Error),
+                    If(c.EmployeeNavigatorEnrollmentStatus <> "Follow-up required",
+                    Notify("Record that enrollment follow-up is required before recording it as completed.", NotificationType.Error),
+                    Patch(Candidates, c, {EmployeeNavigatorEnrollmentStatus: "Follow-up completed", EmployeeNavigatorEnrollmentStatusDate: Now()});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Employee Navigator enrollment follow-up recorded as completed.", NotificationType.Success),
+                    Notify("The enrollment follow-up status could not be recorded.", NotificationType.Error)))))
