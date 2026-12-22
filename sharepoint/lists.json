@@ -114,7 +114,8 @@
         { "name": "LaptopWaiverReason", "type": "note" },
         { "name": "SetupChecklist", "type": "note" },
         { "name": "SetupChecklistCreatedOn", "type": "dateTime" },
-        { "name": "SetupTasksDone", "type": "note" }
+        { "name": "SetupTasksDone", "type": "note" },
+        { "name": "SetupEvidence", "type": "note" }
       ]
     }
   ]

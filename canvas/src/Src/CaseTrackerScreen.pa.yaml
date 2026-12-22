@@ -287,7 +287,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =380
+                                =800
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -333,11 +333,23 @@ Screens:
                                       =// ST-052 AC1 (FR-089): a task shows Complete only when it is listed in SetupTasksDone, which is written only by the HR "Mark task done" confirmation. Otherwise it shows Pending. A task is ready once its own prerequisite is done; ready tasks do not wait for each other.
                                       With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
                                       If(IsBlank(s.SetupChecklist), "No checklist yet. Generate it once above.",
-                                      Concat(SetupTaskDefs, Task &": " & If(!IsBlank(Find(Char(10) & Task & Char(10), done)), "Complete", If(DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), "Pending", "Pending, waiting for " & DependsOn)), Char(10))))
+                                      Concat(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), Task &": " & If(!IsBlank(Find(Char(10) & Task & Char(10), done)), "Complete", If(DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), "Pending", "Pending, waiting for " & DependsOn)), Char(10))))
                                     Color: |-
                                       =ColorFade(ThemeText, 0)
                                     Height: |-
                                       =140
+                                    Size: |-
+                                      =12
+                              - SetupEvidenceLog_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =// ST-053 AC1 (FR-094): the evidence log shows who confirmed each manual step, when, the evidence and the external ID.
+                                      With({s: TrackerCandidateDropdown.Selected}, If(IsBlank(s.SetupEvidence), "Evidence log: none recorded yet.", "Evidence log (confirmed by, when, evidence, external ID, override):" & Char(10) & s.SetupEvidence))
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =80
                                     Size: |-
                                       =12
                               - SetupTaskLabel_Tracker:
@@ -365,7 +377,121 @@ Screens:
                                     Items: |-
                                       =// ST-051 AC2 (FR-088): only tasks that are not done yet and whose prerequisite is done (or that have none) are offered.
                                       With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
-                                      Filter(AddColumns(SetupTaskDefs, IsDone, !IsBlank(Find(Char(10) & Task & Char(10), done)), IsReady, DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), HasChecklist, !IsBlank(s.SetupChecklist)), IsDone = false && IsReady = true && HasChecklist = true))
+                                      Filter(AddColumns(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), IsDone, !IsBlank(Find(Char(10) & Task & Char(10), done)), IsReady, DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), HasChecklist, !IsBlank(s.SetupChecklist)), IsDone = false && (IsReady = true || SetupOverrideDropdown.Selected.Value = "Yes") && HasChecklist = true))
+                              - SetupEvidenceLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Verification evidence *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - SetupEvidenceInput:
+                                  Control: TextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Verification evidence" & If(SetupEvidenceError.Visible, ". " & SetupEvidenceError.Text, "")
+                                    Height: |-
+                                      =36
+                              - SetupEvidenceError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Enter the verification evidence to confirm the task."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =18
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =!IsBlank(SetupTaskDropdown.Selected.Task) && IsBlank(Trim(SetupEvidenceInput.Value))
+                              - SetupExternalIdLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="External ID (optional)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - SetupExternalIdInput:
+                                  Control: TextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="External ID"
+                                    Height: |-
+                                      =36
+                              - SetupOverrideLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Override prerequisite check (audited)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - SetupOverrideDropdown:
+                                  Control: ModernDropdown
+                                  Properties:
+                                    ItemDisplayText: |-
+                                      =ThisItem.Value
+                                    AccessibleLabel: |-
+                                      ="Override prerequisite check"
+                                    Height: |-
+                                      =36
+                                    Items: |-
+                                      =Table({Value: "No"}, {Value: "Yes"})
+                              - SetupOverrideReasonLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Override reason (required to override) *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                                    Visible: |-
+                                      =SetupOverrideDropdown.Selected.Value = "Yes"
+                              - SetupOverrideReasonInput:
+                                  Control: TextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Override reason" & If(SetupOverrideReasonError.Visible, ". " & SetupOverrideReasonError.Text, "")
+                                    Height: |-
+                                      =36
+                                    Visible: |-
+                                      =SetupOverrideDropdown.Selected.Value = "Yes"
+                              - SetupOverrideReasonError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Enter a reason to override the prerequisite check."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =18
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =SetupOverrideDropdown.Selected.Value = "Yes" && IsBlank(Trim(SetupOverrideReasonInput.Value))
                               - SetupMarkDoneButton:
                                   Control: Button
                                   Properties:
@@ -374,21 +500,26 @@ Screens:
                                     Color: |-
                                       =ColorFade(ThemeCard, 0)
                                     DisplayMode: |-
-                                      =If(UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email) && !IsBlank(SetupTaskDropdown.Selected.Task), DisplayMode.Edit, DisplayMode.Disabled)
+                                      =If(UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email) && !IsBlank(SetupTaskDropdown.Selected.Task) && !IsBlank(Trim(SetupEvidenceInput.Value)) && (SetupOverrideDropdown.Selected.Value <> "Yes" || !IsBlank(Trim(SetupOverrideReasonInput.Value))), DisplayMode.Edit, DisplayMode.Disabled)
                                     Fill: |-
                                       =ColorFade(ThemeGreen, 0)
                                     Height: |-
                                       =40
                                     OnSelect: |-
-                                      =// ST-051 AC2 (FR-088): a task is marked done only if it is not done yet and its prerequisite is done. Tasks whose prerequisites are met are not blocked by each other, so they can be marked in any order.
-                                      With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email), task: SetupTaskDropdown.Selected.Task},
-                                      If(UserRole <> "HR" || IsBlank(c.Email) || IsBlank(c.SetupChecklist) || IsBlank(task),
-                                      Notify("The task cannot be marked done. Generate the checklist and choose a task.", NotificationType.Error),
-                                      With({done: Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10), prereq: LookUp(SetupTaskDefs, Task = task).DependsOn},
-                                      If(!IsBlank(Find(Char(10) & task & Char(10), done)) || (prereq <> "" && IsBlank(Find(Char(10) & prereq & Char(10), done))),
+                                      =// ST-051 AC2 (FR-088): a task is marked done only if it is not done yet and its prerequisite is done. Tasks whose prerequisites are met are not blocked by each other, so they can be marked in any order. ST-053 AC1 (FR-094): confirming a step needs verification evidence; who confirmed, when, the evidence and the external ID are recorded in SetupEvidence and DecisionHistory. ST-053 AC2 (FR-094): an override of the prerequisite check needs a reason and is audited in DecisionHistory.
+                                      With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email), task: SetupTaskDropdown.Selected.Task, evidence: Trim(SetupEvidenceInput.Value), externalId: Trim(SetupExternalIdInput.Value), overrideChosen: SetupOverrideDropdown.Selected.Value = "Yes", overrideReason: Trim(SetupOverrideReasonInput.Value)},
+                                      If(UserRole <> "HR" || IsBlank(c.Email) || IsBlank(c.SetupChecklist) || IsBlank(task) || IsBlank(evidence),
+                                      Notify("The task cannot be confirmed. Generate the checklist, choose a task and enter the verification evidence.", NotificationType.Error),
+                                      With({done: Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10), prereq: LookUp(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), Task = task).DependsOn},
+                                      With({prereqMissing: prereq <> "" && IsBlank(Find(Char(10) & prereq & Char(10), done))},
+                                      If(!IsBlank(Find(Char(10) & task & Char(10), done)) || (prereqMissing && !overrideChosen),
                                       Notify("This task is already done or its prerequisite is not done yet.", NotificationType.Error),
-                                      Patch(Candidates, c, {SetupTasksDone: If(IsBlank(c.SetupTasksDone), task, c.SetupTasksDone & Char(10) & task)});
-                                      If(IsEmpty(Errors(Candidates)), Notify("Setup task marked done.", NotificationType.Success), Notify("The setup task could not be saved.", NotificationType.Error))))))
+                                      With({overrideUsed: prereqMissing && overrideChosen},
+                                      If(overrideUsed && IsBlank(overrideReason),
+                                      Notify("An override needs a reason.", NotificationType.Error),
+                                      With({stamp: Text(Now(), "yyyy-mm-dd hh:mm"), who: User().FullName & " (" & User().Email & ")", extId: If(IsBlank(externalId), "none", externalId), overrideText: If(overrideUsed, "yes - " & overrideReason, "no")},
+                                      Patch(Candidates, c, {SetupTasksDone: If(IsBlank(c.SetupTasksDone), task, c.SetupTasksDone & Char(10) & task), SetupEvidence: Coalesce(c.SetupEvidence, "") & stamp & " | Task " & task & " | Confirmed by " & who & " | Evidence " & evidence & " | External ID " & extId & " | Override " & overrideText & Char(10), DecisionHistory: Coalesce(c.DecisionHistory, "") & stamp & " SETUP TASK CONFIRMED " & task & " by " & who & " - evidence " & evidence & " - external ID " & extId & Char(10) & If(overrideUsed, stamp & " SETUP TASK OVERRIDE " & task & " confirmed before prerequisite " & prereq & " was done by " & who & " - reason " & overrideReason & Char(10), "")});
+                                      If(IsEmpty(Errors(Candidates)), Reset(SetupEvidenceInput); Reset(SetupExternalIdInput); Reset(SetupOverrideReasonInput); Notify("Setup task confirmed and evidence recorded.", NotificationType.Success), Notify("The setup task could not be saved.", NotificationType.Error))))))))))
                                     RadiusBottomLeft: |-
                                       =6
                                     RadiusBottomRight: |-
