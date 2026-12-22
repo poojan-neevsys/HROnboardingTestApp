@@ -103,7 +103,9 @@
         { "name": "TimesheetUsername", "type": "text" },
         { "name": "TimesheetStatus", "type": "text" },
         { "name": "EmployeeNavigatorStatus", "type": "text" },
-        { "name": "EmployeeNavigatorStatusDate", "type": "dateTime" }
+        { "name": "EmployeeNavigatorStatusDate", "type": "dateTime" },
+        { "name": "EmployeeNavigatorEnrollmentStatus", "type": "text" },
+        { "name": "EmployeeNavigatorEnrollmentStatusDate", "type": "dateTime" }
       ]
     }
   ]
