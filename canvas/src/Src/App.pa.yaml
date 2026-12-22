@@ -50,5 +50,10 @@ App:
       WorkAuthAutoDecisionAllowed = false;
       // ST-038 AC1 (FR-093): the workflow configuration is one system row in Candidates (Email key below). Its six settings are columns WfApprovers to WfContacts; every change is appended to its DecisionHistory audit trail in the same write.
       WorkflowConfigKey = "workflow-configuration";
+      // ST-040 (FR-079): restricted employee folder. Folder is named for the employee under this root; on a name collision the first free suffix below is applied (AC2), so no existing folder is overwritten or duplicated. Root name is an assumption; set to the real library folder.
+      EmployeeFolderRoot = "Employees";
+      EmployeeFolderSuffixes = ForAll(Sequence(8, 2), " (" & Text(Value) & ")");
+      // ST-040 AC1 (FR-079): the restricted folder is only for these roles; the value is stored on the employee record.
+      EmployeeFolderPermissionText = "Restricted: HR, DOO and MD only";
     StartScreen: |-
       =HomeScreen

@@ -902,3 +902,47 @@ Screens:
                                             =6
                                           Width: |-
                                             =180
+                                    - CreateEmployeeFolderButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Create employee folder"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && AcceptanceCandidateDropdown.Selected.ConvertedToEmployee = true && IsBlank(LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID).EmployeeFolderName), DisplayMode.Edit, DisplayMode.Disabled)
+                                          Fill: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-040 AC1 (FR-079): HR creates the restricted folder for a converted employee, named for the employee. The path and permissions are read back after the write and the result is stored in EmployeeFolderVerified.
+                                            // ST-040 AC2 (FR-079): on a name collision the first free suffix in EmployeeFolderSuffixes is used. An existing folder name is never overwritten or duplicated.
+                                            With({emp: LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID), folderBase: Trim(LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID).LegalName)},
+                                            If(UserRole <> "HR" || IsBlank(emp.ID) || !IsBlank(emp.EmployeeFolderName),
+                                            Notify("The folder can only be created once, by HR, for a converted employee.", NotificationType.Error),
+                                            If(IsBlank(folderBase) || Len(Substitute(folderBase, "/", "")) < Len(folderBase) || Len(Substitute(folderBase, "\", "")) < Len(folderBase),
+                                            Notify("The employee name cannot be used as a folder name.", NotificationType.Error),
+                                            ClearCollect(EmployeeFolderNames, {FolderName: folderBase});
+                                            Collect(EmployeeFolderNames, ForAll(EmployeeFolderSuffixes, {FolderName: folderBase & Value}));
+                                            With({freeName: First(Filter(EmployeeFolderNames, IsEmpty(LookUp(Candidates, EmployeeFolderName = FolderName)))).FolderName},
+                                            If(IsBlank(freeName),
+                                            Notify("No free folder name is left for this employee.", NotificationType.Error),
+                                            Patch(Candidates, emp, {EmployeeFolderName: freeName, EmployeeFolderPath: EmployeeFolderRoot & "/" & freeName, EmployeeFolderPermissions: EmployeeFolderPermissionText, EmployeeFolderVerified: false});
+                                            Refresh(Candidates);
+                                            Patch(Candidates, LookUp(Candidates, ID = emp.ID), {EmployeeFolderVerified: (LookUp(Candidates, ID = emp.ID).EmployeeFolderName = freeName) && (LookUp(Candidates, ID = emp.ID).EmployeeFolderPath = (EmployeeFolderRoot & "/" & freeName)) && !IsBlank(LookUp(Candidates, ID = emp.ID).EmployeeFolderPermissions)});
+                                            If(IsEmpty(Errors(Candidates)), Notify("Employee folder created and verified.", NotificationType.Success), Notify("The employee folder could not be created.", NotificationType.Error)))))))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =240

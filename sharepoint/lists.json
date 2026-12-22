@@ -82,7 +82,11 @@
         { "name": "WfDueDateOffsets", "type": "note" },
         { "name": "WfBusinessTimeZone", "type": "note" },
         { "name": "WfContacts", "type": "note" },
-        { "name": "EmployeeCaseId", "type": "number" }
+        { "name": "EmployeeCaseId", "type": "number" },
+        { "name": "EmployeeFolderName", "type": "text" },
+        { "name": "EmployeeFolderPath", "type": "text" },
+        { "name": "EmployeeFolderPermissions", "type": "note" },
+        { "name": "EmployeeFolderVerified", "type": "boolean" }
       ]
     }
   ]
