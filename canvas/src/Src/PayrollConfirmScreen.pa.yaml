@@ -97,7 +97,7 @@ Screens:
                     If(c.PayrollStatus <> "Awaiting Accounts confirmation",
                     Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
                     With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup confirmed by Accounts on " & Text(Today(), "yyyy-mm-dd") & ". HR notification queued for " & HrUserEmail & "."},
-                    Patch(Candidates, c, {PayrollStatus: "Confirmed", NotificationLog: logLine, HrNotificationStatus: "Pending: payroll setup confirmed " & Text(Today(), "yyyy-mm-dd")});
+                    Patch(Candidates, c, {PayrollStatus: "Confirmed", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup confirmed " & Text(Today(), "yyyy-mm-dd")});
                     If(IsEmpty(Errors(Candidates)),
                     Notify("Payroll setup confirmed for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Success),
                     Notify("The payroll confirmation could not be recorded.", NotificationType.Error))))))
@@ -140,7 +140,7 @@ Screens:
                     If(IsBlank(Trim(PayrollMissingInfoInput.Value)),
                     Notify("Enter the missing payroll information before flagging.", NotificationType.Error),
                     With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup flagged by Accounts on " & Text(Today(), "yyyy-mm-dd") & ": missing information - " & Trim(PayrollMissingInfoInput.Value) & ". HR notification queued for " & HrUserEmail & "."},
-                    Patch(Candidates, c, {PayrollStatus: "Missing information", NotificationLog: logLine, HrNotificationStatus: "Pending: payroll setup flagged " & Text(Today(), "yyyy-mm-dd")});
+                    Patch(Candidates, c, {PayrollStatus: "Missing information", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup flagged " & Text(Today(), "yyyy-mm-dd")});
                     If(IsEmpty(Errors(Candidates)),
                     Notify("Payroll setup flagged for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Warning),
                     Notify("The payroll flag could not be recorded.", NotificationType.Error)))))))
