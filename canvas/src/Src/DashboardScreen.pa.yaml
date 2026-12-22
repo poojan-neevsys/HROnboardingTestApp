@@ -133,6 +133,424 @@ Screens:
                           =12
                         Visible: |-
                           =UserRole <> "HR"
+                  - ReadinessPanel_Dashboard:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =6
+                        PaddingBottom: |-
+                          =20
+                        PaddingLeft: |-
+                          =20
+                        PaddingRight: |-
+                          =20
+                        PaddingTop: |-
+                          =20
+                        RadiusBottomLeft: |-
+                          =8
+                        RadiusBottomRight: |-
+                          =8
+                        RadiusTopLeft: |-
+                          =8
+                        RadiusTopRight: |-
+                          =8
+                        Visible: |-
+                          =UserRole = "HR"
+                      Children:
+                        - ReadinessTitleLabel:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Readiness and exceptions"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Height: |-
+                                =28
+                              Size: |-
+                                =18
+                        - OpenOffersHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Open offers (" & CountRows(OpenOffersGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - OpenOffersGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank()))
+                            Children:
+                              - OpenOffersTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - OpenOffersSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Offer version: " & Coalesce(ThisItem.SubmittedOfferVersion, "not set") & ". Locked: " & If(ThisItem.OfferLocked = true, "yes", "no")
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                        - ApprovalAgingHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Approval aging, awaiting approval (" & CountRows(ApprovalAgingGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - ApprovalAgingGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && (MdApprovalStatus <> Blank() || DooApprovalStatus <> Blank()))
+                            Children:
+                              - ApprovalAgingTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - ApprovalAgingSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Awaiting " & If(ThisItem.MdApprovalStatus <> Blank(), "MD", "DOO") & " approval. Days waiting: " & If(IsBlank(ThisItem.ApprovalRequestedOn), "not recorded", Text(DateDiff(ThisItem.ApprovalRequestedOn, Today(), TimeUnit.Days)))
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                        - OutstandingDocsHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Outstanding documents (" & CountRows(OutstandingDocsGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - OutstandingDocsGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank() && DocumentsStatus <> "Complete")
+                            Children:
+                              - OutstandingDocsTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - OutstandingDocsSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Documents: " & Coalesce(ThisItem.DocumentsStatus, "not set")
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                        - UpcomingStartsHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Upcoming starts (" & CountRows(UpcomingStartsGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - UpcomingStartsGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && StartDate >= Today())
+                            Children:
+                              - UpcomingStartsTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - UpcomingStartsSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Start date: " & Text(ThisItem.StartDate, "yyyy-mm-dd")
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                        - TaskOwnersHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Task owners, open cases (" & CountRows(TaskOwnersGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - TaskOwnersGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && (DooAssignee <> Blank() || MdAssignee <> Blank() || ReleaseTaskAssignee <> Blank() || CorrectionAssignee <> Blank()))
+                            Children:
+                              - TaskOwnersTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - TaskOwnersSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="DOO: " & Coalesce(ThisItem.DooAssignee, "none") & ", MD: " & Coalesce(ThisItem.MdAssignee, "none") & ", HR release: " & Coalesce(ThisItem.ReleaseTaskAssignee, "none") & ", correction: " & Coalesce(ThisItem.CorrectionAssignee, "none")
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                        - OverdueWorkHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Overdue work (" & CountRows(OverdueWorkGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeRed, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - OverdueWorkGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank())
+                            Children:
+                              - OverdueWorkTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - OverdueWorkSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Start date: " & If(IsBlank(ThisItem.StartDate), "not set", Text(ThisItem.StartDate, "yyyy-mm-dd"))
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                        - ExceptionsHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Cases with an exception (" & CountRows(ExceptionsGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeAmber, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - ExceptionsGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned")
+                            Children:
+                              - ExceptionsTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - ExceptionsSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Correction: " & Coalesce(ThisItem.CorrectionStatus, "none") & ", conditions: " & Coalesce(ThisItem.ConditionsStatus, "none") & ", documents: " & Coalesce(ThisItem.DocumentsStatus, "none")
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
+                        - CompletedCasesHeading:
+                            Control: Label
+                            Properties:
+                              Text: |-
+                                ="Completed cases, converted to employee (" & CountRows(CompletedCasesGallery.AllItems) & ")"
+                              Color: |-
+                                =ColorFade(ThemeGreen, 0)
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Height: |-
+                                =24
+                              Size: |-
+                                =14
+                        - CompletedCasesGallery:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              Height: |-
+                                =160
+                              Items: |-
+                                =Filter(Candidates, ConvertedToEmployee = true)
+                            Children:
+                              - CompletedCasesTitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =14
+                              - CompletedCasesSubtitle:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Start date: " & If(IsBlank(ThisItem.StartDate), "not set", Text(ThisItem.StartDate, "yyyy-mm-dd"))
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =12
                   - FilterCard_Dashboard:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -365,7 +783,7 @@ Screens:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Matching cases: " & CountRows(DashboardFilteredCases)
+                                ="Matching cases: " & CountRows(CasesGallery.AllItems)
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FontWeight: |-
@@ -378,7 +796,7 @@ Screens:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Overdue: " & CountRows(Filter(DashboardFilteredCases, StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank()))
+                                ="Overdue: " & CountRows(Filter(CasesGallery.AllItems, StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank()))
                               Color: |-
                                 =ColorFade(ThemeRed, 0)
                               Height: |-
@@ -389,7 +807,7 @@ Screens:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="With exception: " & CountRows(Filter(DashboardFilteredCases, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned"))
+                                ="With exception: " & CountRows(Filter(CasesGallery.AllItems, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned"))
                               Color: |-
                                 =ColorFade(ThemeAmber, 0)
                               Height: |-
@@ -403,7 +821,14 @@ Screens:
                         Height: |-
                           =400
                         Items: |-
-                          =DashboardFilteredCases
+                          =Filter(Candidates,
+                            (Trim(CasesNameInput.Value) = "" || StartsWith(LegalName, Trim(CasesNameInput.Value)) || StartsWith(PreferredName, Trim(CasesNameInput.Value))) &&
+                            (Trim(CasesOwnerInput.Value) = "" || DooAssignee = Trim(CasesOwnerInput.Value) || MdAssignee = Trim(CasesOwnerInput.Value) || ReleaseTaskAssignee = Trim(CasesOwnerInput.Value) || CorrectionAssignee = Trim(CasesOwnerInput.Value)) &&
+                            (CasesFromDate.SelectedDate = Blank() || StartDate >= CasesFromDate.SelectedDate) &&
+                            (CasesToDate.SelectedDate = Blank() || StartDate < DateAdd(CasesToDate.SelectedDate, 1, TimeUnit.Days)) &&
+                            (CasesOverdueDropdown.Selected.Value = Blank() || CasesOverdueDropdown.Selected.Value = "Any" || (CasesOverdueDropdown.Selected.Value = "Overdue" && StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank()) || (CasesOverdueDropdown.Selected.Value = "Not overdue" && (StartDate = Blank() || StartDate >= Today() || ConvertedToEmployee = true || DeclineDate <> Blank()))) &&
+                            (CasesExceptionDropdown.Selected.Value = Blank() || CasesExceptionDropdown.Selected.Value = "Any" || (CasesExceptionDropdown.Selected.Value = "With exception" && (CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned")) || (CasesExceptionDropdown.Selected.Value = "No exception" && CorrectionStatus <> "Open" && ConditionsStatus <> "Pending" && DocumentsStatus <> "Returned")) &&
+                            (CasesStageDropdown.Selected.Value = Blank() || CasesStageDropdown.Selected.Value = "All stages" || (CasesStageDropdown.Selected.Value = "Converted to employee" && ConvertedToEmployee = true) || (CasesStageDropdown.Selected.Value = "Inactive" && ConvertedToEmployee <> true && IsInactive = true) || (CasesStageDropdown.Selected.Value = "Declined" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate <> Blank()) || (CasesStageDropdown.Selected.Value = "Accepted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank()) || (CasesStageDropdown.Selected.Value = "HR release" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "MD review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "DOO review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "Offer submitted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank())) || (CasesStageDropdown.Selected.Value = "Not started" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && OfferLocked <> true && SubmittedOfferVersion = Blank()))
                         Visible: |-
                           =UserRole = "HR"
                       Children:
