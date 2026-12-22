@@ -265,7 +265,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =640
+                                =960
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -499,6 +499,111 @@ Screens:
                                             =6
                                           Width: |-
                                             =160
+                              - RevertTitle_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Revert case to earlier stage"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =13
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - RevertStageLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Revert to stage *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - RevertStageDropdown:
+                                  Control: ModernDropdown
+                                  Properties:
+                                    ItemDisplayText: |-
+                                      =ThisItem.Value
+                                    Height: |-
+                                      =36
+                                    Items: |-
+                                      =Table({Value: "DOO review"}, {Value: "MD review"})
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - RevertReasonLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Reason (required to revert) *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - RevertReasonInput:
+                                  Control: TextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Revert reason" & If(RevertReasonError.Visible, ". " & RevertReasonError.Text, "")
+                                    Height: |-
+                                      =36
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - RevertReasonError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Enter a reason to revert the case."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =18
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email) && IsBlank(Trim(RevertReasonInput.Value))
+                              - RevertCaseButton:
+                                  Control: Button
+                                  Properties:
+                                    Text: |-
+                                      ="Revert case"
+                                    Color: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    DisplayMode: |-
+                                      =With({s: TrackerCandidateDropdown.Selected, target: RevertStageDropdown.Selected.Value}, If(UserRole = "HR" && !IsBlank(s.Email) && s.IsInactive <> true && s.ConvertedToEmployee <> true && IsBlank(s.DeclineDate) && IsBlank(s.AcceptanceDate) && !IsBlank(Trim(RevertReasonInput.Value)) && If(target = "DOO review", !IsBlank(s.MdApprovalStatus) || !IsBlank(s.ReleaseTaskStatus), target = "MD review" && !IsBlank(s.ReleaseTaskStatus)), DisplayMode.Edit, DisplayMode.Disabled))
+                                    Fill: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =40
+                                    OnSelect: |-
+                                      =// ST-030 AC1: the revert records the affected version and approvals in DecisionHistory and clears only the stage statuses from the target stage onward. External work (offer message, offer lock, submitted offer, acceptance, documents, packet) is not changed.
+                                      With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email), target: RevertStageDropdown.Selected.Value, revertReason: Trim(RevertReasonInput.Value)},
+                                      If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || c.ConvertedToEmployee = true || !IsBlank(c.DeclineDate) || !IsBlank(c.AcceptanceDate) || IsBlank(revertReason) || !If(target = "DOO review", !IsBlank(c.MdApprovalStatus) || !IsBlank(c.ReleaseTaskStatus), target = "MD review" && !IsBlank(c.ReleaseTaskStatus)),
+                                      Notify("The case cannot be reverted. It must be eligible, have a reason, and have a valid earlier stage.", NotificationType.Error),
+                                      With({entry: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " REVERT to " & target & " by " & User().FullName & " - " & revertReason & " | affected version DOO " & Coalesce(c.DooApprovalVersion, "none") & " MD " & Coalesce(c.MdApprovalVersion, "none") & " HR release " & Coalesce(c.ReleaseTaskVersion, "none") & " | approvals before revert DOO " & Coalesce(c.DooApprovalStatus, "none") & " MD " & Coalesce(c.MdApprovalStatus, "none") & " HR release " & Coalesce(c.ReleaseTaskStatus, "none") & Char(10)},
+                                      Patch(Candidates, c, {DooApprovalStatus: If(target = "DOO review", Blank(), c.DooApprovalStatus), DooApprovalVersion: If(target = "DOO review", Blank(), c.DooApprovalVersion), MdApprovalStatus: Blank(), MdApprovalVersion: Blank(), ReleaseTaskStatus: Blank(), ReleaseTaskVersion: Blank(), ReleaseTaskCreatedOn: Blank(), DecisionHistory: entry});
+                                      If(IsEmpty(Errors(Candidates)), Reset(RevertReasonInput); Notify("Case reverted.", NotificationType.Success), Notify("The revert could not be saved.", NotificationType.Error)))))
+                                    RadiusBottomLeft: |-
+                                      =6
+                                    RadiusBottomRight: |-
+                                      =6
+                                    RadiusTopLeft: |-
+                                      =6
+                                    RadiusTopRight: |-
+                                      =6
+                                    Width: |-
+                                      =160
                         - TaskCard_Tracker:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
