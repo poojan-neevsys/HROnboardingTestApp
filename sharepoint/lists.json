@@ -71,7 +71,8 @@
         { "name": "WorkAuthorization", "type": "note" },
         { "name": "FreezeStatus", "type": "text" },
         { "name": "FreezeReason", "type": "note" },
-        { "name": "FreezeChangedOn", "type": "dateTime" }
+        { "name": "FreezeChangedOn", "type": "dateTime" },
+        { "name": "NotificationLog", "type": "note" }
       ]
     }
   ]
