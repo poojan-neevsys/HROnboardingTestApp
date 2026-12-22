@@ -330,10 +330,10 @@ Screens:
                                   Control: Label
                                   Properties:
                                     Text: |-
-                                      =// ST-051 AC2 (FR-088): status is derived from the tasks marked done. A task is ready once its own prerequisite is done; ready tasks do not wait for each other.
+                                      =// ST-052 AC1 (FR-089): a task shows Complete only when it is listed in SetupTasksDone, which is written only by the HR "Mark task done" confirmation. Otherwise it shows Pending. A task is ready once its own prerequisite is done; ready tasks do not wait for each other.
                                       With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
                                       If(IsBlank(s.SetupChecklist), "No checklist yet. Generate it once above.",
-                                      Concat(SetupTaskList, Task & ": " & If(!IsBlank(Find(Char(10) & Task & Char(10), done)), "Done", If(DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), "Ready to run", "Waiting for " & DependsOn)), Char(10))))
+                                      Concat(SetupTaskDefs, Task &": " & If(!IsBlank(Find(Char(10) & Task & Char(10), done)), "Complete", If(DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), "Pending", "Pending, waiting for " & DependsOn)), Char(10))))
                                     Color: |-
                                       =ColorFade(ThemeText, 0)
                                     Height: |-
@@ -365,8 +365,7 @@ Screens:
                                     Items: |-
                                       =// ST-051 AC2 (FR-088): only tasks that are not done yet and whose prerequisite is done (or that have none) are offered.
                                       With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
-                                      With({rows: AddColumns(SetupTaskList, IsDone, !IsBlank(Find(Char(10) & Task & Char(10), done)), IsReady, DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), HasChecklist, !IsBlank(s.SetupChecklist))},
-                                      Filter(rows, IsDone = false && IsReady = true && HasChecklist = true)))
+                                      Filter(AddColumns(SetupTaskDefs, IsDone, !IsBlank(Find(Char(10) & Task & Char(10), done)), IsReady, DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), HasChecklist, !IsBlank(s.SetupChecklist)), IsDone = false && IsReady = true && HasChecklist = true))
                               - SetupMarkDoneButton:
                                   Control: Button
                                   Properties:
@@ -385,7 +384,7 @@ Screens:
                                       With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email), task: SetupTaskDropdown.Selected.Task},
                                       If(UserRole <> "HR" || IsBlank(c.Email) || IsBlank(c.SetupChecklist) || IsBlank(task),
                                       Notify("The task cannot be marked done. Generate the checklist and choose a task.", NotificationType.Error),
-                                      With({done: Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10), prereq: LookUp(SetupTaskList, Task = task).DependsOn},
+                                      With({done: Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10), prereq: LookUp(SetupTaskDefs, Task = task).DependsOn},
                                       If(!IsBlank(Find(Char(10) & task & Char(10), done)) || (prereq <> "" && IsBlank(Find(Char(10) & prereq & Char(10), done))),
                                       Notify("This task is already done or its prerequisite is not done yet.", NotificationType.Error),
                                       Patch(Candidates, c, {SetupTasksDone: If(IsBlank(c.SetupTasksDone), task, c.SetupTasksDone & Char(10) & task)});
