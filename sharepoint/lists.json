@@ -115,7 +115,12 @@
         { "name": "SetupChecklist", "type": "note" },
         { "name": "SetupChecklistCreatedOn", "type": "dateTime" },
         { "name": "SetupTasksDone", "type": "note" },
-        { "name": "SetupEvidence", "type": "note" }
+        { "name": "SetupEvidence", "type": "note" },
+        { "name": "CaseClosureStatus", "type": "text" },
+        { "name": "CaseClosureReason", "type": "note" },
+        { "name": "CaseClosureRequestedBy", "type": "text" },
+        { "name": "CaseClosureApprovedBy", "type": "text" },
+        { "name": "CaseClosedOn", "type": "dateTime" }
       ]
     }
   ]
