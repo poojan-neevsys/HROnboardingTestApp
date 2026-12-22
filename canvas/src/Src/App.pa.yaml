@@ -57,5 +57,7 @@ App:
       EmployeeFolderPermissionText = "Restricted: HR, DOO and MD only";
       // ST-042 AC1 (FR-081): corporate email is firstname.lastname@ this domain. CorporateAccountScreen checks for a name collision and records the UPN with sign-in disabled. The directory license check and the object ID need the identity boundary, which is not connected in this app.
       CorporateEmailDomain = "neevsys.com";
+      // ST-044 AC1 (FR-083): the ADP payroll setup request goes to this Accounts address only.
+      PayrollAccountsEmail = "accounts@neevsys.com";
     StartScreen: |-
       =HomeScreen

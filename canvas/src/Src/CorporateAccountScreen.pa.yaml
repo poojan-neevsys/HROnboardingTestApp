@@ -125,3 +125,28 @@ Screens:
                     With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & Text(Today(), "yyyy-mm-dd") & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."},
                     Patch(Candidates, c, {NotificationLog: logLine}));
                     Notify("Sign-in not enabled: " & failure & ". The HR owner has been alerted.", NotificationType.Error)))))
+            - PayrollRequestButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Send ADP payroll setup request"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =280
+                  OnSelect: |-
+                    =// ST-044 AC1 (FR-083): the ADP payroll setup request is addressed to PayrollAccountsEmail (accounts@neevsys.com) and carries only the payroll fields below: name, start date, employment type, pay basis, compensation, currency, work location and department. Contact details (email, phone) and case documents are not included. This app has no mail connection, so the request is only recorded in NotificationLog; transmission to Accounts is not done here and is reported as blocked.
+                    If(!CanUseHrScreens || IsBlank(Trim(CandidateEmailInput.Value)),
+                    Notify("Enter the candidate email. Only HR can send the payroll setup request.", NotificationType.Error),
+                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
+                    If(IsBlank(c),
+                    Notify("No candidate has that email.", NotificationType.Error),
+                    With({payrollLine: "ST-044 ADP payroll setup request to " & PayrollAccountsEmail & " on " & Text(Today(), "yyyy-mm-dd") & ": Name " & c.LegalName & "; Start date " & Text(c.StartDate, "yyyy-mm-dd") & "; Employment type " & c.EmploymentType & "; Pay basis " & c.PayBasis & "; Compensation " & Text(c.Compensation) & " " & c.Currency & "; Work location " & c.WorkLocation & "; Department " & c.Department},
+                    Patch(Candidates, c, {NotificationLog: c.NotificationLog & Char(10) & payrollLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("ADP payroll setup request recorded for " & PayrollAccountsEmail & ". It has not been sent: no mail connection is set up in this app.", NotificationType.Warning),
+                    Notify("The payroll setup request could not be recorded.", NotificationType.Error))))))
