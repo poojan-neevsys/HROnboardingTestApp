@@ -93,7 +93,8 @@
         { "name": "CorporateUPN", "type": "text" },
         { "name": "AccountObjectId", "type": "text" },
         { "name": "AccountStatus", "type": "text" },
-        { "name": "AccountSignInEnabled", "type": "boolean" }
+        { "name": "AccountSignInEnabled", "type": "boolean" },
+        { "name": "LicenseAssigned", "type": "boolean" }
       ]
     }
   ]

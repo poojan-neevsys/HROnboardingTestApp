@@ -3,6 +3,8 @@ Screens:
     Properties:
       OnVisible: |-
         =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
+        // ST-043 AC1 (FR-082): activation runs when an approved start date has arrived. Each such candidate is checked in order (start date, case state, license, account) before any sign-in flag is written. Failures are recorded for the HR owner (AC2). Candidates already enabled are skipped.
+        If(CanUseHrScreens, ForAll(Filter(Candidates, StartDate <= Today()), With({c: ThisRecord, stamp: Text(Today(), "yyyy-mm-dd")}, If(c.AccountSignInEnabled <> true, With({failure: If(IsBlank(c.StartDate) || Text(c.StartDate, "yyyy-mm-dd") > stamp, "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")}, If(failure = "", Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"}), If(IsBlank(Find("ST-043 activation failed on " & stamp & ":", c.NotificationLog)), With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & stamp & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."}, Patch(Candidates, c, {NotificationLog: logLine})))))))));
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
@@ -96,3 +98,30 @@ Screens:
                     If(IsEmpty(Errors(Candidates)),
                     Notify("Corporate email " & upn & " recorded with sign-in disabled.", NotificationType.Success),
                     Notify("The account could not be recorded.", NotificationType.Error))))))))
+            - EnableSignInButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Enable sign-in on start date"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-043 AC1 (FR-082): this button re-runs activation for one candidate on demand. It checks the current start date, case state, license and account, in that order, before any sign-in flag is written. ST-043 AC2: a failed activation is recorded in NotificationLog for the HR owner and the user is notified.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
+                    If(!CanUseHrScreens || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can enable sign-in.", NotificationType.Error),
+                    With({failure: If(IsBlank(c.StartDate) || Text(c.StartDate, "yyyy-mm-dd") > Text(Today(), "yyyy-mm-dd"), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")},
+                    If(failure = "",
+                    Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Sign-in enabled for " & c.LegalName & ".", NotificationType.Success),
+                    Notify("Sign-in could not be enabled.", NotificationType.Error)),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & Text(Today(), "yyyy-mm-dd") & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."},
+                    Patch(Candidates, c, {NotificationLog: logLine}));
+                    Notify("Sign-in not enabled: " & failure & ". The HR owner has been alerted.", NotificationType.Error)))))
