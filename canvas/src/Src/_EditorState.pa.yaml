@@ -20,3 +20,4 @@ EditorState:
     - DocumentTrackingScreen
     - CaseTrackerScreen
     - DashboardScreen
+    - ConfigurationScreen
