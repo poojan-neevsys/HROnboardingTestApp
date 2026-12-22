@@ -99,7 +99,9 @@
         { "name": "HrNotificationStatus", "type": "text" },
         { "name": "Ascensus401kStatus", "type": "text" },
         { "name": "Ascensus401kReference", "type": "text" },
-        { "name": "Ascensus401kNotApplicableReason", "type": "note" }
+        { "name": "Ascensus401kNotApplicableReason", "type": "note" },
+        { "name": "TimesheetUsername", "type": "text" },
+        { "name": "TimesheetStatus", "type": "text" }
       ]
     }
   ]
