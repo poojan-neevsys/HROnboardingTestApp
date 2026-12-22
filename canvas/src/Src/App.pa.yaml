@@ -62,5 +62,11 @@ App:
       PayrollAccountsEmail = "accounts@neevsys.com";
       // ST-045 AC1 (FR-095): only the Accounts user confirms or flags the payroll setup on PayrollConfirmScreen.
       CanUseAccountsPayroll = UserRole = "Accounts";
+      // ST-050 AC1 (FR-087): these roles default the laptop need to Yes (role names in lower case; Candidates.Role is compared after Lower and Trim).
+      LaptopDefaultRoles = ["leadership", "proposal", "hr", "back-office", "back office"];
+      // ST-050 (FR-087): laptop requests are routed to this address.
+      LaptopRouteEmail = "shainan@neevsys.com";
+      // ST-050 AC2 (FR-087): the Candidates column LaptopHrChoice holds HR's Yes or No for roles that are not in LaptopDefaultRoles.
+      CanUseLaptopRequests = UserRole = "HR";
     StartScreen: |-
       =HomeScreen

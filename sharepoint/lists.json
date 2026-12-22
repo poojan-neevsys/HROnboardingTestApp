@@ -105,7 +105,13 @@
         { "name": "EmployeeNavigatorStatus", "type": "text" },
         { "name": "EmployeeNavigatorStatusDate", "type": "dateTime" },
         { "name": "EmployeeNavigatorEnrollmentStatus", "type": "text" },
-        { "name": "EmployeeNavigatorEnrollmentStatusDate", "type": "dateTime" }
+        { "name": "EmployeeNavigatorEnrollmentStatusDate", "type": "dateTime" },
+        { "name": "LaptopHrChoice", "type": "text" },
+        { "name": "LaptopNeed", "type": "text" },
+        { "name": "LaptopStatus", "type": "text" },
+        { "name": "LaptopStatusDate", "type": "dateTime" },
+        { "name": "LaptopRoutedTo", "type": "text" },
+        { "name": "LaptopWaiverReason", "type": "note" }
       ]
     }
   ]

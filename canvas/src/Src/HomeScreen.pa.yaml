@@ -312,6 +312,23 @@ Screens:
                           =Navigate(Ascensus401kScreen, ScreenTransition.None)
                         Visible: |-
                           =UserRole = "HR"
+                  - NavLaptop_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Laptop request"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(LaptopRequestScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
             - NavPayroll_Home:
                 Control: Button
                 Properties:

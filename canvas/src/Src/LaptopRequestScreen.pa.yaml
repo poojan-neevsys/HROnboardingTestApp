@@ -1,0 +1,281 @@
+Screens:
+  LaptopRequestScreen:
+    Properties:
+      OnVisible: |-
+        =If(Not(CanUseLaptopRequests), Navigate(HomeScreen, ScreenTransition.None));
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - LaptopRootContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ColorFade(ThemeCard, 0)
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingLeft: |-
+              =24
+            PaddingRight: |-
+              =24
+            PaddingTop: |-
+              =24
+          Children:
+            - LaptopTitleLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Laptop request"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Bold
+                  Height: |-
+                    =32
+                  Size: |-
+                    =22
+            - LaptopHelpLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Roles for leadership, proposal, HR and back-office default to a laptop need of Yes. Other roles follow HR's choice. A Yes need is routed to shainan@neevsys.com, then tracked until it is assigned, delivered or waived."
+                  Color: |-
+                    =ColorFade(ThemeMuted, 0)
+                  Height: |-
+                    =56
+                  Size: |-
+                    =13
+            - LaptopCandidateEmailLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate email"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Height: |-
+                    =24
+            - LaptopCandidateEmailInput:
+                Control: TextInput
+                Properties:
+                  Height: |-
+                    =40
+            - LaptopNeedLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Laptop need: " & With({pc: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))}, If(IsBlank(pc), "No candidate selected", If(Lower(Trim(pc.Role)) in LaptopDefaultRoles, "Yes (default for this role)", If(IsBlank(pc.LaptopHrChoice), "Not set by HR", "HR choice: " & pc.LaptopHrChoice))))
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  Height: |-
+                    =24
+            - LaptopStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Laptop status: " & With({pc: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))}, If(IsBlank(pc), "No candidate selected", If(IsBlank(pc.LaptopStatus), "Not routed", pc.LaptopStatus)))
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  Height: |-
+                    =24
+            - ProcessLaptopNeedButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Process laptop need"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-050 AC1 (FR-087): a listed role defaults the need to Yes. ST-050 AC2 (FR-087): any other role takes HR's choice. The result is written to LaptopNeed in one Patch.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
+                    If(!CanUseLaptopRequests || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can process the laptop need.", NotificationType.Error),
+                    With({need: If(Lower(Trim(c.Role)) in LaptopDefaultRoles, "Yes", c.LaptopHrChoice)},
+                    If(IsBlank(need),
+                    Notify("HR has not chosen a laptop need for this role. Choose Yes or No first.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-050 laptop need set to " & need & " on " & Text(Today(), "yyyy-mm-dd") & "."},
+                    Patch(Candidates, c, {LaptopNeed: need, NotificationLog: logLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Laptop need recorded as " & need & " for " & c.LegalName & ".", NotificationType.Success),
+                    Notify("The laptop need could not be recorded.", NotificationType.Error)))))))
+            - HrChoiceYesButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="HR choice: Yes"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-050 AC2 (FR-087): records HR's Yes choice, used only for roles that are not listed as defaults.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
+                    If(!CanUseLaptopRequests || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can set the laptop choice.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-050 HR laptop choice set to Yes on " & Text(Today(), "yyyy-mm-dd") & "."},
+                    Patch(Candidates, c, {LaptopHrChoice: "Yes", NotificationLog: logLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("HR laptop choice recorded as Yes for " & c.LegalName & ".", NotificationType.Success),
+                    Notify("The laptop choice could not be recorded.", NotificationType.Error)))))
+            - HrChoiceNoButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="HR choice: No"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-050 AC2 (FR-087): records HR's No choice, used only for roles that are not listed as defaults.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
+                    If(!CanUseLaptopRequests || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can set the laptop choice.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-050 HR laptop choice set to No on " & Text(Today(), "yyyy-mm-dd") & "."},
+                    Patch(Candidates, c, {LaptopHrChoice: "No", NotificationLog: logLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("HR laptop choice recorded as No for " & c.LegalName & ".", NotificationType.Success),
+                    Notify("The laptop choice could not be recorded.", NotificationType.Error)))))
+            - RouteLaptopButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Route laptop request"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-050 (FR-087): a request is routed to LaptopRouteEmail only when the need is Yes and it has not been routed yet. The route is logged on the candidate record in the same Patch.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
+                    If(!CanUseLaptopRequests || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can route a laptop request.", NotificationType.Error),
+                    If(c.LaptopNeed <> "Yes",
+                    Notify("The laptop request is not routed: the laptop need must be Yes. Process the laptop need first.", NotificationType.Error),
+                    If(!IsBlank(c.LaptopStatus),
+                    Notify("This laptop request has already been routed.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-050 laptop request routed to " & LaptopRouteEmail & " on " & Text(Today(), "yyyy-mm-dd") & "."},
+                    Patch(Candidates, c, {LaptopStatus: "Routed - awaiting assignment", LaptopStatusDate: Now(), LaptopRoutedTo: LaptopRouteEmail, NotificationLog: logLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Launch("mailto:" & LaptopRouteEmail & "?subject=" & EncodeUrl("Laptop request: " & c.LegalName) & "&body=" & EncodeUrl("Please assign and deliver a laptop for " & c.LegalName & " (" & c.Email & ", role: " & c.Role & ").")));
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Laptop request routed to " & LaptopRouteEmail & ".", NotificationType.Success),
+                    Notify("The laptop request could not be routed.", NotificationType.Error))))))))
+            - AssignLaptopButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Mark assigned"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-050 AC3 (FR-087): tracks assignment. Only a routed request can be assigned.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
+                    If(!CanUseLaptopRequests || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can update a laptop request.", NotificationType.Error),
+                    If(c.LaptopStatus <> "Routed - awaiting assignment",
+                    Notify("Only a routed laptop request can be marked assigned.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-050 laptop assigned on " & Text(Today(), "yyyy-mm-dd") & "."},
+                    Patch(Candidates, c, {LaptopStatus: "Assigned", LaptopStatusDate: Now(), NotificationLog: logLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Laptop marked assigned for " & c.LegalName & ".", NotificationType.Success),
+                    Notify("The laptop assignment could not be recorded.", NotificationType.Error))))))
+            - DeliverLaptopButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Mark delivered"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-050 AC3 (FR-087): tracks delivery. Only an assigned laptop can be marked delivered.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
+                    If(!CanUseLaptopRequests || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can update a laptop request.", NotificationType.Error),
+                    If(c.LaptopStatus <> "Assigned",
+                    Notify("Only an assigned laptop can be marked delivered.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-050 laptop delivered on " & Text(Today(), "yyyy-mm-dd") & "."},
+                    Patch(Candidates, c, {LaptopStatus: "Delivered", LaptopStatusDate: Now(), NotificationLog: logLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Laptop marked delivered for " & c.LegalName & ".", NotificationType.Success),
+                    Notify("The laptop delivery could not be recorded.", NotificationType.Error))))))
+            - LaptopWaiverLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Waiver reason (required to approve a waiver)"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Height: |-
+                    =24
+            - LaptopWaiverInput:
+                Control: TextInput
+                Properties:
+                  Height: |-
+                    =40
+            - ApproveLaptopWaiverButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Approve waiver"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeRed, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-050 AC3 (FR-087): an approved waiver closes the routed request without assignment or delivery. The reason is required and stored with the status.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
+                    If(!CanUseLaptopRequests || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can approve a laptop waiver.", NotificationType.Error),
+                    If(c.LaptopStatus <> "Routed - awaiting assignment" && c.LaptopStatus <> "Assigned",
+                    Notify("A waiver can only be approved for a routed or assigned laptop request.", NotificationType.Error),
+                    If(IsBlank(Trim(LaptopWaiverInput.Value)),
+                    Notify("Enter the waiver reason before approving.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-050 laptop waiver approved on " & Text(Today(), "yyyy-mm-dd") & ": " & Trim(LaptopWaiverInput.Value) & "."},
+                    Patch(Candidates, c, {LaptopStatus: "Waiver approved", LaptopStatusDate: Now(), LaptopWaiverReason: Trim(LaptopWaiverInput.Value), NotificationLog: logLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Laptop waiver approved for " & c.LegalName & ".", NotificationType.Success),
+                    Notify("The laptop waiver could not be recorded.", NotificationType.Error)))))))
