@@ -265,7 +265,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =350
+                                =640
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -359,6 +359,146 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Height: |-
                                       =24
+                              - FreezeTitle_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Freeze or resume case"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =24
+                                    Size: |-
+                                      =13
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - FreezeStatusLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, "Freeze status: " & If(s.IsInactive = true, "frozen", "active") & If(IsBlank(s.FreezeReason), "", ". Last reason (" & s.FreezeStatus & "): " & s.FreezeReason) & ".")
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    Height: |-
+                                      =40
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - FreezeReasonLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Reason (required to freeze or resume) *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - FreezeReasonInput:
+                                  Control: TextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Freeze or resume reason" & If(FreezeReasonError.Visible, ". " & FreezeReasonError.Text, "")
+                                    Height: |-
+                                      =36
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                              - FreezeReasonError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Enter a reason to freeze or resume the case."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =18
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email) && IsBlank(Trim(FreezeReasonInput.Value))
+                              - FreezeButtonRow_Tracker:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =12
+                                    Visible: |-
+                                      =!IsBlank(TrackerCandidateDropdown.Selected.Email)
+                                  Children:
+                                    - FreezeCaseButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Freeze case"
+                                          Color: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          DisplayMode: |-
+                                            =With({s: TrackerCandidateDropdown.Selected}, If(UserRole = "HR" && !IsBlank(s.Email) && s.IsInactive <> true && s.ConvertedToEmployee <> true && IsBlank(s.DeclineDate) && !IsBlank(Trim(FreezeReasonInput.Value)), DisplayMode.Edit, DisplayMode.Disabled))
+                                          Fill: |-
+                                            =ColorFade(ThemeAmber, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-029 AC1: freezing sets the hold flag only. Every automated step already skips cases with IsInactive = true, and the workflow status fields are left as they are.
+                                            With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email)},
+                                            If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive = true || c.ConvertedToEmployee = true || !IsBlank(c.DeclineDate) || IsBlank(Trim(FreezeReasonInput.Value)),
+                                            Notify("The case cannot be frozen. It must be eligible, not already frozen, and have a reason.", NotificationType.Error),
+                                            Patch(Candidates, c, {IsInactive: true, FreezeStatus: "Frozen", FreezeReason: Trim(FreezeReasonInput.Value), FreezeChangedOn: Now()});
+                                            If(IsEmpty(Errors(Candidates)), Reset(FreezeReasonInput); Notify("Case frozen.", NotificationType.Success), Notify("The freeze could not be saved.", NotificationType.Error))))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =160
+                                    - ResumeCaseButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Resume case"
+                                          Color: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          DisplayMode: |-
+                                            =With({s: TrackerCandidateDropdown.Selected}, If(UserRole = "HR" && !IsBlank(s.Email) && s.IsInactive = true && s.FreezeStatus = "Frozen" && !IsBlank(Trim(FreezeReasonInput.Value)), DisplayMode.Edit, DisplayMode.Disabled))
+                                          Fill: |-
+                                            =ColorFade(ThemeGreen, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-029 AC2: resume clears the hold flag only, so the case continues from the workflow state it had when it was frozen.
+                                            With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email)},
+                                            If(UserRole <> "HR" || IsBlank(c.Email) || c.IsInactive <> true || c.FreezeStatus <> "Frozen" || IsBlank(Trim(FreezeReasonInput.Value)),
+                                            Notify("The case cannot be resumed. It must be frozen and have a reason.", NotificationType.Error),
+                                            Patch(Candidates, c, {IsInactive: false, FreezeStatus: "Resumed", FreezeReason: Trim(FreezeReasonInput.Value), FreezeChangedOn: Now()});
+                                            If(IsEmpty(Errors(Candidates)), Reset(FreezeReasonInput); Notify("Case resumed.", NotificationType.Success), Notify("The resume could not be saved.", NotificationType.Error))))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =160
                         - TaskCard_Tracker:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
