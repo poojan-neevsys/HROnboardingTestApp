@@ -67,7 +67,10 @@
         { "name": "SupersededVersions", "type": "note" },
         { "name": "DocumentTracking", "type": "note" },
         { "name": "RequiredDocuments", "type": "text" },
-        { "name": "WorkAuthorization", "type": "note" }
+        { "name": "WorkAuthorization", "type": "note" },
+        { "name": "FreezeStatus", "type": "text" },
+        { "name": "FreezeReason", "type": "note" },
+        { "name": "FreezeChangedOn", "type": "dateTime" }
       ]
     }
   ]
