@@ -91,6 +91,23 @@ Screens:
                           =Navigate(Screen1, ScreenTransition.None)
                         Visible: |-
                           =UserRole = "HR"
+                  - NavEmployeeNavigator_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Employee Navigator"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(EmployeeNavigatorScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
                   - NavOffer_Home:
                       Control: Button
                       Properties:

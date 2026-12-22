@@ -1,0 +1,131 @@
+Screens:
+  EmployeeNavigatorScreen:
+    Properties:
+      OnVisible: |-
+        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - EmployeeNavigatorRootContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ColorFade(ThemeCard, 0)
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingLeft: |-
+              =24
+            PaddingRight: |-
+              =24
+            PaddingTop: |-
+              =24
+          Children:
+            - EmployeeNavigatorTitleLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Employee Navigator invitation"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Bold
+                  Height: |-
+                    =32
+                  Size: |-
+                    =22
+            - EmployeeNavigatorHelpLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="HR sends the Employee Navigator medical, dental and vision invitation and records its status here. Benefit elections are made by the employee in Employee Navigator and are not stored in this app."
+                  Color: |-
+                    =ColorFade(ThemeMuted, 0)
+                  Height: |-
+                    =36
+                  Size: |-
+                    =13
+            - EmployeeNavigatorEmailLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate email"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Height: |-
+                    =24
+            - EmployeeNavigatorEmailInput:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate email"
+                  Height: |-
+                    =40
+            - EmployeeNavigatorStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =// ST-048 AC1 (FR-086): show the invitation status already recorded for the candidate entered above.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(EmployeeNavigatorEmailInput.Value)))},
+                    If(IsBlank(c), "Employee Navigator invitation: no candidate selected",
+                    "Employee Navigator invitation: " & If(IsBlank(c.EmployeeNavigatorStatus), "not recorded", c.EmployeeNavigatorStatus)))
+                  Color: |-
+                    =ColorFade(ThemeMuted, 0)
+                  Height: |-
+                    =24
+                  Size: |-
+                    =13
+            - SendInvitationButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record invitation sent"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-048 AC1 (FR-086): record that the invitation was sent and when. Only the status and date are written; no benefit election fields are written. Only HR can record it.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(EmployeeNavigatorEmailInput.Value)))},
+                    If(!CanUseHrScreens || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can record the Employee Navigator invitation.", NotificationType.Error),
+                    Patch(Candidates, c, {EmployeeNavigatorStatus: "Invitation sent", EmployeeNavigatorStatusDate: Now()});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Employee Navigator invitation recorded as sent.", NotificationType.Success),
+                    Notify("The invitation status could not be recorded.", NotificationType.Error))))
+            - CompleteInvitationButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Record invitation completed"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-048 AC1 (FR-086): record that the candidate completed the invitation. Only the status and date are written; no benefit election fields are written. Only HR can record it.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(EmployeeNavigatorEmailInput.Value)))},
+                    If(!CanUseHrScreens || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only HR can record the Employee Navigator invitation.", NotificationType.Error),
+                    If(IsBlank(c.EmployeeNavigatorStatusDate) && IsBlank(c.EmployeeNavigatorStatus),
+                    Notify("Record that the invitation was sent before recording it as completed.", NotificationType.Error),
+                    Patch(Candidates, c, {EmployeeNavigatorStatus: "Invitation completed", EmployeeNavigatorStatusDate: Now()});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Employee Navigator invitation recorded as completed.", NotificationType.Success),
+                    Notify("The invitation status could not be recorded.", NotificationType.Error)))))
