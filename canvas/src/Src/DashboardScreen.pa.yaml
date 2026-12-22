@@ -205,7 +205,8 @@ Screens:
                               Height: |-
                                 =160
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank()))
+                                =// ST-036 AC1: cases removed from the active list are excluded from every active list.
+                                Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank()))
                             Children:
                               - OpenOffersTitle:
                                   Control: Label
@@ -251,7 +252,7 @@ Screens:
                               Height: |-
                                 =160
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && (MdApprovalStatus <> Blank() || DooApprovalStatus <> Blank()))
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && (MdApprovalStatus <> Blank() || DooApprovalStatus <> Blank()))
                             Children:
                               - ApprovalAgingTitle:
                                   Control: Label
@@ -297,7 +298,7 @@ Screens:
                               Height: |-
                                 =160
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank() && DocumentsStatus <> "Complete")
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank() && DocumentsStatus <> "Complete")
                             Children:
                               - OutstandingDocsTitle:
                                   Control: Label
@@ -343,7 +344,7 @@ Screens:
                               Height: |-
                                 =160
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && StartDate >= Today())
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && StartDate >= Today())
                             Children:
                               - UpcomingStartsTitle:
                                   Control: Label
@@ -389,7 +390,7 @@ Screens:
                               Height: |-
                                 =160
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && (DooAssignee <> Blank() || MdAssignee <> Blank() || ReleaseTaskAssignee <> Blank() || CorrectionAssignee <> Blank()))
+                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && (DooAssignee <> Blank() || MdAssignee <> Blank() || ReleaseTaskAssignee <> Blank() || CorrectionAssignee <> Blank()))
                             Children:
                               - TaskOwnersTitle:
                                   Control: Label
@@ -435,7 +436,7 @@ Screens:
                               Height: |-
                                 =160
                               Items: |-
-                                =Filter(Candidates, StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank())
+                                =Filter(Candidates, StartDate < Today() && ConvertedToEmployee <> true && RemovedFromActive <> true && DeclineDate = Blank())
                             Children:
                               - OverdueWorkTitle:
                                   Control: Label
