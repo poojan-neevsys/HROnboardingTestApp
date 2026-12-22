@@ -146,7 +146,7 @@ Screens:
                     If(IsBlank(c),
                     Notify("No candidate has that email.", NotificationType.Error),
                     With({payrollLine: "ST-044 ADP payroll setup request to " & PayrollAccountsEmail & " on " & Text(Today(), "yyyy-mm-dd") & ": Name " & c.LegalName & "; Start date " & Text(c.StartDate, "yyyy-mm-dd") & "; Employment type " & c.EmploymentType & "; Pay basis " & c.PayBasis & "; Compensation " & Text(c.Compensation) & " " & c.Currency & "; Work location " & c.WorkLocation & "; Department " & c.Department},
-                    Patch(Candidates, c, {NotificationLog: c.NotificationLog & Char(10) & payrollLine});
+                    Patch(Candidates, c, {NotificationLog: c.NotificationLog & Char(10) & payrollLine, PayrollStatus: "Awaiting Accounts confirmation"});
                     If(IsEmpty(Errors(Candidates)),
                     Notify("ADP payroll setup request recorded for " & PayrollAccountsEmail & ". It has not been sent: no mail connection is set up in this app.", NotificationType.Warning),
                     Notify("The payroll setup request could not be recorded.", NotificationType.Error))))))
