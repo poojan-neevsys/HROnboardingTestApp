@@ -68,5 +68,15 @@ App:
       LaptopRouteEmail = "shainan@neevsys.com";
       // ST-050 AC2 (FR-087): the Candidates column LaptopHrChoice holds HR's Yes or No for roles that are not in LaptopDefaultRoles.
       CanUseLaptopRequests = UserRole = "HR";
+      // ST-051 AC1 (FR-088): setup task list. Owner is the role's email; DueDays counts days from the day the checklist is generated; DependsOn names the task that must be Done first ("" = no prerequisite).
+      SetupTaskList = Table(
+          {Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""},
+          {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"},
+          {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"},
+          {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"},
+          {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}
+      );
+      // ST-051 AC1: the checklist text is written once to Candidates.SetupChecklist. It holds the owner, due date and prerequisite only; live status is derived from SetupTasksDone in CaseTrackerScreen.
+      SetupChecklistText = Concat(SetupTaskList, Task & " | Owner: " & Owner & " | Due: " & Text(DateAdd(Today(), DueDays, TimeUnit.Days), "yyyy-mm-dd") & " | Depends on: " & If(IsBlank(DependsOn), "None", DependsOn), Char(10));
     StartScreen: |-
       =HomeScreen
