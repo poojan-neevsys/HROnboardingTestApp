@@ -1,0 +1,146 @@
+Screens:
+  PayrollConfirmScreen:
+    Properties:
+      OnVisible: |-
+        =If(Not(CanUseAccountsPayroll), Navigate(HomeScreen, ScreenTransition.None));
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - PayrollRootContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ColorFade(ThemeCard, 0)
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingLeft: |-
+              =24
+            PaddingRight: |-
+              =24
+            PaddingTop: |-
+              =24
+          Children:
+            - PayrollTitleLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Confirm payroll setup"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Bold
+                  Height: |-
+                    =32
+                  Size: |-
+                    =22
+            - PayrollHelpLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="The payroll task is complete only when Accounts confirms the payroll setup. Sending the request is not enough. HR is notified when the task is confirmed or flagged."
+                  Color: |-
+                    =ColorFade(ThemeMuted, 0)
+                  Height: |-
+                    =40
+                  Size: |-
+                    =13
+            - PayrollCandidateEmailLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate email"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Height: |-
+                    =24
+            - PayrollCandidateEmailInput:
+                Control: TextInput
+                Properties:
+                  Height: |-
+                    =40
+            - PayrollStatusLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Payroll status: " & With({pc: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Value)))}, If(IsBlank(pc), "No candidate selected", If(IsBlank(pc.PayrollStatus), "Not requested", pc.PayrollStatus)))
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  Height: |-
+                    =24
+            - PayrollConfirmButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Confirm payroll setup"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-045 AC1 (FR-095): the payroll task completes only when Accounts confirms here. Only a request awaiting confirmation can be confirmed. ST-045 AC2 (FR-095): the outcome and the HR notification are written to the candidate record in one Patch (HrNotificationStatus is set to Pending, which queues the HR notification). If the write fails, nothing is recorded and the user is told.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Value)))},
+                    If(!CanUseAccountsPayroll || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only Accounts can confirm payroll setup.", NotificationType.Error),
+                    If(c.PayrollStatus <> "Awaiting Accounts confirmation",
+                    Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup confirmed by Accounts on " & Text(Today(), "yyyy-mm-dd") & ". HR notification queued for " & HrUserEmail & "."},
+                    Patch(Candidates, c, {PayrollStatus: "Confirmed", NotificationLog: logLine, HrNotificationStatus: "Pending: payroll setup confirmed " & Text(Today(), "yyyy-mm-dd")});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Payroll setup confirmed for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Success),
+                    Notify("The payroll confirmation could not be recorded.", NotificationType.Error))))))
+            - PayrollMissingInfoLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Missing payroll information (required to flag)"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Height: |-
+                    =24
+            - PayrollMissingInfoInput:
+                Control: TextInput
+                Properties:
+                  Height: |-
+                    =40
+            - PayrollFlagButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Flag missing information"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeRed, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-045 AC1 (FR-095): Accounts flags missing payroll information instead of confirming; the task is not complete. ST-045 AC2 (FR-095): the flag, its reason and the HR notification are written to the candidate record in one Patch (HrNotificationStatus is set to Pending).
+                    With({c: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Value)))},
+                    If(!CanUseAccountsPayroll || IsBlank(c),
+                    Notify("Enter the email of a candidate with a record. Only Accounts can flag payroll setup.", NotificationType.Error),
+                    If(c.PayrollStatus <> "Awaiting Accounts confirmation",
+                    Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
+                    If(IsBlank(Trim(PayrollMissingInfoInput.Value)),
+                    Notify("Enter the missing payroll information before flagging.", NotificationType.Error),
+                    With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup flagged by Accounts on " & Text(Today(), "yyyy-mm-dd") & ": missing information - " & Trim(PayrollMissingInfoInput.Value) & ". HR notification queued for " & HrUserEmail & "."},
+                    Patch(Candidates, c, {PayrollStatus: "Missing information", NotificationLog: logLine, HrNotificationStatus: "Pending: payroll setup flagged " & Text(Today(), "yyyy-mm-dd")});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Payroll setup flagged for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Warning),
+                    Notify("The payroll flag could not be recorded.", NotificationType.Error)))))))

@@ -278,6 +278,23 @@ Screens:
                           =Navigate(HrReleaseScreen, ScreenTransition.None)
                         Visible: |-
                           =UserRole = "HR"
+            - NavPayroll_Home:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Payroll confirmation"
+                  Align: |-
+                    =Align.Left
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =Color.Transparent
+                  Height: |-
+                    =44
+                  OnSelect: |-
+                    =Navigate(PayrollConfirmScreen, ScreenTransition.None)
+                  Visible: |-
+                    =UserRole = "Accounts"
             - Main_Home:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout

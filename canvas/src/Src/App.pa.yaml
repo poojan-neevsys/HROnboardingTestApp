@@ -40,7 +40,8 @@ App:
       DooAssigneeEmail = "doo@neevsys.com";
       MdUserEmail = "md@neevsys.com";
       // ST-011: the DOO assigned to every submitted offer is the DOO email above.
-      UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", "Other");
+      // ST-045: the Accounts user is the PayrollAccountsEmail address below (assumption: no separate Accounts email is given in the story).
+      UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", Lower(User().Email) = PayrollAccountsEmail, "Accounts", "Other");
       // ST-033 AC1 (FR-043): role-based access at app level. Each restricted screen checks these in OnVisible and sends anyone else back to HomeScreen. Compensation (salary) is only shown to HR, DOO and MD.
       CanUseHrScreens = UserRole = "HR";
       CanUseDooScreen = UserRole = "DOO";
@@ -59,5 +60,7 @@ App:
       CorporateEmailDomain = "neevsys.com";
       // ST-044 AC1 (FR-083): the ADP payroll setup request goes to this Accounts address only.
       PayrollAccountsEmail = "accounts@neevsys.com";
+      // ST-045 AC1 (FR-095): only the Accounts user confirms or flags the payroll setup on PayrollConfirmScreen.
+      CanUseAccountsPayroll = UserRole = "Accounts";
     StartScreen: |-
       =HomeScreen
