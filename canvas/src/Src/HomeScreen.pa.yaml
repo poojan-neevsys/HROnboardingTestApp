@@ -244,6 +244,23 @@ Screens:
                           =Navigate(DashboardScreen, ScreenTransition.None)
                         Visible: |-
                           =UserRole = "HR"
+                  - NavConfig_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Configuration"
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(ConfigurationScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
                   - NavRelease_Home:
                       Control: Button
                       Properties:

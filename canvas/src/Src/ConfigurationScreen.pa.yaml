@@ -1,0 +1,258 @@
+Screens:
+  ConfigurationScreen:
+    Properties:
+      OnVisible: |-
+        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
+        With({c: LookUp(Candidates, Email = WorkflowConfigKey)},
+        ClearCollect(ConfigCurrent,
+        {Title: "Approvers", SettingValue: Coalesce(c.WfApprovers, "")},
+        {Title: "Templates", SettingValue: Coalesce(c.WfTemplates, "")},
+        {Title: "TaskApplicability", SettingValue: Coalesce(c.WfTaskApplicability, "")},
+        {Title: "DueDateOffsets", SettingValue: Coalesce(c.WfDueDateOffsets, "")},
+        {Title: "BusinessTimeZone", SettingValue: Coalesce(c.WfBusinessTimeZone, "")},
+        {Title: "Contacts", SettingValue: Coalesce(c.WfContacts, "")}))
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - Root_Config:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ColorFade(ThemeBg, 0)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =0
+            Width: |-
+              =Parent.Width
+          Children:
+            - ConfigTopBar:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: |-
+                    =ColorFade(ThemeBorder, 0)
+                  BorderThickness: |-
+                    =1
+                  Fill: |-
+                    =ColorFade(ThemeCard, 0)
+                  FillPortions: |-
+                    =0
+                  Height: |-
+                    =64
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutGap: |-
+                    =16
+                  PaddingLeft: |-
+                    =24
+                  PaddingRight: |-
+                    =24
+                Children:
+                  - ConfigTitleLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Workflow configuration"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Height: |-
+                          =32
+                        Size: |-
+                          =22
+                  - ConfigUserLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =User().FullName & " - " & UserRole
+                        Align: |-
+                          =Align.Right
+                        Color: |-
+                          =ColorFade(ThemeMuted, 0)
+                        Height: |-
+                          =32
+                        Width: |-
+                          =320
+            - ConfigContent:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =12
+                  LayoutOverflowY: |-
+                    =LayoutOverflow.Scroll
+                  PaddingBottom: |-
+                    =24
+                  PaddingLeft: |-
+                    =24
+                  PaddingRight: |-
+                    =24
+                  PaddingTop: |-
+                    =24
+                Children:
+                  - ConfigHelpLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Every change is saved and recorded in the workflow configuration audit trail with the user and the time."
+                        Color: |-
+                          =ColorFade(ThemeMuted, 0)
+                        Height: |-
+                          =24
+                        Size: |-
+                          =13
+                  - ApproversLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Approvers (email addresses, separated by semicolons)"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                        Height: |-
+                          =24
+                  - ApproversInput:
+                      Control: TextInput
+                      Properties:
+                        Value: |-
+                          =LookUp(ConfigCurrent, Title = "Approvers").SettingValue
+                        Height: |-
+                          =40
+                  - TemplatesLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Templates (offer and packet template names and versions)"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                        Height: |-
+                          =24
+                  - TemplatesInput:
+                      Control: TextInput
+                      Properties:
+                        Value: |-
+                          =LookUp(ConfigCurrent, Title = "Templates").SettingValue
+                        Height: |-
+                          =40
+                  - TaskApplicabilityLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Task applicability (which workflow tasks apply)"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                        Height: |-
+                          =24
+                  - TaskApplicabilityInput:
+                      Control: TextInput
+                      Properties:
+                        Value: |-
+                          =LookUp(ConfigCurrent, Title = "TaskApplicability").SettingValue
+                        Height: |-
+                          =40
+                  - DueDateOffsetsLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Due-date offsets (days after the trigger for each task)"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                        Height: |-
+                          =24
+                  - DueDateOffsetsInput:
+                      Control: TextInput
+                      Properties:
+                        Value: |-
+                          =LookUp(ConfigCurrent, Title = "DueDateOffsets").SettingValue
+                        Height: |-
+                          =40
+                  - BusinessTimeZoneLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Business time zone"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                        Height: |-
+                          =24
+                  - BusinessTimeZoneInput:
+                      Control: TextInput
+                      Properties:
+                        Value: |-
+                          =LookUp(ConfigCurrent, Title = "BusinessTimeZone").SettingValue
+                        Height: |-
+                          =40
+                  - ContactsLabel:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Contacts (name and email for workflow questions)"
+                        Color: |-
+                          =ColorFade(ThemeText, 0)
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                        Height: |-
+                          =24
+                  - ContactsInput:
+                      Control: TextInput
+                      Properties:
+                        Value: |-
+                          =LookUp(ConfigCurrent, Title = "Contacts").SettingValue
+                        Height: |-
+                          =40
+                  - SaveConfigButton:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Save configuration"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Fill: |-
+                          =ColorFade(ThemeBlue, 0)
+                        Height: |-
+                          =40
+                        Width: |-
+                          =240
+                        OnSelect: |-
+                          =// ST-038 AC1 (FR-093): the six settings and their audit lines are written in one Patch of the workflow configuration record, so a failed write saves nothing and is reported as an error
+                          If(Not(CanUseHrScreens) || IsBlank(Trim(ApproversInput.Value)) || IsBlank(Trim(TemplatesInput.Value)) || IsBlank(Trim(TaskApplicabilityInput.Value)) || IsBlank(Trim(DueDateOffsetsInput.Value)) || IsBlank(Trim(BusinessTimeZoneInput.Value)) || IsBlank(Trim(ContactsInput.Value)),
+                          Notify("Enter every workflow setting. Only HR can save changes.", NotificationType.Error),
+                          Refresh(Candidates);
+                          If(IsBlank(LookUp(Candidates, Email = WorkflowConfigKey)), Patch(Candidates, Defaults(Candidates), {Email: WorkflowConfigKey, LegalName: "Workflow configuration", IsInactive: true}));
+                          With({rec: LookUp(Candidates, Email = WorkflowConfigKey)},
+                          With({changes: Filter(Table(
+                              {Setting: "Approvers", OldValue: Coalesce(rec.WfApprovers, ""), NewValue: Trim(ApproversInput.Value)},
+                              {Setting: "Templates", OldValue: Coalesce(rec.WfTemplates, ""), NewValue: Trim(TemplatesInput.Value)},
+                              {Setting: "TaskApplicability", OldValue: Coalesce(rec.WfTaskApplicability, ""), NewValue: Trim(TaskApplicabilityInput.Value)},
+                              {Setting: "DueDateOffsets", OldValue: Coalesce(rec.WfDueDateOffsets, ""), NewValue: Trim(DueDateOffsetsInput.Value)},
+                              {Setting: "BusinessTimeZone", OldValue: Coalesce(rec.WfBusinessTimeZone, ""), NewValue: Trim(BusinessTimeZoneInput.Value)},
+                              {Setting: "Contacts", OldValue: Coalesce(rec.WfContacts, ""), NewValue: Trim(ContactsInput.Value)}
+                          ), OldValue <> NewValue)},
+                          Patch(Candidates, rec, {WfApprovers: Trim(ApproversInput.Value), WfTemplates: Trim(TemplatesInput.Value), WfTaskApplicability: Trim(TaskApplicabilityInput.Value), WfDueDateOffsets: Trim(DueDateOffsetsInput.Value), WfBusinessTimeZone: Trim(BusinessTimeZoneInput.Value), WfContacts: Trim(ContactsInput.Value), DecisionHistory: Coalesce(rec.DecisionHistory, "") & Concat(changes, Text(Now(), DateTimeFormat.UTC) & " | CONFIG | " & Setting & " | " & Lower(User().Email) & " | from " & OldValue & " to " & NewValue & Char(10))})));
+                          If(IsEmpty(Errors(Candidates)), Notify("Workflow configuration saved and audited.", NotificationType.Success), Notify("The configuration could not be saved.", NotificationType.Error)))

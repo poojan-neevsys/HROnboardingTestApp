@@ -75,7 +75,13 @@
         { "name": "NotificationLog", "type": "note" },
         { "name": "RemovedFromActive", "type": "boolean" },
         { "name": "RemovalReason", "type": "note" },
-        { "name": "RemovalDate", "type": "dateTime" }
+        { "name": "RemovalDate", "type": "dateTime" },
+        { "name": "WfApprovers", "type": "note" },
+        { "name": "WfTemplates", "type": "note" },
+        { "name": "WfTaskApplicability", "type": "note" },
+        { "name": "WfDueDateOffsets", "type": "note" },
+        { "name": "WfBusinessTimeZone", "type": "note" },
+        { "name": "WfContacts", "type": "note" }
       ]
     }
   ]
