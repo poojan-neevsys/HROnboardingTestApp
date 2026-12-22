@@ -729,6 +729,187 @@ Screens:
                                       =6
                                     Width: |-
                                       =200
+                        - ChangeCard_Tracker:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =8
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                              Visible: |-
+                                =UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email)
+                            Children:
+                              - ChangeTitle_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Record start-date change, no-show or withdrawal"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - ChangeEventLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Event *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - ChangeEventDropdown:
+                                  Control: ModernDropdown
+                                  Properties:
+                                    ItemDisplayText: |-
+                                      =ThisItem.Value
+                                    AccessibleLabel: |-
+                                      ="Change event"
+                                    Height: |-
+                                      =36
+                                    Items: |-
+                                      =Table({Value: "Start date change"}, {Value: "No-show"}, {Value: "Withdrawal"})
+                              - ChangeNewDateLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="New start date * (start-date change only)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                                    Visible: |-
+                                      =ChangeEventDropdown.Selected.Value = "Start date change"
+                              - ChangeNewDateInput:
+                                  Control: DatePicker
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="New start date"
+                                    Height: |-
+                                      =36
+                                    Visible: |-
+                                      =ChangeEventDropdown.Selected.Value = "Start date change"
+                              - ChangeDateError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Enter the new start date for a start-date change."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =18
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =ChangeEventDropdown.Selected.Value = "Start date change" && IsBlank(ChangeNewDateInput.SelectedDate)
+                              - ChangeReasonLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Reason (required to record) *"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - ChangeReasonInput:
+                                  Control: TextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Change reason" & If(ChangeReasonError.Visible, ". " & ChangeReasonError.Text, "")
+                                    Height: |-
+                                      =36
+                              - ChangeReasonError:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Enter a reason to record the change."
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    Height: |-
+                                      =18
+                                    Size: |-
+                                      =12
+                                    Visible: |-
+                                      =IsBlank(Trim(ChangeReasonInput.Value))
+                              - ChangeSaveButton:
+                                  Control: Button
+                                  Properties:
+                                    Text: |-
+                                      ="Record change"
+                                    Color: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    DisplayMode: |-
+                                      =With({s: TrackerCandidateDropdown.Selected}, If(UserRole = "HR" && !IsBlank(s.Email) && !IsBlank(ChangeEventDropdown.Selected.Value) && !IsBlank(Trim(ChangeReasonInput.Value)) && (ChangeEventDropdown.Selected.Value <> "Start date change" || !IsBlank(ChangeNewDateInput.SelectedDate)), DisplayMode.Edit, DisplayMode.Disabled))
+                                    Fill: |-
+                                      =ColorFade(ThemeAmber, 0)
+                                    Height: |-
+                                      =40
+                                    OnSelect: |-
+                                      =// ST-037 AC1: a start-date change reschedules pending account activation to the new start date; a no-show or withdrawal cancels it. Task owners (DOO, MD, HR release, correction) are alerted: the alert is written to the candidate's NotificationLog with the owner names and shown to HR as a success message. Every change is appended to DecisionHistory.
+                                      With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email), event: ChangeEventDropdown.Selected.Value, reason: Trim(ChangeReasonInput.Value), newStart: ChangeNewDateInput.SelectedDate},
+                                      If(UserRole <> "HR" || IsBlank(c.Email) || c.ConvertedToEmployee = true || c.RemovedFromActive = true || IsBlank(event) || IsBlank(reason) || (event = "Start date change" && IsBlank(newStart)),
+                                      Notify("The change cannot be recorded. Choose an event, give a reason, enter a new start date for a start-date change, and use a case that is not converted or removed.", NotificationType.Error),
+                                      With({pending: !IsBlank(c.ActivationDate), isMove: event = "Start date change", owners: "DOO " & Coalesce(c.DooAssignee, "not assigned") & "; MD " & Coalesce(c.MdAssignee, "not assigned") & "; HR release " & Coalesce(c.ReleaseTaskAssignee, "not assigned") & "; correction " & Coalesce(c.CorrectionAssignee, "not assigned")},
+                                      With({action: If(pending, If(isMove, "pending activation rescheduled to " & Text(newStart, "yyyy-mm-dd"), "pending activation cancelled"), "no pending activation to change")},
+                                      Patch(Candidates, c, {
+                                      StartDate: If(isMove, newStart, c.StartDate),
+                                      ActivationDate: If(pending, If(isMove, newStart, Blank()), c.ActivationDate),
+                                      DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " " & event & " by " & User().FullName & " - " & reason & " | " & action & Char(10),
+                                      NotificationLog: Coalesce(c.NotificationLog, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " ALERT to task owners [" & owners & "] - " & event & ", " & action & Char(10)
+                                      });
+                                      If(IsEmpty(Errors(Candidates)), Reset(ChangeReasonInput); Reset(ChangeNewDateInput); Notify("Change recorded and task owners alerted.", NotificationType.Success), Notify("The change could not be saved.", NotificationType.Error))))))
+                                    RadiusBottomLeft: |-
+                                      =6
+                                    RadiusBottomRight: |-
+                                      =6
+                                    RadiusTopLeft: |-
+                                      =6
+                                    RadiusTopRight: |-
+                                      =6
+                                    Width: |-
+                                      =200
                         - TaskCard_Tracker:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
