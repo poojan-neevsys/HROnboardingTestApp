@@ -1,0 +1,98 @@
+Screens:
+  CorporateAccountScreen:
+    Properties:
+      OnVisible: |-
+        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - AccountRootContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ColorFade(ThemeCard, 0)
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingLeft: |-
+              =24
+            PaddingRight: |-
+              =24
+            PaddingTop: |-
+              =24
+          Children:
+            - AccountTitleLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Create corporate email account"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Bold
+                  Height: |-
+                    =32
+                  Size: |-
+                    =22
+            - AccountHelpLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="The account is firstname.lastname@neevsys.com. The name is checked for a collision, then the UPN is recorded with sign-in disabled."
+                  Color: |-
+                    =ColorFade(ThemeMuted, 0)
+                  Height: |-
+                    =24
+                  Size: |-
+                    =13
+            - CandidateEmailLabel:
+                Control: Label
+                Properties:
+                  Text: |-
+                    ="Candidate email"
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Height: |-
+                    =24
+            - CandidateEmailInput:
+                Control: TextInput
+                Properties:
+                  Height: |-
+                    =40
+            - CreateAccountButton:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Check and stage account"
+                  Color: |-
+                    =ColorFade(ThemeCard, 0)
+                  Fill: |-
+                    =ColorFade(ThemeBlue, 0)
+                  Height: |-
+                    =40
+                  Width: |-
+                    =240
+                  OnSelect: |-
+                    =// ST-042 AC1 (FR-081): the candidate's corporate UPN is firstname.lastname@domain. The name collision check runs before anything is recorded; on a collision nothing is written. The UPN and sign-in flag are written to the candidate record in one Patch.
+                    If(Not(CanUseHrScreens) || IsBlank(Trim(CandidateEmailInput.Value)),
+                    Notify("Enter the candidate email. Only HR can create corporate accounts.", NotificationType.Error),
+                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
+                    If(IsBlank(c),
+                    Notify("No candidate has that email.", NotificationType.Error),
+                    If(CountRows(Split(Trim(c.LegalName), " ")) < 2,
+                    Notify("The candidate legal name needs a first and last name.", NotificationType.Error),
+                    With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Result) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Result) & "@" & CorporateEmailDomain},
+                    If(!IsBlank(LookUp(Candidates, CorporateUPN = upn)) || !IsBlank(LookUp(Candidates, Email = upn)),
+                    Notify("That corporate email already exists. No account was staged.", NotificationType.Error),
+                    Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary"});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Corporate email " & upn & " recorded with sign-in disabled.", NotificationType.Success),
+                    Notify("The account could not be recorded.", NotificationType.Error))))))))

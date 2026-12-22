@@ -55,5 +55,7 @@ App:
       EmployeeFolderSuffixes = ForAll(Sequence(8, 2), " (" & Text(Value) & ")");
       // ST-040 AC1 (FR-079): the restricted folder is only for these roles; the value is stored on the employee record.
       EmployeeFolderPermissionText = "Restricted: HR, DOO and MD only";
+      // ST-042 AC1 (FR-081): corporate email is firstname.lastname@ this domain. CorporateAccountScreen checks for a name collision and records the UPN with sign-in disabled. The directory license check and the object ID need the identity boundary, which is not connected in this app.
+      CorporateEmailDomain = "neevsys.com";
     StartScreen: |-
       =HomeScreen

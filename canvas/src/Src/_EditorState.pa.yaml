@@ -21,3 +21,4 @@ EditorState:
     - CaseTrackerScreen
     - DashboardScreen
     - ConfigurationScreen
+    - CorporateAccountScreen
