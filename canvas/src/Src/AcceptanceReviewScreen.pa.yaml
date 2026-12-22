@@ -774,7 +774,7 @@ Screens:
                                   Control: Label
                                   Properties:
                                     Text: |-
-                                      ="Conversion is blocked: resolve all returned documents and conditions, and receive every required pre-start document, first."
+                                      ="Conversion is blocked: resolve all returned documents and conditions, and verify every required pre-start document, first."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
                                     Height: |-
@@ -782,7 +782,7 @@ Screens:
                                     Size: |-
                                       =12
                                     Visible: |-
-                                      =!IsBlank(AcceptanceCandidateDropdown.Selected.Email) && (!IsEmpty(Filter(Filter(Split(AcceptanceCandidateDropdown.Selected.RequiredDocuments, ";"), !IsBlank(Trim(Value))) As d, With({l: LookUp(Split(AcceptanceCandidateDropdown.Selected.DocumentTracking, Char(10)), StartsWith(Value, Trim(d.Value) & "|"))}, IsBlank(l.Value) || StartsWith(l.Value, Trim(d.Value) & "|Sent|")))) || AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved" || (!IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved"))
+                                      =!IsBlank(AcceptanceCandidateDropdown.Selected.Email) && (!IsEmpty(Filter(Filter(Split(AcceptanceCandidateDropdown.Selected.RequiredDocuments, ";"), !IsBlank(Trim(Value))) As d, With({l: LookUp(Split(AcceptanceCandidateDropdown.Selected.DocumentTracking, Char(10)), StartsWith(Value, Trim(d.Value) & "|"))}, IsBlank(l.Value) || (StartsWith(l.Value, Trim(d.Value) & "|Verified|") = false)))) || AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved" || (!IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved"))
                               - BtnRowConvert_Accept:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -872,7 +872,7 @@ Screens:
                                           Color: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
-                                            =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && !ConversionBlockedMessage.Visible, DisplayMode.Edit, DisplayMode.Disabled)
+                                            =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && !ConversionBlockedMessage.Visible && AcceptanceCandidateDropdown.Selected.ConvertedToEmployee <> true, DisplayMode.Edit, DisplayMode.Disabled)
                                           Fill: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
@@ -880,11 +880,18 @@ Screens:
                                           OnSelect: |-
                                             =// ST-023 AC1: re-check the stored record, so conversion is blocked while documents or conditions are unresolved
                                             // ST-024 AC2: also blocked while a required pre-start document (listed by HR on the candidate) is missing: no status, or its newest line is still Sent
+                                            // ST-039 AC1 (FR-070 AC1): conversion is allowed only when the newest status of every required pre-start document is Verified
+                                            // ST-039 AC2 (FR-070 AC2): a case that is already converted is not converted again, so exactly one employee record exists per case
                                             With({c: LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID)},
-                                            If(UserRole <> "HR" || IsBlank(c.ID) || !IsEmpty(Filter(Filter(Split(c.RequiredDocuments, ";"), !IsBlank(Trim(Value))) As d, With({l: LookUp(Split(c.DocumentTracking, Char(10)), StartsWith(Value, Trim(d.Value) & "|"))}, IsBlank(l.Value) || StartsWith(l.Value, Trim(d.Value) & "|Sent|")))) || c.DocumentsStatus <> "Resolved" || (!IsBlank(c.AcceptanceConditions) && c.ConditionsStatus <> "Resolved"),
-                                            Notify("Conversion is blocked: resolve all returned documents and conditions, and receive every required pre-start document, first.", NotificationType.Error),
+                                            If(UserRole <> "HR" || IsBlank(c.ID) || !IsEmpty(Filter(Filter(Split(c.RequiredDocuments, ";"), !IsBlank(Trim(Value))) As d, With({l: LookUp(Split(c.DocumentTracking, Char(10)), StartsWith(Value, Trim(d.Value) & "|"))}, IsBlank(l.Value) || (StartsWith(l.Value, Trim(d.Value) & "|Verified|") = false)))) || c.DocumentsStatus <> "Resolved" || (!IsBlank(c.AcceptanceConditions) && c.ConditionsStatus <> "Resolved"),
+                                            Notify("Conversion is blocked: resolve all returned documents and conditions, and verify every required pre-start document, first.", NotificationType.Error),
+                                            If(c.ConvertedToEmployee = true || !IsEmpty(Filter(Candidates, EmployeeCaseId = c.ID)),
+                                            Notify("This candidate is already converted to an employee record.", NotificationType.Error),
+                                            Patch(Candidates, Defaults(Candidates), {Email: "employee:" & Text(c.ID), LegalName: c.LegalName, PreferredName: c.PreferredName, Role: c.Role, Department: c.Department, EmploymentType: c.EmploymentType, WorkLocation: c.WorkLocation, ReportingManager: c.ReportingManager, StartDate: c.StartDate, Compensation: c.Compensation, PayBasis: c.PayBasis, Currency: c.Currency, IsInactive: true, EmployeeCaseId: c.ID});
+                                            If(IsEmpty(Errors(Candidates)),
                                             Patch(Candidates, c, {ConvertedToEmployee: true});
-                                            If(IsEmpty(Errors(Candidates)), Notify("Candidate converted to employee.", NotificationType.Success), Notify("The candidate could not be converted.", NotificationType.Error))))
+                                            If(IsEmpty(Errors(Candidates)), Notify("Candidate converted to employee.", NotificationType.Success), Notify("The candidate could not be converted.", NotificationType.Error)),
+                                            Notify("The employee record could not be created.", NotificationType.Error))))
                                           RadiusBottomLeft: |-
                                             =6
                                           RadiusBottomRight: |-
