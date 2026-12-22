@@ -246,13 +246,13 @@ Screens:
                           Refresh(Candidates);
                           If(IsBlank(LookUp(Candidates, Email = WorkflowConfigKey)), Patch(Candidates, Defaults(Candidates), {Email: WorkflowConfigKey, LegalName: "Workflow configuration", IsInactive: true}));
                           With({rec: LookUp(Candidates, Email = WorkflowConfigKey)},
-                          With({cfgChangeRows: Filter(Table(
+                          ClearCollect(ConfigChanges, Filter(Table(
                               {Setting: "Approvers", OldValue: Coalesce(rec.WfApprovers, ""), NewValue: Trim(ApproversInput.Value)},
                               {Setting: "Templates", OldValue: Coalesce(rec.WfTemplates, ""), NewValue: Trim(TemplatesInput.Value)},
                               {Setting: "TaskApplicability", OldValue: Coalesce(rec.WfTaskApplicability, ""), NewValue: Trim(TaskApplicabilityInput.Value)},
                               {Setting: "DueDateOffsets", OldValue: Coalesce(rec.WfDueDateOffsets, ""), NewValue: Trim(DueDateOffsetsInput.Value)},
                               {Setting: "BusinessTimeZone", OldValue: Coalesce(rec.WfBusinessTimeZone, ""), NewValue: Trim(BusinessTimeZoneInput.Value)},
                               {Setting: "Contacts", OldValue: Coalesce(rec.WfContacts, ""), NewValue: Trim(ContactsInput.Value)}
-                          ), OldValue <> NewValue)},
-                          Patch(Candidates, rec, {WfApprovers: Trim(ApproversInput.Value), WfTemplates: Trim(TemplatesInput.Value), WfTaskApplicability: Trim(TaskApplicabilityInput.Value), WfDueDateOffsets: Trim(DueDateOffsetsInput.Value), WfBusinessTimeZone: Trim(BusinessTimeZoneInput.Value), WfContacts: Trim(ContactsInput.Value), DecisionHistory: Coalesce(rec.DecisionHistory, "") & Concat(cfgChangeRows,Text(Now(), DateTimeFormat.UTC) & " | CONFIG | " & Setting & " | " & Lower(User().Email) & " | from " & OldValue & " to " & NewValue & Char(10))})));
+                          ), OldValue <> NewValue));
+                          Patch(Candidates, rec, {WfApprovers: Trim(ApproversInput.Value), WfTemplates: Trim(TemplatesInput.Value), WfTaskApplicability: Trim(TaskApplicabilityInput.Value), WfDueDateOffsets: Trim(DueDateOffsetsInput.Value), WfBusinessTimeZone: Trim(BusinessTimeZoneInput.Value), WfContacts: Trim(ContactsInput.Value), DecisionHistory: Coalesce(rec.DecisionHistory, "") & Concat(ConfigChanges,Text(Now(), DateTimeFormat.UTC) & " | CONFIG | " & Setting & " | " & Lower(User().Email) & " | from " & OldValue & " to " & NewValue & Char(10))}));
                           If(IsEmpty(Errors(Candidates)), Notify("Workflow configuration saved and audited.", NotificationType.Success), Notify("The configuration could not be saved.", NotificationType.Error)))
