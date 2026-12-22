@@ -86,7 +86,10 @@
         { "name": "EmployeeFolderName", "type": "text" },
         { "name": "EmployeeFolderPath", "type": "text" },
         { "name": "EmployeeFolderPermissions", "type": "note" },
-        { "name": "EmployeeFolderVerified", "type": "boolean" }
+        { "name": "EmployeeFolderVerified", "type": "boolean" },
+        { "name": "EmployeeFolderDocuments", "type": "note" },
+        { "name": "EmployeeFolderFiled", "type": "boolean" },
+        { "name": "FiledFolderPath", "type": "text" }
       ]
     }
   ]

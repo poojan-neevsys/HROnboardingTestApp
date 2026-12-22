@@ -946,3 +946,42 @@ Screens:
                                             =6
                                           Width: |-
                                             =240
+                                    - FileDocumentsButton:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="File documents in employee folder"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && AcceptanceCandidateDropdown.Selected.ConvertedToEmployee = true && LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID).EmployeeFolderVerified = true && LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID).EmployeeFolderFiled <> true, DisplayMode.Edit, DisplayMode.Disabled)
+                                          Fill: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// ST-041 AC1 (FR-080): HR files the verified onboarding documents in the verified employee folder. Filing is blocked unless the newest line of every required pre-start document is Verified (same rule as ST-039 AC1).
+                                            // ST-041 AC1 (FR-080): the exact document lines, with their versions, are kept on the employee record and the case is linked to the folder path.
+                                            With({c: LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID), emp: LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID)},
+                                            If(UserRole <> "HR" || IsBlank(c.ID) || IsBlank(emp.ID) || emp.EmployeeFolderVerified <> true || emp.EmployeeFolderFiled = true,
+                                            Notify("Documents can only be filed once, by HR, in a verified employee folder.", NotificationType.Error),
+                                            If(!IsEmpty(Filter(Filter(Split(c.RequiredDocuments, ";"), !IsBlank(Trim(Value))) As d, With({l: LookUp(Split(c.DocumentTracking, Char(10)), StartsWith(Value, Trim(d.Value) & "|"))}, IsBlank(l.Value) || (StartsWith(l.Value, Trim(d.Value) & "|Verified|") = false)))),
+                                            Notify("Filing is blocked: verify every required pre-start document first.", NotificationType.Error),
+                                            // ST-041 AC1 (FR-080): link the case to the folder first; mark the folder filed only when that link saved, so a failed link can be retried.
+                                            Patch(Candidates, c, {FiledFolderPath: emp.EmployeeFolderPath});
+                                            If(IsEmpty(Errors(Candidates)), Patch(Candidates, emp, {EmployeeFolderDocuments: Coalesce(c.DocumentTracking, ""), EmployeeFolderFiled: true}));
+                                            If(IsEmpty(Errors(Candidates)), Notify("Verified documents filed in the employee folder.", NotificationType.Success), Notify("The documents could not be filed.", NotificationType.Error)))))
+                                          RadiusBottomLeft: |-
+                                            =6
+                                          RadiusBottomRight: |-
+                                            =6
+                                          RadiusTopLeft: |-
+                                            =6
+                                          RadiusTopRight: |-
+                                            =6
+                                          Width: |-
+                                            =240
