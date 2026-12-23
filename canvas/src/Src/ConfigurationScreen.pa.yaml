@@ -168,6 +168,8 @@ Screens:
                   - ApproversInput:
                       Control: TextInput
                       Properties:
+                        AccessibleLabel: |-
+                          ="Approvers (email addresses, separated by semicolons)"
                         Value: |-
                           =LookUp(ConfigCurrent, Title = "Approvers").SettingValue
                         Height: |-
@@ -186,6 +188,8 @@ Screens:
                   - TemplatesInput:
                       Control: TextInput
                       Properties:
+                        AccessibleLabel: |-
+                          ="Templates (offer and packet template names and versions)"
                         Value: |-
                           =LookUp(ConfigCurrent, Title = "Templates").SettingValue
                         Height: |-
@@ -204,6 +208,8 @@ Screens:
                   - TaskApplicabilityInput:
                       Control: TextInput
                       Properties:
+                        AccessibleLabel: |-
+                          ="Task applicability (which workflow tasks apply)"
                         Value: |-
                           =LookUp(ConfigCurrent, Title = "TaskApplicability").SettingValue
                         Height: |-
@@ -222,6 +228,8 @@ Screens:
                   - DueDateOffsetsInput:
                       Control: TextInput
                       Properties:
+                        AccessibleLabel: |-
+                          ="Due-date offsets (days after the trigger for each task)"
                         Value: |-
                           =LookUp(ConfigCurrent, Title = "DueDateOffsets").SettingValue
                         Height: |-
@@ -240,6 +248,8 @@ Screens:
                   - BusinessTimeZoneInput:
                       Control: TextInput
                       Properties:
+                        AccessibleLabel: |-
+                          ="Business time zone"
                         Value: |-
                           =LookUp(ConfigCurrent, Title = "BusinessTimeZone").SettingValue
                         Height: |-
@@ -258,6 +268,8 @@ Screens:
                   - ContactsInput:
                       Control: TextInput
                       Properties:
+                        AccessibleLabel: |-
+                          ="Contacts (name and email for workflow questions)"
                         Value: |-
                           =LookUp(ConfigCurrent, Title = "Contacts").SettingValue
                         Height: |-
