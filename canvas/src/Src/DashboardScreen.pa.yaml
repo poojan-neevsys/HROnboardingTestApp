@@ -24,10 +24,14 @@ Screens:
       - NoAccessHomeButton_DashboardScreen:
           Control: ModernButton
           Properties:
+            Appearance: |-
+              =ButtonAppearance.Outline
+            Color: |-
+              =ThemeText
             Text: |-
               ="Home"
             Height: |-
-              =40
+              =36
             Width: |-
               =Max(96, 40 + 9 * Len(Self.Text))
             X: |-
@@ -116,10 +120,14 @@ Screens:
                       Properties:
                         AccessibleLabel: |-
                           ="Open flow monitor"
+                        Appearance: |-
+                          =ButtonAppearance.Outline
+                        Color: |-
+                          =ThemeText
                         Text: |-
                           ="Flow monitor"
                         Height: |-
-                          =40
+                          =36
                         OnSelect: |-
                           =Navigate(FlowMonitorScreen, ScreenTransition.None)
                         Width: |-
@@ -132,15 +140,19 @@ Screens:
                         Text: |-
                           ="Back to home"
                         FontColor: |-
-                          =ColorFade(ThemeCard, 0)
+                          =ThemeText
                         BasePaletteColor: |-
-                          =ColorFade(ThemeBlue, 0)
+                          =ThemeCard
+                        BorderColor: |-
+                          =ThemeText
+                        BorderThickness: |-
+                          =1
                         Height: |-
-                          =40
+                          =36
                         OnSelect: |-
                           =Navigate(HomeScreen, ScreenTransition.None)
                         Width: |-
-                          =160
+                          =Max(96, 40 + 9 * Len(Self.Text))
             - DashboardContent:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
@@ -1052,15 +1064,19 @@ Screens:
                                     Text: |-
                                       ="Clear filters"
                                     FontColor: |-
-                                      =ColorFade(ThemeText, 0)
+                                      =ThemeText
                                     BasePaletteColor: |-
-                                      =ColorFade(ThemeCard, 0)
+                                      =ThemeCard
+                                    BorderColor: |-
+                                      =ThemeText
+                                    BorderThickness: |-
+                                      =1
                                     Height: |-
-                                      =40
+                                      =36
                                     OnSelect: |-
                                       =Reset(CasesStageDropdown); Reset(CasesOwnerInput); Reset(CasesFromDate); Reset(CasesToDate); Reset(CasesOverdueDropdown); Reset(CasesExceptionDropdown); Reset(CasesNameInput)
                                     Width: |-
-                                      =160
+                                      =Max(96, 40 + 9 * Len(Self.Text))
                   - CountRow_Dashboard:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -1251,14 +1267,18 @@ Screens:
                           ="Notify owners of overdue items"
                         AccessibleLabel: |-
                           ="Notify owners of overdue items"
+                        FontColor: |-
+                          =ThemeCard
+                        BasePaletteColor: |-
+                          =ThemeBlue
                         Visible: |-
                           =UserRole = "HR"
                         OnSelect: |-
                           =ForAll(Filter(Candidates, ConvertedToEmployee <> true && (DooAssignee <> Blank() || MdAssignee <> Blank() || ReleaseTaskAssignee <> Blank() || CorrectionAssignee <> Blank())), Patch(Candidates, ThisRecord, {NotificationLog: If(IsBlank(ThisRecord.NotificationLog), "", ThisRecord.NotificationLog & Char(10)) & Text(Now(), "yyyy-mm-dd hh:mm") & " | " & If(ThisRecord.StartDate < Today() && ThisRecord.DeclineDate = Blank(), "Overdue", If(ThisRecord.AcceptanceDate <> Blank() || ThisRecord.DeclineDate <> Blank(), "Candidate response", "Handoff")) & " | Candidate ID " & Text(ThisRecord.ID) & " | To " & Coalesce(ThisRecord.DooAssignee, ThisRecord.MdAssignee, ThisRecord.ReleaseTaskAssignee, ThisRecord.CorrectionAssignee) & " | Delivery queued, no attachments"}))
                         Height: |-
-                          =40
+                          =36
                         Width: |-
-                          =200
+                          =Max(96, 40 + 9 * Len(Self.Text))
                   - CasesGallery:
                       Control: Gallery
                       Variant: Vertical

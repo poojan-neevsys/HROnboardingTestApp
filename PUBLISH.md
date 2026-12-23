@@ -2,15 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- Open each of the five screens as an HR user and confirm the sidebar, title/user top bar, and white-card layout are visible.
-- On each screen, inspect labels and help/status text at a narrow window width; confirm wrapping does not clip the text.
-- Open LaptopRequestScreen and confirm both button pairs appear side by side; open EmployeeNavigatorScreen and confirm each card shows its status above its buttons.
-- Open a restricted screen as a user without access; confirm only the no-access message and Home button appear, and Home navigates successfully.
-
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
