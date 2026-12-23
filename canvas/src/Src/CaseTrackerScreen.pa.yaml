@@ -2,7 +2,8 @@ Screens:
   CaseTrackerScreen:
     Properties:
       OnVisible: |-
-        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None))
+        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
+        ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
@@ -237,7 +238,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="All (" & CountRows(Filter(Candidates, RemovedFromActive <> true)) & ")"
+                                            ="All (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true)) & ")"
                                           AccessibleLabel: |-
                                             ="Show all onboarding requests"
                                           BasePaletteColor: |-
@@ -254,7 +255,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="Draft (" & CountRows(Filter(Candidates, RemovedFromActive <> true && IsDraft = true)) & ")"
+                                            ="Draft (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && IsDraft = true)) & ")"
                                           AccessibleLabel: |-
                                             ="Show draft onboarding requests"
                                           BasePaletteColor: |-
@@ -271,7 +272,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="In Approval (" & CountRows(Filter(Candidates, RemovedFromActive <> true && IsDraft <> true && (DooApprovalStatus = "Pending" || MdApprovalStatus = "Pending"))) & ")"
+                                            ="In Approval (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && IsDraft <> true && (DooApprovalStatus = "Pending" || MdApprovalStatus = "Pending"))) & ")"
                                           AccessibleLabel: |-
                                             ="Show onboarding requests in approval"
                                           BasePaletteColor: |-
@@ -288,7 +289,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="Offer Released (" & CountRows(Filter(Candidates, RemovedFromActive <> true && IsDraft <> true && OfferMessageId <> Blank() && ConvertedToEmployee <> true && FreezeStatus <> "Frozen" && CorrectionStatus <> "Reverted" && AcceptanceDate = Blank())) & ")"
+                                            ="Offer Released (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && IsDraft <> true && OfferMessageId <> Blank() && ConvertedToEmployee <> true && FreezeStatus <> "Frozen" && CorrectionStatus <> "Reverted" && AcceptanceDate = Blank())) & ")"
                                           AccessibleLabel: |-
                                             ="Show offer released onboarding requests"
                                           BasePaletteColor: |-
@@ -305,7 +306,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="Frozen (" & CountRows(Filter(Candidates, RemovedFromActive <> true && FreezeStatus = "Frozen")) & ")"
+                                            ="Frozen (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && FreezeStatus = "Frozen")) & ")"
                                           AccessibleLabel: |-
                                             ="Show frozen onboarding requests"
                                           BasePaletteColor: |-
@@ -322,7 +323,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="Reverted (" & CountRows(Filter(Candidates, RemovedFromActive <> true && CorrectionStatus = "Reverted")) & ")"
+                                            ="Reverted (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && CorrectionStatus = "Reverted")) & ")"
                                           AccessibleLabel: |-
                                             ="Show reverted onboarding requests"
                                           BasePaletteColor: |-
@@ -339,7 +340,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="Onboarded (" & CountRows(Filter(Candidates, RemovedFromActive <> true && ConvertedToEmployee = true)) & ")"
+                                            ="Onboarded (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && ConvertedToEmployee = true)) & ")"
                                           AccessibleLabel: |-
                                             ="Show onboarded requests"
                                           BasePaletteColor: |-
@@ -430,6 +431,306 @@ Screens:
                                             =36
                                           Width: |-
                                             =96
+                              # UI-07 (ST-061): Onboarding Requests table. Columns: Offer ID (link), Employee Name, Job Title, Department, Joining Date, Status (colored badge), Last Updated, row actions. Rows come from colOnboardingRequests and are reloaded after each action.
+                              - OnboardingTableHeader_Tracker:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Height: |-
+                                      =32
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =8
+                                  Children:
+                                    - OnboardingHeaderOfferId_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Offer ID"
+                                          FillPortions: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                    - OnboardingHeaderEmployee_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Employee Name"
+                                          FillPortions: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                    - OnboardingHeaderJobTitle_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Job Title"
+                                          FillPortions: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                    - OnboardingHeaderDepartment_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Department"
+                                          FillPortions: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                    - OnboardingHeaderJoiningDate_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Joining Date"
+                                          FillPortions: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                    - OnboardingHeaderStatus_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Status"
+                                          FillPortions: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                    - OnboardingHeaderLastUpdated_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Last Updated"
+                                          FillPortions: |-
+                                            =1
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                                    - OnboardingHeaderActions_Tracker:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Actions"
+                                          Width: |-
+                                            =420
+                                          Color: |-
+                                            =ColorFade(ThemeMuted, 0)
+                              - OnboardingRequestsTable_Tracker:
+                                  Control: Gallery
+                                  Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                                  Properties:
+                                    Height: |-
+                                      =360
+                                    Items: |-
+                                      =colOnboardingRequests
+                                    TemplateSize: |-
+                                      =48
+                                    Width: |-
+                                      =Parent.Width
+                                  Children:
+                                    - OnboardingRowContainer_Tracker:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: |-
+                                            =44
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Center
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Horizontal
+                                          LayoutGap: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.Width
+                                        Children:
+                                          - OnboardingOfferIdLink_Tracker:
+                                              Control: Button
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.ID)
+                                                AccessibleLabel: |-
+                                                  ="Open offer " & Text(ThisItem.ID)
+                                                BasePaletteColor: |-
+                                                  =Color.Transparent
+                                                FontColor: |-
+                                                  =ColorFade(ThemeBlue, 0)
+                                                FillPortions: |-
+                                                  =1
+                                                # UI-07 (ST-061), criterion 1: the Offer ID link opens the offer in OfferScreen.
+                                                OnSelect: |-
+                                                  =Set(SelectedOnboardingRecord, ThisItem); Navigate(OfferScreen, ScreenTransition.None)
+                                          - OnboardingEmployeeName_Tracker:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                                                FillPortions: |-
+                                                  =1
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                          - OnboardingJobTitle_Tracker:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  =ThisItem.Role
+                                                FillPortions: |-
+                                                  =1
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                          - OnboardingDepartment_Tracker:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  =ThisItem.Department
+                                                FillPortions: |-
+                                                  =1
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                          - OnboardingJoiningDate_Tracker:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.StartDate, "dd mmm yyyy")
+                                                FillPortions: |-
+                                                  =1
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                          # UI-07 (ST-061): status is a colored badge. The status text comes from the Candidates fields; the same status name drives the fill colour.
+                                          - OnboardingStatusBadge_Tracker:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, st)
+                                                Fill: |-
+                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, Switch(st, "Onboarded", ColorFade(ThemeNavy, 0), "Frozen", ColorFade(ThemeRed, 0), "Reverted", ColorFade(ThemeRed, 0), "Draft", ColorFade(ThemeMuted, 0), ColorFade(ThemeBlue, 0)))
+                                                Color: |-
+                                                  =ColorFade(ThemeCard, 0)
+                                                FillPortions: |-
+                                                  =1
+                                                Height: |-
+                                                  =28
+                                          - OnboardingLastUpdated_Tracker:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  =Text(ThisItem.Modified, "dd mmm yyyy")
+                                                FillPortions: |-
+                                                  =1
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                          - OnboardingRowActions_Tracker:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =44
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =4
+                                                Width: |-
+                                                  =420
+                                              Children:
+                                                - ReleaseRowButton_Tracker:
+                                                    Control: Button
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Release"
+                                                      AccessibleLabel: |-
+                                                        ="Release offer " & Text(ThisItem.ID)
+                                                      FontColor: |-
+                                                        =ColorFade(ThemeCard, 0)
+                                                      BasePaletteColor: |-
+                                                        =ColorFade(ThemeBlue, 0)
+                                                      Height: |-
+                                                        =36
+                                                      Width: |-
+                                                        =84
+                                                      OnSelect: |-
+                                                        =Set(SelectedOnboardingRecord, ThisItem); Navigate(HrReleaseScreen, ScreenTransition.None)
+                                                - FreezeRowButton_Tracker:
+                                                    Control: Button
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Freeze"
+                                                      AccessibleLabel: |-
+                                                        ="Freeze offer " & Text(ThisItem.ID)
+                                                      FontColor: |-
+                                                        =ColorFade(ThemeCard, 0)
+                                                      BasePaletteColor: |-
+                                                        =ColorFade(ThemeNavy, 0)
+                                                      Height: |-
+                                                        =36
+                                                      Width: |-
+                                                        =84
+                                                      Visible: |-
+                                                        =ThisItem.FreezeStatus <> "Frozen"
+                                                      OnSelect: |-
+                                                        =Patch(Candidates, ThisItem, {FreezeStatus: "Frozen", FreezeChangedOn: Now()});
+                                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding request frozen.", NotificationType.Success), Notify("The onboarding request could not be frozen.", NotificationType.Error));
+                                                        ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
+                                                - ResumeRowButton_Tracker:
+                                                    Control: Button
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Resume"
+                                                      AccessibleLabel: |-
+                                                        ="Resume offer " & Text(ThisItem.ID)
+                                                      FontColor: |-
+                                                        =ColorFade(ThemeCard, 0)
+                                                      BasePaletteColor: |-
+                                                        =ColorFade(ThemeNavy, 0)
+                                                      Height: |-
+                                                        =36
+                                                      Width: |-
+                                                        =84
+                                                      Visible: |-
+                                                        =ThisItem.FreezeStatus = "Frozen"
+                                                      OnSelect: |-
+                                                        =Patch(Candidates, ThisItem, {FreezeStatus: Blank(), FreezeChangedOn: Now()});
+                                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding request resumed.", NotificationType.Success), Notify("The onboarding request could not be resumed.", NotificationType.Error));
+                                                        ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
+                                                - RevertRowButton_Tracker:
+                                                    Control: Button
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Revert"
+                                                      AccessibleLabel: |-
+                                                        ="Revert offer " & Text(ThisItem.ID)
+                                                      FontColor: |-
+                                                        =ColorFade(ThemeCard, 0)
+                                                      BasePaletteColor: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      Height: |-
+                                                        =36
+                                                      Width: |-
+                                                        =84
+                                                      OnSelect: |-
+                                                        =Patch(Candidates, ThisItem, {CorrectionStatus: "Reverted", CorrectionCreatedOn: Now()});
+                                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding request reverted.", NotificationType.Success), Notify("The onboarding request could not be reverted.", NotificationType.Error));
+                                                        ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
+                                                - MoreRowButton_Tracker:
+                                                    Control: Button
+                                                    Properties:
+                                                      Text: |-
+                                                        ="More"
+                                                      AccessibleLabel: |-
+                                                        ="More actions for offer " & Text(ThisItem.ID)
+                                                      FontColor: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      BasePaletteColor: |-
+                                                        =ColorFade(ThemeCard, 0)
+                                                      Height: |-
+                                                        =36
+                                                      Width: |-
+                                                        =84
+                                                      # UI-07 (ST-061), criterion 2: "More" opens the offer in OfferScreen, which holds the offer's further actions.
+                                                      OnSelect: |-
+                                                        =Set(SelectedOnboardingRecord, ThisItem); Navigate(OfferScreen, ScreenTransition.None)
                         - TrackerRoleNotice:
                             Control: Label
                             Properties:
