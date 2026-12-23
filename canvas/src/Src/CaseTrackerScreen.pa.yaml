@@ -165,6 +165,271 @@ Screens:
                         PaddingTop: |-
                           =24
                       Children:
+                        - OnboardingRequestsCard_Tracker:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                              Visible: |-
+                                =UserRole = "HR"
+                            Children:
+                              - OnboardingRequestsTitle_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Onboarding Requests"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              # UI-06 AC1 (ST-060): status tabs with counts. Each count uses the same status rules as its tab; removed cases are excluded from every tab.
+                              - OnboardingTabsRow_Tracker:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =8
+                                    LayoutOverflowX: |-
+                                      =LayoutOverflow.Scroll
+                                  Children:
+                                    - OnboardingTabAll_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="All (" & CountRows(Filter(Candidates, RemovedFromActive <> true)) & ")"
+                                          AccessibleLabel: |-
+                                            ="Show all onboarding requests"
+                                          BasePaletteColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "All", ColorFade(ThemeBlue, 0), ColorFade(ThemeCard, 0))
+                                          FontColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "All", ColorFade(ThemeCard, 0), ColorFade(ThemeText, 0))
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =Set(OnboardingStatusTab, "All")
+                                    - OnboardingTabDraft_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Draft (" & CountRows(Filter(Candidates, RemovedFromActive <> true && IsDraft = true)) & ")"
+                                          AccessibleLabel: |-
+                                            ="Show draft onboarding requests"
+                                          BasePaletteColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Draft", ColorFade(ThemeBlue, 0), ColorFade(ThemeCard, 0))
+                                          FontColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Draft", ColorFade(ThemeCard, 0), ColorFade(ThemeText, 0))
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =Set(OnboardingStatusTab, "Draft")
+                                    - OnboardingTabInApproval_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="In Approval (" & CountRows(Filter(Candidates, RemovedFromActive <> true && IsDraft <> true && (DooApprovalStatus = "Pending" || MdApprovalStatus = "Pending"))) & ")"
+                                          AccessibleLabel: |-
+                                            ="Show onboarding requests in approval"
+                                          BasePaletteColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "In Approval", ColorFade(ThemeBlue, 0), ColorFade(ThemeCard, 0))
+                                          FontColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "In Approval", ColorFade(ThemeCard, 0), ColorFade(ThemeText, 0))
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =Set(OnboardingStatusTab, "In Approval")
+                                    - OnboardingTabOfferReleased_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Offer Released (" & CountRows(Filter(Candidates, RemovedFromActive <> true && IsDraft <> true && OfferMessageId <> Blank() && ConvertedToEmployee <> true && FreezeStatus <> "Frozen" && CorrectionStatus <> "Reverted" && AcceptanceDate = Blank())) & ")"
+                                          AccessibleLabel: |-
+                                            ="Show offer released onboarding requests"
+                                          BasePaletteColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Offer Released", ColorFade(ThemeBlue, 0), ColorFade(ThemeCard, 0))
+                                          FontColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Offer Released", ColorFade(ThemeCard, 0), ColorFade(ThemeText, 0))
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =Set(OnboardingStatusTab, "Offer Released")
+                                    - OnboardingTabFrozen_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Frozen (" & CountRows(Filter(Candidates, RemovedFromActive <> true && FreezeStatus = "Frozen")) & ")"
+                                          AccessibleLabel: |-
+                                            ="Show frozen onboarding requests"
+                                          BasePaletteColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Frozen", ColorFade(ThemeBlue, 0), ColorFade(ThemeCard, 0))
+                                          FontColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Frozen", ColorFade(ThemeCard, 0), ColorFade(ThemeText, 0))
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =Set(OnboardingStatusTab, "Frozen")
+                                    - OnboardingTabReverted_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Reverted (" & CountRows(Filter(Candidates, RemovedFromActive <> true && CorrectionStatus = "Reverted")) & ")"
+                                          AccessibleLabel: |-
+                                            ="Show reverted onboarding requests"
+                                          BasePaletteColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Reverted", ColorFade(ThemeBlue, 0), ColorFade(ThemeCard, 0))
+                                          FontColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Reverted", ColorFade(ThemeCard, 0), ColorFade(ThemeText, 0))
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =Set(OnboardingStatusTab, "Reverted")
+                                    - OnboardingTabOnboarded_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Onboarded (" & CountRows(Filter(Candidates, RemovedFromActive <> true && ConvertedToEmployee = true)) & ")"
+                                          AccessibleLabel: |-
+                                            ="Show onboarded requests"
+                                          BasePaletteColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Onboarded", ColorFade(ThemeBlue, 0), ColorFade(ThemeCard, 0))
+                                          FontColor: |-
+                                            =If(Coalesce(OnboardingStatusTab, "All") = "Onboarded", ColorFade(ThemeCard, 0), ColorFade(ThemeText, 0))
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =Set(OnboardingStatusTab, "Onboarded")
+                              # UI-06 AC2 (ST-060): search box for employee, job title or offer ID, plus filter and export buttons.
+                              - OnboardingSearchLabel_Tracker:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Search employee, job title or offer ID"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Height: |-
+                                      =20
+                                    Size: |-
+                                      =13
+                              - OnboardingToolsRow_Tracker:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =8
+                                  Children:
+                                    - OnboardingSearchInput_Tracker:
+                                        Control: TextInput
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Search employee, job title or offer ID"
+                                          HintText: |-
+                                            ="Search employee, job title or offer ID"
+                                          FillPortions: |-
+                                            =1
+                                          Height: |-
+                                            =36
+                                    - OnboardingFilterButton_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Filter"
+                                          AccessibleLabel: |-
+                                            ="Filter onboarding requests"
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          FontColor: |-
+                                            =ColorFade(ThemeText, 0)
+                                          BasePaletteColor: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =36
+                                          Width: |-
+                                            =96
+                                    - OnboardingExportButton_Tracker:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Export"
+                                          AccessibleLabel: |-
+                                            ="Export onboarding requests"
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          FontColor: |-
+                                            =ColorFade(ThemeText, 0)
+                                          BasePaletteColor: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =36
+                                          Width: |-
+                                            =96
                         - TrackerRoleNotice:
                             Control: Label
                             Properties:
