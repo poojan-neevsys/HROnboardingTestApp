@@ -107,9 +107,9 @@ Screens:
                   AccessibleLabel: |-
                     ="Candidate with the flow event"
                   ItemDisplayText: |-
-                    =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                    =ThisItem.Value
                   Items: |-
-                    =Candidates
+                    =AddColumns(Candidates, Value, Coalesce(PreferredName, LegalName))
                   Width: |-
                     =320
             - FlowEventDetailLabel:
@@ -141,7 +141,7 @@ Screens:
                   Width: |-
                     =Max(96, 40 + 9 * Len(Self.Text))
                   OnSelect: |-
-                    =If(CanUseHrScreens && !IsBlank(FlowEventCandidateDropdown.Selected) && !IsBlank(FlowEventTypeDropdown.Selected) && !IsBlank(Trim(FlowEventDetailInput.Text)), Patch(Candidates, FlowEventCandidateDropdown.Selected, {FlowReconciledOn: Blank(), FlowReconciledBy: Blank(), FlowMonitorLog: If(IsBlank(FlowEventCandidateDropdown.Selected.FlowMonitorLog), "", FlowEventCandidateDropdown.Selected.FlowMonitorLog & Char(10)) & Text(Now(), "yyyy-mm-dd hh:mm") & " | " & FlowEventTypeDropdown.Selected.Value & " | " & Trim(FlowEventDetailInput.Text)}); If(IsEmpty(Errors(Candidates)), Notify("Flow event recorded.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error)), Notify("Only HR can record flow events. Choose a candidate and type, and enter details.", NotificationType.Error))
+                    =If(CanUseHrScreens && !IsBlank(FlowEventCandidateDropdown.Selected) && !IsBlank(FlowEventTypeDropdown.Selected) && !IsBlank(Trim(FlowEventDetailInput.Text)), Patch(Candidates, LookUp(Candidates, ID = FlowEventCandidateDropdown.Selected.ID), {FlowReconciledOn: Blank(), FlowReconciledBy: Blank(), FlowMonitorLog: If(IsBlank(FlowEventCandidateDropdown.Selected.FlowMonitorLog), "", FlowEventCandidateDropdown.Selected.FlowMonitorLog & Char(10)) & Text(Now(), "yyyy-mm-dd hh:mm") & " | " & FlowEventTypeDropdown.Selected.Value & " | " & Trim(FlowEventDetailInput.Text)}); If(IsEmpty(Errors(Candidates)), Notify("Flow event recorded.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error)), Notify("Only HR can record flow events. Choose a candidate and type, and enter details.", NotificationType.Error))
             - FlowMonitorGallery:
                 Control: Gallery
                 Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
