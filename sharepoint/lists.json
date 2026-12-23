@@ -123,7 +123,10 @@
         { "name": "CaseClosureReason", "type": "note" },
         { "name": "CaseClosureRequestedBy", "type": "text" },
         { "name": "CaseClosureApprovedBy", "type": "text" },
-        { "name": "CaseClosedOn", "type": "dateTime" }
+        { "name": "CaseClosedOn", "type": "dateTime" },
+        { "name": "FlowMonitorLog", "type": "note" },
+        { "name": "FlowReconciledOn", "type": "dateTime" },
+        { "name": "FlowReconciledBy", "type": "text" }
       ]
     }
   ]

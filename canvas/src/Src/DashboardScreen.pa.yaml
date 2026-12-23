@@ -110,6 +110,22 @@ Screens:
                           =32
                         Width: |-
                           =320
+                  - FlowMonitorButton:
+                      # AB#ST-080, NFR-002: entry point to failed flow and retry monitoring.
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Open flow monitor"
+                        Text: |-
+                          ="Flow monitor"
+                        Height: |-
+                          =40
+                        OnSelect: |-
+                          =Navigate(FlowMonitorScreen, ScreenTransition.None)
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Visible: |-
+                          =CanUseHrScreens
                   - BackHomeButton:
                       Control: Button
                       Properties:
