@@ -331,10 +331,9 @@ Screens:
                                   Properties:
                                     Text: |-
                                       =// ST-054 AC1 (FR-090): closure is blocked while any required task is not listed in SetupTasksDone (pending, failed or not yet verified).
-                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10), required: Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"})},
-                                      With({openTasks: Filter(required, IsBlank(Find(Char(10) & Value & Char(10), done)))},
+                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10), pending: Concat(Filter(Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"}), IsBlank(Find(Char(10) & Value & Char(10), done))), Value, ", ")},
                                       If(s.CaseClosureStatus = "Closed" || s.CaseClosureStatus = "Closed by exception", "Case closed" & If(IsBlank(s.CaseClosedOn), "", " on " & Text(s.CaseClosedOn, "yyyy-mm-dd")) & ".",
-                                      CountRows(openTasks) > 0, "Closure blocked. Not verified: " & Concat(openTasks, Value, ", ") & ".",
+                                      pending <> "", "Closure blocked. Not verified: " & pending & ".",
                                       "All required tasks are verified. The case can be closed.")))
                                     Color: |-
                                       =ColorFade(ThemeText, 0)
@@ -355,11 +354,10 @@ Screens:
                                       =40
                                     OnSelect: |-
                                       =// ST-054 AC1 (FR-090): closure is blocked while any required task is not verified. AC2: an exception closes the case only after it is approved.
-                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10), required: Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"})},
-                                      With({openTasks: Filter(required, IsBlank(Find(Char(10) & Value & Char(10), done))), rec: LookUp(Candidates, Email = s.Email)},
+                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10), pending: Concat(Filter(Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"}), IsBlank(Find(Char(10) & Value & Char(10), done))), Value, ", "), rec: LookUp(Candidates, Email = s.Email)},
                                       If(s.CaseClosureStatus = "Closed" || s.CaseClosureStatus = "Closed by exception", Notify("This case is already closed.", NotificationType.Information),
-                                      CountRows(openTasks) > 0 && s.CaseClosureStatus <> "Exception approved", Notify("The case cannot be closed. Required tasks are not verified.", NotificationType.Error),
-                                      Patch(Candidates, rec, {CaseClosureStatus: If(CountRows(openTasks) > 0, "Closed by exception", "Closed"), CaseClosedOn: Now()});
+                                      pending <> "" && s.CaseClosureStatus <> "Exception approved", Notify("The case cannot be closed. Required tasks are not verified.", NotificationType.Error),
+                                      Patch(Candidates, rec, {CaseClosureStatus: If(pending <> "", "Closed by exception", "Closed"), CaseClosedOn: Now()});
                                       If(IsEmpty(Errors(Candidates)), Notify("Onboarding case closed.", NotificationType.Success), Notify("The case could not be closed.", NotificationType.Error)))))
                               - CloseExceptionLabel_Tracker:
                                   Control: Label
@@ -434,7 +432,7 @@ Screens:
                               RadiusTopRight: |-
                                 =8
                               Visible: |-
-                                =CanUseMdScreen
+                                =UserRole = "MD"
                             Children:
                               - ApproveTitle_Tracker:
                                   Control: Label
@@ -492,7 +490,7 @@ Screens:
                                     FontColor: |-
                                       =ColorFade(ThemeCard, 0)
                                     DisplayMode: |-
-                                      =If(CanUseMdScreen && !IsBlank(ApproveCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                      =If(UserRole = "MD" && !IsBlank(ApproveCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
                                     BasePaletteColor: |-
                                       =ColorFade(ThemeGreen, 0)
                                     Height: |-
@@ -500,7 +498,7 @@ Screens:
                                     OnSelect: |-
                                       =// ST-054 AC2 (FR-090): only the MD can approve a closure exception, and only when it has a reason and is still pending.
                                       With({rec: LookUp(Candidates, Email = ApproveCandidateDropdown.Selected.Email)},
-                                      If(!CanUseMdScreen || IsBlank(rec.Email), Notify("Only the MD can approve a closure exception.", NotificationType.Error),
+                                      If(UserRole <> "MD" || IsBlank(rec.Email), Notify("Only the MD can approve a closure exception.", NotificationType.Error),
                                       rec.CaseClosureStatus <> "Exception pending approval", Notify("This case has no closure exception waiting for approval.", NotificationType.Error),
                                       IsBlank(Trim(rec.CaseClosureReason)), Notify("A closure exception needs a reason before it can be approved.", NotificationType.Error),
                                       Patch(Candidates, rec, {CaseClosureStatus: "Exception approved", CaseClosureApprovedBy: User().Email});
