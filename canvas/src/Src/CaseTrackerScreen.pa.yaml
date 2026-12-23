@@ -722,7 +722,7 @@ Screens:
                                                         =// ST-066 AC1: freeze needs a reason and an eligible request (not already frozen, reverted, accepted, inactive, onboarded or removed)
                                                         If(Len(Trim(OnboardingActionReasonInput_Tracker.Value)) = 0 || ThisItem.FreezeStatus = "Frozen" || ThisItem.CorrectionStatus = "Reverted" || !IsBlank(ThisItem.AcceptanceDate) || ThisItem.IsInactive = true || ThisItem.ConvertedToEmployee = true || ThisItem.RemovedFromActive = true,
                                                         Notify("The onboarding request cannot be frozen. Enter a reason and choose an eligible request.", NotificationType.Error),
-                                                        Patch(Candidates, ThisItem, {FreezeStatus: "Frozen", FreezeReason: Trim(OnboardingActionReasonInput_Tracker.Value), FreezeChangedOn: Now()});
+                                                        Patch(Candidates, ThisItem, {FreezeStatus: "Frozen", FreezeReason: Trim(OnboardingActionReasonInput_Tracker.Value), FreezeChangedOn: Now(), DecisionHistory: Coalesce(ThisItem.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " Frozen by " & User().FullName & " - " & Trim(OnboardingActionReasonInput_Tracker.Value) & Char(10)});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Onboarding request frozen.", NotificationType.Success), Notify("The onboarding request could not be frozen.", NotificationType.Error)));
                                                         ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
                                                 - ResumeRowButton_Tracker:
@@ -765,7 +765,7 @@ Screens:
                                                         =// ST-066 AC1: revert needs a reason and an eligible request (not already reverted, inactive, onboarded or removed)
                                                         If(Len(Trim(OnboardingActionReasonInput_Tracker.Value)) = 0 || ThisItem.CorrectionStatus = "Reverted" || ThisItem.IsInactive = true || ThisItem.ConvertedToEmployee = true || ThisItem.RemovedFromActive = true,
                                                         Notify("The onboarding request cannot be reverted. Enter a reason and choose an eligible request.", NotificationType.Error),
-                                                        Patch(Candidates, ThisItem, {CorrectionStatus: "Reverted", RevertReason: Trim(OnboardingActionReasonInput_Tracker.Value), CorrectionCreatedOn: Now()});
+                                                        Patch(Candidates, ThisItem, {CorrectionStatus: "Reverted", RevertReason: Trim(OnboardingActionReasonInput_Tracker.Value), CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(ThisItem.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " Reverted by " & User().FullName & " - " & Trim(OnboardingActionReasonInput_Tracker.Value) & Char(10)});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Onboarding request reverted.", NotificationType.Success), Notify("The onboarding request could not be reverted.", NotificationType.Error)));
                                                         ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
                                                 - MoreRowButton_Tracker:

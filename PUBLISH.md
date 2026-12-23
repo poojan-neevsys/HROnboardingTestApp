@@ -2,13 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- Attempt conversion with a candidate whose acceptance date is blank; confirm conversion is disabled and the blocking notification appears.
-- Attempt account staging and sign-in without folder metadata; confirm both actions show a blocking notification and do not stage the account or enable sign-in.
-
 ## Publish the canvas app
 
 nCode packs the app in every build to check it, but does not commit the .msapp (`canvas/dist/` is build output). Make it from this branch with pac 2.16.1: `pac canvas pack --sources canvas/src --msapp app.msapp` (https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/canvas). pac says an app packed from SourceCode files must be checked by opening it for edit in Power Apps Studio once, so a person always does these steps.
