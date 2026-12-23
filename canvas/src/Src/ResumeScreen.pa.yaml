@@ -26,8 +26,10 @@ Screens:
           Properties:
             Text: |-
               ="Home"
+            Appearance: |-
+              =ButtonAppearance.Outline
             Height: |-
-              =40
+              =36
             Width: |-
               =Max(96, 40 + 9 * Len(Self.Text))
             X: |-
@@ -654,11 +656,11 @@ Screens:
                                           BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
-                                            =40
+                                            =36
                                           OnSelect: |-
                                             =Navigate(Screen1, ScreenTransition.None)
                                           Width: |-
-                                            =220
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                     - UploadResumeButton:
                                         Control: Button
                                         Properties:
@@ -669,9 +671,9 @@ Screens:
                                           DisplayMode: |-
                                             =If(ResumeCandidateError.Visible || ResumeFileError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeBlue
                                           Height: |-
-                                            =40
+                                            =36
                                           OnSelect: |-
                                             =// ST-007 AC1 and AC2: HR only; selected file must be PDF/DOCX; only bounded version metadata is kept in the list (file bytes belong in an HR-restricted library, not available to this app)
                                             If(UserRole <> "HR" || ResumeCandidateError.Visible || ResumeFileError.Visible,
@@ -682,7 +684,7 @@ Screens:
                                           Visible: |-
                                             =UserRole = "HR"
                                           Width: |-
-                                            =220
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                         - CardHistory_Resume:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout

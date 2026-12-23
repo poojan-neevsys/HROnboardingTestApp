@@ -738,11 +738,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(Screen1, ScreenTransition.None)
                                           Visible: |-
@@ -812,11 +818,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(OfferScreen, ScreenTransition.None)
                                           Visible: |-
@@ -886,11 +898,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(ResumeScreen, ScreenTransition.None)
                                           Visible: |-
@@ -977,11 +995,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(PacketScreen, ScreenTransition.None)
                                           Visible: |-
@@ -1051,11 +1075,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
                                           Visible: |-
@@ -1125,11 +1155,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(DocumentTrackingScreen, ScreenTransition.None)
                                           Visible: |-
@@ -1218,11 +1254,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(HrReleaseScreen, ScreenTransition.None)
                                           Visible: |-
@@ -1294,11 +1336,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(DooReviewScreen, ScreenTransition.None)
                                           Visible: |-
@@ -1370,11 +1418,17 @@ Screens:
                                           Text: |-
                                             ="Open"
                                           FontColor: |-
-                                            =ColorFade(ThemeCard, 0)
+                                            =ThemeText
                                           BasePaletteColor: |-
-                                            =ColorFade(ThemeBlue, 0)
+                                            =ThemeCard
+                                          BorderColor: |-
+                                            =ThemeText
+                                          BorderThickness: |-
+                                            =1
                                           Height: |-
-                                            =40
+                                            =36
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                                           OnSelect: |-
                                             =Navigate(MdReviewScreen, ScreenTransition.None)
                                           Visible: |-
