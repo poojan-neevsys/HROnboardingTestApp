@@ -904,7 +904,7 @@ Screens:
                                               Control: Label
                                               Properties:
                                                 Text: |-
-                                                  ="The draft is not complete. Candidate details, compensation and a saved offer letter are required before submitting."
+                                                  ="The draft is not complete. Candidate details, compensation, and a saved offer template, version and letter are required before submitting."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
                                                 Height: |-
@@ -912,7 +912,7 @@ Screens:
                                                 Size: |-
                                                   =12
                                                 Visible: |-
-                                                  =!OfferCandidateError.Visible && !OfferLockedNotice.Visible && With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency) || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody))
+                                                  =!OfferCandidateError.Visible && !OfferLockedNotice.Visible && With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency) || IsBlank(c.OfferTemplateName) || IsBlank(c.OfferTemplateVersion) || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferFileName) || IsBlank(c.OfferLetterBody))
                                           - OfferFileError:
                                               Control: Label
                                               Properties:
@@ -2338,8 +2338,9 @@ Screens:
                                                       OnSelect: |-
                                                         =// ST-015 AC2: a corrected resubmission resets the approvals, so it starts again at the DOO
                                                         // ST-008 AC1 and AC2: record one pending DOO approval per candidate and version on the candidate (blocked once locked), then lock the offer version
+                                                        // AB#338b231d, ST-065 AC1: block submission when a required offer field is missing or the saved version is not approval-ready (no template, version, file name, document version or letter body)
                                                         With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
-                                                        If(UserRole <> "HR" || c.IsInactive = true || c.OfferLocked = true || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
+                                                        If(UserRole <> "HR" || c.IsInactive = true || c.OfferLocked = true || IsBlank(c.OfferTemplateName) || IsBlank(c.OfferTemplateVersion) || IsBlank(c.OfferFileName) || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
                                                         Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
                                                         Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: "", CorrectionStatus: If(c.CorrectionStatus = "Open", "Done", c.CorrectionStatus)});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
