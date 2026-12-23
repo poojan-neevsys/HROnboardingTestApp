@@ -313,7 +313,8 @@ Screens:
                   Width: |-
                     =240
                   OnSelect: |-
-                    =// ST-050 AC3 (FR-087): an approved waiver closes the routed request without assignment or delivery. The reason is required and stored with the status.
+                    =// ST-075 AC2 (BR-014): a waiver is saved only with an authorized reason, so a blank reason is rejected and only HR (CanUseLaptopRequests) can approve it.
+                    // ST-050 AC3 (FR-087): an approved waiver closes the routed request without assignment or delivery. The reason is required and stored with the status.
                     With({c: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))},
                     If(!CanUseLaptopRequests || IsBlank(c),
                     Notify("Enter the email of a candidate with a record. Only HR can approve a laptop waiver.", NotificationType.Error),
