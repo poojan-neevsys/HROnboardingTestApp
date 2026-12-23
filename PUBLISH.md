@@ -2,6 +2,14 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- Open the updated sidebar screens and confirm the app title is fully visible on one or two lines.
+- Open screens with top bars and confirm the title and signed-in user name each appear on one line without clipping.
+- Open OfferScreen and confirm the top-menu button text is white and legible against the existing blue background.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:

@@ -71,7 +71,7 @@ Screens:
                   Text: |-
                     ="Home"
                   FontColor: |-
-                    =ColorFade(ThemeText, 0)
+                    =Color.White
                   BasePaletteColor: |-
                     =Color.Transparent
                   Height: |-
@@ -84,7 +84,7 @@ Screens:
                   Text: |-
                     ="Onboarding"
                   FontColor: |-
-                    =ColorFade(ThemeText, 0)
+                    =Color.White
                   BasePaletteColor: |-
                     =Color.Transparent
                   Height: |-
@@ -97,7 +97,7 @@ Screens:
                   Text: |-
                     ="Employees"
                   FontColor: |-
-                    =ColorFade(ThemeText, 0)
+                    =Color.White
                   BasePaletteColor: |-
                     =Color.Transparent
                   Height: |-
@@ -110,7 +110,7 @@ Screens:
                   Text: |-
                     ="Reports"
                   FontColor: |-
-                    =ColorFade(ThemeText, 0)
+                    =Color.White
                   BasePaletteColor: |-
                     =Color.Transparent
                   Height: |-
@@ -123,7 +123,7 @@ Screens:
                   Text: |-
                     ="Settings"
                   FontColor: |-
-                    =ColorFade(ThemeText, 0)
+                    =Color.White
                   BasePaletteColor: |-
                     =Color.Transparent
                   Height: |-
@@ -163,8 +163,10 @@ Screens:
                     =ColorFade(ThemeMuted, 0)
                   Height: |-
                     =32
+                  Wrap: |-
+                    =false
                   Width: |-
-                    =280
+                    =Max(280, 40 + 8 * Len(Self.Text))
             - NotificationGallery_Offer:
                 Control: Gallery
                 Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
@@ -239,10 +241,12 @@ Screens:
                           =ColorFade(ThemeCard, 0)
                         FontWeight: |-
                           =FontWeight.Bold
-                        Height: |-
-                          =56
+                        AutoHeight: |-
+                          =true
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
                         Size: |-
-                          =20
+                          =16
                   - NavNewOnboarding_Offer:
                       Control: Button
                       Properties:
@@ -562,11 +566,15 @@ Screens:
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FillPortions: |-
-                                =1
+                                =0
                               FontWeight: |-
                                 =FontWeight.Bold
                               Height: |-
                                 =32
+                              Wrap: |-
+                                =false
+                              Width: |-
+                                =Max(120, 40 + 12 * Len(Self.Text))
                               Size: |-
                                 =22
                         - TopUser_Offer:
@@ -580,8 +588,10 @@ Screens:
                                 =ColorFade(ThemeMuted, 0)
                               Height: |-
                                 =32
+                              Wrap: |-
+                                =false
                               Width: |-
-                                =320
+                                =Max(320, 40 + 8 * Len(Self.Text))
                   - Content_Offer:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout

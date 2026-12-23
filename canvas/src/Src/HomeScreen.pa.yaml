@@ -59,10 +59,12 @@ Screens:
                           =ColorFade(ThemeCard, 0)
                         FontWeight: |-
                           =FontWeight.Bold
-                        Height: |-
-                          =56
+                        AutoHeight: |-
+                          =true
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
                         Size: |-
-                          =20
+                          =16
                   - NavNewOnboarding_Home:
                       Control: Button
                       Properties:
@@ -486,11 +488,15 @@ Screens:
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FillPortions: |-
-                                =1
+                                =0
                               FontWeight: |-
                                 =FontWeight.Bold
                               Height: |-
                                 =32
+                              Wrap: |-
+                                =false
+                              Width: |-
+                                =Max(120, 40 + 12 * Len(Self.Text))
                               Size: |-
                                 =22
                         - TopNavHome_Home:
@@ -577,8 +583,10 @@ Screens:
                                 =ColorFade(ThemeMuted, 0)
                               Height: |-
                                 =32
+                              Wrap: |-
+                                =false
                               Width: |-
-                                =180
+                                =Max(280, 40 + 8 * Len(Self.Text))
                   - Content_Home:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout

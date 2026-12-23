@@ -93,10 +93,12 @@ Screens:
                           =ColorFade(ThemeCard, 0)
                         FontWeight: |-
                           =FontWeight.Bold
-                        Height: |-
-                          =56
+                        AutoHeight: |-
+                          =true
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
                         Size: |-
-                          =20
+                          =16
                   - NavHome_Intake:
                       Control: Button
                       Properties:
@@ -311,11 +313,15 @@ Screens:
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FillPortions: |-
-                                =1
+                                =0
                               FontWeight: |-
                                 =FontWeight.Bold
                               Height: |-
                                 =32
+                              Wrap: |-
+                                =false
+                              Width: |-
+                                =Max(120, 40 + 12 * Len(Self.Text))
                               Size: |-
                                 =22
                         - TopUser_Intake:
@@ -329,8 +335,10 @@ Screens:
                                 =ColorFade(ThemeMuted, 0)
                               Height: |-
                                 =32
+                              Wrap: |-
+                                =false
                               Width: |-
-                                =320
+                                =Max(280, 40 + 8 * Len(Self.Text))
                   - Content_Intake:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
