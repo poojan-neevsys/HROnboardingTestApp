@@ -11,8 +11,8 @@ Screens:
               ="You don't have access to this screen."
             Color: |-
               =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
+            AutoHeight: |-
+              =true
             Width: |-
               =320
             X: |-
@@ -314,8 +314,8 @@ Screens:
                                 =0
                               FontWeight: |-
                                 =FontWeight.Bold
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -331,8 +331,8 @@ Screens:
                                 =Align.Right
                               Color: |-
                                 =ColorFade(ThemeMuted, 0)
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -373,7 +373,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =260
+                                =40 + 36 + CardCandidateTitle_Resume.Height + ResumeAccessError.Height + Row1_Resume.Height + ResumeCurrentLabel.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -406,8 +406,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =18
                               - ResumeAccessError:
@@ -417,8 +419,10 @@ Screens:
                                       ="Only HR can upload or replace resumes."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -430,7 +434,9 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =84
+                                      =120
+                                    LayoutWrap: |-
+                                      =true
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -450,6 +456,8 @@ Screens:
                                             =LayoutDirection.Vertical
                                           LayoutGap: |-
                                             =4
+                                          LayoutMinWidth: |-
+                                            =240
                                         Children:
                                           - ResumeEmailLabel:
                                               Control: Label
@@ -460,8 +468,10 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =13
                                                 Visible: |-
@@ -482,20 +492,14 @@ Screens:
                                                   ="No existing candidate has this email."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =12
                                                 Visible: |-
                                                   =UserRole = "HR" && IsBlank(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)))
-                                    - FieldSpacer_Resume:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
-                                        Properties:
-                                          FillPortions: |-
-                                            =3
-                                          LayoutDirection: |-
-                                            =LayoutDirection.Vertical
                               - ResumeCurrentLabel:
                                   Control: Label
                                   Properties:
@@ -503,8 +507,10 @@ Screens:
                                       ="Current resume: " & Coalesce(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeFileName, "none") & " (version " & Coalesce(LookUp(Candidates, Email = Trim(ResumeEmailInput.Value)).ResumeVersion, "0") & ")"
                                     Color: |-
                                       =ColorFade(ThemeMuted, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Visible: |-
                                       =UserRole = "HR"
                         - CardFile_Resume:
@@ -520,7 +526,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =380
+                                =40 + 60 + CardFileTitle_Resume.Height + ResumeFileLabel.Height + ResumeFilePicker.Height + ResumeSelectedLabel.Height + ResumeFileError.Height + BtnRow_Resume.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -553,8 +559,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =18
                               - ResumeFileLabel:
@@ -566,8 +574,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Semibold
-                                    Height: |-
-                                      =20
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =13
                                     Visible: |-
@@ -592,8 +602,10 @@ Screens:
                                       ="Selected file: " & Coalesce(First(ResumeFilePicker.Attachments).Name, "none")
                                     Color: |-
                                       =ColorFade(ThemeMuted, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Visible: |-
                                       =UserRole = "HR"
                               - ResumeFileError:
@@ -603,8 +615,10 @@ Screens:
                                       =If(IsBlank(First(ResumeFilePicker.Attachments).Name), "Select a PDF or DOCX file.", "Only PDF and DOCX files are accepted.")
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -682,7 +696,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =250
+                                =40 + 12 + ResumeHistoryLabel.Height + ResumeHistoryText.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -715,8 +729,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =18
                                     Visible: |-
@@ -730,7 +746,9 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =160
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Visible: |-
                                       =UserRole = "HR"

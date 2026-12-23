@@ -375,7 +375,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =682
+                                =40 + EmployeeDetailsTitle_Intake.Height + 7 * 120 + EmpButtonRow_Intake.Height + 8 * 12
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -419,7 +419,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -444,7 +444,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -464,8 +464,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpFirstNameRequired_Intake:
@@ -477,8 +477,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -507,7 +507,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -527,8 +527,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpLastNameRequired_Intake:
@@ -540,8 +540,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -560,7 +560,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -585,7 +585,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -605,8 +605,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpEmailRequired_Intake:
@@ -618,8 +618,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -648,7 +648,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -668,8 +668,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpPhoneRequired_Intake:
@@ -681,8 +681,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -701,7 +701,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -726,7 +726,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -746,8 +746,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpRequisitionRequired_Intake:
@@ -759,8 +759,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -834,7 +834,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -854,8 +854,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpPositionRequired_Intake:
@@ -867,8 +867,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -887,7 +887,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -912,7 +912,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -932,8 +932,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpDepartmentRequired_Intake:
@@ -945,8 +945,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -975,7 +975,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -995,8 +995,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpEmploymentTypeRequired_Intake:
@@ -1008,8 +1008,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -1028,7 +1028,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -1053,7 +1053,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -1073,8 +1073,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpLocationRequired_Intake:
@@ -1086,8 +1086,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -1116,7 +1116,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -1136,8 +1136,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpHireDateRequired_Intake:
@@ -1149,8 +1149,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -1169,7 +1169,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -1194,7 +1194,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -1214,8 +1214,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpManagerRequired_Intake:
@@ -1227,8 +1227,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -1257,7 +1257,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -1277,8 +1277,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpCompensationRequired_Intake:
@@ -1290,8 +1290,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -1310,7 +1310,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =100
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -1335,7 +1335,7 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
-                                                Height: |-
+                                                LayoutMinHeight: |-
                                                   =20
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Center
@@ -1355,8 +1355,8 @@ Screens:
                                                         =FontWeight.Semibold
                                                       FillPortions: |-
                                                         =1
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                 - EmpOfferTemplateRequired_Intake:
@@ -1368,8 +1368,8 @@ Screens:
                                                         =ColorFade(ThemeRed, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
+                                                      AutoHeight: |-
+                                                        =true
                                                       Size: |-
                                                         =13
                                                       Width: |-
@@ -1403,8 +1403,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - EmpRemarksInput_Intake:
@@ -1521,7 +1521,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =380
+                                =40 + CardDetailsTitle_Intake.Height + 3 * 120 + DuplicateWarning.Height + 4 * 12
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -1565,7 +1565,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =84
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -1595,8 +1595,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - LegalNameInput:
@@ -1615,8 +1615,8 @@ Screens:
                                                   ="Legal name is required."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -1643,8 +1643,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - PreferredNameInput:
@@ -1678,8 +1678,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - EmailInput:
@@ -1698,8 +1698,8 @@ Screens:
                                                   =If(IsBlank(Trim(EmailInput.Value)), "Email is required.", "Enter a valid email address.")
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -1726,8 +1726,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - PhoneInput:
@@ -1746,8 +1746,8 @@ Screens:
                                                   =If(IsBlank(Trim(PhoneInput.Value)), "Phone is required.", "Enter a phone number with 10 to 15 digits.")
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -1759,8 +1759,8 @@ Screens:
                                       ="Warning: a candidate with this email or phone already exists."
                                     Color: |-
                                       =ColorFade(ThemeAmber, 0)
-                                    Height: |-
-                                      =20
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -1772,7 +1772,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -1802,8 +1802,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - RoleInput:
@@ -1837,8 +1837,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - DepartmentInput:
@@ -1872,8 +1872,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - EmploymentTypeInput:
@@ -1907,8 +1907,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - WorkLocationInput:
@@ -1927,7 +1927,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =84
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -1957,8 +1957,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - RequisitionRefInput:
@@ -1992,8 +1992,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - StartDatePicker:
@@ -2012,8 +2012,8 @@ Screens:
                                                   ="Start date cannot be in the past."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -2040,8 +2040,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - ReportingManagerInput:
@@ -2066,7 +2066,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =250
+                                =40 + CardCompTitle_Intake.Height + Row4_Intake.Height + BtnRowComp_Intake.Height + 2 * 12
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -2112,7 +2112,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =84
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -2142,8 +2142,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                                 Visible: |-
@@ -2168,8 +2168,8 @@ Screens:
                                                   ="Enter an amount greater than zero."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -2196,8 +2196,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                                 Visible: |-
@@ -2224,8 +2224,8 @@ Screens:
                                                   ="Choose a pay basis from the list."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -2252,8 +2252,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                                 Visible: |-
@@ -2278,8 +2278,8 @@ Screens:
                                                   ="Enter a three-letter currency code."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -2306,8 +2306,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                                 Visible: |-
@@ -2380,7 +2380,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =210
+                                =40 + CardWorkAuthTitle_Intake.Height + FieldWorkAuth_Intake.Height + BtnRowWorkAuth_Intake.Height + 2 * 12
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -2426,7 +2426,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -2515,7 +2515,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =210
+                                =40 + CardDraftsTitle_Intake.Height + Row5_Intake.Height + BtnRowDraft_Intake.Height + 2 * 12
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -2559,7 +2559,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -2589,8 +2589,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - DraftDropdown:
@@ -2666,7 +2666,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =210
+                                =40 + CardActionsTitle_Intake.Height + BtnRowShortcuts_Intake.Height + BtnRowSave_Intake.Height + 2 * 12
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-

@@ -373,7 +373,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =270
+                                =40 + 36 + CardDetailsTitle_Packet.Height + Row1_Packet.Height + PacketOfferError.Height + BtnRowBack_Packet.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -406,8 +406,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =18
                               - Row1_Packet:
@@ -417,7 +419,9 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =84
+                                      =120
+                                    LayoutWrap: |-
+                                      =true
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -437,6 +441,8 @@ Screens:
                                             =LayoutDirection.Vertical
                                           LayoutGap: |-
                                             =4
+                                          LayoutMinWidth: |-
+                                            =240
                                         Children:
                                           - PacketEmailLabel:
                                               Control: Label
@@ -447,8 +453,10 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =13
                                           - PacketEmailInput:
@@ -465,8 +473,10 @@ Screens:
                                                   ="No existing candidate has this email."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -483,6 +493,8 @@ Screens:
                                             =LayoutDirection.Vertical
                                           LayoutGap: |-
                                             =4
+                                          LayoutMinWidth: |-
+                                            =240
                                         Children:
                                           - PacketTaxLabel:
                                               Control: Label
@@ -493,8 +505,10 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =13
                                           - PacketTaxDropdown:
@@ -515,8 +529,10 @@ Screens:
                                                   ="Select the tax form."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -533,6 +549,8 @@ Screens:
                                             =LayoutDirection.Vertical
                                           LayoutGap: |-
                                             =4
+                                          LayoutMinWidth: |-
+                                            =240
                                         Children:
                                           - PacketOtherLabel:
                                               Control: Label
@@ -543,8 +561,10 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =13
                                           - PacketOtherDropdown:
@@ -558,14 +578,6 @@ Screens:
                                                   =36
                                                 Items: |-
                                                   =ForAll(PacketOtherForms, ThisRecord)
-                                    - FieldSpacer_Packet:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
-                                        Properties:
-                                          FillPortions: |-
-                                            =1
-                                          LayoutDirection: |-
-                                            =LayoutDirection.Vertical
                               - PacketOfferError:
                                   Control: Label
                                   Properties:
@@ -573,8 +585,10 @@ Screens:
                                       ="The candidate has no saved offer letter, so the packet cannot be completed."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -628,7 +642,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =460
+                                =40 + 24 + PacketPreviewLabel.Height + PacketPreview.Height + BtnRowSave_Packet.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -661,8 +675,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                                     Size: |-
                                       =18
                               - PacketPreview:
@@ -682,8 +698,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =300
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
                               - BtnRowSave_Packet:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
