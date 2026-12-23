@@ -59,6 +59,96 @@ Screens:
                           =56
                         Size: |-
                           =20
+                  - NavNewOnboarding_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="New Onboarding"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+                  - NavOnboardingRequests_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Onboarding Requests"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(CaseTrackerScreen, ScreenTransition.None)
+                  - NavOfferLetters_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Offer Letters"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                  - NavEmployeeMaster_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Employee Master"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(EmployeeNavigatorScreen, ScreenTransition.None)
+                  - NavApprovals_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Approvals"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                  - NavReports_Home:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Reports"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DashboardScreen, ScreenTransition.None)
                   - NavHome_Home:
                       Control: Button
                       Properties:
@@ -399,6 +489,67 @@ Screens:
                                 =32
                               Size: |-
                                 =22
+                        - TopNavHome_Home:
+                            Control: Button
+                            Properties:
+                              Text: |-
+                                ="Home"
+                              BasePaletteColor: |-
+                                =Color.Transparent
+                              OnSelect: |-
+                                =Navigate(HomeScreen, ScreenTransition.None)
+                        - TopNavOnboarding_Home:
+                            Control: Button
+                            Properties:
+                              Text: |-
+                                ="Onboarding"
+                              BasePaletteColor: |-
+                                =Color.Transparent
+                              OnSelect: |-
+                                =Navigate(Screen1, ScreenTransition.None)
+                        - TopNavEmployees_Home:
+                            Control: Button
+                            Properties:
+                              Text: |-
+                                ="Employees"
+                              BasePaletteColor: |-
+                                =Color.Transparent
+                              OnSelect: |-
+                                =Navigate(EmployeeNavigatorScreen, ScreenTransition.None)
+                        - TopNavReports_Home:
+                            Control: Button
+                            Properties:
+                              Text: |-
+                                ="Reports"
+                              BasePaletteColor: |-
+                                =Color.Transparent
+                              OnSelect: |-
+                                =Navigate(DashboardScreen, ScreenTransition.None)
+                        - TopNavSettings_Home:
+                            Control: Button
+                            Properties:
+                              Text: |-
+                                ="Settings"
+                              BasePaletteColor: |-
+                                =Color.Transparent
+                              OnSelect: |-
+                                =Navigate(ConfigurationScreen, ScreenTransition.None)
+                        - GlobalSearchInput_Home:
+                            Control: TextInput
+                            Properties:
+                              HintText: |-
+                                ="Search"
+                              Width: |-
+                                =240
+                        - NotificationBell_Home:
+                            Control: Button
+                            Properties:
+                              Text: |-
+                                ="Notifications (" & Text(NotificationBellCount) & ")"
+                              BasePaletteColor: |-
+                                =Color.Transparent
+                              OnSelect: |-
+                                =Notify("Notifications: " & Text(NotificationBellCount))
                         - TopUser_Home:
                             Control: Label
                             Properties:

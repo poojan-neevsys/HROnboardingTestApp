@@ -6,6 +6,150 @@ Screens:
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - AppTopBar_Offer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderColor: |-
+              =ColorFade(ThemeBorder, 0)
+            BorderThickness: |-
+              =1
+            Fill: |-
+              =ColorFade(ThemeCard, 0)
+            Height: |-
+              =64
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Center
+            LayoutDirection: |-
+              =LayoutDirection.Horizontal
+            LayoutGap: |-
+              =12
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            Width: |-
+              =Parent.Width
+          Children:
+            - TopNavHome_Offer:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Home"
+                  FontColor: |-
+                    =ColorFade(ThemeText, 0)
+                  BasePaletteColor: |-
+                    =Color.Transparent
+                  Height: |-
+                    =40
+                  OnSelect: |-
+                    =Navigate(HomeScreen, ScreenTransition.None)
+            - TopNavOnboarding_Offer:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Onboarding"
+                  FontColor: |-
+                    =ColorFade(ThemeText, 0)
+                  BasePaletteColor: |-
+                    =Color.Transparent
+                  Height: |-
+                    =40
+                  OnSelect: |-
+                    =Navigate(CaseTrackerScreen, ScreenTransition.None)
+            - TopNavEmployees_Offer:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Employees"
+                  FontColor: |-
+                    =ColorFade(ThemeText, 0)
+                  BasePaletteColor: |-
+                    =Color.Transparent
+                  Height: |-
+                    =40
+                  OnSelect: |-
+                    =Navigate(EmployeeNavigatorScreen, ScreenTransition.None)
+            - TopNavReports_Offer:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Reports"
+                  FontColor: |-
+                    =ColorFade(ThemeText, 0)
+                  BasePaletteColor: |-
+                    =Color.Transparent
+                  Height: |-
+                    =40
+                  OnSelect: |-
+                    =Navigate(DashboardScreen, ScreenTransition.None)
+            - TopNavSettings_Offer:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Settings"
+                  FontColor: |-
+                    =ColorFade(ThemeText, 0)
+                  BasePaletteColor: |-
+                    =Color.Transparent
+                  Height: |-
+                    =40
+                  OnSelect: |-
+                    =Navigate(ConfigurationScreen, ScreenTransition.None)
+            - GlobalSearchInput_Offer:
+                Control: TextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Global search"
+                  HintText: |-
+                    ="Search"
+                  Height: |-
+                    =36
+                  Width: |-
+                    =240
+            - NotificationBell_Offer:
+                Control: Button
+                Properties:
+                  Text: |-
+                    ="Notifications (" & Text(NotificationGallery_Offer.AllItemsCount) & ")"
+                  FontColor: |-
+                    =ColorFade(ThemeText, 0)
+                  BasePaletteColor: |-
+                    =Color.Transparent
+                  Height: |-
+                    =40
+            - TopUserLabel_Offer:
+                Control: Label
+                Properties:
+                  Text: |-
+                    =User().FullName & " - " & UserRole
+                  Align: |-
+                    =Align.Right
+                  Color: |-
+                    =ColorFade(ThemeMuted, 0)
+                  Height: |-
+                    =32
+                  Width: |-
+                    =280
+            - NotificationGallery_Offer:
+                Control: Gallery
+                Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                Properties:
+                  Items: |-
+                    =Filter(Candidates, NotificationLog <> "")
+                  Visible: |-
+                    =false
+                Children:
+                  - Title1_NotificationGallery_Offer:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =ThisItem.Email
+                  - Subtitle1_NotificationGallery_Offer:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =ThisItem.NotificationLog
       - Root_Offer:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
@@ -13,7 +157,9 @@ Screens:
             Fill: |-
               =ColorFade(ThemeBg, 0)
             Height: |-
-              =Parent.Height
+              =Parent.Height - 64
+            Y: |-
+              =64
             LayoutAlignItems: |-
               =LayoutAlignItems.Stretch
             LayoutDirection: |-
@@ -61,6 +207,111 @@ Screens:
                           =56
                         Size: |-
                           =20
+                  - NavNewOnboarding_Offer:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="New Onboarding"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+                  - NavOnboardingRequests_Offer:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Onboarding Requests"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(CaseTrackerScreen, ScreenTransition.None)
+                  - NavOfferLetters_Offer:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Offer Letters"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                  - NavEmployeeMaster_Offer:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Employee Master"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(EmployeeNavigatorScreen, ScreenTransition.None)
+                  - NavApprovals_Offer:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Approvals"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                  - NavReports_Offer:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Reports"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DashboardScreen, ScreenTransition.None)
+                  - NavConfiguration_Offer:
+                      Control: Button
+                      Properties:
+                        Text: |-
+                          ="Configuration"
+                        Align: |-
+                          =Align.Left
+                        FontColor: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =Color.Transparent
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(ConfigurationScreen, ScreenTransition.None)
                   - NavHome_Offer:
                       Control: Button
                       Properties:
