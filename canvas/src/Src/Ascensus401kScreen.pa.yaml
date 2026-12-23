@@ -4,57 +4,34 @@ Screens:
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
-      - NoAccessLabel_Ascensus401kScreen:
-          Control: Label
-          Properties:
-            Text: |-
-              ="You don't have access to this screen."
-            Color: |-
-              =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
-            Width: |-
-              =320
-            X: |-
-              =24
-            Y: |-
-              =24
-            Visible: |-
-              =Not(CanUseHrScreens)
-      - NoAccessHomeButton_Ascensus401kScreen:
-          Control: ModernButton
-          Properties:
-            Text: |-
-              ="Home"
-            Height: |-
-              =40
-            Width: |-
-              =Max(96, 40 + 9 * Len(Self.Text))
-            X: |-
-              =NoAccessLabel_Ascensus401kScreen.X + NoAccessLabel_Ascensus401kScreen.Width + 12
-            Y: |-
-              =24
-            OnSelect: |-
-              =Navigate(HomeScreen, ScreenTransition.None)
-            Visible: |-
-              =Not(CanUseHrScreens)
-      - Ascensus401kRootContainer:
+      - NoAccessCard_Ascensus401k:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             Visible: |-
-              =CanUseHrScreens
-            # UI-10 / ST-064 AC1: white rounded card inset on the light grey screen background, sized to fit a 1366 x 768 screen.
+              =Not(CanUseHrScreens)
             Fill: |-
               =ColorFade(ThemeCard, 0)
             X: |-
               =24
             Y: |-
               =24
-            Height: |-
-              =Parent.Height - 48
             Width: |-
-              =Parent.Width - 48
+              =420
+            Height: |-
+              =40 + 12 + NoAccessLabel_Ascensus401kScreen.Height + NoAccessHomeButton_Ascensus401kScreen.Height
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingTop: |-
+              =20
+            PaddingBottom: |-
+              =20
+            PaddingLeft: |-
+              =20
+            PaddingRight: |-
+              =20
             RadiusTopLeft: |-
               =8
             RadiusTopRight: |-
@@ -63,154 +40,685 @@ Screens:
               =8
             RadiusBottomRight: |-
               =8
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutGap: |-
-              =12
-            PaddingLeft: |-
-              =24
-            PaddingRight: |-
-              =24
-            PaddingTop: |-
-              =24
           Children:
-            - Ascensus401kTitleLabel:
-                Control: Label
+            - NoAccessLabel_Ascensus401kScreen:
+                Control: ModernText
                 Properties:
                   Text: |-
-                    ="Ascensus 401(k) setup"
+                    ="You don't have access to this screen."
                   Color: |-
                     =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Height: |-
-                    =32
-                  Size: |-
-                    =22
-            - Ascensus401kHelpLabel:
-                Control: Label
+                  AutoHeight: |-
+                    =true
+                  Wrap: |-
+                    =true
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  Visible: |-
+                    =Not(CanUseHrScreens)
+            - NoAccessHomeButton_Ascensus401kScreen:
+                Control: ModernButton
                 Properties:
                   Text: |-
-                    ="Record the Ascensus 401(k) external reference, or an approved reason the 401(k) setup is not applicable. Only one of the two is kept on the candidate record."
-                  Color: |-
-                    =ColorFade(ThemeMuted, 0)
-                  Height: |-
-                    =24
-                  Size: |-
-                    =13
-            - Ascensus401kEmailLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Candidate email"
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Semibold
-                  Height: |-
-                    =24
-            - Ascensus401kEmailInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Candidate email"
-                  Height: |-
-                    =40
-            - Ascensus401kStatusLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    =// ST-046 AC1 (FR-084): show what is already recorded for the candidate entered above.
-                    With({c: LookUp(Candidates, Email = Lower(Trim(Ascensus401kEmailInput.Value)))},
-                    If(IsBlank(c), "Ascensus 401(k) status: no candidate selected",
-                    "Ascensus 401(k) status: " & If(IsBlank(c.Ascensus401kStatus), "not recorded", c.Ascensus401kStatus)))
-                  Color: |-
-                    =ColorFade(ThemeMuted, 0)
-                  Height: |-
-                    =24
-                  Size: |-
-                    =13
-            - Ascensus401kReferenceLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Ascensus 401(k) external reference"
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Semibold
-                  Height: |-
-                    =24
-            - Ascensus401kReferenceInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Ascensus 401(k) external reference"
-                  Height: |-
-                    =40
-            - Ascensus401kNotApplicableLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Approved not-applicable reason (used only when there is no external reference)"
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Semibold
-                  Height: |-
-                    =24
-            - Ascensus401kNotApplicableInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Approved not-applicable reason"
-                  Height: |-
-                    =40
-            - SaveAscensusReferenceButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Save external reference"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeBlue, 0)
+                    ="Home"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  AlignInContainer: |-
+                    =AlignInContainer.Start
                   Height: |-
                     =40
                   Width: |-
-                    =240
+                    =Max(96, 40 + 9 * Len(Self.Text))
                   OnSelect: |-
-                    =// ST-046 AC1 (FR-084): the external reference is recorded on the candidate record and any not-applicable reason is cleared, so only one outcome is kept. Only HR can record it.
-                    With({c: LookUp(Candidates, Email = Lower(Trim(Ascensus401kEmailInput.Value))), ref: Trim(Ascensus401kReferenceInput.Value)},
-                    If(!CanUseHrScreens || IsBlank(c),
-                    Notify("Enter the email of a candidate with a record. Only HR can record the 401(k) setup.", NotificationType.Error),
-                    If(IsBlank(ref),
-                    Notify("Enter the Ascensus 401(k) external reference, or record an approved not-applicable reason.", NotificationType.Error),
-                    Patch(Candidates, c, {Ascensus401kReference: ref, Ascensus401kNotApplicableReason: "", Ascensus401kStatus: "Set up - external reference recorded"});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Ascensus 401(k) reference recorded.", NotificationType.Success),
-                    Notify("The Ascensus 401(k) reference could not be recorded.", NotificationType.Error)))))
-            - SaveNotApplicableButton:
-                Control: Button
+                    =Navigate(HomeScreen, ScreenTransition.None)
+                  Visible: |-
+                    =Not(CanUseHrScreens)
+      - Ascensus401kRootContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Visible: |-
+              =CanUseHrScreens
+            Fill: |-
+              =ColorFade(ThemeBg, 0)
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Horizontal
+            LayoutGap: |-
+              =0
+          Children:
+            - Sidebar_Ascensus:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
                 Properties:
-                  Text: |-
-                    ="Record not applicable"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeBlue, 0)
-                  Height: |-
-                    =40
+                  Fill: |-
+                    =ColorFade(ThemeNavy, 0)
+                  FillPortions: |-
+                    =0
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =12
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
+                    =16
                   Width: |-
                     =240
-                  OnSelect: |-
-                    =// ST-046 AC1 (FR-084): an approved not-applicable reason is recorded instead of a reference. HR entering the reason on this screen is the approval; the approver and date are written into the status. Only HR can record it.
-                    With({c: LookUp(Candidates, Email = Lower(Trim(Ascensus401kEmailInput.Value))), reason: Trim(Ascensus401kNotApplicableInput.Value)},
-                    If(!CanUseHrScreens || IsBlank(c),
-                    Notify("Enter the email of a candidate with a record. Only HR can record the 401(k) setup.", NotificationType.Error),
-                    If(IsBlank(reason),
-                    Notify("Enter the approved not-applicable reason.", NotificationType.Error),
-                    Patch(Candidates, c, {Ascensus401kReference: "", Ascensus401kNotApplicableReason: reason, Ascensus401kStatus: "Not applicable - approved by " & User().Email & " on " & Text(Today(), "yyyy-mm-dd")});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Not-applicable reason recorded for the Ascensus 401(k) setup.", NotificationType.Success),
-                    Notify("The not-applicable reason could not be recorded.", NotificationType.Error)))))
+                Children:
+                  - AppTitle_Ascensus:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="HR Onboarding Portal"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        AutoHeight: |-
+                          =true
+                        Wrap: |-
+                          =true
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Size: |-
+                          =16
+                  - NavHome_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Home"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HomeScreen, ScreenTransition.None)
+                  - NavIntake_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Candidate intake"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavOffer_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Offer"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavResume_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Resume"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(ResumeScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavPacket_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Packet"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(PacketScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavDoo_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="DOO review"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DooReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "DOO"
+                  - NavMd_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="MD review"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(MdReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "MD"
+                  - NavAccept_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Acceptance review"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavTrack_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Document tracking"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DocumentTrackingScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavRelease_Ascensus:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="HR release"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HrReleaseScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+            - Main_Ascensus:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: |-
+                    =ColorFade(ThemeBg, 0)
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =0
+                Children:
+                  - TopBar_Ascensus:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                      Children:
+                        - Ascensus401kTitleLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Ascensus 401(k) setup"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Size: |-
+                                =22
+                              AutoHeight: |-
+                                =true
+                              Wrap: |-
+                                =true
+                              FillPortions: |-
+                                =1
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                        - TopUser_Ascensus:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                =User().FullName & " - " & UserRole
+                              Align: |-
+                                =Align.Right
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              AutoHeight: |-
+                                =true
+                              Wrap: |-
+                                =true
+                              FillPortions: |-
+                                =0
+                              Width: |-
+                                =320
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                  - Content_Ascensus:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: |-
+                          =ColorFade(ThemeBg, 0)
+                        FillPortions: |-
+                          =1
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =12
+                        LayoutOverflowY: |-
+                          =LayoutOverflow.Scroll
+                        PaddingBottom: |-
+                          =16
+                        PaddingLeft: |-
+                          =16
+                        PaddingRight: |-
+                          =16
+                        PaddingTop: |-
+                          =16
+                      Children:
+                        - ReferenceCard_Ascensus:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 84 + Ascensus401kReferenceTitleLabel.Height + Ascensus401kHelpLabel.Height + Ascensus401kEmailLabel.Height + Ascensus401kEmailInput.Height + Ascensus401kStatusLabel.Height + Ascensus401kReferenceLabel.Height + Ascensus401kReferenceInput.Height + SaveAscensusReferenceButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - Ascensus401kReferenceTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Record the external reference"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kHelpLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Record the Ascensus 401(k) external reference, or an approved reason the 401(k) setup is not applicable. Only one of the two is kept on the candidate record."
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - Ascensus401kStatusLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =// ST-046 AC1 (FR-084): show what is already recorded for the candidate entered above.
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(Ascensus401kEmailInput.Text)))},
+                                      If(IsBlank(c), "Ascensus 401(k) status: no candidate selected",
+                                      "Ascensus 401(k) status: " & If(IsBlank(c.Ascensus401kStatus), "not recorded", c.Ascensus401kStatus)))
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kReferenceLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Ascensus 401(k) external reference"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kReferenceInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Ascensus 401(k) external reference"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - SaveAscensusReferenceButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Save external reference"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-046 AC1 (FR-084): the external reference is recorded on the candidate record and any not-applicable reason is cleared, so only one outcome is kept. Only HR can record it.
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(Ascensus401kEmailInput.Text))), ref: Trim(Ascensus401kReferenceInput.Text)},
+                                      If(!CanUseHrScreens || IsBlank(c),
+                                      Notify("Enter the email of a candidate with a record. Only HR can record the 401(k) setup.", NotificationType.Error),
+                                      If(IsBlank(ref),
+                                      Notify("Enter the Ascensus 401(k) external reference, or record an approved not-applicable reason.", NotificationType.Error),
+                                      Patch(Candidates, c, {Ascensus401kReference: ref, Ascensus401kNotApplicableReason: "", Ascensus401kStatus: "Set up - external reference recorded"});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Ascensus 401(k) reference recorded.", NotificationType.Success),
+                                      Notify("The Ascensus 401(k) reference could not be recorded.", NotificationType.Error)))))
+                        - NotApplicableCard_Ascensus:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 60 + Ascensus401kNotApplicableTitleLabel.Height + Ascensus401kNotApplicableEmailLabel.Height + Ascensus401kNotApplicableEmailInput.Height + Ascensus401kNotApplicableLabel.Height + Ascensus401kNotApplicableInput.Height + SaveNotApplicableButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - Ascensus401kNotApplicableTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Record not applicable"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kNotApplicableEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kNotApplicableEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - Ascensus401kNotApplicableLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Approved not-applicable reason (used only when there is no external reference)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - Ascensus401kNotApplicableInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Approved not-applicable reason"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - SaveNotApplicableButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Record not applicable"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-046 AC1 (FR-084): an approved not-applicable reason is recorded instead of a reference. HR entering the reason on this screen is the approval; the approver and date are written into the status. Only HR can record it.
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(Ascensus401kNotApplicableEmailInput.Text))), reason: Trim(Ascensus401kNotApplicableInput.Text)},
+                                      If(!CanUseHrScreens || IsBlank(c),
+                                      Notify("Enter the email of a candidate with a record. Only HR can record the 401(k) setup.", NotificationType.Error),
+                                      If(IsBlank(reason),
+                                      Notify("Enter the approved not-applicable reason.", NotificationType.Error),
+                                      Patch(Candidates, c, {Ascensus401kReference: "", Ascensus401kNotApplicableReason: reason, Ascensus401kStatus: "Not applicable - approved by " & User().Email & " on " & Text(Today(), "yyyy-mm-dd")});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Not-applicable reason recorded for the Ascensus 401(k) setup.", NotificationType.Success),
+                                      Notify("The not-applicable reason could not be recorded.", NotificationType.Error)))))

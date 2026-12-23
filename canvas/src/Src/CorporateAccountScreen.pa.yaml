@@ -7,57 +7,34 @@ Screens:
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
-      - NoAccessLabel_CorporateAccountScreen:
-          Control: Label
-          Properties:
-            Text: |-
-              ="You don't have access to this screen."
-            Color: |-
-              =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
-            Width: |-
-              =320
-            X: |-
-              =24
-            Y: |-
-              =24
-            Visible: |-
-              =Not(CanUseHrScreens)
-      - NoAccessHomeButton_CorporateAccountScreen:
-          Control: ModernButton
-          Properties:
-            Text: |-
-              ="Home"
-            Height: |-
-              =40
-            Width: |-
-              =Max(96, 40 + 9 * Len(Self.Text))
-            X: |-
-              =NoAccessLabel_CorporateAccountScreen.X + NoAccessLabel_CorporateAccountScreen.Width + 12
-            Y: |-
-              =24
-            OnSelect: |-
-              =Navigate(HomeScreen, ScreenTransition.None)
-            Visible: |-
-              =Not(CanUseHrScreens)
-      - AccountRootContainer:
+      - NoAccessCard_Corp:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             Visible: |-
-              =CanUseHrScreens
-            # UI-10 / ST-064 AC1: white rounded card inset on the light grey screen background, sized to fit a 1366 x 768 screen.
+              =Not(CanUseHrScreens)
             Fill: |-
               =ColorFade(ThemeCard, 0)
             X: |-
               =24
             Y: |-
               =24
-            Height: |-
-              =Parent.Height - 48
             Width: |-
-              =Parent.Width - 48
+              =420
+            Height: |-
+              =40 + 12 + NoAccessLabel_CorporateAccountScreen.Height + NoAccessHomeButton_CorporateAccountScreen.Height
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingTop: |-
+              =20
+            PaddingBottom: |-
+              =20
+            PaddingLeft: |-
+              =20
+            PaddingRight: |-
+              =20
             RadiusTopLeft: |-
               =8
             RadiusTopRight: |-
@@ -66,218 +43,1004 @@ Screens:
               =8
             RadiusBottomRight: |-
               =8
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutGap: |-
-              =12
-            PaddingLeft: |-
-              =24
-            PaddingRight: |-
-              =24
-            PaddingTop: |-
-              =24
           Children:
-            - AccountTitleLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Create corporate email account"
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Height: |-
-                    =32
-                  Size: |-
-                    =22
-            - AccountHelpLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="The account is firstname.lastname@neevsys.com. The name is checked for a collision, then the UPN is recorded with sign-in disabled."
-                  Color: |-
-                    =ColorFade(ThemeMuted, 0)
-                  Height: |-
-                    =24
-                  Size: |-
-                    =13
-            - CandidateEmailLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Candidate email"
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Semibold
-                  Height: |-
-                    =24
-            - CandidateEmailInput:
-                Control: TextInput
-                Properties:
-                  Height: |-
-                    =40
-            - CreateAccountButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Check and stage account"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeBlue, 0)
-                  Height: |-
-                    =40
-                  Width: |-
-                    =240
-                  OnSelect: |-
-                    =// ST-042 AC1 (FR-081): the candidate's corporate UPN is firstname.lastname@domain. The name collision check runs before anything is recorded; on a collision nothing is written. The UPN and sign-in flag are written to the candidate record in one Patch.
-                    If(Not(CanUseHrScreens) || IsBlank(Trim(CandidateEmailInput.Value)),
-                    Notify("Enter the candidate email. Only HR can create corporate accounts.", NotificationType.Error),
-                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
-                    If(IsBlank(c),
-                    Notify("No candidate has that email.", NotificationType.Error),
-                    // ST-070 AC2 (BR-009): identity setup is blocked until the employee SharePoint folder exists and is verified
-                    If(IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true,
-                    Notify("The employee folder must exist before identity setup. Create and verify the employee folder first.", NotificationType.Error),
-                    If(CountRows(Split(Trim(c.LegalName), " ")) < 2,
-                    Notify("The candidate legal name needs a first and last name.", NotificationType.Error),
-                    With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Value) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Value) & "@" & CorporateEmailDomain},
-                    // ST-073 AC2 (BR-012): on a collision nothing is staged; the collision is logged on the candidate for the administrator (HR) to resolve.
-                    If(!IsBlank(LookUp(Candidates, CorporateUPN = upn)) || !IsBlank(LookUp(Candidates, Email = upn)),
-                    // ST-073 AC2: the collision is logged on the candidate and its status marks it for the administrator (HR, HrUserEmail) to resolve through ResolveCollisionButton. The log write is checked before the user is told it was recorded.
-                    With({collisionLine: c.NotificationLog & Char(10) & "ST-073 collision on " & Text(Today(), "yyyy-mm-dd") & ": " & upn & " already exists. Resolution by administrator " & HrUserEmail & " is required."},
-                    Patch(Candidates, c, {NotificationLog: collisionLine, AccountStatus: "Collision pending administrator resolution"});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("That corporate email already exists. No account was staged. The administrator has been asked to resolve it.", NotificationType.Error),
-                    Notify("The collision could not be logged. Try again.", NotificationType.Error))),
-                    Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary"});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Corporate email " & upn & " recorded with sign-in disabled.", NotificationType.Success),
-                    Notify("The account could not be recorded.", NotificationType.Error)))))))))
-            - CollisionResolveLabel:
+            - NoAccessLabel_CorporateAccountScreen:
                 Control: ModernText
                 Properties:
                   Text: |-
-                    ="Resolve a corporate email collision (administrator): enter a different firstname.lastname@neevsys.com address for the candidate"
-                  Height: |-
-                    =40
-            - CollisionResolutionInput:
-                Control: ModernTextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Resolved corporate email"
-                  Placeholder: |-
-                    ="For example: firstname.lastname2@neevsys.com"
-                  Height: |-
-                    =40
-                  Width: |-
-                    =320
-            - ResolveCollisionButton:
+                    ="You don't have access to this screen."
+                  Color: |-
+                    =ColorFade(ThemeText, 0)
+                  AutoHeight: |-
+                    =true
+                  Wrap: |-
+                    =true
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  Visible: |-
+                    =Not(CanUseHrScreens)
+            - NoAccessHomeButton_CorporateAccountScreen:
                 Control: ModernButton
                 Properties:
+                  Text: |-
+                    ="Home"
                   Appearance: |-
                     =ButtonAppearance.Primary
-                  Text: |-
-                    ="Resolve collision"
+                  AlignInContainer: |-
+                    =AlignInContainer.Start
                   Height: |-
                     =40
                   Width: |-
                     =Max(96, 40 + 9 * Len(Self.Text))
                   OnSelect: |-
-                    =// ST-073 AC2 (BR-012): an administrator resolves a pending collision by recording a different firstname.lastname@domain address. The new address is checked for the domain and format and for collisions before anything is written. Only a candidate whose status is pending resolution can be changed.
-                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value))), newUpn: Lower(Trim(CollisionResolutionInput.Text)), suffix: "@" & CorporateEmailDomain},
-                    If(!CanUseHrScreens || IsBlank(c),
-                    Notify("Enter the candidate email. Only HR can resolve a collision.", NotificationType.Error),
-                    If(c.AccountStatus <> "Collision pending administrator resolution",
-                    Notify("No collision is pending for this candidate.", NotificationType.Error),
-                    If(Len(newUpn) <= Len(suffix) || Right(newUpn, Len(suffix)) <> suffix || Find(".", newUpn) < 2 || Find(".", newUpn) >= Len(newUpn) - Len(suffix),
-                    Notify("Enter the resolved email as firstname.lastname" & suffix & ".", NotificationType.Error),
-                    If(!IsBlank(LookUp(Candidates, CorporateUPN = newUpn)) || !IsBlank(LookUp(Candidates, Email = newUpn)),
-                    Notify("That corporate email already exists. Choose another.", NotificationType.Error),
-                    With({resolvedLine: c.NotificationLog & Char(10) & "ST-073 collision resolved on " & Text(Today(), "yyyy-mm-dd") & " by administrator " & HrUserEmail & ": " & newUpn & " recorded."},
-                    Patch(Candidates, c, {CorporateUPN: newUpn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary", NotificationLog: resolvedLine});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Corporate email " & newUpn & " recorded with sign-in disabled.", NotificationType.Success),
-                    Notify("The resolution could not be saved.", NotificationType.Error))))))))
-            - EnableSignInButton:
-                Control: Button
+                    =Navigate(HomeScreen, ScreenTransition.None)
+                  Visible: |-
+                    =Not(CanUseHrScreens)
+      - Root_Corp:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Visible: |-
+              =CanUseHrScreens
+            Fill: |-
+              =ColorFade(ThemeBg, 0)
+            Height: |-
+              =Parent.Height
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Horizontal
+            LayoutGap: |-
+              =0
+            Width: |-
+              =Parent.Width
+          Children:
+            - Sidebar_Corp:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
                 Properties:
-                  Text: |-
-                    ="Enable sign-in on start date"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeBlue, 0)
-                  Height: |-
-                    =40
+                  Fill: |-
+                    =ColorFade(ThemeNavy, 0)
+                  FillPortions: |-
+                    =0
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =12
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
+                    =16
                   Width: |-
                     =240
-                  OnSelect: |-
-                    =// ST-043 AC1 (FR-082): this button re-runs activation for one candidate on demand. It checks the current start date, case state, license and account, in that order, before any sign-in flag is written. ST-043 AC2: a failed activation is recorded in NotificationLog for the HR owner and the user is notified.
-                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
-                    If(!CanUseHrScreens || IsBlank(c),
-                    Notify("Enter the email of a candidate with a record. Only HR can enable sign-in.", NotificationType.Error),
-                    // ST-070 AC2 (BR-009): sign-in is blocked unless the employee folder exists (name and path recorded) and is verified
-                    With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(ActivationBusinessDay, 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive || c.FreezeStatus = "Frozen" || c.CaseClosureStatus = "Cancelled", "the case is cancelled, frozen, inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true, "the employee folder does not exist", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")},
-                    If(failure = "",
-                    Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Sign-in enabled for " & c.LegalName & ".", NotificationType.Success),
-                    Notify("Sign-in could not be enabled.", NotificationType.Error)),
-                    With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & Text(ActivationBusinessDay, "yyyy-mm-dd") & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."},
-                    Patch(Candidates, c, {NotificationLog: logLine}));
-                    Notify("Sign-in not enabled: " & failure & ". The HR owner has been alerted.", NotificationType.Error)))))
-            - PayrollRequestButton:
-                Control: Button
+                Children:
+                  - AppTitle_Corp:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="HR Onboarding Portal"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        AutoHeight: |-
+                          =true
+                        Wrap: |-
+                          =true
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Size: |-
+                          =16
+                  - NavHome_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Home"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HomeScreen, ScreenTransition.None)
+                  - NavIntake_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Candidate intake"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavOffer_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Offer"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavResume_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Resume"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(ResumeScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavPacket_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Packet"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(PacketScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavDoo_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="DOO review"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DooReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "DOO"
+                  - NavMd_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="MD review"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(MdReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "MD"
+                  - NavAccept_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Acceptance review"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavTrack_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Document tracking"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DocumentTrackingScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavRelease_Corp:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="HR release"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HrReleaseScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+            - Main_Corp:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
                 Properties:
-                  Text: |-
-                    ="Send ADP payroll setup request"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeBlue, 0)
-                  Height: |-
-                    =40
-                  Width: |-
-                    =280
-                  OnSelect: |-
-                    =// ST-044 AC1 (FR-083): the ADP payroll setup request is addressed to PayrollAccountsEmail (accounts@neevsys.com) and carries only the payroll fields below: name, start date, employment type, pay basis, compensation, currency, work location and department. Contact details (email, phone) and case documents are not included. This app has no mail connection, so the request is only recorded in NotificationLog; transmission to Accounts is not done here and is reported as blocked.
-                    If(!CanUseHrScreens || IsBlank(Trim(CandidateEmailInput.Value)),
-                    Notify("Enter the candidate email. Only HR can send the payroll setup request.", NotificationType.Error),
-                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
-                    If(IsBlank(c),
-                    Notify("No candidate has that email.", NotificationType.Error),
-                    With({payrollLine: "ST-044 ADP payroll setup request to " & PayrollAccountsEmail & " on " & Text(Today(), "yyyy-mm-dd") & ": Name " & c.LegalName & "; Start date " & Text(c.StartDate, "yyyy-mm-dd") & "; Employment type " & c.EmploymentType & "; Pay basis " & c.PayBasis & "; Compensation " & Text(c.Compensation) & " " & c.Currency & "; Work location " & c.WorkLocation & "; Department " & c.Department},
-                    Patch(Candidates, c, {NotificationLog: c.NotificationLog & Char(10) & payrollLine, PayrollStatus: "Awaiting Accounts confirmation"});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("ADP payroll setup request recorded for " & PayrollAccountsEmail & ". It has not been sent: no mail connection is set up in this app.", NotificationType.Warning),
-                    Notify("The payroll setup request could not be recorded.", NotificationType.Error))))))
-            - TimesheetRecordButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Create Hour Timesheet record"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeBlue, 0)
-                  Height: |-
-                    =40
-                  Width: |-
-                    =280
-                  OnSelect: |-
-                    =// ST-047 AC1 (FR-085): the Hour Timesheet employee record is stored on the candidate row. Its username is the assigned NeevSys email (CorporateUPN). The duplicate check on TimesheetUsername runs before the write, so no second record is created for the same username.
-                    If(!CanUseHrScreens || IsBlank(Trim(CandidateEmailInput.Value)),
-                    Notify("Enter the candidate email. Only HR can create the timesheet record.", NotificationType.Error),
-                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
-                    If(IsBlank(c),
-                    Notify("No candidate has that email.", NotificationType.Error),
-                    If(IsBlank(c.CorporateUPN),
-                    Notify("No NeevSys email is assigned. Create the corporate account first.", NotificationType.Error),
-                    If(!IsBlank(LookUp(Candidates, TimesheetUsername = c.CorporateUPN)),
-                    Notify("A timesheet record already exists for " & c.CorporateUPN & ". No record was created.", NotificationType.Error),
-                    Patch(Candidates, c, {TimesheetUsername: c.CorporateUPN, TimesheetStatus: "Record created"});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Timesheet record created for " & c.CorporateUPN & ".", NotificationType.Success),
-                    Notify("The timesheet record could not be created.", NotificationType.Error)))))))
+                  Fill: |-
+                    =ColorFade(ThemeBg, 0)
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =0
+                Children:
+                  - TopBar_Corp:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                      Children:
+                        - CorporateTitle_Corp:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Corporate account"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Size: |-
+                                =22
+                              AutoHeight: |-
+                                =true
+                              Wrap: |-
+                                =true
+                              FillPortions: |-
+                                =1
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                        - TopUser_Corp:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                =User().FullName & " - " & UserRole
+                              Align: |-
+                                =Align.Right
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              AutoHeight: |-
+                                =true
+                              Wrap: |-
+                                =true
+                              FillPortions: |-
+                                =0
+                              Width: |-
+                                =320
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                  - Content_Corp:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: |-
+                          =ColorFade(ThemeBg, 0)
+                        FillPortions: |-
+                          =1
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =12
+                        LayoutOverflowY: |-
+                          =LayoutOverflow.Scroll
+                        PaddingBottom: |-
+                          =16
+                        PaddingLeft: |-
+                          =16
+                        PaddingRight: |-
+                          =16
+                        PaddingTop: |-
+                          =16
+                      Children:
+                        - AccountCard_Corp:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 48 + AccountTitleLabel.Height + AccountHelpLabel.Height + CandidateEmailLabel.Height + CandidateEmailInput.Height + CreateAccountButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - AccountTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Create corporate email account"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - AccountHelpLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="The account is firstname.lastname@neevsys.com. The name is checked for a collision, then the UPN is recorded with sign-in disabled."
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - CandidateEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - CandidateEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - CreateAccountButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Check and stage account"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-042 AC1 (FR-081): the candidate's corporate UPN is firstname.lastname@domain. The name collision check runs before anything is recorded; on a collision nothing is written. The UPN and sign-in flag are written to the candidate record in one Patch.
+                                      If(Not(CanUseHrScreens) || IsBlank(Trim(CandidateEmailInput.Text)),
+                                      Notify("Enter the candidate email. Only HR can create corporate accounts.", NotificationType.Error),
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Text)))},
+                                      If(IsBlank(c),
+                                      Notify("No candidate has that email.", NotificationType.Error),
+                                      // ST-070 AC2 (BR-009): identity setup is blocked until the employee SharePoint folder exists and is verified
+                                      If(IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true,
+                                      Notify("The employee folder must exist before identity setup. Create and verify the employee folder first.", NotificationType.Error),
+                                      If(CountRows(Split(Trim(c.LegalName), " ")) < 2,
+                                      Notify("The candidate legal name needs a first and last name.", NotificationType.Error),
+                                      With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Value) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Value) & "@" & CorporateEmailDomain},
+                                      // ST-073 AC2 (BR-012): on a collision nothing is staged; the collision is logged on the candidate for the administrator (HR) to resolve.
+                                      If(!IsBlank(LookUp(Candidates, CorporateUPN = upn)) || !IsBlank(LookUp(Candidates, Email = upn)),
+                                      // ST-073 AC2: the collision is logged on the candidate and its status marks it for the administrator (HR, HrUserEmail) to resolve through ResolveCollisionButton. The log write is checked before the user is told it was recorded.
+                                      With({collisionLine: c.NotificationLog & Char(10) & "ST-073 collision on " & Text(Today(), "yyyy-mm-dd") & ": " & upn & " already exists. Resolution by administrator " & HrUserEmail & " is required."},
+                                      Patch(Candidates, c, {NotificationLog: collisionLine, AccountStatus: "Collision pending administrator resolution"});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("That corporate email already exists. No account was staged. The administrator has been asked to resolve it.", NotificationType.Error),
+                                      Notify("The collision could not be logged. Try again.", NotificationType.Error))),
+                                      Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary"});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Corporate email " & upn & " recorded with sign-in disabled.", NotificationType.Success),
+                                      Notify("The account could not be recorded.", NotificationType.Error)))))))))
+                        - CollisionCard_Corp:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 72 + CollisionTitleLabel.Height + CollisionResolveLabel.Height + CollisionEmailLabel.Height + CollisionEmailInput.Height + CollisionResolutionLabel.Height + CollisionResolutionInput.Height + ResolveCollisionButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - CollisionTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Resolve a corporate email collision"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - CollisionResolveLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Resolve a corporate email collision (administrator): enter a different firstname.lastname@neevsys.com address for the candidate"
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - CollisionEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - CollisionEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - CollisionResolutionLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Resolved corporate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - CollisionResolutionInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Resolved corporate email"
+                                    Placeholder: |-
+                                      ="For example: firstname.lastname2@neevsys.com"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - ResolveCollisionButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Resolve collision"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-073 AC2 (BR-012): an administrator resolves a pending collision by recording a different firstname.lastname@domain address. The new address is checked for the domain and format and for collisions before anything is written. Only a candidate whose status is pending resolution can be changed.
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(CollisionEmailInput.Text))), newUpn: Lower(Trim(CollisionResolutionInput.Text)), suffix: "@" & CorporateEmailDomain},
+                                      If(!CanUseHrScreens || IsBlank(c),
+                                      Notify("Enter the candidate email. Only HR can resolve a collision.", NotificationType.Error),
+                                      If(c.AccountStatus <> "Collision pending administrator resolution",
+                                      Notify("No collision is pending for this candidate.", NotificationType.Error),
+                                      If(Len(newUpn) <= Len(suffix) || Right(newUpn, Len(suffix)) <> suffix || Find(".", newUpn) < 2 || Find(".", newUpn) >= Len(newUpn) - Len(suffix),
+                                      Notify("Enter the resolved email as firstname.lastname" & suffix & ".", NotificationType.Error),
+                                      If(!IsBlank(LookUp(Candidates, CorporateUPN = newUpn)) || !IsBlank(LookUp(Candidates, Email = newUpn)),
+                                      Notify("That corporate email already exists. Choose another.", NotificationType.Error),
+                                      With({resolvedLine: c.NotificationLog & Char(10) & "ST-073 collision resolved on " & Text(Today(), "yyyy-mm-dd") & " by administrator " & HrUserEmail & ": " & newUpn & " recorded."},
+                                      Patch(Candidates, c, {CorporateUPN: newUpn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary", NotificationLog: resolvedLine});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Corporate email " & newUpn & " recorded with sign-in disabled.", NotificationType.Success),
+                                      Notify("The resolution could not be saved.", NotificationType.Error))))))))
+                        - SignInCard_Corp:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 36 + SignInTitleLabel.Height + SignInEmailLabel.Height + SignInEmailInput.Height + EnableSignInButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - SignInTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Enable sign-in on start date"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - SignInEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - SignInEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - EnableSignInButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Enable sign-in on start date"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-043 AC1 (FR-082): this button re-runs activation for one candidate on demand. It checks the current start date, case state, license and account, in that order, before any sign-in flag is written. ST-043 AC2: a failed activation is recorded in NotificationLog for the HR owner and the user is notified.
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(SignInEmailInput.Text)))},
+                                      If(!CanUseHrScreens || IsBlank(c),
+                                      Notify("Enter the email of a candidate with a record. Only HR can enable sign-in.", NotificationType.Error),
+                                      // ST-070 AC2 (BR-009): sign-in is blocked unless the employee folder exists (name and path recorded) and is verified
+                                      With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(ActivationBusinessDay, 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive || c.FreezeStatus = "Frozen" || c.CaseClosureStatus = "Cancelled", "the case is cancelled, frozen, inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true, "the employee folder does not exist", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")},
+                                      If(failure = "",
+                                      Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Sign-in enabled for " & c.LegalName & ".", NotificationType.Success),
+                                      Notify("Sign-in could not be enabled.", NotificationType.Error)),
+                                      With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & Text(ActivationBusinessDay, "yyyy-mm-dd") & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."},
+                                      Patch(Candidates, c, {NotificationLog: logLine}));
+                                      Notify("Sign-in not enabled: " & failure & ". The HR owner has been alerted.", NotificationType.Error)))))
+                        - PayrollCard_Corp:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 36 + PayrollRequestTitleLabel.Height + PayrollRequestEmailLabel.Height + PayrollRequestEmailInput.Height + PayrollRequestButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - PayrollRequestTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Send ADP payroll setup request"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollRequestEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollRequestEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - PayrollRequestButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Send ADP payroll setup request"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-044 AC1 (FR-083): the ADP payroll setup request is addressed to PayrollAccountsEmail (accounts@neevsys.com) and carries only the payroll fields below: name, start date, employment type, pay basis, compensation, currency, work location and department. Contact details (email, phone) and case documents are not included. This app has no mail connection, so the request is only recorded in NotificationLog; transmission to Accounts is not done here and is reported as blocked.
+                                      If(!CanUseHrScreens || IsBlank(Trim(PayrollRequestEmailInput.Text)),
+                                      Notify("Enter the candidate email. Only HR can send the payroll setup request.", NotificationType.Error),
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(PayrollRequestEmailInput.Text)))},
+                                      If(IsBlank(c),
+                                      Notify("No candidate has that email.", NotificationType.Error),
+                                      With({payrollLine: "ST-044 ADP payroll setup request to " & PayrollAccountsEmail & " on " & Text(Today(), "yyyy-mm-dd") & ": Name " & c.LegalName & "; Start date " & Text(c.StartDate, "yyyy-mm-dd") & "; Employment type " & c.EmploymentType & "; Pay basis " & c.PayBasis & "; Compensation " & Text(c.Compensation) & " " & c.Currency & "; Work location " & c.WorkLocation & "; Department " & c.Department},
+                                      Patch(Candidates, c, {NotificationLog: c.NotificationLog & Char(10) & payrollLine, PayrollStatus: "Awaiting Accounts confirmation"});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("ADP payroll setup request recorded for " & PayrollAccountsEmail & ". It has not been sent: no mail connection is set up in this app.", NotificationType.Warning),
+                                      Notify("The payroll setup request could not be recorded.", NotificationType.Error))))))
+                        - TimesheetCard_Corp:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 36 + TimesheetTitleLabel.Height + TimesheetEmailLabel.Height + TimesheetEmailInput.Height + TimesheetRecordButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - TimesheetTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Create Hour Timesheet record"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - TimesheetEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - TimesheetEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - TimesheetRecordButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Create Hour Timesheet record"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-047 AC1 (FR-085): the Hour Timesheet employee record is stored on the candidate row. Its username is the assigned NeevSys email (CorporateUPN). The duplicate check on TimesheetUsername runs before the write, so no second record is created for the same username.
+                                      If(!CanUseHrScreens || IsBlank(Trim(TimesheetEmailInput.Text)),
+                                      Notify("Enter the candidate email. Only HR can create the timesheet record.", NotificationType.Error),
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(TimesheetEmailInput.Text)))},
+                                      If(IsBlank(c),
+                                      Notify("No candidate has that email.", NotificationType.Error),
+                                      If(IsBlank(c.CorporateUPN),
+                                      Notify("No NeevSys email is assigned. Create the corporate account first.", NotificationType.Error),
+                                      If(!IsBlank(LookUp(Candidates, TimesheetUsername = c.CorporateUPN)),
+                                      Notify("A timesheet record already exists for " & c.CorporateUPN & ". No record was created.", NotificationType.Error),
+                                      Patch(Candidates, c, {TimesheetUsername: c.CorporateUPN, TimesheetStatus: "Record created"});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Timesheet record created for " & c.CorporateUPN & ".", NotificationType.Success),
+                                      Notify("The timesheet record could not be created.", NotificationType.Error)))))))
