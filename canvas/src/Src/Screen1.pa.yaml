@@ -333,7 +333,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =630
+                                =682
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -1373,6 +1373,98 @@ Screens:
                                                   =TextMode.MultiLine
                                                 Height: |-
                                                   =72
+                              - EmpButtonRow_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =12
+                                    LayoutJustifyContent: |-
+                                      =LayoutJustifyContent.End
+                                  Children:
+                                    - EmpClearButton_Intake:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Clear"
+                                          AccessibleLabel: |-
+                                            ="Clear the employee details fields"
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          FontColor: |-
+                                            =ColorFade(ThemeText, 0)
+                                          BasePaletteColor: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =120
+                                          OnSelect: |-
+                                            =// ST-057 AC1: Clear empties the employee details fields and detaches the card from any loaded draft, so the next save starts a new record
+                                            Reset(EmpFirstNameInput_Intake); Reset(EmpLastNameInput_Intake); Reset(EmpEmailInput_Intake); Reset(EmpPhoneInput_Intake); Reset(EmpRequisitionInput_Intake); Reset(EmpPositionInput_Intake); Reset(EmpDepartmentInput_Intake); Reset(EmpEmploymentTypeInput_Intake); Reset(EmpLocationInput_Intake); Reset(EmpHireDatePicker_Intake); Reset(EmpManagerInput_Intake); Reset(EmpCompensationInput_Intake); Reset(EmpOfferTemplateInput_Intake); Reset(EmpRemarksInput_Intake);
+                                            Set(CurrentDraft, Blank())
+                                    - EmpSaveDraftButton_Intake:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            ="Save as Draft"
+                                          AccessibleLabel: |-
+                                            ="Save the employee details as a draft to resume later"
+                                          BorderColor: |-
+                                            =ColorFade(ThemeBorder, 0)
+                                          BorderThickness: |-
+                                            =1
+                                          FontColor: |-
+                                            =ColorFade(ThemeText, 0)
+                                          BasePaletteColor: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =160
+                                          OnSelect: |-
+                                            =// ST-057 AC1: Save as Draft writes the card to a draft candidate record; saving again patches the same record
+                                            // ST-033 AC1: only HR can write candidate records
+                                            If(CanUseHrScreens,
+                                            Set(CurrentDraft, Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {Title: Coalesce(Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), "Draft"), LegalName: Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), Email: Trim(EmpEmailInput_Intake.Value), Phone: EmpPhoneInput_Intake.Value, PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(EmpPhoneInput_Intake.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), RequisitionRef: Trim(EmpRequisitionInput_Intake.Value), Role: Trim(EmpPositionInput_Intake.Value), Department: Trim(EmpDepartmentInput_Intake.Value), EmploymentType: Trim(EmpEmploymentTypeInput_Intake.Value), WorkLocation: Trim(EmpLocationInput_Intake.Value), StartDate: EmpHireDatePicker_Intake.SelectedDate, ReportingManager: Trim(EmpManagerInput_Intake.Value), Compensation: If(IsNumeric(Trim(EmpCompensationInput_Intake.Value)), Value(Trim(EmpCompensationInput_Intake.Value)), Blank()), OfferTemplateName: Trim(EmpOfferTemplateInput_Intake.Value), IsDraft: true}));
+                                            If(IsEmpty(Errors(Candidates)), Notify("Draft saved.", NotificationType.Success), Notify("The draft could not be saved.", NotificationType.Error)),
+                                            Notify("Only HR can save candidate records.", NotificationType.Error))
+                                    - EmpPrimaryButton_Intake:
+                                        Control: Button
+                                        Properties:
+                                          Text: |-
+                                            =If(Not(IsBlank(CurrentDraft)) And CurrentDraft.DooApprovalStatus = "Approved for HR Release", "Release Offer Letter", "Submit for DOO Review")
+                                          AccessibleLabel: |-
+                                            =If(Not(IsBlank(CurrentDraft)) And CurrentDraft.DooApprovalStatus = "Approved for HR Release", "Release the offer letter", "Submit the employee details for DOO review")
+                                          FontColor: |-
+                                            =ColorFade(ThemeCard, 0)
+                                          BasePaletteColor: |-
+                                            =ColorFade(ThemeBlue, 0)
+                                          Height: |-
+                                            =40
+                                          Width: |-
+                                            =240
+                                          OnSelect: |-
+                                            =// ST-057 AC1: a draft is submitted for DOO review. ST-057 AC2: an offer Approved for HR Release opens the HR release screen instead.
+                                            // ST-033 AC1: only HR can write candidate records
+                                            If(CanUseHrScreens,
+                                            If(Not(IsBlank(CurrentDraft)) And CurrentDraft.DooApprovalStatus = "Approved for HR Release",
+                                            Navigate(HrReleaseScreen, ScreenTransition.None),
+                                            Set(CurrentDraft, Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {Title: Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), LegalName: Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), Email: Trim(EmpEmailInput_Intake.Value), Phone: EmpPhoneInput_Intake.Value, PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(EmpPhoneInput_Intake.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), RequisitionRef: Trim(EmpRequisitionInput_Intake.Value), Role: Trim(EmpPositionInput_Intake.Value), Department: Trim(EmpDepartmentInput_Intake.Value), EmploymentType: Trim(EmpEmploymentTypeInput_Intake.Value), WorkLocation: Trim(EmpLocationInput_Intake.Value), StartDate: EmpHireDatePicker_Intake.SelectedDate, ReportingManager: Trim(EmpManagerInput_Intake.Value), Compensation: If(IsNumeric(Trim(EmpCompensationInput_Intake.Value)), Value(Trim(EmpCompensationInput_Intake.Value)), Blank()), OfferTemplateName: Trim(EmpOfferTemplateInput_Intake.Value), IsDraft: false});
+                                            If(IsEmpty(Errors(Candidates)), Notify("Submitted for DOO review.", NotificationType.Success), Notify("The employee details could not be submitted.", NotificationType.Error))),
+                                            Notify("Only HR can submit candidate records.", NotificationType.Error))
+                                          Visible: |-
+                                            =UserRole = "HR"
                         - CardDetails_Intake:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
