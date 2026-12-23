@@ -787,36 +787,6 @@ Screens:
                                                         =1
                                                       Height: |-
                                                         =36
-                                                - EmpRequisitionLookupIcon_Intake:
-                                                    Control: Classic/Icon
-                                                    Properties:
-                                                      Icon: |-
-                                                        =Icon.Search
-                                                      Fill: |-
-                                                        =ColorFade(ThemeText, 0)
-                                                      Height: |-
-                                                        =20
-                                                      Width: |-
-                                                        =20
-                                                - EmpRequisitionLookupButton_Intake:
-                                                    Control: Button
-                                                    Properties:
-                                                      Text: |-
-                                                        ="Lookup"
-                                                      AccessibleLabel: |-
-                                                        ="Look up requisition or job ID"
-                                                      BorderColor: |-
-                                                        =ColorFade(ThemeBorder, 0)
-                                                      BorderThickness: |-
-                                                        =1
-                                                      FontColor: |-
-                                                        =ColorFade(ThemeText, 0)
-                                                      BasePaletteColor: |-
-                                                        =ColorFade(ThemeCard, 0)
-                                                      Height: |-
-                                                        =36
-                                                      Width: |-
-                                                        =96
                                     - EmpFieldPosition_Intake:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout

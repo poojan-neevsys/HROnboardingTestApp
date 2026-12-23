@@ -141,17 +141,6 @@ Screens:
                     =36
                   Width: |-
                     =240
-            - NotificationBell_Offer:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Notifications (" & Text(NotificationGallery_Offer.AllItemsCount) & ")"
-                  FontColor: |-
-                    =ColorFade(ThemeText, 0)
-                  BasePaletteColor: |-
-                    =Color.Transparent
-                  Height: |-
-                    =40
             - TopUserLabel_Offer:
                 Control: Label
                 Properties:
