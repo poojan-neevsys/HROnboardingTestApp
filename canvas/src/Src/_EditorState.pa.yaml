@@ -29,3 +29,4 @@ EditorState:
     - LaptopRequestScreen
     - FlowMonitorScreen
     - AuditLogScreen
+    - SettingsScreen

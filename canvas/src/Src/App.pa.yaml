@@ -158,7 +158,7 @@ App:
       );
       // UX-04 AC1: the sidebar menu for every page. Target is the screen to open; until the new pages exist, the closest old screen is used. Settings is HR only.
       AppMenu = Filter(
-          Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CaseTrackerScreen", HrOnly: false}, {Value: "Reports", Target: "DashboardScreen", HrOnly: false}, {Value: "Settings", Target: "ConfigurationScreen", HrOnly: true}),
+          Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CaseTrackerScreen", HrOnly: false}, {Value: "Reports", Target: "DashboardScreen", HrOnly: false}, {Value: "Settings", Target: "SettingsScreen", HrOnly: true}),
           HrOnly = false || CanUseHrScreens
       );
       // UX-04 AC3: the roles this user holds in AppRoles, for the role dropdown on TasksScreen. The dropdown is shown only when there is more than one.
@@ -175,6 +175,17 @@ App:
           ),
           "StartDate",
           SortOrder.Ascending
+      );
+      // UX-05 (Settings "Add starter values"): the starter rows for AppChoices. Cat = Category, Val = Title, Ord = SortOrder. Added only when AppChoices is empty.
+      StarterChoiceRows = Table(
+          {Cat: "Department", Val: "IT", Ord: 1}, {Cat: "Department", Val: "HR", Ord: 2}, {Cat: "Department", Val: "Finance", Ord: 3}, {Cat: "Department", Val: "Operations", Ord: 4},
+          {Cat: "Position", Val: "Developer", Ord: 1}, {Cat: "Position", Val: "Business Analyst", Ord: 2}, {Cat: "Position", Val: "Project Manager", Ord: 3}, {Cat: "Position", Val: "QA Engineer", Ord: 4},
+          {Cat: "EmploymentType", Val: "Full time", Ord: 1}, {Cat: "EmploymentType", Val: "Part time", Ord: 2}, {Cat: "EmploymentType", Val: "Contract", Ord: 3}, {Cat: "EmploymentType", Val: "Intern", Ord: 4},
+          {Cat: "Location", Val: "Remote", Ord: 1}, {Cat: "Location", Val: "Office", Ord: 2}, {Cat: "Location", Val: "Hybrid", Ord: 3},
+          {Cat: "Manager", Val: "HR Manager", Ord: 1}, {Cat: "Manager", Val: "IT Manager", Ord: 2},
+          {Cat: "Currency", Val: "USD", Ord: 1}, {Cat: "Currency", Val: "INR", Ord: 2},
+          {Cat: "DocumentType", Val: "Signed offer letter", Ord: 1}, {Cat: "DocumentType", Val: "I-9", Ord: 2}, {Cat: "DocumentType", Val: "W-4", Ord: 3}, {Cat: "DocumentType", Val: "W-9", Ord: 4}, {Cat: "DocumentType", Val: "Photo ID", Ord: 5}, {Cat: "DocumentType", Val: "Direct deposit form", Ord: 6},
+          {Cat: "WorkAuthorization", Val: "Authorized to work", Ord: 1}, {Cat: "WorkAuthorization", Val: "Needs sponsorship", Ord: 2}, {Cat: "WorkAuthorization", Val: "Not confirmed", Ord: 3}
       );
     StartScreen: |-
       =HomeScreen
