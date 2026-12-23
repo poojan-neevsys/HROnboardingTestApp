@@ -436,44 +436,6 @@ Screens:
                                             =1
                                           Height: |-
                                             =36
-                                    - OnboardingFilterButton_Tracker:
-                                        Control: Button
-                                        Properties:
-                                          Text: |-
-                                            ="Filter"
-                                          AccessibleLabel: |-
-                                            ="Filter onboarding requests"
-                                          BorderColor: |-
-                                            =ColorFade(ThemeBorder, 0)
-                                          BorderThickness: |-
-                                            =1
-                                          FontColor: |-
-                                            =ColorFade(ThemeText, 0)
-                                          BasePaletteColor: |-
-                                            =ColorFade(ThemeCard, 0)
-                                          Height: |-
-                                            =36
-                                          Width: |-
-                                            =96
-                                    - OnboardingExportButton_Tracker:
-                                        Control: Button
-                                        Properties:
-                                          Text: |-
-                                            ="Export"
-                                          AccessibleLabel: |-
-                                            ="Export onboarding requests"
-                                          BorderColor: |-
-                                            =ColorFade(ThemeBorder, 0)
-                                          BorderThickness: |-
-                                            =1
-                                          FontColor: |-
-                                            =ColorFade(ThemeText, 0)
-                                          BasePaletteColor: |-
-                                            =ColorFade(ThemeCard, 0)
-                                          Height: |-
-                                            =36
-                                          Width: |-
-                                            =96
                                     # ST-066 AC1: reason required for freeze and revert; read by the Freeze and Revert row buttons.
                                     - OnboardingActionReasonInput_Tracker:
                                         Control: TextInput
@@ -1134,7 +1096,7 @@ Screens:
                                         Control: Label
                                         Properties:
                                           Text: |-
-                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(1 < cur, Char(10003) & " ", "") & "Draft")
+                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(1 < cur, UniChar(10003) & " ", "") & "Draft")
                                           Align: |-
                                             =Align.Center
                                           Color: |-
@@ -1157,7 +1119,7 @@ Screens:
                                         Control: Label
                                         Properties:
                                           Text: |-
-                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(2 < cur, Char(10003) & " ", "") & "DOO Review")
+                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(2 < cur, UniChar(10003) & " ", "") & "DOO Review")
                                           Align: |-
                                             =Align.Center
                                           Color: |-
@@ -1180,7 +1142,7 @@ Screens:
                                         Control: Label
                                         Properties:
                                           Text: |-
-                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(3 < cur, Char(10003) & " ", "") & "MD Review")
+                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(3 < cur, UniChar(10003) & " ", "") & "MD Review")
                                           Align: |-
                                             =Align.Center
                                           Color: |-
@@ -1203,7 +1165,7 @@ Screens:
                                         Control: Label
                                         Properties:
                                           Text: |-
-                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(4 < cur, Char(10003) & " ", "") & "Offer Released")
+                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(4 < cur, UniChar(10003) & " ", "") & "Offer Released")
                                           Align: |-
                                             =Align.Center
                                           Color: |-
@@ -1226,7 +1188,7 @@ Screens:
                                         Control: Label
                                         Properties:
                                           Text: |-
-                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(5 < cur, Char(10003) & " ", "") & "Accepted")
+                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(5 < cur, UniChar(10003) & " ", "") & "Accepted")
                                           Align: |-
                                             =Align.Center
                                           Color: |-
@@ -1249,7 +1211,7 @@ Screens:
                                         Control: Label
                                         Properties:
                                           Text: |-
-                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(6 < cur, Char(10003) & " ", "") & "Pre-Onboarding")
+                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(6 < cur, UniChar(10003) & " ", "") & "Pre-Onboarding")
                                           Align: |-
                                             =Align.Center
                                           Color: |-
@@ -1272,7 +1234,7 @@ Screens:
                                         Control: Label
                                         Properties:
                                           Text: |-
-                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(7 < cur, Char(10003) & " ", "") & "Onboarded")
+                                            =With({cur: Value(OnboardingCurrentStep_Tracker.Text)}, If(7 < cur, UniChar(10003) & " ", "") & "Onboarded")
                                           Align: |-
                                             =Align.Center
                                           Color: |-
