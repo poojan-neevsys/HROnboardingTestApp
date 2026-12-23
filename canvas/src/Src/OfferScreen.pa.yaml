@@ -101,7 +101,7 @@ Screens:
                 Properties:
                   AccessibleLabel: |-
                     ="Global search"
-                  HintText: |-
+                  Placeholder: |-
                     ="Search"
                   Height: |-
                     =36
@@ -680,7 +680,7 @@ Screens:
                                               Properties:
                                                 AccessibleLabel: |-
                                                   ="Reason for freeze or revert"
-                                                HintText: |-
+                                                Placeholder: |-
                                                   ="Reason for freeze or revert (required)"
                                                 Height: |-
                                                   =36

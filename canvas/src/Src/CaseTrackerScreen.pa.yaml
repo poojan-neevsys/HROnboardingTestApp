@@ -387,7 +387,7 @@ Screens:
                                         Properties:
                                           AccessibleLabel: |-
                                             ="Search employee, job title or offer ID"
-                                          HintText: |-
+                                          Placeholder: |-
                                             ="Search employee, job title or offer ID"
                                           FillPortions: |-
                                             =1
@@ -437,7 +437,7 @@ Screens:
                                         Properties:
                                           AccessibleLabel: |-
                                             ="Reason for freeze or revert"
-                                          HintText: |-
+                                          Placeholder: |-
                                             ="Reason for freeze or revert (required)"
                                           Height: |-
                                             =36

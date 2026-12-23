@@ -747,8 +747,9 @@ Screens:
                                                         =36
                                                 - EmpRequisitionLookupIcon_Intake:
                                                     Control: Classic/Icon
-                                                    Variant: Search
                                                     Properties:
+                                                      Icon: |-
+                                                        =Icon.Search
                                                       Fill: |-
                                                         =ColorFade(ThemeText, 0)
                                                       Height: |-

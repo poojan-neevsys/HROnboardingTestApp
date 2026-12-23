@@ -547,7 +547,7 @@ Screens:
                         - GlobalSearchInput_Home:
                             Control: TextInput
                             Properties:
-                              HintText: |-
+                              Placeholder: |-
                                 ="Search"
                               Width: |-
                                 =160
