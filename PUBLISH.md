@@ -7,6 +7,11 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
 
 - AuditEvents
+- AppRoles
+- AppUserSettings
+- AppChoices
+- Requisitions
+- OfferLetterTemplates
 
 ## Publish the canvas app
 
