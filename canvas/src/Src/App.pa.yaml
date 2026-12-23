@@ -45,6 +45,10 @@ App:
           {Value: "None", Template: "", Version: "", Body: ""},
           {Value: "Emergency contact form", Template: "Emergency contact form", Version: "1.0", Body: "Emergency contact form for {Name}."}
       );
+      // UX-12: the standard required documents added by "Add the standard documents" (assumption: these five are the standard set).
+      DocTrackStandardItems = Table({Value: "Signed offer letter"}, {Value: "I-9"}, {Value: "W-4"}, {Value: "W-9"}, {Value: "Photo ID"});
+      // UX-12: dropdown choices for adding one required document (AppChoices category DocumentType, in SortOrder).
+      DocTrackTypeChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "DocumentType"), "SortOrder", SortOrder.Ascending), {Value: Title});
       // UX-02 AC2: AppRoles holds one row per person and role (Title = email, lower case; Role = HR, DOO, MD or Accounts). The first row with each role gives its email. If there is no row, the fixed email is kept as the fallback.
       HrUserEmail = Lower(Coalesce(First(Filter(AppRoles, Role = "HR")).Title, "hr@neevsys.com"));
       DooAssigneeEmail = Lower(Coalesce(First(Filter(AppRoles, Role = "DOO")).Title, "doo@neevsys.com"));

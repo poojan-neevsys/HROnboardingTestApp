@@ -360,6 +360,275 @@ Screens:
                         PaddingTop: |-
                           =24
                       Children:
+                        - DocChecklistCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =520
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - DocChecklistTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Document checklist"
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                              - DocChecklistCount:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =CountRows(Filter(ForAll(Filter(ForAll(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), {Doc: Trim(Value)}), !IsBlank(Doc)), {Doc: Doc, Status: IfError(Index(Split(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Value, Doc & "|"))).Value, "|"), 2).Value, "Not received")}), Status = "Verified")) & " of " & CountRows(ForAll(Filter(ForAll(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), {Doc: Trim(Value)}), !IsBlank(Doc)), {Doc: Doc})) & " verified"
+                                    Size: |-
+                                      =14
+                              - DocChecklistAddLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Document to add"
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    Size: |-
+                                      =13
+                              - DocChecklistAddRow:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =40
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Center
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =8
+                                  Children:
+                                    - DocChecklistAddDropdown:
+                                        Control: ModernDropdown
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Document to add"
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                          Height: |-
+                                            =40
+                                          ItemDisplayText: |-
+                                            =ThisItem.Value
+                                          Items: |-
+                                            =DocTrackTypeChoices
+                                          Width: |-
+                                            =260
+                                    - DocChecklistAddButton:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Add document"
+                                          Appearance: |-
+                                            =ButtonAppearance.Secondary
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// UX-12: add one required document for the candidate. Only HR can add; each name is kept once.
+                                            If(UserRole <> "HR" || IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(DocChecklistAddDropdown.Selected.Value),
+                                            Notify("Select a candidate and a document to add.", NotificationType.Error),
+                                            With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                            Patch(Candidates, c, {RequiredDocuments: Concat(Union(Filter(ForAll(Split(Coalesce(c.RequiredDocuments, ""), ";"), {Value: Trim(Value)}), !IsBlank(Value) && Value <> DocChecklistAddDropdown.Selected.Value), Table({Value: DocChecklistAddDropdown.Selected.Value})), Value, ";")});
+                                            If(IsEmpty(Errors(Candidates)), Notify("Document added.", NotificationType.Success), Notify("The document could not be added.", NotificationType.Error))))
+                                          Text: |-
+                                            ="Add document"
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
+                                    - DocChecklistStandardButton:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Add the standard documents"
+                                          Appearance: |-
+                                            =ButtonAppearance.Secondary
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                          Height: |-
+                                            =40
+                                          OnSelect: |-
+                                            =// UX-12: add the standard required documents, keeping any already listed.
+                                            If(UserRole <> "HR" || IsBlank(TrackingCandidateDropdown.Selected.Email),
+                                            Notify("Select a candidate first. Only HR can add documents.", NotificationType.Error),
+                                            With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                            Patch(Candidates, c, {RequiredDocuments: Concat(Union(Filter(ForAll(Split(Coalesce(c.RequiredDocuments, ""), ";"), {Value: Trim(Value)}), !IsBlank(Value) && !(Value in DocTrackStandardItems)), DocTrackStandardItems), Value, ";")});
+                                            If(IsEmpty(Errors(Candidates)), Notify("Standard documents added.", NotificationType.Success), Notify("The standard documents could not be added.", NotificationType.Error))))
+                                          Text: |-
+                                            ="Add the standard documents"
+                                          Width: |-
+                                            =Max(96, 40 + 9 * Len(Self.Text))
+                              - DocChecklistGallery:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Required documents and their next steps"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    Height: |-
+                                      =240
+                                    Items: |-
+                                      =ForAll(Filter(ForAll(Split(Coalesce(TrackingCandidateDropdown.Selected.RequiredDocuments, ""), ";"), {Doc: Trim(Value)}), !IsBlank(Doc)), {Doc: Doc, Status: IfError(Index(Split(First(Filter(Split(Coalesce(TrackingCandidateDropdown.Selected.DocumentTracking, ""), Char(10)), StartsWith(Value, Doc & "|"))).Value, "|"), 2).Value, "Not received")})
+                                    ShowScrollbar: |-
+                                      =true
+                                    TemplateSize: |-
+                                      =48
+                                  Children:
+                                    - DocChecklistRow:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: |-
+                                            =Parent.TemplateHeight
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Center
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Horizontal
+                                          LayoutGap: |-
+                                            =8
+                                          Width: |-
+                                            =Parent.TemplateWidth
+                                        Children:
+                                          - DocChecklistDocText:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Document"
+                                                Text: |-
+                                                  =ThisItem.Doc
+                                                Width: |-
+                                                  =220
+                                          - DocChecklistStatusText:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Status"
+                                                Text: |-
+                                                  =ThisItem.Status
+                                                Width: |-
+                                                  =160
+                                          - DocMarkReceivedButton:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Mark received " & ThisItem.Doc
+                                                DisplayMode: |-
+                                                  =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                                OnSelect: |-
+                                                  =// UX-12 AC2: the date is Today() and the reviewer is the signed-in user; nothing is typed.
+                                                  If(UserRole <> "HR" || IsBlank(TrackingCandidateDropdown.Selected.Email),
+                                                  Notify("Select a candidate first. Only HR can save.", NotificationType.Error),
+                                                  With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                                  Patch(Candidates, c, {DocumentTracking: ThisItem.Doc & "|Received|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
+                                                  If(IsEmpty(Errors(Candidates)), Notify("Document marked received.", NotificationType.Success), Notify("The document could not be saved.", NotificationType.Error))))
+                                                Text: |-
+                                                  ="Mark received"
+                                                Visible: |-
+                                                  =ThisItem.Status in ["Not received", "Sent"]
+                                                Width: |-
+                                                  =Max(96, 40 + 9 * Len(Self.Text))
+                                          - DocVerifyButton:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Verify " & ThisItem.Doc
+                                                Appearance: |-
+                                                  =ButtonAppearance.Primary
+                                                DisplayMode: |-
+                                                  =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                                OnSelect: |-
+                                                  =// UX-12 AC2 and criterion 3: date and reviewer are filled in. When every required document's newest status is Verified, DocumentsStatus becomes Resolved.
+                                                  If(UserRole <> "HR" || IsBlank(TrackingCandidateDropdown.Selected.Email),
+                                                  Notify("Select a candidate first. Only HR can save.", NotificationType.Error),
+                                                  With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                                  With({t: ThisItem.Doc & "|Verified|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)},
+                                                  Patch(Candidates, c, {DocumentTracking: t, DocumentsStatus: If(CountRows(Filter(ForAll(Split(Coalesce(c.RequiredDocuments, ""), ";"), {Doc: Trim(Value)}), !IsBlank(Doc) && IfError(Index(Split(First(Filter(Split(t, Char(10)), StartsWith(Value, Doc & "|"))).Value, "|"), 2).Value, "") <> "Verified")) = 0, "Resolved", c.DocumentsStatus)});
+                                                  If(IsEmpty(Errors(Candidates)), Notify("Document verified.", NotificationType.Success), Notify("The document could not be saved.", NotificationType.Error)))))
+                                                Text: |-
+                                                  ="Verify"
+                                                Visible: |-
+                                                  =ThisItem.Status in ["Received", "Reviewed", "Corrected", "Re-reviewed", "Re-review required", "Replacement received"]
+                                                Width: |-
+                                                  =Max(96, 40 + 9 * Len(Self.Text))
+                                          - DocCorrectionButton:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Ask for a correction for " & ThisItem.Doc
+                                                DisplayMode: |-
+                                                  =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                                OnSelect: |-
+                                                  =// UX-12 AC2: date and reviewer are filled in; status Correction requested.
+                                                  If(UserRole <> "HR" || IsBlank(TrackingCandidateDropdown.Selected.Email),
+                                                  Notify("Select a candidate first. Only HR can save.", NotificationType.Error),
+                                                  With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                                  Patch(Candidates, c, {DocumentTracking: ThisItem.Doc & "|Correction requested|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
+                                                  If(IsEmpty(Errors(Candidates)), Notify("Correction requested.", NotificationType.Success), Notify("The correction request could not be saved.", NotificationType.Error))))
+                                                Text: |-
+                                                  ="Ask for a correction"
+                                                Visible: |-
+                                                  =ThisItem.Status in ["Received", "Reviewed", "Corrected", "Re-reviewed", "Re-review required", "Replacement received"]
+                                                Width: |-
+                                                  =Max(96, 40 + 9 * Len(Self.Text))
+                                          - DocReplacementButton:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Replacement received for " & ThisItem.Doc
+                                                DisplayMode: |-
+                                                  =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
+                                                OnSelect: |-
+                                                  =// UX-12 AC2: date and reviewer are filled in; status Replacement received.
+                                                  If(UserRole <> "HR" || IsBlank(TrackingCandidateDropdown.Selected.Email),
+                                                  Notify("Select a candidate first. Only HR can save.", NotificationType.Error),
+                                                  With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
+                                                  Patch(Candidates, c, {DocumentTracking: ThisItem.Doc & "|Replacement received|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
+                                                  If(IsEmpty(Errors(Candidates)), Notify("Replacement received.", NotificationType.Success), Notify("The replacement could not be saved.", NotificationType.Error))))
+                                                Text: |-
+                                                  ="Replacement received"
+                                                Visible: |-
+                                                  =ThisItem.Status = "Correction requested"
+                                                Width: |-
+                                                  =Max(96, 40 + 9 * Len(Self.Text))
                         - CardCandidate_Track:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -704,70 +973,6 @@ Screens:
                                                   =36
                                                 Items: |-
                                                   =Table({Value: "Sent"}, {Value: "Received"}, {Value: "Reviewed"}, {Value: "Corrected"}, {Value: "Re-reviewed"}, {Value: "Verified"})
-                                    - FieldReceived_Track:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
-                                        Properties:
-                                          FillPortions: |-
-                                            =1
-                                          LayoutAlignItems: |-
-                                            =LayoutAlignItems.Stretch
-                                          LayoutDirection: |-
-                                            =LayoutDirection.Vertical
-                                          LayoutGap: |-
-                                            =4
-                                        Children:
-                                          - TrackingReceivedLabel:
-                                              Control: Label
-                                              Properties:
-                                                Text: |-
-                                                  ="Received date *"
-                                                Color: |-
-                                                  =ColorFade(ThemeText, 0)
-                                                FontWeight: |-
-                                                  =FontWeight.Semibold
-                                                AutoHeight: |-
-                                                  =true
-                                                Size: |-
-                                                  =13
-                                          - TrackingReceivedDate:
-                                              Control: DatePicker
-                                              Properties:
-                                                Height: |-
-                                                  =36
-                                    - FieldReviewer_Track:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
-                                        Properties:
-                                          FillPortions: |-
-                                            =1
-                                          LayoutAlignItems: |-
-                                            =LayoutAlignItems.Stretch
-                                          LayoutDirection: |-
-                                            =LayoutDirection.Vertical
-                                          LayoutGap: |-
-                                            =4
-                                        Children:
-                                          - TrackingReviewerLabel:
-                                              Control: Label
-                                              Properties:
-                                                Text: |-
-                                                  ="Reviewer *"
-                                                Color: |-
-                                                  =ColorFade(ThemeText, 0)
-                                                FontWeight: |-
-                                                  =FontWeight.Semibold
-                                                AutoHeight: |-
-                                                  =true
-                                                Size: |-
-                                                  =13
-                                          - TrackingReviewerInput:
-                                              Control: TextInput
-                                              Properties:
-                                                AccessibleLabel: |-
-                                                  ="Reviewer"
-                                                Height: |-
-                                                  =36
                               - Row3_Track:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -841,7 +1046,7 @@ Screens:
                                   Control: Label
                                   Properties:
                                     Text: |-
-                                      =If(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed", "Only the status Re-reviewed can be saved until the replacement is re-reviewed.", "Select a candidate, document and status, and enter the received date, reviewer and evidence.")
+                                      =If(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed", "Only the status Re-reviewed can be saved until the replacement is re-reviewed.", "Select a candidate, document and status, and enter the evidence.")
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
                                     AutoHeight: |-
@@ -849,7 +1054,7 @@ Screens:
                                     Size: |-
                                       =12
                                     Visible: |-
-                                      =(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed") || IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(TrackingStatusDropdown.Selected.Value) || IsBlank(TrackingReceivedDate.SelectedDate) || IsBlank(Trim(TrackingReviewerInput.Value)) || IsBlank(Trim(TrackingEvidenceInput.Value))
+                                      =(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed") || IsBlank(TrackingCandidateDropdown.Selected.Email) || IsBlank(TrackingDocumentDropdown.Selected.Value) || IsBlank(TrackingStatusDropdown.Selected.Value) || IsBlank(Trim(TrackingEvidenceInput.Value))
                               - BtnRowStatus_Track:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -909,11 +1114,11 @@ Screens:
                                           Height: |-
                                             =40
                                           OnSelect: |-
-                                            =// ST-024 AC1: record received date, reviewer, status and evidence. The newest line for a document is first, older lines are kept as history.
+                                            =// ST-024 AC1, UX-12 AC2: the date is Today() and the reviewer is the signed-in user; nothing is typed. The newest line for a document is first, older lines are kept as history.
                                             If(UserRole <> "HR" || TrackingError.Visible,
                                             Notify("The document status cannot be saved. Check the fields.", NotificationType.Error),
                                             With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
-                                            Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|" & TrackingStatusDropdown.Selected.Value & "|" & Text(TrackingReceivedDate.SelectedDate, "yyyy-mm-dd") & "|" & Substitute(Substitute(Trim(TrackingReviewerInput.Value), "|", "/"), Char(10), " ") & "|" & Substitute(Substitute(Trim(TrackingEvidenceInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
+                                            Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|" & TrackingStatusDropdown.Selected.Value & "|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|" & Substitute(Substitute(Trim(TrackingEvidenceInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
                                             If(IsEmpty(Errors(Candidates)), Notify("Document status saved.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error)))
                                           Width: |-
                                             =200

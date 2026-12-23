@@ -2,6 +2,13 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- On the checklist, test each status and confirm only the intended next buttons appear; after a replacement is received, confirm verification stays unavailable until re-review is complete.
+- Save a document status and confirm the current date and signed-in user's name are recorded without typing either value.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
