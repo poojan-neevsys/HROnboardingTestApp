@@ -603,8 +603,9 @@ Screens:
                                               Properties:
                                                 Text: |-
                                                   =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, st)
+                                                # UI-08 (ST-062), AC1: one colour per state. Draft grey, In Approval and Offer Released blue, Frozen amber, Reverted red, Onboarded green.
                                                 Fill: |-
-                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, Switch(st, "Onboarded", ColorFade(ThemeNavy, 0), "Frozen", ColorFade(ThemeRed, 0), "Reverted", ColorFade(ThemeRed, 0), "Draft", ColorFade(ThemeMuted, 0), ColorFade(ThemeBlue, 0)))
+                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, Switch(st, "Onboarded", ColorFade(ThemeGreen, 0), "Frozen", ColorFade(ThemeAmber, 0), "Reverted", ColorFade(ThemeRed, 0), "Draft", ColorFade(ThemeMuted, 0), "In Approval", ColorFade(ThemeBlue, 0), "Offer Released", ColorFade(ThemeBlue, 0), ColorFade(ThemeBlue, 0)))
                                                 Color: |-
                                                   =ColorFade(ThemeCard, 0)
                                                 FillPortions: |-
