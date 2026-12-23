@@ -3,7 +3,7 @@ Screens:
     Properties:
       OnVisible: |-
         =// ST-043 AC1 (FR-082): activation runs when an approved start date has arrived. Each such candidate is checked in order (start date, case state, license, account) before any sign-in flag is written. Failures are recorded for the HR owner (AC2). Candidates already enabled are skipped.
-        If(CanUseHrScreens, ClearCollect(colActivationDue, Filter(Candidates, StartDate <= Today())); ForAll(colActivationDue, With({c: ThisRecord, stamp: Text(Today(), "yyyy-mm-dd")}, If(c.AccountSignInEnabled <> true, With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(Today(), 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")}, If(failure = "", Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"}), If(IsBlank(Find("ST-043 activation failed on " & stamp & ":", c.NotificationLog)), With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & stamp & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."}, Patch(Candidates, c, {NotificationLog: logLine})))))))));
+        If(CanUseHrScreens, ClearCollect(colActivationDue, Filter(Candidates, StartDate <= Today())); ForAll(colActivationDue, With({c: ThisRecord, stamp: Text(Today(), "yyyy-mm-dd")}, If(c.AccountSignInEnabled <> true, With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(Today(), 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true, "the employee folder does not exist", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")}, If(failure = "", Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"}), If(IsBlank(Find("ST-043 activation failed on " & stamp & ":", c.NotificationLog)), With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & stamp & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."}, Patch(Candidates, c, {NotificationLog: logLine})))))))));
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
@@ -137,6 +137,9 @@ Screens:
                     With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
                     If(IsBlank(c),
                     Notify("No candidate has that email.", NotificationType.Error),
+                    // ST-070 AC2 (BR-009): identity setup is blocked until the employee SharePoint folder exists and is verified
+                    If(IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true,
+                    Notify("The employee folder must exist before identity setup. Create and verify the employee folder first.", NotificationType.Error),
                     If(CountRows(Split(Trim(c.LegalName), " ")) < 2,
                     Notify("The candidate legal name needs a first and last name.", NotificationType.Error),
                     With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Value) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Value) & "@" & CorporateEmailDomain},
@@ -145,7 +148,7 @@ Screens:
                     Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary"});
                     If(IsEmpty(Errors(Candidates)),
                     Notify("Corporate email " & upn & " recorded with sign-in disabled.", NotificationType.Success),
-                    Notify("The account could not be recorded.", NotificationType.Error))))))))
+                    Notify("The account could not be recorded.", NotificationType.Error)))))))))
             - EnableSignInButton:
                 Control: Button
                 Properties:
@@ -164,7 +167,8 @@ Screens:
                     With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
                     If(!CanUseHrScreens || IsBlank(c),
                     Notify("Enter the email of a candidate with a record. Only HR can enable sign-in.", NotificationType.Error),
-                    With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(Today(), 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")},
+                    // ST-070 AC2 (BR-009): sign-in is blocked unless the employee folder exists (name and path recorded) and is verified
+                    With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(Today(), 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true, "the employee folder does not exist", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")},
                     If(failure = "",
                     Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"});
                     If(IsEmpty(Errors(Candidates)),
