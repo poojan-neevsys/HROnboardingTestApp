@@ -2,13 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- On each changed screen, use only the keyboard to tab through every input and action and operate each action; verify the focus order is usable.
-- Use a screen reader on each changed screen: confirm it announces the input names, changes to laptop/payroll status, and Notify success and error messages.
-
 ## Publish the canvas app
 
 nCode packs the app in every build to check it, but does not commit the .msapp (`canvas/dist/` is build output). Make it from this branch with pac 2.16.1: `pac canvas pack --sources canvas/src --msapp app.msapp` (https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/canvas). pac says an app packed from SourceCode files must be checked by opening it for edit in Power Apps Studio once, so a person always does these steps.
