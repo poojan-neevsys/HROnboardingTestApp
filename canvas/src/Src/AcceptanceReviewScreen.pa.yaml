@@ -68,9 +68,9 @@ Screens:
                           ="Home"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -83,9 +83,9 @@ Screens:
                           ="Candidate intake"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -100,9 +100,9 @@ Screens:
                           ="Offer"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -117,9 +117,9 @@ Screens:
                           ="Resume"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -134,9 +134,9 @@ Screens:
                           ="Packet"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -151,9 +151,9 @@ Screens:
                           ="DOO review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -168,9 +168,9 @@ Screens:
                           ="MD review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -185,9 +185,9 @@ Screens:
                           ="Acceptance review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =44
@@ -202,9 +202,9 @@ Screens:
                           ="Document tracking"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -219,9 +219,9 @@ Screens:
                           ="HR release"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -467,22 +467,14 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(Screen1, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =220
                                     - OpenTrackingButton:
@@ -494,22 +486,14 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(DocumentTrackingScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =180
                         - CardDetails_Accept:
@@ -809,11 +793,11 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && AcceptanceCandidateDropdown.Selected.DocumentsStatus <> "Resolved", DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -821,14 +805,6 @@ Screens:
                                             =If(UserRole = "HR",
                                             Patch(Candidates, LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID), {DocumentsStatus: "Resolved"});
                                             If(IsEmpty(Errors(Candidates)), Notify("Documents marked as resolved.", NotificationType.Success), Notify("The documents could not be updated.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =280
                                     - AcceptanceResolveConditionsButton:
@@ -840,11 +816,11 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && !IsBlank(AcceptanceCandidateDropdown.Selected.AcceptanceConditions) && AcceptanceCandidateDropdown.Selected.ConditionsStatus <> "Resolved", DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -852,14 +828,6 @@ Screens:
                                             =If(UserRole = "HR",
                                             Patch(Candidates, LookUp(Candidates, ID = AcceptanceCandidateDropdown.Selected.ID), {ConditionsStatus: "Resolved"});
                                             If(IsEmpty(Errors(Candidates)), Notify("Conditions marked as resolved.", NotificationType.Success), Notify("The conditions could not be updated.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =230
                                     - ConvertToEmployeeButton:
@@ -869,11 +837,11 @@ Screens:
                                             ="Convert to employee"
                                           AccessibleLabel: |-
                                             ="Convert to employee" & If(ConversionBlockedMessage.Visible, ". " & ConversionBlockedMessage.Text, "")
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && !ConversionBlockedMessage.Visible && AcceptanceCandidateDropdown.Selected.ConvertedToEmployee <> true, DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
@@ -892,14 +860,6 @@ Screens:
                                             Patch(Candidates, c, {ConvertedToEmployee: true});
                                             If(IsEmpty(Errors(Candidates)), Notify("Candidate converted to employee.", NotificationType.Success), Notify("The candidate could not be converted.", NotificationType.Error)),
                                             Notify("The employee record could not be created.", NotificationType.Error))))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =180
                                     - CreateEmployeeFolderButton:
@@ -907,7 +867,7 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Create employee folder"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           BorderColor: |-
                                             =ColorFade(ThemeBorder, 0)
@@ -915,7 +875,7 @@ Screens:
                                             =1
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && AcceptanceCandidateDropdown.Selected.ConvertedToEmployee = true && IsBlank(LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID).EmployeeFolderName), DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -936,14 +896,6 @@ Screens:
                                             Refresh(Candidates);
                                             Patch(Candidates, LookUp(Candidates, ID = emp.ID), {EmployeeFolderVerified: (LookUp(Candidates, ID = emp.ID).EmployeeFolderName = freeName) && (LookUp(Candidates, ID = emp.ID).EmployeeFolderPath = (EmployeeFolderRoot & "/" & freeName)) && !IsBlank(LookUp(Candidates, ID = emp.ID).EmployeeFolderPermissions)});
                                             If(IsEmpty(Errors(Candidates)), Notify("Employee folder created and verified.", NotificationType.Success), Notify("The employee folder could not be created.", NotificationType.Error)))))))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =240
                                     - FileDocumentsButton:
@@ -951,7 +903,7 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="File documents in employee folder"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           BorderColor: |-
                                             =ColorFade(ThemeBorder, 0)
@@ -959,7 +911,7 @@ Screens:
                                             =1
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !IsBlank(AcceptanceCandidateDropdown.Selected.Email) && AcceptanceCandidateDropdown.Selected.ConvertedToEmployee = true && LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID).EmployeeFolderVerified = true && LookUp(Candidates, EmployeeCaseId = AcceptanceCandidateDropdown.Selected.ID).EmployeeFolderFiled <> true, DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -975,13 +927,5 @@ Screens:
                                             Patch(Candidates, c, {FiledFolderPath: emp.EmployeeFolderPath});
                                             If(IsEmpty(Errors(Candidates)), Patch(Candidates, emp, {EmployeeFolderDocuments: Coalesce(c.DocumentTracking, ""), EmployeeFolderFiled: true}));
                                             If(IsEmpty(Errors(Candidates)), Notify("Verified documents filed in the employee folder.", NotificationType.Success), Notify("The documents could not be filed.", NotificationType.Error)))))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =240

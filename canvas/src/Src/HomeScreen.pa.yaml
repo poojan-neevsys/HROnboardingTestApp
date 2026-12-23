@@ -66,9 +66,9 @@ Screens:
                           ="Home"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =44
@@ -81,9 +81,9 @@ Screens:
                           ="Candidate intake"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -98,9 +98,9 @@ Screens:
                           ="Employee Navigator"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -115,9 +115,9 @@ Screens:
                           ="Offer"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -132,9 +132,9 @@ Screens:
                           ="Resume"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -149,9 +149,9 @@ Screens:
                           ="Packet"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -166,9 +166,9 @@ Screens:
                           ="DOO review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -183,9 +183,9 @@ Screens:
                           ="MD review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -200,9 +200,9 @@ Screens:
                           ="Acceptance review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -217,9 +217,9 @@ Screens:
                           ="Document tracking"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -234,9 +234,9 @@ Screens:
                           ="Case trackers"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -251,9 +251,9 @@ Screens:
                           ="Dashboard"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -268,9 +268,9 @@ Screens:
                           ="Configuration"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -285,9 +285,9 @@ Screens:
                           ="HR release"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -302,9 +302,9 @@ Screens:
                           ="Ascensus 401(k)"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -319,9 +319,9 @@ Screens:
                           ="Laptop request"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -336,9 +336,9 @@ Screens:
                     ="Payroll confirmation"
                   Align: |-
                     =Align.Left
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =Color.Transparent
                   Height: |-
                     =44
@@ -562,22 +562,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(Screen1, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                               - TileOffer_Home:
@@ -644,22 +636,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(OfferScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                               - TileResume_Home:
@@ -726,22 +710,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(ResumeScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                         - TileRow2_Home:
@@ -825,22 +801,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(PacketScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                               - TileAccept_Home:
@@ -907,22 +875,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                               - TileTrack_Home:
@@ -989,22 +949,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(DocumentTrackingScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                         - TileRow3_Home:
@@ -1090,22 +1042,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(HrReleaseScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                               - TileDoo_Home:
@@ -1174,22 +1118,14 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(DooReviewScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "DOO"
                               - TileMd_Home:
@@ -1258,21 +1194,13 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Open"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(MdReviewScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "MD"

@@ -81,22 +81,14 @@ Screens:
                       Properties:
                         Text: |-
                           ="Back to home"
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =40
                         OnSelect: |-
                           =Navigate(HomeScreen, ScreenTransition.None)
-                        RadiusBottomLeft: |-
-                          =6
-                        RadiusBottomRight: |-
-                          =6
-                        RadiusTopLeft: |-
-                          =6
-                        RadiusTopRight: |-
-                          =6
                         Width: |-
                           =160
             - DashboardContent:
@@ -747,22 +739,14 @@ Screens:
                             Properties:
                               Text: |-
                                 ="Clear filters"
-                              Color: |-
+                              FontColor: |-
                                 =ColorFade(ThemeText, 0)
-                              Fill: |-
+                              BasePaletteColor: |-
                                 =ColorFade(ThemeCard, 0)
                               Height: |-
                                 =40
                               OnSelect: |-
                                 =Reset(CasesStageDropdown); Reset(CasesOwnerInput); Reset(CasesFromDate); Reset(CasesToDate); Reset(CasesOverdueDropdown); Reset(CasesExceptionDropdown); Reset(CasesNameInput)
-                              RadiusBottomLeft: |-
-                                =6
-                              RadiusBottomRight: |-
-                                =6
-                              RadiusTopLeft: |-
-                                =6
-                              RadiusTopRight: |-
-                                =6
                               Width: |-
                                 =160
                   - CountRow_Dashboard:

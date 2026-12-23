@@ -231,9 +231,9 @@ Screens:
                       Properties:
                         Text: |-
                           ="Save configuration"
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =40

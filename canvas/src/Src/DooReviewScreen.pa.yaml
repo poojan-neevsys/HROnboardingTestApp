@@ -68,9 +68,9 @@ Screens:
                           ="Home"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -83,9 +83,9 @@ Screens:
                           ="Candidate intake"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -100,9 +100,9 @@ Screens:
                           ="Offer"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -117,9 +117,9 @@ Screens:
                           ="Resume"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -134,9 +134,9 @@ Screens:
                           ="Packet"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -151,9 +151,9 @@ Screens:
                           ="DOO review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =44
@@ -168,9 +168,9 @@ Screens:
                           ="MD review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -185,9 +185,9 @@ Screens:
                           ="Acceptance review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -202,9 +202,9 @@ Screens:
                           ="Document tracking"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -219,9 +219,9 @@ Screens:
                           ="HR release"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -478,22 +478,14 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(Screen1, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =220
                         - CardDetails_Doo:
@@ -746,11 +738,11 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Reject offer"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "DOO" && !IsBlank(DooQueueDropdown.Selected.Email) && !DooNotAssignedNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeRed, 0)
                                           Height: |-
                                             =40
@@ -762,14 +754,6 @@ Screens:
                                             Notify("Only the assigned DOO can decide on this offer.", NotificationType.Error),
                                             Patch(Candidates, LookUp(Candidates, Email = DooQueueDropdown.Selected.Email), {DooApprovalStatus: "Rejected", DecisionHistory: Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Rejected | " & Lower(User().Email) & " | v" & LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).OfferDocumentVersion & " | from Pending to Rejected | " & If(IsBlank(Trim(DooReturnCommentsInput.Value)), "No reason given", Trim(DooReturnCommentsInput.Value)) & Char(10)});
                                             If(IsEmpty(Errors(Candidates)), Reset(DooReturnCommentsInput); Notify("Decision recorded: rejected.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =160
                                     - DooReturnButton:
@@ -777,11 +761,11 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Return offer to HR"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "DOO" && !IsBlank(DooQueueDropdown.Selected.Email) && !DooNotAssignedNotice.Visible && !IsBlank(Trim(DooReturnCommentsInput.Value)), DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeAmber, 0)
                                           Height: |-
                                             =40
@@ -794,14 +778,6 @@ Screens:
                                             Notify("The offer cannot be returned. Enter correction comments; only the assigned DOO can return it.", NotificationType.Error),
                                             Patch(Candidates, c, {DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(DooReturnCommentsInput.Value), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "DOO", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.DooApprovalStatus & " to Returned | " & Trim(DooReturnCommentsInput.Value) & Char(10)});
                                             If(IsEmpty(Errors(Candidates)), Reset(DooReturnCommentsInput); Notify("Offer returned to HR with comments.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error))))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =180
                                     - DooApproveButton:
@@ -809,11 +785,11 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Approve offer"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "DOO" && !IsBlank(DooQueueDropdown.Selected.Email) && !DooNotAssignedNotice.Visible, DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeGreen, 0)
                                           Height: |-
                                             =40
@@ -829,13 +805,5 @@ Screens:
                                             // ST-012 AC2: MD status stays Pending, so a DOO approval alone never allows sending
                                             Patch(Candidates, LookUp(Candidates, Email = DooQueueDropdown.Selected.Email), {DooApprovalStatus: "Approved", MdApprovalStatus: "Pending", MdAssignee: Lower(MdUserEmail),MdApprovalVersion: LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).SubmittedOfferVersion, DecisionHistory: Coalesce(LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Approved | " & Lower(User().Email) & " | v" & LookUp(Candidates, Email = DooQueueDropdown.Selected.Email).OfferDocumentVersion & " | from Pending to Approved | " & If(IsBlank(Trim(DooReturnCommentsInput.Value)), "No reason given", Trim(DooReturnCommentsInput.Value)) & Char(10)});
                                             If(IsEmpty(Errors(Candidates)), Reset(DooReturnCommentsInput); Notify("Decision recorded: approved and routed to the MD.", NotificationType.Success), Notify("The decision could not be saved.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =160

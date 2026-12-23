@@ -68,9 +68,9 @@ Screens:
                           ="Home"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -83,9 +83,9 @@ Screens:
                           ="Candidate intake"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -100,9 +100,9 @@ Screens:
                           ="Offer"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -117,9 +117,9 @@ Screens:
                           ="Resume"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -134,9 +134,9 @@ Screens:
                           ="Packet"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -151,9 +151,9 @@ Screens:
                           ="DOO review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -168,9 +168,9 @@ Screens:
                           ="MD review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -185,9 +185,9 @@ Screens:
                           ="Acceptance review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -202,9 +202,9 @@ Screens:
                           ="Document tracking"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =44
@@ -219,9 +219,9 @@ Screens:
                           ="HR release"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -494,22 +494,14 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
                                           OnSelect: |-
                                             =Navigate(Screen1, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =220
                                     - SaveRequiredDocsButton:
@@ -517,11 +509,11 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Save required documents"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
@@ -529,14 +521,6 @@ Screens:
                                             =If(UserRole = "HR",
                                             Patch(Candidates, LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID), {RequiredDocuments: Substitute(Substitute(Trim(RequiredDocsInput.Value), "|", "/"), Char(10), ";")});
                                             If(IsEmpty(Errors(Candidates)), Notify("Required documents saved.", NotificationType.Success), Notify("The required documents could not be saved.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =220
                         - CardStatus_Track:
@@ -850,11 +834,11 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !IsBlank(TrackingCandidateDropdown.Selected.Email) && !IsBlank(TrackingDocumentDropdown.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -865,14 +849,6 @@ Screens:
                                             With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
                                             Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Re-review required|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Replacement received" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
                                             If(IsEmpty(Errors(Candidates)), Notify("Replacement recorded. Re-review is required.", NotificationType.Success), Notify("The replacement could not be recorded.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =380
                                     - SaveTrackingButton:
@@ -882,11 +858,11 @@ Screens:
                                             ="Save document status"
                                           AccessibleLabel: |-
                                             ="Save document status" & If(TrackingError.Visible, ". " & TrackingError.Text, "")
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !TrackingError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
@@ -897,14 +873,6 @@ Screens:
                                             With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
                                             Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|" & TrackingStatusDropdown.Selected.Value & "|" & Text(TrackingReceivedDate.SelectedDate, "yyyy-mm-dd") & "|" & Substitute(Substitute(Trim(TrackingReviewerInput.Value), "|", "/"), Char(10), " ") & "|" & Substitute(Substitute(Trim(TrackingEvidenceInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
                                             If(IsEmpty(Errors(Candidates)), Notify("Document status saved.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =200
                         - CardCorrection_Track:
@@ -1050,11 +1018,11 @@ Screens:
                                             ="Request correction"
                                           AccessibleLabel: |-
                                             ="Request correction" & If(CorrectionReasonError.Visible, ". " & CorrectionReasonError.Text, "")
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           DisplayMode: |-
                                             =If(UserRole = "HR" && !CorrectionReasonError.Visible, DisplayMode.Edit, DisplayMode.Disabled)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeAmber, 0)
                                           Height: |-
                                             =40
@@ -1065,14 +1033,6 @@ Screens:
                                             With({c: LookUp(Candidates, ID = TrackingCandidateDropdown.Selected.ID)},
                                             Patch(Candidates, c, {DocumentTracking: TrackingDocumentDropdown.Selected.Value & "|Correction requested|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|Reason - " & Substitute(Substitute(Trim(CorrectionReasonInput.Value), "|", "/"), Char(10), " ") & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)}));
                                             If(IsEmpty(Errors(Candidates)), Notify("Correction request saved.", NotificationType.Success), Notify("The correction request could not be saved.", NotificationType.Error)))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =200
                         - CardHistory_Track:

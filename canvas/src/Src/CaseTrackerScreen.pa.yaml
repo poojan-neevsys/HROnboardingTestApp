@@ -68,9 +68,9 @@ Screens:
                           ="Home"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -259,9 +259,9 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Generate setup checklist"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeBlue, 0)
                                     Height: |-
                                       =40
@@ -347,9 +347,9 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Close case"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeBlue, 0)
                                     Height: |-
                                       =40
@@ -386,9 +386,9 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Request closure exception"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeText, 0)
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeCard, 0)
                                     Height: |-
                                       =40
@@ -489,11 +489,11 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Approve closure exception"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeCard, 0)
                                     DisplayMode: |-
                                       =If(CanUseMdScreen && !IsBlank(ApproveCandidateDropdown.Selected.Email), DisplayMode.Edit, DisplayMode.Disabled)
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeGreen, 0)
                                     Height: |-
                                       =40
@@ -728,11 +728,11 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Mark task done"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeCard, 0)
                                     DisplayMode: |-
                                       =If(UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email) && !IsBlank(SetupTaskDropdown.Selected.Task) && !IsBlank(Trim(SetupEvidenceInput.Value)) && (SetupOverrideDropdown.Selected.Value <> "Yes" || !IsBlank(Trim(SetupOverrideReasonInput.Value))), DisplayMode.Edit, DisplayMode.Disabled)
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeGreen, 0)
                                     Height: |-
                                       =40
@@ -751,14 +751,6 @@ Screens:
                                       With({stamp: Text(Now(), "yyyy-mm-dd hh:mm"), who: User().FullName & " (" & User().Email & ")", extId: If(IsBlank(externalId), "none", externalId), overrideText: If(overrideUsed, "yes - " & overrideReason, "no")},
                                       Patch(Candidates, c, {SetupTasksDone: If(IsBlank(c.SetupTasksDone), task, c.SetupTasksDone & Char(10) & task), SetupEvidence: Coalesce(c.SetupEvidence, "") & stamp & " | Task " & task & " | Confirmed by " & who & " | Evidence " & evidence & " | External ID " & extId & " | Override " & overrideText & Char(10), DecisionHistory: Coalesce(c.DecisionHistory, "") & stamp & " SETUP TASK CONFIRMED " & task & " by " & who & " - evidence " & evidence & " - external ID " & extId & Char(10) & If(overrideUsed, stamp & " SETUP TASK OVERRIDE " & task & " confirmed before prerequisite " & prereq & " was done by " & who & " - reason " & overrideReason & Char(10), "")});
                                       If(IsEmpty(Errors(Candidates)), Reset(SetupEvidenceInput); Reset(SetupExternalIdInput); Reset(SetupOverrideReasonInput); Notify("Setup task confirmed and evidence recorded.", NotificationType.Success), Notify("The setup task could not be saved.", NotificationType.Error))))))))))
-                                    RadiusBottomLeft: |-
-                                      =6
-                                    RadiusBottomRight: |-
-                                      =6
-                                    RadiusTopLeft: |-
-                                      =6
-                                    RadiusTopRight: |-
-                                      =6
                                     Width: |-
                                       =200
                         - LifecycleCard_Tracker:
@@ -953,11 +945,11 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Freeze case"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =With({s: TrackerCandidateDropdown.Selected}, If(UserRole = "HR" && !IsBlank(s.Email) && s.IsInactive <> true && s.ConvertedToEmployee <> true && IsBlank(s.DeclineDate) && !IsBlank(Trim(FreezeReasonInput.Value)), DisplayMode.Edit, DisplayMode.Disabled))
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeAmber, 0)
                                           Height: |-
                                             =40
@@ -968,14 +960,6 @@ Screens:
                                             Notify("The case cannot be frozen. It must be eligible, not already frozen, and have a reason.", NotificationType.Error),
                                             Patch(Candidates, c, {IsInactive: true, FreezeStatus: "Frozen", FreezeReason: Trim(FreezeReasonInput.Value), FreezeChangedOn: Now()});
                                             If(IsEmpty(Errors(Candidates)), Reset(FreezeReasonInput); Notify("Case frozen.", NotificationType.Success), Notify("The freeze could not be saved.", NotificationType.Error))))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =160
                                     - ResumeCaseButton:
@@ -983,11 +967,11 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Resume case"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =With({s: TrackerCandidateDropdown.Selected}, If(UserRole = "HR" && !IsBlank(s.Email) && s.IsInactive = true && s.FreezeStatus = "Frozen" && !IsBlank(Trim(FreezeReasonInput.Value)), DisplayMode.Edit, DisplayMode.Disabled))
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeGreen, 0)
                                           Height: |-
                                             =40
@@ -998,14 +982,6 @@ Screens:
                                             Notify("The case cannot be resumed. It must be frozen and have a reason.", NotificationType.Error),
                                             Patch(Candidates, c, {IsInactive: false, FreezeStatus: "Resumed", FreezeReason: Trim(FreezeReasonInput.Value), FreezeChangedOn: Now()});
                                             If(IsEmpty(Errors(Candidates)), Reset(FreezeReasonInput); Notify("Case resumed.", NotificationType.Success), Notify("The resume could not be saved.", NotificationType.Error))))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =160
                               - RevertTitle_Tracker:
@@ -1087,11 +1063,11 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Revert case"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeCard, 0)
                                     DisplayMode: |-
                                       =With({s: TrackerCandidateDropdown.Selected, target: RevertStageDropdown.Selected.Value}, If(UserRole = "HR" && !IsBlank(s.Email) && s.IsInactive <> true && s.ConvertedToEmployee <> true && IsBlank(s.DeclineDate) && IsBlank(s.AcceptanceDate) && !IsBlank(Trim(RevertReasonInput.Value)) && If(target = "DOO review", !IsBlank(s.MdApprovalStatus) || !IsBlank(s.ReleaseTaskStatus), target = "MD review" && !IsBlank(s.ReleaseTaskStatus)), DisplayMode.Edit, DisplayMode.Disabled))
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeRed, 0)
                                     Height: |-
                                       =40
@@ -1103,14 +1079,6 @@ Screens:
                                       With({entry: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " REVERT to " & target & " by " & User().FullName & " - " & revertReason & " | affected version DOO " & Coalesce(c.DooApprovalVersion, "none") & " MD " & Coalesce(c.MdApprovalVersion, "none") & " HR release " & Coalesce(c.ReleaseTaskVersion, "none") & " | approvals before revert DOO " & Coalesce(c.DooApprovalStatus, "none") & " MD " & Coalesce(c.MdApprovalStatus, "none") & " HR release " & Coalesce(c.ReleaseTaskStatus, "none") & Char(10)},
                                       Patch(Candidates, c, {DooApprovalStatus: If(target = "DOO review", Blank(), c.DooApprovalStatus), DooApprovalVersion: If(target = "DOO review", Blank(), c.DooApprovalVersion), MdApprovalStatus: Blank(), MdApprovalVersion: Blank(), ReleaseTaskStatus: Blank(), ReleaseTaskVersion: Blank(), ReleaseTaskCreatedOn: Blank(), DecisionHistory: entry});
                                       If(IsEmpty(Errors(Candidates)), Reset(RevertReasonInput); Notify("Case reverted.", NotificationType.Success), Notify("The revert could not be saved.", NotificationType.Error)))))
-                                    RadiusBottomLeft: |-
-                                      =6
-                                    RadiusBottomRight: |-
-                                      =6
-                                    RadiusTopLeft: |-
-                                      =6
-                                    RadiusTopRight: |-
-                                      =6
                                     Width: |-
                                       =160
                         - RemoveCard_Tracker:
@@ -1210,11 +1178,11 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Remove from active list"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeCard, 0)
                                     DisplayMode: |-
                                       =With({s: TrackerCandidateDropdown.Selected}, If(UserRole = "HR" && !IsBlank(s.Email) && s.RemovedFromActive <> true && (s.IsInactive = true || !IsBlank(s.DeclineDate)) && !IsBlank(Trim(RemoveReasonInput.Value)), DisplayMode.Edit, DisplayMode.Disabled))
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeRed, 0)
                                     Height: |-
                                       =40
@@ -1226,14 +1194,6 @@ Screens:
                                       With({entry: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " REMOVED FROM ACTIVE LIST by " & User().FullName & " - " & reason & Char(10)},
                                       Patch(Candidates, c, {RemovedFromActive: true, RemovalReason: reason, RemovalDate: Now(), DecisionHistory: entry});
                                       If(IsEmpty(Errors(Candidates)), Reset(RemoveReasonInput); Notify("Case removed from the active list.", NotificationType.Success), Notify("The removal could not be saved.", NotificationType.Error)))))
-                                    RadiusBottomLeft: |-
-                                      =6
-                                    RadiusBottomRight: |-
-                                      =6
-                                    RadiusTopLeft: |-
-                                      =6
-                                    RadiusTopRight: |-
-                                      =6
                                     Width: |-
                                       =200
                         - ChangeCard_Tracker:
@@ -1385,11 +1345,11 @@ Screens:
                                   Properties:
                                     Text: |-
                                       ="Record change"
-                                    Color: |-
+                                    FontColor: |-
                                       =ColorFade(ThemeCard, 0)
                                     DisplayMode: |-
                                       =With({s: TrackerCandidateDropdown.Selected}, If(UserRole = "HR" && !IsBlank(s.Email) && !IsBlank(ChangeEventDropdown.Selected.Value) && !IsBlank(Trim(ChangeReasonInput.Value)) && (ChangeEventDropdown.Selected.Value <> "Start date change" || !IsBlank(ChangeNewDateInput.SelectedDate)), DisplayMode.Edit, DisplayMode.Disabled))
-                                    Fill: |-
+                                    BasePaletteColor: |-
                                       =ColorFade(ThemeAmber, 0)
                                     Height: |-
                                       =40
@@ -1407,14 +1367,6 @@ Screens:
                                       NotificationLog: Coalesce(c.NotificationLog, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " ALERT to task owners [" & owners & "] - " & event & ", " & action & Char(10)
                                       });
                                       If(IsEmpty(Errors(Candidates)), Reset(ChangeReasonInput); Reset(ChangeNewDateInput); Notify("Change recorded and task owners alerted.", NotificationType.Success), Notify("The change could not be saved.", NotificationType.Error))))))
-                                    RadiusBottomLeft: |-
-                                      =6
-                                    RadiusBottomRight: |-
-                                      =6
-                                    RadiusTopLeft: |-
-                                      =6
-                                    RadiusTopRight: |-
-                                      =6
                                     Width: |-
                                       =200
                         - TaskCard_Tracker:

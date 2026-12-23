@@ -88,9 +88,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Record invitation sent"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -110,9 +110,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Record invitation completed"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -148,9 +148,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Record enrollment follow-up required"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -172,9 +172,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Record enrollment follow-up completed"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40

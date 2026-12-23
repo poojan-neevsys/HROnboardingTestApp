@@ -70,9 +70,9 @@ Screens:
                           ="Home"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -85,9 +85,9 @@ Screens:
                           ="Candidate intake"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =44
@@ -102,9 +102,9 @@ Screens:
                           ="Offer"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -119,9 +119,9 @@ Screens:
                           ="Resume"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -136,9 +136,9 @@ Screens:
                           ="Packet"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -153,9 +153,9 @@ Screens:
                           ="DOO review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -170,9 +170,9 @@ Screens:
                           ="MD review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -187,9 +187,9 @@ Screens:
                           ="Acceptance review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -204,9 +204,9 @@ Screens:
                           ="Document tracking"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -221,9 +221,9 @@ Screens:
                           ="HR release"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -1161,11 +1161,11 @@ Screens:
                                             ="Save compensation (matched by email)"
                                           AccessibleLabel: |-
                                             ="Save compensation for existing candidate, matched by email"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(CompensationError.Visible || PayBasisError.Visible || CurrencyError.Visible || EmailError.Visible || IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Value))), DisplayMode.Disabled, DisplayMode.Edit)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
@@ -1175,14 +1175,6 @@ Screens:
                                             Patch(Candidates, LookUp(Candidates, Email = Trim(EmailInput.Value)), {Compensation: Value(Trim(CompensationInput.Value)), PayBasis: PayBasisDropdown.Selected.Value, Currency: Upper(Trim(CurrencyInput.Value)), ApprovedTerms: Trim(ApprovedTermsInput.Value)});
                                             If(IsEmpty(Errors(Candidates)), Notify("Compensation saved.", NotificationType.Success), Notify("The compensation could not be saved.", NotificationType.Error)),
                                             Notify("Enter a positive amount and choose a listed pay basis and currency.", NotificationType.Error))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                                           Width: |-
@@ -1304,11 +1296,11 @@ Screens:
                                             ="Save work authorization (matched by email)"
                                           AccessibleLabel: |-
                                             ="Save work authorization for existing candidate, matched by email"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(EmailError.Visible || IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Value))), DisplayMode.Disabled, DisplayMode.Edit)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
@@ -1318,14 +1310,6 @@ Screens:
                                             Patch(Candidates, LookUp(Candidates, Email = Trim(EmailInput.Value)), {WorkAuthorization: Trim(WorkAuthInput.Value)});
                                             If(IsEmpty(Errors(Candidates)), Notify("Work authorization saved.", NotificationType.Success), Notify("The work authorization could not be saved.", NotificationType.Error)),
                                             Notify("Only HR can save work authorization details.", NotificationType.Error))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                                           Width: |-
@@ -1466,11 +1450,11 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           DisplayMode: |-
                                             =If(IsBlank(DraftDropdown.Selected.ID), DisplayMode.Disabled, DisplayMode.Edit)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -1479,14 +1463,6 @@ Screens:
                                             Set(CurrentDraft, LookUp(Candidates, ID = DraftDropdown.Selected.ID));
                                             Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput); Reset(CompensationInput); Reset(PayBasisDropdown); Reset(CurrencyInput); Reset(ApprovedTermsInput);
                                             Notify("Draft loaded.", NotificationType.Success)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =200
                         - CardActions_Intake:
@@ -1565,9 +1541,9 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           FillPortions: |-
                                             =1
@@ -1575,14 +1551,6 @@ Screens:
                                             =40
                                           OnSelect: |-
                                             =Navigate(OfferScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                                     - GoToResumeButton:
@@ -1596,9 +1564,9 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           FillPortions: |-
                                             =1
@@ -1606,14 +1574,6 @@ Screens:
                                             =40
                                           OnSelect: |-
                                             =Navigate(ResumeScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                                     - GoToPacketButton:
@@ -1627,9 +1587,9 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           FillPortions: |-
                                             =1
@@ -1637,14 +1597,6 @@ Screens:
                                             =40
                                           OnSelect: |-
                                             =Navigate(PacketScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                                     - GoToAcceptanceButton:
@@ -1656,9 +1608,9 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           FillPortions: |-
                                             =1
@@ -1666,14 +1618,6 @@ Screens:
                                             =40
                                           OnSelect: |-
                                             =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Visible: |-
                                             =UserRole = "HR"
                               - BtnRowSave_Intake:
@@ -1704,11 +1648,11 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
                                           DisplayMode: |-
                                             =If(EmailError.Visible || StartDateError.Visible || IsBlank(LookUp(Candidates, Email = Trim(EmailInput.Value))), DisplayMode.Disabled, DisplayMode.Edit)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -1724,14 +1668,6 @@ Screens:
                                             If(IsEmpty(Errors(Candidates)), Notify(If(existing.HRApproved = true || existing.ManagerApproved = true, "Start date changed. Both approvals are required again and account activation is rescheduled.", "Start date changed."), NotificationType.Success), Notify("The start date could not be changed.", NotificationType.Error)),
                                             Notify("The start date is unchanged.", NotificationType.Information))),
                                             Notify("Only HR can change start dates.", NotificationType.Error))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =280
                                     - SaveDraftButton:
@@ -1745,9 +1681,9 @@ Screens:
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
                                             =1
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeText, 0)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           Height: |-
                                             =40
@@ -1758,14 +1694,6 @@ Screens:
                                             Set(CurrentDraft, Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {Title: Coalesce(Trim(LegalNameInput.Value), "Draft"), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value, PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value), Compensation: If(UserRole = "HR", If(IsNumeric(Trim(CompensationInput.Value)), Value(Trim(CompensationInput.Value)), Blank()), CurrentDraft.Compensation), PayBasis: If(UserRole = "HR", PayBasisDropdown.Selected.Value, CurrentDraft.PayBasis), Currency: If(UserRole = "HR", Upper(Trim(CurrencyInput.Value)), CurrentDraft.Currency), ApprovedTerms: If(UserRole = "HR", Trim(ApprovedTermsInput.Value), CurrentDraft.ApprovedTerms), IsDraft: true}));
                                             If(IsEmpty(Errors(Candidates)), Notify("Draft saved.", NotificationType.Success), Notify("The draft could not be saved.", NotificationType.Error)),
                                             Notify("Only HR can save candidate records.", NotificationType.Error))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =140
                                     - SaveButton:
@@ -1773,11 +1701,11 @@ Screens:
                                         Properties:
                                           Text: |-
                                             ="Save candidate"
-                                          Color: |-
+                                          FontColor: |-
                                             =ColorFade(ThemeCard, 0)
                                           DisplayMode: |-
                                             =If(LegalNameError.Visible || EmailError.Visible || PhoneError.Visible || StartDateError.Visible, DisplayMode.Disabled, DisplayMode.Edit)
-                                          Fill: |-
+                                          BasePaletteColor: |-
                                             =ColorFade(ThemeBlue, 0)
                                           Height: |-
                                             =40
@@ -1787,13 +1715,5 @@ Screens:
                                             Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {IsDraft: false, Title: Trim(LegalNameInput.Value), LegalName: Trim(LegalNameInput.Value), PreferredName: Trim(PreferredNameInput.Value), Email: Trim(EmailInput.Value), Phone: PhoneInput.Value,PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), Role: Trim(RoleInput.Value), Department: Trim(DepartmentInput.Value), EmploymentType: Trim(EmploymentTypeInput.Value), WorkLocation: Trim(WorkLocationInput.Value), RequisitionRef: Trim(RequisitionRefInput.Value), StartDate: StartDatePicker.SelectedDate, ReportingManager: Trim(ReportingManagerInput.Value)});
                                             If(IsEmpty(Errors(Candidates)), Notify("Candidate saved.", NotificationType.Success); Set(CurrentDraft, Blank()); Reset(LegalNameInput); Reset(PreferredNameInput); Reset(EmailInput); Reset(PhoneInput); Reset(RoleInput); Reset(DepartmentInput); Reset(EmploymentTypeInput); Reset(WorkLocationInput); Reset(RequisitionRefInput); Reset(StartDatePicker); Reset(ReportingManagerInput), Notify("The candidate could not be saved.", NotificationType.Error)),
                                             Notify("Only HR can save candidate records.", NotificationType.Error))
-                                          RadiusBottomLeft: |-
-                                            =6
-                                          RadiusBottomRight: |-
-                                            =6
-                                          RadiusTopLeft: |-
-                                            =6
-                                          RadiusTopRight: |-
-                                            =6
                                           Width: |-
                                             =160

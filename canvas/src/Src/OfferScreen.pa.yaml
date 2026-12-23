@@ -68,9 +68,9 @@ Screens:
                           ="Home"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -83,9 +83,9 @@ Screens:
                           ="Candidate intake"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -100,9 +100,9 @@ Screens:
                           ="Offer"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =ColorFade(ThemeBlue, 0)
                         Height: |-
                           =44
@@ -117,9 +117,9 @@ Screens:
                           ="Resume"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -134,9 +134,9 @@ Screens:
                           ="Packet"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -151,9 +151,9 @@ Screens:
                           ="DOO review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -168,9 +168,9 @@ Screens:
                           ="MD review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -185,9 +185,9 @@ Screens:
                           ="Acceptance review"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -202,9 +202,9 @@ Screens:
                           ="Document tracking"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -219,9 +219,9 @@ Screens:
                           ="HR release"
                         Align: |-
                           =Align.Left
-                        Color: |-
+                        FontColor: |-
                           =ColorFade(ThemeCard, 0)
-                        Fill: |-
+                        BasePaletteColor: |-
                           =Color.Transparent
                         Height: |-
                           =44
@@ -605,9 +605,9 @@ Screens:
                                                         =ColorFade(ThemeBorder, 0)
                                                       BorderThickness: |-
                                                         =1
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeText, 0)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       FillPortions: |-
                                                         =1
@@ -615,14 +615,6 @@ Screens:
                                                         =40
                                                       OnSelect: |-
                                                         =Navigate(Screen1, ScreenTransition.None)
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                 - OpenDooReviewButton:
                                                     Control: Button
                                                     Properties:
@@ -632,11 +624,11 @@ Screens:
                                                         =ColorFade(ThemeBorder, 0)
                                                       BorderThickness: |-
                                                         =1
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeText, 0)
                                                       DisplayMode: |-
                                                         =If(UserRole = "DOO", DisplayMode.Edit, DisplayMode.Disabled)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       FillPortions: |-
                                                         =1
@@ -644,14 +636,6 @@ Screens:
                                                         =40
                                                       OnSelect: |-
                                                         =Navigate(DooReviewScreen, ScreenTransition.None)
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                 - OpenMdReviewButton:
                                                     Control: Button
                                                     Properties:
@@ -661,11 +645,11 @@ Screens:
                                                         =ColorFade(ThemeBorder, 0)
                                                       BorderThickness: |-
                                                         =1
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeText, 0)
                                                       DisplayMode: |-
                                                         =If(UserRole = "MD", DisplayMode.Edit, DisplayMode.Disabled)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       FillPortions: |-
                                                         =1
@@ -673,14 +657,6 @@ Screens:
                                                         =40
                                                       OnSelect: |-
                                                         =Navigate(MdReviewScreen, ScreenTransition.None)
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                     - CardAcceptance_Offer:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1863,11 +1839,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Generate offer letter"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =If(OfferTemplateError.Visible || OfferCandidateError.Visible || OfferLockedNotice.Visible || LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive = true, DisplayMode.Disabled, DisplayMode.Edit)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeBlue, 0)
                                                       Height: |-
                                                         =40
@@ -1884,14 +1860,6 @@ Screens:
                                                           Body: Substitute(Substitute(Substitute(Substitute(Substitute(OfferTemplateDropdown.Selected.Body, "{Name}", Coalesce(c.PreferredName, c.LegalName)), "{Role}", c.Role), "{Department}", c.Department), "{StartDate}", Text(c.StartDate, "yyyy-mm-dd")), "{Manager}", c.ReportingManager)
                                                         }));
                                                         Notify("Offer letter generated. Review the preview.", NotificationType.Success)
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickGenerateHint_Offer:
@@ -1927,11 +1895,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Save offer"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =If(OfferCandidateError.Visible || OfferTemplateError.Visible || OfferFileError.Visible || OfferLockedNotice.Visible || LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive = true, DisplayMode.Disabled, DisplayMode.Edit)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeBlue, 0)
                                                       Height: |-
                                                         =40
@@ -1942,14 +1910,6 @@ Screens:
                                                         Notify("Select a template and generate the offer letter before submitting.", NotificationType.Error),
                                                         Patch(Candidates, LookUp(Candidates, Email = Trim(OfferEmailInput.Value)), {OfferTemplateName: OfferGenerated.TemplateName, OfferTemplateVersion: OfferGenerated.TemplateVersion, OfferFileName: OfferGenerated.FileName, OfferDocumentVersion: OfferGenerated.DocVersion, OfferLetterBody: OfferGenerated.Body});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Offer saved.", NotificationType.Success), Notify("The offer could not be saved.", NotificationType.Error)))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickSaveHint_Offer:
@@ -1985,11 +1945,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Submit for DOO review"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =If(UserRole = "HR" && !OfferCandidateError.Visible && !OfferLockedNotice.Visible && !OfferIncompleteNotice.Visible && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeBlue, 0)
                                                       Height: |-
                                                         =40
@@ -2001,14 +1961,6 @@ Screens:
                                                         Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
                                                         Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: "", CorrectionStatus: If(c.CorrectionStatus = "Open", "Done", c.CorrectionStatus)});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickSubmitDooHint_Offer:
@@ -2044,11 +1996,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Send packet to candidate"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && c.IsInactive <> true && !OfferCandidateError.Visible && !IsBlank(c.OfferDocumentVersion) && c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.MdApprovalVersion = c.OfferDocumentVersion && !IsBlank(c.PacketDocuments) && IsBlank(c.OfferMessageId), DisplayMode.Edit, DisplayMode.Disabled))
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeGreen, 0)
                                                       Height: |-
                                                         =40
@@ -2071,14 +2023,6 @@ Screens:
                                                         Set(PendingOfferMessage, {Email: "", Version: "", Packet: "", Id: ""});
                                                         Notify("Packet sent and message ID recorded.", NotificationType.Success),
                                                         Notify("The message ID could not be saved, so the offer is not marked as sent. Select Send again to retry saving.", NotificationType.Error)))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickSendHint_Offer:
@@ -2114,11 +2058,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Record candidate acceptance"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && IsBlank(c.AcceptanceDate) && (IsBlank(c.ConditionsStatus) || c.ConditionsStatus = "Approved") && !IsBlank(c.OfferDocumentVersion) && Trim(AcceptVersionInput.Value) = c.OfferDocumentVersion && !IsBlank(First(AcceptEvidenceInput.Attachments).Name), DisplayMode.Edit, DisplayMode.Disabled))
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeBlue, 0)
                                                       Height: |-
                                                         =40
@@ -2130,14 +2074,6 @@ Screens:
                                                         Notify("Acceptance cannot be recorded. It is already recorded, conditions are not approved, the version is outdated, or the evidence is missing.", NotificationType.Error),
                                                         Set(AcceptSubmitVersion, Trim(AcceptVersionInput.Value));
                                                         SubmitForm(AcceptanceForm)))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickAcceptHint_Offer:
@@ -2173,11 +2109,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Record candidate decline"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled))
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeRed, 0)
                                                       Height: |-
                                                         =40
@@ -2188,14 +2124,6 @@ Screens:
                                                         Notify("The decline cannot be recorded.", NotificationType.Error),
                                                         Patch(Candidates, c, {IsInactive: true, DeclineDate: Today(), DeclineReason: Trim(DeclineReasonInput.Value), OfferLocked: true});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Decline recorded. The case is inactive.", NotificationType.Success), Notify("The decline could not be saved.", NotificationType.Error))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickDeclineHint_Offer:
@@ -2231,11 +2159,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Record requested correction"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeText, 0)
                                                       DisplayMode: |-
                                                         =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && !IsBlank(Trim(RequestedCorrectionInput.Value)) && !IsBlank(RequestedCorrectionTypeDropdown.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled))
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeAmber, 0)
                                                       Height: |-
                                                         =40
@@ -2249,14 +2177,6 @@ Screens:
                                                         Patch(Candidates, c, {CorrectionRequests: Coalesce(c.CorrectionRequests, "") & Text(Today(), "yyyy-mm-dd") & " [" & RequestedCorrectionTypeDropdown.Selected.Value & "] " & Trim(RequestedCorrectionInput.Value) & Char(10), OfferLocked: true, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: ""}),
                                                         Patch(Candidates, c, {CorrectionRequests: Coalesce(c.CorrectionRequests, "") & Text(Today(), "yyyy-mm-dd") & " [" & RequestedCorrectionTypeDropdown.Selected.Value & "] " & Trim(RequestedCorrectionInput.Value) & Char(10)}));
                                                         If(IsEmpty(Errors(Candidates)), Notify("Correction recorded." & If(RequestedCorrectionTypeDropdown.Selected.Value = "Material change", " DOO and MD approval is required again.", ""), NotificationType.Success), Notify("The correction could not be saved.", NotificationType.Error))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickCorrectionHint_Offer:
@@ -2292,11 +2212,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Record conditional acceptance"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && IsBlank(c.ConditionsStatus) && IsBlank(c.AcceptanceDate) && !IsBlank(c.OfferDocumentVersion) && !IsBlank(Trim(ConditionsInput.Value)), DisplayMode.Edit, DisplayMode.Disabled))
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeBlue, 0)
                                                       Height: |-
                                                         =40
@@ -2308,14 +2228,6 @@ Screens:
                                                         Notify("The conditional acceptance cannot be recorded. An acceptance may already exist or there is no current offer.", NotificationType.Error),
                                                         Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: c.OfferDocumentVersion, AcceptanceConditions: Trim(ConditionsInput.Value), ConditionsStatus: "Unresolved"});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Conditional acceptance recorded. It is not final until the conditions are resolved and approved.", NotificationType.Success), Notify("The conditions could not be saved.", NotificationType.Error))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickConditionsHint_Offer:
@@ -2351,11 +2263,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Mark conditions resolved"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =If(UserRole = "HR" && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).ConditionsStatus = "Unresolved" && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeBlue, 0)
                                                       Height: |-
                                                         =40
@@ -2366,14 +2278,6 @@ Screens:
                                                         Notify("The conditions cannot be marked resolved.", NotificationType.Error),
                                                         Patch(Candidates, c, {ConditionsStatus: "Resolved"});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Conditions marked resolved. Approval is still required.", NotificationType.Success), Notify("The change could not be saved.", NotificationType.Error))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickResolveHint_Offer:
@@ -2409,11 +2313,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Approve resolved conditions"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =If(UserRole = "HR" && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).ConditionsStatus = "Resolved" && !IsBlank(LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).AcceptanceDate) && LookUp(Candidates, Email = Trim(OfferEmailInput.Value)).IsInactive <> true, DisplayMode.Edit, DisplayMode.Disabled)
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeGreen, 0)
                                                       Height: |-
                                                         =40
@@ -2424,14 +2328,6 @@ Screens:
                                                         Notify("The conditions cannot be approved until they are resolved.", NotificationType.Error),
                                                         Patch(Candidates, c, {ConditionsStatus: "Approved"});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Conditions approved. The acceptance is final.", NotificationType.Success), Notify("The approval could not be saved.", NotificationType.Error))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickApproveConditionsHint_Offer:
@@ -2467,11 +2363,11 @@ Screens:
                                                     Properties:
                                                       Text: |-
                                                         ="Issue revised offer"
-                                                      Color: |-
+                                                      FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
                                                         =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && !IsBlank(c.Email) && c.IsInactive <> true && !IsBlank(c.SubmittedOfferVersion) && c.DooApprovalStatus <> "Pending" && c.MdApprovalStatus <> "Pending" && !OfferFileError.Visible && OfferGenerated.DocVersion = Text(Coalesce(Value(c.OfferDocumentVersion), 0) + 1), DisplayMode.Edit, DisplayMode.Disabled))
-                                                      Fill: |-
+                                                      BasePaletteColor: |-
                                                         =ColorFade(ThemeBlue, 0)
                                                       Height: |-
                                                         =40
@@ -2487,14 +2383,6 @@ Screens:
                                                           DooApprovalStatus: "Pending", DooApprovalVersion: OfferGenerated.DocVersion, DooAssignee: DooAssigneeEmail,
                                                           MdApprovalStatus: "", MdApprovalVersion: "", OfferMessageId: ""});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Revised offer issued. The previous version is superseded and DOO then MD approval is required.", NotificationType.Success), Notify("The revised offer could not be saved.", NotificationType.Error))))
-                                                      RadiusBottomLeft: |-
-                                                        =6
-                                                      RadiusBottomRight: |-
-                                                        =6
-                                                      RadiusTopLeft: |-
-                                                        =6
-                                                      RadiusTopRight: |-
-                                                        =6
                                                       Width: |-
                                                         =210
                                                 - QuickReviseHint_Offer:

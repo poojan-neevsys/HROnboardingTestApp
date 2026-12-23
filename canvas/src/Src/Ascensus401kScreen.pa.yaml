@@ -124,9 +124,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Save external reference"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -148,9 +148,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Record not applicable"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40

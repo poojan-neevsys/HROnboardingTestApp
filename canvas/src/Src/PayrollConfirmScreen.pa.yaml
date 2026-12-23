@@ -81,9 +81,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Confirm payroll setup"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -122,9 +122,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Flag missing information"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeRed, 0)
                   Height: |-
                     =40

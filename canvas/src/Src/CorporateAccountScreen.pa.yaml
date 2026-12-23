@@ -74,9 +74,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Check and stage account"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -103,9 +103,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Enable sign-in on start date"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -130,9 +130,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Send ADP payroll setup request"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -155,9 +155,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Create Hour Timesheet record"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40

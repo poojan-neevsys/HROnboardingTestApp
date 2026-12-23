@@ -90,9 +90,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Process laptop need"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -116,9 +116,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="HR choice: Yes"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -139,9 +139,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="HR choice: No"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -162,9 +162,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Route laptop request"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -191,9 +191,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Mark assigned"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -216,9 +216,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Mark delivered"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeBlue, 0)
                   Height: |-
                     =40
@@ -257,9 +257,9 @@ Screens:
                 Properties:
                   Text: |-
                     ="Approve waiver"
-                  Color: |-
+                  FontColor: |-
                     =ColorFade(ThemeCard, 0)
-                  Fill: |-
+                  BasePaletteColor: |-
                     =ColorFade(ThemeRed, 0)
                   Height: |-
                     =40
