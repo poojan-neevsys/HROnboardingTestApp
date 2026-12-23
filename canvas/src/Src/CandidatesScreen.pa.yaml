@@ -1,0 +1,489 @@
+# UX-06: candidates list built from CandidateCases (App.pa.yaml). No salary (Compensation) is shown.
+Screens:
+  CandidatesScreen:
+    Properties:
+      Fill: |-
+        =ThemeBg
+    Children:
+      - NoAccessLabel_Candidates:
+          Control: ModernText
+          Properties:
+            AccessibleLabel: |-
+              ="No access message"
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ThemeText
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_Candidates:
+          Control: ModernButton
+          Properties:
+            AccessibleLabel: |-
+              ="Go to Home"
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_Candidates.X + NoAccessLabel_Candidates.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - Root_Candidates:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Visible: |-
+              =CanUseHrScreens
+            Fill: |-
+              =ThemeBg
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutGap: |-
+              =12
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+          Children:
+            - TitleRow_Candidates:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutGap: |-
+                    =12
+                  Height: |-
+                    =48
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                Children:
+                  - PageTitle_Candidates:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Page title: Candidates"
+                        Text: |-
+                          ="Candidates"
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =20
+                        Width: |-
+                          =200
+                  - NewCandidateButton_Candidates:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="New candidate"
+                        Appearance: |-
+                          =ButtonAppearance.Primary
+                        BasePaletteColor: |-
+                          =ThemeBlue
+                        Text: |-
+                          ="New candidate"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Visible: |-
+                          =CanUseHrScreens
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+            - FilterRow_Candidates:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.End
+                  LayoutGap: |-
+                    =12
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                Children:
+                  - SearchField_Candidates:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =4
+                        Width: |-
+                          =300
+                      Children:
+                        - SearchLabel_Candidates:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Search"
+                              Color: |-
+                                =ThemeMuted
+                              Size: |-
+                                =14
+                        - SearchInput_Candidates:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Search candidates"
+                              Placeholder: |-
+                                ="Name, email, position or department"
+                              Width: |-
+                                =300
+                  - StageField_Candidates:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =4
+                        Width: |-
+                          =200
+                      Children:
+                        - StageLabel_Candidates:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Stage"
+                              Color: |-
+                                =ThemeMuted
+                              Size: |-
+                                =14
+                        - StageDropdown_Candidates:
+                            Control: ModernDropdown
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Filter by stage"
+                              ItemDisplayText: |-
+                                =ThisItem.Value
+                              Items: |-
+                                =Table({Value: "All"}, {Value: "Details"}, {Value: "Offer"}, {Value: "Approval"}, {Value: "Acceptance"}, {Value: "Documents"}, {Value: "Setup"}, {Value: "Closed"})
+                              Default: |-
+                                =LookUp(Table({Value: "All"}, {Value: "Details"}, {Value: "Offer"}, {Value: "Approval"}, {Value: "Acceptance"}, {Value: "Documents"}, {Value: "Setup"}, {Value: "Closed"}), Value = "All")
+                              Width: |-
+                                =200
+                  - StatusField_Candidates:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =4
+                        Width: |-
+                          =200
+                      Children:
+                        - StatusLabel_Candidates:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Status"
+                              Color: |-
+                                =ThemeMuted
+                              Size: |-
+                                =14
+                        - StatusDropdown_Candidates:
+                            Control: ModernDropdown
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Filter by status"
+                              ItemDisplayText: |-
+                                =ThisItem.Value
+                              Items: |-
+                                =Table({Value: "All"}, {Value: "Active"}, {Value: "On hold"}, {Value: "Declined"})
+                              Default: |-
+                                =LookUp(Table({Value: "All"}, {Value: "Active"}, {Value: "On hold"}, {Value: "Declined"}), Value = "All")
+                              Width: |-
+                                =200
+                  - ClearFiltersButton_Candidates:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Clear filters"
+                        Text: |-
+                          ="Clear filters"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =Reset(SearchInput_Candidates);
+                          Reset(StageDropdown_Candidates);
+                          Reset(StatusDropdown_Candidates)
+            - EmptyText_Candidates:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="No candidates match these filters."
+                  Color: |-
+                    =ThemeMuted
+                  Size: |-
+                    =14
+                  Visible: |-
+                    =IsEmpty(CandidatesGallery_Candidates.AllItems)
+            - CandidatesHeader_Candidates:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutGap: |-
+                    =12
+                  Height: |-
+                    =28
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                Children:
+                  - HeaderName_Candidates:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Name and email"
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =14
+                        FillPortions: |-
+                          =2
+                  - HeaderPosition_Candidates:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Position and department"
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =14
+                        FillPortions: |-
+                          =2
+                  - HeaderStage_Candidates:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Stage"
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =14
+                        FillPortions: |-
+                          =1
+                  - HeaderNextStep_Candidates:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Next step"
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =14
+                        FillPortions: |-
+                          =2
+                  - HeaderWaitingFor_Candidates:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Waiting for"
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =14
+                        FillPortions: |-
+                          =1
+                  - HeaderStartDate_Candidates:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Start date"
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =14
+                        FillPortions: |-
+                          =1
+                  - HeaderOpen_Candidates:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Open"
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =14
+                        Width: |-
+                          =96
+            - CandidatesGallery_Candidates:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidates list"
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  FillPortions: |-
+                    =1
+                  Items: |-
+                    =Filter(
+                        CandidateCases,
+                        (IsBlank(Trim(SearchInput_Candidates.Text)) || (Trim(SearchInput_Candidates.Text) in DisplayName) || (Trim(SearchInput_Candidates.Text) in Email) || (Trim(SearchInput_Candidates.Text) in Role) || (Trim(SearchInput_Candidates.Text) in Department)) &&
+                        (IsBlank(StageDropdown_Candidates.Selected.Value) || StageDropdown_Candidates.Selected.Value = "All" || StageName = StageDropdown_Candidates.Selected.Value) &&
+                        (
+                            IsBlank(StatusDropdown_Candidates.Selected.Value) ||
+                            StatusDropdown_Candidates.Selected.Value = "All" ||
+                            (StatusDropdown_Candidates.Selected.Value = "Declined" && !IsBlank(DeclineDate) && StageName <> "Closed") ||
+                            (StatusDropdown_Candidates.Selected.Value = "On hold" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus = "Frozen") ||
+                            (StatusDropdown_Candidates.Selected.Value = "Active" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus <> "Frozen")
+                        )
+                    )
+                  TemplateSize: |-
+                    =64
+                  OnSelect: |-
+                    =Set(SelectedCaseId, CandidatesGallery_Candidates.Selected.ID);
+                    Navigate(CaseTrackerScreen, ScreenTransition.None)
+                Children:
+                  - CandidateRow_Candidates:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutGap: |-
+                          =12
+                        Height: |-
+                          =Parent.TemplateHeight
+                        Width: |-
+                          =Parent.TemplateWidth
+                      Children:
+                        - CandidateNameText_Candidates:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Name and email: " & ThisItem.DisplayName
+                              Text: |-
+                                =ThisItem.DisplayName & Char(10) & ThisItem.Email
+                              Color: |-
+                                =ThemeText
+                              Size: |-
+                                =14
+                              FillPortions: |-
+                                =2
+                        - CandidatePositionText_Candidates:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Position and department: " & ThisItem.DisplayName
+                              Text: |-
+                                =ThisItem.Role & Char(10) & ThisItem.Department
+                              Color: |-
+                                =ThemeText
+                              Size: |-
+                                =14
+                              FillPortions: |-
+                                =2
+                        - CandidateStageText_Candidates:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Stage: " & ThisItem.DisplayName
+                              Text: |-
+                                =ThisItem.StageName
+                              Color: |-
+                                =ThemeText
+                              Size: |-
+                                =14
+                              FillPortions: |-
+                                =1
+                        - CandidateNextStepText_Candidates:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Next step: " & ThisItem.DisplayName
+                              Text: |-
+                                =ThisItem.NextStep
+                              Color: |-
+                                =ThemeText
+                              Size: |-
+                                =14
+                              FillPortions: |-
+                                =2
+                        - CandidateWaitingForText_Candidates:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Waiting for: " & ThisItem.DisplayName
+                              Text: |-
+                                =ThisItem.WaitingFor
+                              Color: |-
+                                =ThemeText
+                              Size: |-
+                                =14
+                              FillPortions: |-
+                                =1
+                        - CandidateStartText_Candidates:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Start date: " & ThisItem.DisplayName
+                              Text: |-
+                                =Text(ThisItem.StartDate, "dd mmm yyyy")
+                              Color: |-
+                                =ThemeText
+                              Size: |-
+                                =14
+                              FillPortions: |-
+                                =1
+                        - OpenCandidateButton_Candidates:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Open candidate " & ThisItem.DisplayName
+                              Text: |-
+                                ="Open"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =ThemeBlue
+                              Height: |-
+                                =36
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              OnSelect: |-
+                                =Set(SelectedCaseId, ThisItem.ID);
+                                Navigate(CaseTrackerScreen, ScreenTransition.None)
