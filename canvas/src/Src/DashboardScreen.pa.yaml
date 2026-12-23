@@ -228,6 +228,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -275,6 +278,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -321,6 +327,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -367,6 +376,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -413,6 +425,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -459,6 +474,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -505,6 +523,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -551,6 +572,9 @@ Screens:
                             Control: Gallery
                             Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                             Properties:
+                              # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                              DelayItemLoading: |-
+                                =true
                               Height: |-
                                 =160
                               Items: |-
@@ -856,6 +880,9 @@ Screens:
                       Control: Gallery
                       Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
                       Properties:
+                        # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
+                        DelayItemLoading: |-
+                          =true
                         Height: |-
                           =400
                         Items: |-
