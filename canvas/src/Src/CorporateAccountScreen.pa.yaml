@@ -12,12 +12,25 @@ Screens:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            # UI-10 / ST-064 AC1: white rounded card inset on the light grey screen background, sized to fit a 1366 x 768 screen.
             Fill: |-
               =ColorFade(ThemeCard, 0)
+            X: |-
+              =24
+            Y: |-
+              =24
             Height: |-
-              =Parent.Height
+              =Parent.Height - 48
             Width: |-
-              =Parent.Width
+              =Parent.Width - 48
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
             LayoutDirection: |-
               =LayoutDirection.Vertical
             LayoutGap: |-

@@ -44,7 +44,7 @@ Screens:
                   PaddingTop: |-
                     =16
                   Width: |-
-                    =240
+                    =200
                 Children:
                   - AppTitle_Home:
                       Control: Label
@@ -468,7 +468,7 @@ Screens:
                         LayoutDirection: |-
                           =LayoutDirection.Horizontal
                         LayoutGap: |-
-                          =16
+                          =8
                         PaddingLeft: |-
                           =24
                         PaddingRight: |-
@@ -496,6 +496,8 @@ Screens:
                                 ="Home"
                               BasePaletteColor: |-
                                 =Color.Transparent
+                              Width: |-
+                                =100
                               OnSelect: |-
                                 =Navigate(HomeScreen, ScreenTransition.None)
                         - TopNavOnboarding_Home:
@@ -505,6 +507,8 @@ Screens:
                                 ="Onboarding"
                               BasePaletteColor: |-
                                 =Color.Transparent
+                              Width: |-
+                                =100
                               OnSelect: |-
                                 =Navigate(Screen1, ScreenTransition.None)
                         - TopNavEmployees_Home:
@@ -514,6 +518,8 @@ Screens:
                                 ="Employees"
                               BasePaletteColor: |-
                                 =Color.Transparent
+                              Width: |-
+                                =100
                               OnSelect: |-
                                 =Navigate(EmployeeNavigatorScreen, ScreenTransition.None)
                         - TopNavReports_Home:
@@ -523,6 +529,8 @@ Screens:
                                 ="Reports"
                               BasePaletteColor: |-
                                 =Color.Transparent
+                              Width: |-
+                                =100
                               OnSelect: |-
                                 =Navigate(DashboardScreen, ScreenTransition.None)
                         - TopNavSettings_Home:
@@ -532,6 +540,8 @@ Screens:
                                 ="Settings"
                               BasePaletteColor: |-
                                 =Color.Transparent
+                              Width: |-
+                                =100
                               OnSelect: |-
                                 =Navigate(ConfigurationScreen, ScreenTransition.None)
                         - GlobalSearchInput_Home:
@@ -540,7 +550,7 @@ Screens:
                               HintText: |-
                                 ="Search"
                               Width: |-
-                                =240
+                                =160
                         - NotificationBell_Home:
                             Control: Button
                             Properties:
@@ -548,6 +558,8 @@ Screens:
                                 ="Notifications (" & Text(NotificationBellCount) & ")"
                               BasePaletteColor: |-
                                 =Color.Transparent
+                              Width: |-
+                                =150
                               OnSelect: |-
                                 =Notify("Notifications: " & Text(NotificationBellCount))
                         - TopUser_Home:
@@ -562,7 +574,7 @@ Screens:
                               Height: |-
                                 =32
                               Width: |-
-                                =320
+                                =180
                   - Content_Home:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
