@@ -138,7 +138,7 @@ Screens:
                   Items: |-
                     =Filter(Candidates, NotificationLog <> "")
                   Visible: |-
-                    =false
+                    =Not(true)
                 Children:
                   - Title1_NotificationGallery_Offer:
                       Control: Label

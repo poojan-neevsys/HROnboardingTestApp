@@ -320,6 +320,1059 @@ Screens:
                         PaddingTop: |-
                           =24
                       Children:
+                        - EmployeeDetailsCard_Intake:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =630
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - EmployeeDetailsTitle_Intake:
+                                  Control: Label
+                                  Properties:
+                                    Text: |-
+                                      ="Employee Details"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - EmpRow1_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - EmpFieldFirstName_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpFirstNameLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpFirstNameLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="First name"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpFirstNameRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpFirstNameInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="First name (required)"
+                                                Height: |-
+                                                  =36
+                                    - EmpFieldLastName_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpLastNameLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpLastNameLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Last name"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpLastNameRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpLastNameInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Last name (required)"
+                                                Height: |-
+                                                  =36
+                              - EmpRow2_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - EmpFieldEmail_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpEmailLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpEmailLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Email"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpEmailRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpEmailInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Email (required)"
+                                                Height: |-
+                                                  =36
+                                    - EmpFieldPhone_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpPhoneLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpPhoneLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Phone number"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpPhoneRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpPhoneInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Phone number (required)"
+                                                Height: |-
+                                                  =36
+                              - EmpRow3_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - EmpFieldRequisition_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpRequisitionLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpRequisitionLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Requisition or Job ID"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpRequisitionRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpRequisitionInputRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =36
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Stretch
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =4
+                                              Children:
+                                                - EmpRequisitionInput_Intake:
+                                                    Control: TextInput
+                                                    Properties:
+                                                      AccessibleLabel: |-
+                                                        ="Requisition or Job ID (required)"
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =36
+                                                - EmpRequisitionLookupIcon_Intake:
+                                                    Control: Classic/Icon
+                                                    Variant: Search
+                                                    Properties:
+                                                      Fill: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      Height: |-
+                                                        =20
+                                                      Width: |-
+                                                        =20
+                                                - EmpRequisitionLookupButton_Intake:
+                                                    Control: Button
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Lookup"
+                                                      AccessibleLabel: |-
+                                                        ="Look up requisition or job ID"
+                                                      BorderColor: |-
+                                                        =ColorFade(ThemeBorder, 0)
+                                                      BorderThickness: |-
+                                                        =1
+                                                      FontColor: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      BasePaletteColor: |-
+                                                        =ColorFade(ThemeCard, 0)
+                                                      Height: |-
+                                                        =36
+                                                      Width: |-
+                                                        =96
+                                    - EmpFieldPosition_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpPositionLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpPositionLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Position or Job Title"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpPositionRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpPositionInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Position or job title (required)"
+                                                Height: |-
+                                                  =36
+                              - EmpRow4_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - EmpFieldDepartment_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpDepartmentLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpDepartmentLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Department"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpDepartmentRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpDepartmentInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Department (required)"
+                                                Height: |-
+                                                  =36
+                                    - EmpFieldEmploymentType_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpEmploymentTypeLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpEmploymentTypeLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Employment Type"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpEmploymentTypeRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpEmploymentTypeInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Employment type (required)"
+                                                Height: |-
+                                                  =36
+                              - EmpRow5_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - EmpFieldLocation_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpLocationLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpLocationLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Location"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpLocationRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpLocationInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Location (required)"
+                                                Height: |-
+                                                  =36
+                                    - EmpFieldHireDate_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpHireDateLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpHireDateLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Hire or Joining Date"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpHireDateRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpHireDatePicker_Intake:
+                                              Control: DatePicker
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Hire or joining date (required)"
+                                                Height: |-
+                                                  =36
+                              - EmpRow6_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =62
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - EmpFieldManager_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpManagerLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpManagerLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Manager"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpManagerRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpManagerInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Manager (required)"
+                                                Height: |-
+                                                  =36
+                                    - EmpFieldCompensation_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpCompensationLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpCompensationLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Compensation (Annual)"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpCompensationRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpCompensationInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Compensation (annual) (required)"
+                                                Height: |-
+                                                  =36
+                              - EmpRow7_Intake:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: |-
+                                      =0
+                                    Height: |-
+                                      =100
+                                    LayoutAlignItems: |-
+                                      =LayoutAlignItems.Stretch
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Horizontal
+                                    LayoutGap: |-
+                                      =16
+                                  Children:
+                                    - EmpFieldOfferTemplate_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpOfferTemplateLabelRow_Intake:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: AutoLayout
+                                              Properties:
+                                                Height: |-
+                                                  =20
+                                                LayoutAlignItems: |-
+                                                  =LayoutAlignItems.Center
+                                                LayoutDirection: |-
+                                                  =LayoutDirection.Horizontal
+                                                LayoutGap: |-
+                                                  =2
+                                              Children:
+                                                - EmpOfferTemplateLabel_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="Offer Template"
+                                                      Color: |-
+                                                        =ColorFade(ThemeText, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      FillPortions: |-
+                                                        =1
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                - EmpOfferTemplateRequired_Intake:
+                                                    Control: Label
+                                                    Properties:
+                                                      Text: |-
+                                                        ="*"
+                                                      Color: |-
+                                                        =ColorFade(ThemeRed, 0)
+                                                      FontWeight: |-
+                                                        =FontWeight.Semibold
+                                                      Height: |-
+                                                        =20
+                                                      Size: |-
+                                                        =13
+                                                      Width: |-
+                                                        =12
+                                          - EmpOfferTemplateInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Offer template (required)"
+                                                Height: |-
+                                                  =36
+                                    - EmpFieldRemarks_Intake:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: |-
+                                            =1
+                                          LayoutAlignItems: |-
+                                            =LayoutAlignItems.Stretch
+                                          LayoutDirection: |-
+                                            =LayoutDirection.Vertical
+                                          LayoutGap: |-
+                                            =4
+                                        Children:
+                                          - EmpRemarksLabel_Intake:
+                                              Control: Label
+                                              Properties:
+                                                Text: |-
+                                                  ="Remarks (optional)"
+                                                Color: |-
+                                                  =ColorFade(ThemeText, 0)
+                                                FontWeight: |-
+                                                  =FontWeight.Semibold
+                                                Height: |-
+                                                  =20
+                                                Size: |-
+                                                  =13
+                                          - EmpRemarksInput_Intake:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Remarks (optional)"
+                                                Mode: |-
+                                                  =TextMode.MultiLine
+                                                Height: |-
+                                                  =72
                         - CardDetails_Intake:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
