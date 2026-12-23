@@ -30,3 +30,4 @@ EditorState:
     - FlowMonitorScreen
     - AuditLogScreen
     - SettingsScreen
+    - CandidatesScreen
