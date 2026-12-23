@@ -895,6 +895,92 @@ Screens:
                                       Patch(Candidates, rec, {SetupChecklist: SetupChecklistText, SetupChecklistCreatedOn: Now()});
                                       If(IsEmpty(Errors(Candidates)), Notify("Setup checklist generated.", NotificationType.Success), Notify("The setup checklist could not be saved.", NotificationType.Error)),
                                       Notify("The setup checklist already exists and was not changed.", NotificationType.Information)))
+                        # ST-078 AC1 (BR-017): post-start I-9 verification and benefit enrollment are shown in their own card, separate from first-day readiness (the setup checklist and onboarding status).
+                        - PostStartCard_Tracker:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =8
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                              Visible: |-
+                                =UserRole = "HR" && !IsBlank(TrackerCandidateDropdown.Selected.Email)
+                            Children:
+                              - PostStartTitle_Tracker:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Post-start tracking"
+                                    Height: |-
+                                      =28
+                                    Size: |-
+                                      =18
+                              - PostStartNote_Tracker:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Tracked separately from first-day readiness. The setup checklist is not changed by these items."
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =12
+                              - PostStartI9Label_Tracker:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =With({rec: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email)}, "Post-start I-9 verification: " & If(IsBlank(rec.PostStartI9Status), "not recorded", rec.PostStartI9Status))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                              - PostStartEnrollmentLabel_Tracker:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =With({rec: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email)}, "Benefit enrollment: " & If(IsBlank(rec.EmployeeNavigatorEnrollmentStatus), "not recorded", rec.EmployeeNavigatorEnrollmentStatus))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                              - RecordI9VerifiedButton_Tracker:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Record post-start I-9 verified"
+                                    AccessibleLabel: |-
+                                      ="Record post-start I-9 verified"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-078 AC1 (BR-017): records I-9 verification only; no first-day readiness field is written. Only HR can record it.
+                                      With({rec: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email)}, If(UserRole <> "HR" || IsBlank(rec), Notify("Only HR can record post-start I-9 verification for a candidate with a record.", NotificationType.Error), Patch(Candidates, rec, {PostStartI9Status: "Verified", PostStartI9StatusDate: Now()}); If(IsEmpty(Errors(Candidates)), Notify("Post-start I-9 verification recorded.", NotificationType.Success), Notify("The I-9 verification could not be recorded.", NotificationType.Error))))
                         - OnboardingStatusCard_Tracker:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
