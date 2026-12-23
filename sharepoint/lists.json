@@ -128,6 +128,17 @@
         { "name": "FlowReconciledOn", "type": "dateTime" },
         { "name": "FlowReconciledBy", "type": "text" }
       ]
+    },
+    {
+      "name": "AuditEvents",
+      "columns": [
+        { "name": "RecordKey", "type": "text" },
+        { "name": "EventType", "type": "text" },
+        { "name": "Version", "type": "number" },
+        { "name": "Actor", "type": "text" },
+        { "name": "EventDate", "type": "dateTime" },
+        { "name": "Details", "type": "note" }
+      ]
     }
   ]
 }

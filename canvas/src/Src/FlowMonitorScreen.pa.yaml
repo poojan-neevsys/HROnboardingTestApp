@@ -182,6 +182,20 @@ Screens:
                           =Max(96, 40 + 9 * Len(Self.Text))
                         OnSelect: |-
                           =If(CanUseHrScreens && !IsBlank(Trim(FlowNoteInput.Text)), Patch(Candidates, ThisItem, {FlowReconciledOn: Now(), FlowReconciledBy: User().Email, FlowMonitorLog: If(IsBlank(ThisItem.FlowMonitorLog), "", ThisItem.FlowMonitorLog & Char(10)) & Text(Now(), "yyyy-mm-dd hh:mm") & " | Reconciled by " & User().Email & " | " & Trim(FlowNoteInput.Text)}); If(IsEmpty(Errors(Candidates)), Notify("Reconciled.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error)), Notify("Only HR can reconcile, and a note is required.", NotificationType.Error))
+            - AuditLogButton:
+                # AB#ST-084: opens the audit log, where events are shown with their version and actor.
+                Control: ModernButton
+                Properties:
+                  AccessibleLabel: |-
+                    ="Open audit log"
+                  Text: |-
+                    ="Audit log"
+                  Height: |-
+                    =40
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  OnSelect: |-
+                    =Navigate(AuditLogScreen, ScreenTransition.None)
             - FlowBackButton:
                 Control: ModernButton
                 Properties:

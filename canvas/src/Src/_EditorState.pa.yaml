@@ -27,3 +27,4 @@ EditorState:
     - EmployeeNavigatorScreen
     - LaptopRequestScreen
     - FlowMonitorScreen
+    - AuditLogScreen
