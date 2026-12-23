@@ -626,6 +626,8 @@ Screens:
                                       "Role - " & c.Role & " - Department - " & c.Department & Char(10) &
                                       "Start date - " & Text(c.StartDate, "yyyy-mm-dd") & " - Reporting manager - " & c.ReportingManager & Char(10) &
                                       "Compensation - " & c.Compensation & " " & c.Currency & " " & c.PayBasis & Char(10) &
+                                      // ST-063 AC1: show the locked offer version the MD is deciding on
+                                      "Locked offer version - " & c.SubmittedOfferVersion & " - locked - " & If(c.OfferLocked = true, "yes", "no") & Char(10) &
                                       "Offer template - " & c.OfferTemplateName & " v" & c.OfferTemplateVersion & " - document version " & c.OfferDocumentVersion & Char(10) &
                                       "DOO decision - " & c.DooApprovalStatus & " (version " & c.DooApprovalVersion & ")" & Char(10) & Char(10) &
                                       c.OfferLetterBody))
