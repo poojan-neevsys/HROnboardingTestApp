@@ -26,3 +26,4 @@ EditorState:
     - Ascensus401kScreen
     - EmployeeNavigatorScreen
     - LaptopRequestScreen
+    - FlowMonitorScreen

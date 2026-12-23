@@ -1,0 +1,197 @@
+Screens:
+  FlowMonitorScreen:
+    Properties:
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - NoAccessLabel_FlowMonitor:
+          Control: ModernText
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Width: |-
+              =320
+            Height: |-
+              =40
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - FlowMonitorBody:
+          # AB#ST-080, NFR-002: monitor failed flows and retries, and reconcile them manually. HR only.
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            Visible: |-
+              =CanUseHrScreens
+          Children:
+            - FlowMonitorTitle:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Flow monitor: failed flows and retries"
+                  Width: |-
+                    =Parent.Width
+            - FlowMonitorCountLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Unreconciled failures or retries: " & CountRows(FlowMonitorGallery.AllItems)
+                  Width: |-
+                    =Parent.Width
+            - FlowNoteLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Reconciliation note (required before you mark an item reconciled)"
+                  Width: |-
+                    =Parent.Width
+            - FlowNoteInput:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Reconciliation note"
+                  Placeholder: |-
+                    ="For example: re-ran the payroll flow manually and confirmed the record"
+                  Width: |-
+                    =Parent.Width
+            - FlowEventTypeLabel:
+                # AB#ST-080, criterion 1: capture each flow failure or retry so it appears in the monitor.
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Flow event type"
+                  Width: |-
+                    =Parent.Width
+            - FlowEventTypeDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Flow event type"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =Table({Value: "Failure"}, {Value: "Retry"})
+                  Width: |-
+                    =320
+            - FlowEventCandidateLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Candidate with the flow event"
+                  Width: |-
+                    =Parent.Width
+            - FlowEventCandidateDropdown:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate with the flow event"
+                  ItemDisplayText: |-
+                    =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                  Items: |-
+                    =Candidates
+                  Width: |-
+                    =320
+            - FlowEventDetailLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Flow event details (required)"
+                  Width: |-
+                    =Parent.Width
+            - FlowEventDetailInput:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Flow event details"
+                  Placeholder: |-
+                    ="For example: payroll flow timed out and was re-triggered"
+                  Width: |-
+                    =Parent.Width
+            - RecordFlowEventButton:
+                # AB#ST-080, criterion 1: a recorded failure or retry reopens the candidate in the monitor until it is reconciled.
+                Control: ModernButton
+                Properties:
+                  AccessibleLabel: |-
+                    ="Record flow failure or retry"
+                  Text: |-
+                    ="Record flow event"
+                  Height: |-
+                    =40
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  OnSelect: |-
+                    =If(CanUseHrScreens && !IsBlank(FlowEventCandidateDropdown.Selected) && !IsBlank(FlowEventTypeDropdown.Selected) && !IsBlank(Trim(FlowEventDetailInput.Text)), Patch(Candidates, FlowEventCandidateDropdown.Selected, {FlowReconciledOn: Blank(), FlowReconciledBy: Blank(), FlowMonitorLog: If(IsBlank(FlowEventCandidateDropdown.Selected.FlowMonitorLog), "", FlowEventCandidateDropdown.Selected.FlowMonitorLog & Char(10)) & Text(Now(), "yyyy-mm-dd hh:mm") & " | " & FlowEventTypeDropdown.Selected.Value & " | " & Trim(FlowEventDetailInput.Text)}); If(IsEmpty(Errors(Candidates)), Notify("Flow event recorded.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error)), Notify("Only HR can record flow events. Choose a candidate and type, and enter details.", NotificationType.Error))
+            - FlowMonitorGallery:
+                Control: Gallery
+                Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                Properties:
+                  DelayItemLoading: |-
+                    =true
+                  Height: |-
+                    =400
+                  Items: |-
+                    =Filter(Candidates, FlowMonitorLog <> Blank() && FlowReconciledOn = Blank())
+                  Visible: |-
+                    =CanUseHrScreens
+                Children:
+                  - FlowMonitorItemTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                  - FlowMonitorItemLog:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          =ThisItem.FlowMonitorLog
+                        Wrap: |-
+                          =true
+                  - ReconcileFlowButton:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Mark this flow failure or retry reconciled"
+                        Text: |-
+                          ="Mark reconciled"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =If(CanUseHrScreens && !IsBlank(Trim(FlowNoteInput.Text)), Patch(Candidates, ThisItem, {FlowReconciledOn: Now(), FlowReconciledBy: User().Email, FlowMonitorLog: If(IsBlank(ThisItem.FlowMonitorLog), "", ThisItem.FlowMonitorLog & Char(10)) & Text(Now(), "yyyy-mm-dd hh:mm") & " | Reconciled by " & User().Email & " | " & Trim(FlowNoteInput.Text)}); If(IsEmpty(Errors(Candidates)), Notify("Reconciled.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error)), Notify("Only HR can reconcile, and a note is required.", NotificationType.Error))
+            - FlowBackButton:
+                Control: ModernButton
+                Properties:
+                  AccessibleLabel: |-
+                    ="Back to dashboard"
+                  Text: |-
+                    ="Back to dashboard"
+                  Height: |-
+                    =40
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  OnSelect: |-
+                    =Navigate(DashboardScreen, ScreenTransition.None)
