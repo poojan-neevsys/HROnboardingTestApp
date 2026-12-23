@@ -610,6 +610,11 @@ Screens:
                         PaddingTop: |-
                           =24
                       Children:
+                        - ActiveCandidatesText_Home:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Active candidates: " & Text(CountRows(Filter(CandidateCases, StageNo < 7)))
                         - CardUser_Home:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout

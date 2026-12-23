@@ -102,5 +102,59 @@ App:
       // ST-051 AC1 (FR-088): setup task list, written inline where it is used (CaseTrackerScreen). Owner is the role's email; DueDays counts days from the day the checklist is generated; DependsOn names the task that must be Done first ("" = no prerequisite).
       // ST-051 AC1: the checklist text is written once to Candidates.SetupChecklist. It holds the owner, due date and prerequisite only; live status is derived from SetupTasksDone in CaseTrackerScreen.
       SetupChecklistText = Concat(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), Task & " | Owner: " & Owner & " | Due: " & Text(DateAdd(Today(), DueDays, TimeUnit.Days), "yyyy-mm-dd") & " | Depends on: " & If(IsBlank(DependsOn), "None", DependsOn), Char(10));
+      // UX-03 (one formula for stage and next step). CandidateCases = Candidates without employee copies (EmployeeCaseId blank), not the WorkflowConfigKey row, and not removed from active.
+      // CaseRuleNo is the first matching rule, in story order. Rule 3 (Frozen) is not a stage rule here: a frozen case keeps the stage of the rule it would otherwise match, and its NextStep and WaitingFor are "On hold" and HR.
+      CandidateCaseRules = AddColumns(
+          Filter(Candidates, EmployeeCaseId = Blank() && Email <> WorkflowConfigKey && RemovedFromActive <> true),
+          CaseRuleNo,
+          If(
+              CaseClosureStatus = "Closed" || CaseClosureStatus = "Closed by exception", 1,
+              !IsBlank(DeclineDate), 2,
+              CaseClosureStatus = "Exception pending", 4,
+              ConvertedToEmployee = true, 5,
+              !IsBlank(AcceptanceDate) && (IsBlank(AcceptanceConditions) || ConditionsStatus = "Resolved" || ConditionsStatus = "Approved"), 6,
+              !IsBlank(AcceptanceDate) && !IsBlank(AcceptanceConditions) && ConditionsStatus <> "Resolved" && ConditionsStatus <> "Approved", 7,
+              CorrectionStatus = "Open", 8,
+              DooApprovalStatus = "Rejected" || MdApprovalStatus = "Rejected", 9,
+              MdApprovalStatus = "Approved" && !IsBlank(OfferMessageId), 10,
+              MdApprovalStatus = "Approved", 11,
+              MdApprovalStatus = "Pending", 12,
+              DooApprovalStatus = "Pending", 13,
+              IsDraft = true, 14,
+              IsBlank(OfferDocumentVersion), 15,
+              16
+          )
+      );
+      // UX-03: CandidateCases adds StageNo, StageName, NextStep, WaitingFor and DisplayName in this order. The helper CaseRuleNo is dropped at the end.
+      CandidateCases = DropColumns(
+          AddColumns(
+              AddColumns(
+                  AddColumns(
+                      AddColumns(
+                          AddColumns(
+                              CandidateCaseRules,
+                              StageNo,
+                              Switch(CaseRuleNo, 1, 7, 2, 4, 4, 6, 5, 6, 6, 5, 7, 4, 8, 2, 9, 2, 10, 4, 11, 4, 12, 3, 13, 3, 14, 1, 15, 2, 16, 2)
+                          ),
+                          StageName,
+                          Switch(StageNo, 1, "Details", 2, "Offer", 3, "Approval", 4, "Acceptance", 5, "Documents", 6, "Setup", "Closed")
+                      ),
+                      NextStep,
+                      If(
+                          CaseRuleNo > 2 && FreezeStatus = "Frozen", "On hold",
+                          Switch(CaseRuleNo, 1, "Case closed", 2, "Candidate declined", 4, "Approve closing with open tasks", 5, "Finish the setup tasks", 6, "Collect and verify documents", 7, "Resolve the conditions", 8, "Fix the offer and submit it again", 9, "Revise the offer", 10, "Record the reply", 11, "Send the offer", 12, "MD approval", 13, "DOO approval", 14, "Complete the details", 15, "Create the offer letter", "Submit the offer")
+                      )
+                  ),
+                  WaitingFor,
+                  If(
+                      CaseRuleNo > 2 && FreezeStatus = "Frozen", "HR",
+                      Switch(CaseRuleNo, 1, "", 2, "", 4, "MD", 12, "MD", 13, "DOO", "HR")
+                  )
+              ),
+              DisplayName,
+              Coalesce(PreferredName, LegalName)
+          ),
+          CaseRuleNo
+      );
     StartScreen: |-
       =HomeScreen
