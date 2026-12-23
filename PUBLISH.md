@@ -6,8 +6,9 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Open TasksScreen and check the 220-wide navy sidebar, 64-high top bar, white card, text sizing, and menu navigation.
-- Use sample cases for DOO, MD, Accounts, and another role; verify the visible cases, earliest start date first, empty message, and Open navigation.
+- On each tab, use New to add a row and Save to create it, then select it, change a value, and Save; confirm both changes appear in the list.
+- With AppChoices empty, confirm Add starter values is visible and adds the listed choices and offer templates; with any choice present, confirm the button is hidden.
+- Select the signed-in user's HR role and try changing its email or role and deleting it; confirm each action is rejected.
 
 ## Connect these SharePoint lists in Studio
 
