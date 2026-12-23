@@ -47,6 +47,9 @@ App:
       CanUseDooScreen = UserRole = "DOO";
       CanUseMdScreen = UserRole = "MD";
       CanViewCompensation = UserRole in ["HR", "DOO", "MD"];
+      // ST-081 AC1 (NFR-003): least privilege for record and file access. Restricted records and files (employee folder, compensation) are open only to these roles; any other user is denied. Screens and save actions check these flags before reading or writing.
+      CanAccessRestrictedRecords = UserRole in ["HR", "DOO", "MD"];
+      CanAccessRestrictedFiles = UserRole in ["HR", "DOO", "MD"];
       // ST-027 AC1 (FR-063): no hiring decision is made automatically from work authorization status. This flag must stay false. When it is true, the DOO approval, MD approval and HR release decisions are blocked before any status is written, whatever WorkAuthorization holds. Decisions are only taken by the assigned user's button press.
       WorkAuthAutoDecisionAllowed = false;
       // ST-038 AC1 (FR-093): the workflow configuration is one system row in Candidates (Email key below). Its six settings are columns WfApprovers to WfContacts; every change is appended to its DecisionHistory audit trail in the same write.
