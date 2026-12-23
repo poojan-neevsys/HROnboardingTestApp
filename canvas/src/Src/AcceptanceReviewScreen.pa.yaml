@@ -1,15 +1,49 @@
 Screens:
   AcceptanceReviewScreen:
     Properties:
-      OnVisible: |-
-        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - NoAccessLabel_AcceptanceReviewScreen:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_AcceptanceReviewScreen:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_AcceptanceReviewScreen.X + NoAccessLabel_AcceptanceReviewScreen.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
       - Root_Accept:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseHrScreens
             Fill: |-
               =ColorFade(ThemeBg, 0)
             Height: |-
@@ -859,7 +893,7 @@ Screens:
                                             If(IsEmpty(Errors(Candidates)),
                                             Patch(Candidates, c, {ConvertedToEmployee: true});
                                             If(IsEmpty(Errors(Candidates)), Notify("Candidate converted to employee.", NotificationType.Success), Notify("The candidate could not be converted.", NotificationType.Error)),
-                                            Notify("The employee record could not be created.", NotificationType.Error))))
+                                            Notify("The employee record could not be created.", NotificationType.Error)))))
                                           Width: |-
                                             =180
                                     - CreateEmployeeFolderButton:
@@ -889,7 +923,7 @@ Screens:
                                             Notify("The employee name cannot be used as a folder name.", NotificationType.Error),
                                             ClearCollect(EmployeeFolderNames, {FolderName: folderBase});
                                             Collect(EmployeeFolderNames, ForAll(EmployeeFolderSuffixes, {FolderName: folderBase & Value}));
-                                            With({freeName: First(Filter(EmployeeFolderNames, IsEmpty(LookUp(Candidates, EmployeeFolderName = FolderName)))).FolderName},
+                                            With({freeName: First(Filter(EmployeeFolderNames, IsBlank(LookUp(Candidates, EmployeeFolderName = FolderName)))).FolderName},
                                             If(IsBlank(freeName),
                                             Notify("No free folder name is left for this employee.", NotificationType.Error),
                                             Patch(Candidates, emp, {EmployeeFolderName: freeName, EmployeeFolderPath: EmployeeFolderRoot & "/" & freeName, EmployeeFolderPermissions: EmployeeFolderPermissionText, EmployeeFolderVerified: false});

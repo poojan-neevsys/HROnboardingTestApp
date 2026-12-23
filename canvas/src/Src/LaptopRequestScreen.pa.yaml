@@ -1,15 +1,49 @@
 Screens:
   LaptopRequestScreen:
     Properties:
-      OnVisible: |-
-        =If(Not(CanUseLaptopRequests), Navigate(HomeScreen, ScreenTransition.None));
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - NoAccessLabel_LaptopRequestScreen:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseLaptopRequests)
+      - NoAccessHomeButton_LaptopRequestScreen:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_LaptopRequestScreen.X + NoAccessLabel_LaptopRequestScreen.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseLaptopRequests)
       - LaptopRootContainer:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseLaptopRequests
             # UI-10 / ST-064 AC1: white rounded card inset on the light grey screen background, sized to fit a 1366 x 768 screen.
             Fill: |-
               =ColorFade(ThemeCard, 0)
@@ -198,7 +232,7 @@ Screens:
                     Launch("mailto:" & LaptopRouteEmail & "?subject=" & EncodeUrl("Laptop request: " & c.LegalName) & "&body=" & EncodeUrl("Please assign and deliver a laptop for " & c.LegalName & " (" & c.Email & ", role: " & c.Role & ").")));
                     If(IsEmpty(Errors(Candidates)),
                     Notify("Laptop request routed to " & LaptopRouteEmail & ".", NotificationType.Success),
-                    Notify("The laptop request could not be routed.", NotificationType.Error))))))))
+                    Notify("The laptop request could not be routed.", NotificationType.Error)))))))
             - AssignLaptopButton:
                 Control: Button
                 Properties:

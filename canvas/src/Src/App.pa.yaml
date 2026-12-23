@@ -42,7 +42,7 @@ App:
       // ST-011: the DOO assigned to every submitted offer is the DOO email above.
       // ST-045: the Accounts user is the PayrollAccountsEmail address below (assumption: no separate Accounts email is given in the story).
       UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", Lower(User().Email) = PayrollAccountsEmail, "Accounts", "Other");
-      // ST-033 AC1 (FR-043): role-based access at app level. Each restricted screen checks these in OnVisible and sends anyone else back to HomeScreen. Compensation (salary) is only shown to HR, DOO and MD.
+      // ST-033 AC1 (FR-043): role-based access at app level. Each restricted screen shows its content only when its rule here is true; anyone else sees a no-access message. Compensation (salary) is only shown to HR, DOO and MD.
       CanUseHrScreens = UserRole = "HR";
       CanUseDooScreen = UserRole = "DOO";
       CanUseMdScreen = UserRole = "MD";

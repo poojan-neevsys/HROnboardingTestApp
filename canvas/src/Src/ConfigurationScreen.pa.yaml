@@ -2,7 +2,7 @@ Screens:
   ConfigurationScreen:
     Properties:
       OnVisible: |-
-        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
+        =If(CanUseHrScreens,
         With({c: LookUp(Candidates, Email = WorkflowConfigKey)},
         ClearCollect(ConfigCurrent,
         {Title: "Approvers", SettingValue: Coalesce(c.WfApprovers, "")},
@@ -10,14 +10,50 @@ Screens:
         {Title: "TaskApplicability", SettingValue: Coalesce(c.WfTaskApplicability, "")},
         {Title: "DueDateOffsets", SettingValue: Coalesce(c.WfDueDateOffsets, "")},
         {Title: "BusinessTimeZone", SettingValue: Coalesce(c.WfBusinessTimeZone, "")},
-        {Title: "Contacts", SettingValue: Coalesce(c.WfContacts, "")}))
+        {Title: "Contacts", SettingValue: Coalesce(c.WfContacts, "")})))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - NoAccessLabel_ConfigurationScreen:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_ConfigurationScreen:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_ConfigurationScreen.X + NoAccessLabel_ConfigurationScreen.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
       - Root_Config:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseHrScreens
             Fill: |-
               =ColorFade(ThemeBg, 0)
             Height: |-

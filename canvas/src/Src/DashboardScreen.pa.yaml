@@ -1,15 +1,49 @@
 Screens:
   DashboardScreen:
     Properties:
-      OnVisible: |-
-        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - NoAccessLabel_DashboardScreen:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_DashboardScreen:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_DashboardScreen.X + NoAccessLabel_DashboardScreen.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
       - Root_Dashboard:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseHrScreens
             Fill: |-
               =ColorFade(ThemeBg, 0)
             Height: |-
@@ -832,7 +866,7 @@ Screens:
                             (CasesToDate.SelectedDate = Blank() || StartDate < DateAdd(CasesToDate.SelectedDate, 1, TimeUnit.Days)) &&
                             (CasesOverdueDropdown.Selected.Value = Blank() || CasesOverdueDropdown.Selected.Value = "Any" || (CasesOverdueDropdown.Selected.Value = "Overdue" && StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank()) || (CasesOverdueDropdown.Selected.Value = "Not overdue" && (StartDate = Blank() || StartDate >= Today() || ConvertedToEmployee = true || DeclineDate <> Blank()))) &&
                             (CasesExceptionDropdown.Selected.Value = Blank() || CasesExceptionDropdown.Selected.Value = "Any" || (CasesExceptionDropdown.Selected.Value = "With exception" && (CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned")) || (CasesExceptionDropdown.Selected.Value = "No exception" && CorrectionStatus <> "Open" && ConditionsStatus <> "Pending" && DocumentsStatus <> "Returned")) &&
-                            (CasesStageDropdown.Selected.Value = Blank() || CasesStageDropdown.Selected.Value = "All stages" || (CasesStageDropdown.Selected.Value = "Converted to employee" && ConvertedToEmployee = true) || (CasesStageDropdown.Selected.Value = "Inactive" && ConvertedToEmployee <> true && IsInactive = true) || (CasesStageDropdown.Selected.Value = "Declined" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate <> Blank()) || (CasesStageDropdown.Selected.Value = "Accepted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank()) || (CasesStageDropdown.Selected.Value = "HR release" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "MD review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "DOO review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "Offer submitted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank())) || (CasesStageDropdown.Selected.Value = "Not started" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && OfferLocked <> true && SubmittedOfferVersion = Blank()))
+                            (CasesStageDropdown.Selected.Value = Blank() || CasesStageDropdown.Selected.Value = "All stages" || (CasesStageDropdown.Selected.Value = "Converted to employee" && ConvertedToEmployee = true) || (CasesStageDropdown.Selected.Value = "Inactive" && ConvertedToEmployee <> true && IsInactive = true) || (CasesStageDropdown.Selected.Value = "Declined" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate <> Blank()) || (CasesStageDropdown.Selected.Value = "Accepted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank()) || (CasesStageDropdown.Selected.Value = "HR release" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "MD review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "DOO review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "Offer submitted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank())) || (CasesStageDropdown.Selected.Value = "Not started" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && OfferLocked <> true && SubmittedOfferVersion = Blank())))
                         Visible: |-
                           =UserRole = "HR"
                       Children:

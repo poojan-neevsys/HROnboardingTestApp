@@ -2,16 +2,51 @@ Screens:
   CorporateAccountScreen:
     Properties:
       OnVisible: |-
-        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
-        // ST-043 AC1 (FR-082): activation runs when an approved start date has arrived. Each such candidate is checked in order (start date, case state, license, account) before any sign-in flag is written. Failures are recorded for the HR owner (AC2). Candidates already enabled are skipped.
-        If(CanUseHrScreens, ForAll(Filter(Candidates, StartDate <= Today()), With({c: ThisRecord, stamp: Text(Today(), "yyyy-mm-dd")}, If(c.AccountSignInEnabled <> true, With({failure: If(IsBlank(c.StartDate) || Text(c.StartDate, "yyyy-mm-dd") > stamp, "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")}, If(failure = "", Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"}), If(IsBlank(Find("ST-043 activation failed on " & stamp & ":", c.NotificationLog)), With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & stamp & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."}, Patch(Candidates, c, {NotificationLog: logLine})))))))));
+        =// ST-043 AC1 (FR-082): activation runs when an approved start date has arrived. Each such candidate is checked in order (start date, case state, license, account) before any sign-in flag is written. Failures are recorded for the HR owner (AC2). Candidates already enabled are skipped.
+        If(CanUseHrScreens, ClearCollect(colActivationDue, Filter(Candidates, StartDate <= Today())); ForAll(colActivationDue, With({c: ThisRecord, stamp: Text(Today(), "yyyy-mm-dd")}, If(c.AccountSignInEnabled <> true, With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(Today(), 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")}, If(failure = "", Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"}), If(IsBlank(Find("ST-043 activation failed on " & stamp & ":", c.NotificationLog)), With({logLine: c.NotificationLog & Char(10) & "ST-043 activation failed on " & stamp & ": " & failure & ". Alert sent to HR owner " & HrUserEmail & "."}, Patch(Candidates, c, {NotificationLog: logLine})))))))));
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - NoAccessLabel_CorporateAccountScreen:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_CorporateAccountScreen:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_CorporateAccountScreen.X + NoAccessLabel_CorporateAccountScreen.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
       - AccountRootContainer:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseHrScreens
             # UI-10 / ST-064 AC1: white rounded card inset on the light grey screen background, sized to fit a 1366 x 768 screen.
             Fill: |-
               =ColorFade(ThemeCard, 0)
@@ -104,7 +139,7 @@ Screens:
                     Notify("No candidate has that email.", NotificationType.Error),
                     If(CountRows(Split(Trim(c.LegalName), " ")) < 2,
                     Notify("The candidate legal name needs a first and last name.", NotificationType.Error),
-                    With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Result) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Result) & "@" & CorporateEmailDomain},
+                    With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Value) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Value) & "@" & CorporateEmailDomain},
                     If(!IsBlank(LookUp(Candidates, CorporateUPN = upn)) || !IsBlank(LookUp(Candidates, Email = upn)),
                     Notify("That corporate email already exists. No account was staged.", NotificationType.Error),
                     Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary"});
@@ -129,7 +164,7 @@ Screens:
                     With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value)))},
                     If(!CanUseHrScreens || IsBlank(c),
                     Notify("Enter the email of a candidate with a record. Only HR can enable sign-in.", NotificationType.Error),
-                    With({failure: If(IsBlank(c.StartDate) || Text(c.StartDate, "yyyy-mm-dd") > Text(Today(), "yyyy-mm-dd"), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")},
+                    With({failure: If(IsBlank(c.StartDate) || c.StartDate >= DateAdd(Today(), 1, TimeUnit.Days), "the approved start date is missing or has not arrived", c.IsInactive || c.RemovedFromActive, "the case is inactive or removed", c.LicenseAssigned <> true, "no license is assigned", IsBlank(c.CorporateUPN), "no corporate account is recorded", "")},
                     If(failure = "",
                     Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"});
                     If(IsEmpty(Errors(Candidates)),

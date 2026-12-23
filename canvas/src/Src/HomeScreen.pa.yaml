@@ -1,6 +1,10 @@
 Screens:
   HomeScreen:
     Properties:
+      OnVisible: |-
+        =// ST-055: the notification bell counts candidates with a notification log, the same rows as the OfferScreen bell.
+        ClearCollect(colNotifications, Filter(Candidates, NotificationLog <> ""));
+        Set(NotificationBellCount, CountRows(colNotifications))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:

@@ -1,15 +1,49 @@
 Screens:
   MdReviewScreen:
     Properties:
-      OnVisible: |-
-        =If(Not(CanUseMdScreen), Navigate(HomeScreen, ScreenTransition.None))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - NoAccessLabel_MdReviewScreen:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseMdScreen)
+      - NoAccessHomeButton_MdReviewScreen:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_MdReviewScreen.X + NoAccessLabel_MdReviewScreen.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseMdScreen)
       - Root_Md:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseMdScreen
             Fill: |-
               =ColorFade(ThemeBg, 0)
             Height: |-
@@ -485,7 +519,7 @@ Screens:
                                           Height: |-
                                             =40
                                           OnSelect: |-
-                                            =Navigate(Screen1, ScreenTransition.None)
+                                            =Navigate(HomeScreen, ScreenTransition.None)
                                           Width: |-
                                             =220
                                     - MdToHrTasksButton:

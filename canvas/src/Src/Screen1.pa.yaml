@@ -1,17 +1,51 @@
 Screens:
   Screen1:
     Properties:
-      OnVisible: |-
-        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None))
       Fill: |-
         =ColorFade(ThemeBg, 0)
       LoadingSpinnerColor: |-
         =ColorFade(ThemeBlue, 0)
     Children:
+      - NoAccessLabel_Screen1:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_Screen1:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_Screen1.X + NoAccessLabel_Screen1.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
       - Root_Intake:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseHrScreens
             Fill: |-
               =ColorFade(ThemeBg, 0)
             Height: |-
@@ -1461,7 +1495,7 @@ Screens:
                                             If(CanUseHrScreens,
                                             If(Not(IsBlank(CurrentDraft)) And CurrentDraft.DooApprovalStatus = "Approved for HR Release",
                                             Navigate(HrReleaseScreen, ScreenTransition.None),
-                                            Set(CurrentDraft, Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {Title: Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), LegalName: Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), Email: Trim(EmpEmailInput_Intake.Value), Phone: EmpPhoneInput_Intake.Value, PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(EmpPhoneInput_Intake.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), RequisitionRef: Trim(EmpRequisitionInput_Intake.Value), Role: Trim(EmpPositionInput_Intake.Value), Department: Trim(EmpDepartmentInput_Intake.Value), EmploymentType: Trim(EmpEmploymentTypeInput_Intake.Value), WorkLocation: Trim(EmpLocationInput_Intake.Value), StartDate: EmpHireDatePicker_Intake.SelectedDate, ReportingManager: Trim(EmpManagerInput_Intake.Value), Compensation: If(IsNumeric(Trim(EmpCompensationInput_Intake.Value)), Value(Trim(EmpCompensationInput_Intake.Value)), Blank()), OfferTemplateName: Trim(EmpOfferTemplateInput_Intake.Value), IsDraft: false});
+                                            Set(CurrentDraft, Patch(Candidates, If(IsBlank(CurrentDraft), Defaults(Candidates), LookUp(Candidates, ID = CurrentDraft.ID)), {Title: Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), LegalName: Trim(EmpFirstNameInput_Intake.Value & " " & EmpLastNameInput_Intake.Value), Email: Trim(EmpEmailInput_Intake.Value), Phone: EmpPhoneInput_Intake.Value, PhoneDigits: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Trim(EmpPhoneInput_Intake.Value), " ", ""), "-", ""), ".", ""), "(", ""), ")", ""), "+", ""), RequisitionRef: Trim(EmpRequisitionInput_Intake.Value), Role: Trim(EmpPositionInput_Intake.Value), Department: Trim(EmpDepartmentInput_Intake.Value), EmploymentType: Trim(EmpEmploymentTypeInput_Intake.Value), WorkLocation: Trim(EmpLocationInput_Intake.Value), StartDate: EmpHireDatePicker_Intake.SelectedDate, ReportingManager: Trim(EmpManagerInput_Intake.Value), Compensation: If(IsNumeric(Trim(EmpCompensationInput_Intake.Value)), Value(Trim(EmpCompensationInput_Intake.Value)), Blank()), OfferTemplateName: Trim(EmpOfferTemplateInput_Intake.Value), IsDraft: false}));
                                             If(IsEmpty(Errors(Candidates)), Notify("Submitted for DOO review.", NotificationType.Success), Notify("The employee details could not be submitted.", NotificationType.Error))),
                                             Notify("Only HR can submit candidate records.", NotificationType.Error))
                                           Visible: |-

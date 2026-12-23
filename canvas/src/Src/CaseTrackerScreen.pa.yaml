@@ -2,15 +2,50 @@ Screens:
   CaseTrackerScreen:
     Properties:
       OnVisible: |-
-        =If(Not(CanUseHrScreens), Navigate(HomeScreen, ScreenTransition.None));
-        ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
+        =If(CanUseHrScreens, ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true)))
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
+      - NoAccessLabel_CaseTrackerScreen:
+          Control: Label
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ColorFade(ThemeText, 0)
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_CaseTrackerScreen:
+          Control: ModernButton
+          Properties:
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_CaseTrackerScreen.X + NoAccessLabel_CaseTrackerScreen.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
       - Root_Tracker:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            Visible: |-
+              =CanUseHrScreens
             Fill: |-
               =ColorFade(ThemeBg, 0)
             Height: |-
@@ -614,11 +649,11 @@ Screens:
                                               Control: Label
                                               Properties:
                                                 Text: |-
-                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate) && !IsBlank(AcceptanceConditions) && ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, st)
+                                                  =With({st: If(ThisItem.ConvertedToEmployee = true, "Onboarded", ThisItem.FreezeStatus = "Frozen", "Frozen", ThisItem.CorrectionStatus = "Reverted", "Reverted", ThisItem.IsDraft = true, "Draft", !IsBlank(ThisItem.AcceptanceDate) && !IsBlank(ThisItem.AcceptanceConditions) && ThisItem.ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(ThisItem.AcceptanceDate), "Accepted", !IsBlank(ThisItem.OfferMessageId), "Offer Released", "In Approval")}, st)
                                                 # ST-067 AC1 (BR-003): a conditional acceptance (acceptance recorded, conditions not resolved) is not final: it shows as "Conditionally Accepted" and stays in the Offer Released count.
                                           # UI-08 (ST-062), AC1: one colour per state. Draft grey, In Approval and Offer Released blue, Frozen amber, Reverted red, Onboarded green.
                                                 Fill: |-
-                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate) && !IsBlank(AcceptanceConditions) && ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, Switch(st, "Onboarded", ColorFade(ThemeGreen, 0), "Frozen", ColorFade(ThemeAmber, 0), "Reverted", ColorFade(ThemeRed, 0), "Draft", ColorFade(ThemeMuted, 0), "In Approval", ColorFade(ThemeBlue, 0), "Offer Released", ColorFade(ThemeBlue, 0), "Conditionally Accepted", ColorFade(ThemeBlue, 0), ColorFade(ThemeBlue, 0)))
+                                                  =With({st: If(ThisItem.ConvertedToEmployee = true, "Onboarded", ThisItem.FreezeStatus = "Frozen", "Frozen", ThisItem.CorrectionStatus = "Reverted", "Reverted", ThisItem.IsDraft = true, "Draft", !IsBlank(ThisItem.AcceptanceDate) && !IsBlank(ThisItem.AcceptanceConditions) && ThisItem.ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(ThisItem.AcceptanceDate), "Accepted", !IsBlank(ThisItem.OfferMessageId), "Offer Released", "In Approval")}, Switch(st, "Onboarded", ColorFade(ThemeGreen, 0), "Frozen", ColorFade(ThemeAmber, 0), "Reverted", ColorFade(ThemeRed, 0), "Draft", ColorFade(ThemeMuted, 0), "In Approval", ColorFade(ThemeBlue, 0), "Offer Released", ColorFade(ThemeBlue, 0), "Conditionally Accepted", ColorFade(ThemeBlue, 0), ColorFade(ThemeBlue, 0)))
                                                 Color: |-
                                                   =ColorFade(ThemeCard, 0)
                                                 FillPortions: |-
@@ -1154,7 +1189,7 @@ Screens:
                                   Properties:
                                     Text: |-
                                       =// ST-054 AC1 (FR-090): closure is blocked while any required task is not listed in SetupTasksDone (pending, failed or not yet verified).
-                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10), pending: Concat(Filter(Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"}), IsBlank(Find(Char(10) & Value & Char(10), done))), Value, ", ")},
+                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10)}, With({pending: Concat(Filter(Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"}), IsBlank(Find(Char(10) & Value & Char(10), done))), Value, ", ")},
                                       If(s.CaseClosureStatus = "Closed" || s.CaseClosureStatus = "Closed by exception", "Case closed" & If(IsBlank(s.CaseClosedOn), "", " on " & Text(s.CaseClosedOn, "yyyy-mm-dd")) & ".",
                                       pending <> "", "Closure blocked. Not verified: " & pending & ".",
                                       "All required tasks are verified. The case can be closed.")))
@@ -1177,7 +1212,7 @@ Screens:
                                       =40
                                     OnSelect: |-
                                       =// ST-054 AC1 (FR-090): closure is blocked while any required task is not verified. AC2: an exception closes the case only after it is approved.
-                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10), pending: Concat(Filter(Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"}), IsBlank(Find(Char(10) & Value & Char(10), done))), Value, ", "), rec: LookUp(Candidates, Email = s.Email)},
+                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(TrackerCandidateDropdown.Selected.SetupTasksDone, "") & Char(10)}, With({pending: Concat(Filter(Table({Value: "Confirm offer accepted"}, {Value: "Prepare employee folder"}, {Value: "Create corporate account"}, {Value: "Order laptop"}, {Value: "Set up payroll"}), IsBlank(Find(Char(10) & Value & Char(10), done))), Value, ", "), rec: LookUp(Candidates, Email = s.Email)},
                                       If(s.CaseClosureStatus = "Closed" || s.CaseClosureStatus = "Closed by exception", Notify("This case is already closed.", NotificationType.Information),
                                       pending <> "" && s.CaseClosureStatus <> "Exception approved", Notify("The case cannot be closed. Required tasks are not verified.", NotificationType.Error),
                                       Patch(Candidates, rec, {CaseClosureStatus: If(pending <> "", "Closed by exception", "Closed"), CaseClosedOn: Now()});
@@ -1383,9 +1418,9 @@ Screens:
                                   Properties:
                                     Text: |-
                                       =// ST-052 AC1 (FR-089): a task shows Complete only when it is listed in SetupTasksDone, which is written only by the HR "Mark task done" confirmation. Otherwise it shows Pending. A task is ready once its own prerequisite is done; ready tasks do not wait for each other.
-                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
+                                      With({s: TrackerCandidateDropdown.Selected}, With({done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
                                       If(IsBlank(s.SetupChecklist), "No checklist yet. Generate it once above.",
-                                      Concat(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), Task &": " & If(!IsBlank(Find(Char(10) & Task & Char(10), done)), "Complete", If(DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), "Pending", "Pending, waiting for " & DependsOn)), Char(10))))
+                                      Concat(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), Task &": " & If(!IsBlank(Find(Char(10) & Task & Char(10), done)), "Complete", If(DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), "Pending", "Pending, waiting for " & DependsOn)), Char(10)))))
                                     Color: |-
                                       =ColorFade(ThemeText, 0)
                                     Height: |-
@@ -1428,8 +1463,8 @@ Screens:
                                       =36
                                     Items: |-
                                       =// ST-051 AC2 (FR-088): only tasks that are not done yet and whose prerequisite is done (or that have none) are offered.
-                                      With({s: TrackerCandidateDropdown.Selected, done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
-                                      Filter(AddColumns(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), IsDone, !IsBlank(Find(Char(10) & Task & Char(10), done)), IsReady, DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), HasChecklist, !IsBlank(s.SetupChecklist)), IsDone = false && (IsReady = true || SetupOverrideDropdown.Selected.Value = "Yes") && HasChecklist = true))
+                                      With({s: TrackerCandidateDropdown.Selected}, With({done: Char(10) & Coalesce(s.SetupTasksDone, "") & Char(10)},
+                                      Filter(AddColumns(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), IsDone, !IsBlank(Find(Char(10) & Task & Char(10), done)), IsReady, DependsOn = "" || !IsBlank(Find(Char(10) & DependsOn & Char(10), done)), HasChecklist, !IsBlank(s.SetupChecklist)), IsDone = false && (IsReady = true || SetupOverrideDropdown.Selected.Value = "Yes") && HasChecklist = true)))
                               - SetupEvidenceLabel_Tracker:
                                   Control: Label
                                   Properties:
