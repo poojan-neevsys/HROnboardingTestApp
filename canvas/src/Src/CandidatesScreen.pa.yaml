@@ -375,7 +375,7 @@ Screens:
                     =64
                   OnSelect: |-
                     =Set(SelectedCaseId, CandidatesGallery_Candidates.Selected.ID);
-                    Navigate(CaseTrackerScreen, ScreenTransition.None)
+                    Navigate(CandidateScreen, ScreenTransition.None)
                 Children:
                   - CandidateRow_Candidates:
                       Control: GroupContainer@1.5.0
@@ -487,4 +487,4 @@ Screens:
                                 =Max(96, 40 + 9 * Len(Self.Text))
                               OnSelect: |-
                                 =Set(SelectedCaseId, ThisItem.ID);
-                                Navigate(CaseTrackerScreen, ScreenTransition.None)
+                                Navigate(CandidateScreen, ScreenTransition.None)

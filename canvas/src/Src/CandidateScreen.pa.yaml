@@ -1,0 +1,739 @@
+# UX-08: candidate page for SelectedCaseId. Reads the case from CandidateCases (App.pa.yaml) into ctxCandPage when the screen opens.
+# Shows name, position and start date, a seven-stage status bar, the next step (button only when it is the user's turn), an amber bar when on hold, and tabs.
+Screens:
+  CandidateScreen:
+    Properties:
+      Fill: |-
+        =ThemeBg
+      OnVisible: |-
+        =UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+        // UX-08 AC1: stage number of the case; each stage is done (before it), current or later.
+        // UX-08 History: DecisionHistory and NotificationLog are appended oldest first, so the lines are reversed to show the newest first.
+        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0), ctxCandDecisions: If(IsBlank(ctxCandPage.DecisionHistory), "No decisions yet.", With({lines: Split(ctxCandPage.DecisionHistory, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10)))), ctxCandNotifications: If(IsBlank(ctxCandPage.NotificationLog), "No notifications yet.", With({lines: Split(ctxCandPage.NotificationLog, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10))))})
+    Children:
+      - Root_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: |-
+              =ThemeBg
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutGap: |-
+              =12
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+          Children:
+            - ButtonRow_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutGap: |-
+                    =12
+                Children:
+                  - BackButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Back"
+                        Appearance: |-
+                          =ButtonAppearance.Outline
+                        Height: |-
+                          =40
+                        Text: |-
+                          ="Back"
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =If(CanUseHrScreens, Navigate(CandidatesScreen, ScreenTransition.None), Navigate(TasksScreen, ScreenTransition.None))
+                  - EditDetailsButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Edit details"
+                        Appearance: |-
+                          =ButtonAppearance.Primary
+                        BasePaletteColor: |-
+                          =ThemeBlue
+                        Height: |-
+                          =40
+                        Text: |-
+                          ="Edit details"
+                        Visible: |-
+                          =CanUseHrScreens
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =Navigate(CandidateFormScreen, ScreenTransition.None)
+            - HoldBar_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  Fill: |-
+                    =ThemeAmber
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =4
+                  PaddingBottom: |-
+                    =12
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
+                    =12
+                  RadiusBottomLeft: |-
+                    =8
+                  RadiusBottomRight: |-
+                    =8
+                  RadiusTopLeft: |-
+                    =8
+                  RadiusTopRight: |-
+                    =8
+                  Visible: |-
+                    =ctxCandPage.FreezeStatus = "Frozen"
+                Children:
+                  - HoldText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="On hold notice"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Text: |-
+                          ="On hold" & If(IsBlank(ctxCandPage.FreezeReason), "", ": " & ctxCandPage.FreezeReason)
+                        Wrap: |-
+                          =true
+            - HeaderCard_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  BorderColor: |-
+                    =ThemeBorder
+                  BorderThickness: |-
+                    =1
+                  Fill: |-
+                    =ThemeCard
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =6
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
+                    =16
+                  RadiusBottomLeft: |-
+                    =8
+                  RadiusBottomRight: |-
+                    =8
+                  RadiusTopLeft: |-
+                    =8
+                  RadiusTopRight: |-
+                    =8
+                Children:
+                  - NameText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Name: " & ctxCandPage.DisplayName
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =20
+                        Text: |-
+                          =ctxCandPage.DisplayName
+                        Wrap: |-
+                          =true
+                  - PositionText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Position: " & ctxCandPage.Role
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          ="Position: " & ctxCandPage.Role
+                        Wrap: |-
+                          =true
+                  - StartDateText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy")
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          ="Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy")
+                        Wrap: |-
+                          =true
+            # UX-08 AC1: the seven stages. Done = green with a check mark, current = blue, later = grey.
+            - StageBar_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Start
+                  LayoutGap: |-
+                    =4
+                Children:
+                  - Stage1Text_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Stage 1, Details: " & If(1 < ctxCandStage, "done", If(1 = ctxCandStage, "current", "later"))
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =If(1 < ctxCandStage, ThemeGreen, 1 = ctxCandStage, ThemeBlue, ThemeMuted)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =If(1 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(1 < ctxCandStage, UniChar(10003) & " ", "") & "Details"
+                        Wrap: |-
+                          =true
+                  - Stage2Text_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Stage 2, Offer: " & If(2 < ctxCandStage, "done", If(2 = ctxCandStage, "current", "later"))
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =If(2 < ctxCandStage, ThemeGreen, 2 = ctxCandStage, ThemeBlue, ThemeMuted)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =If(2 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(2 < ctxCandStage, UniChar(10003) & " ", "") & "Offer"
+                        Wrap: |-
+                          =true
+                  - Stage3Text_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Stage 3, Approval: " & If(3 < ctxCandStage, "done", If(3 = ctxCandStage, "current", "later"))
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =If(3 < ctxCandStage, ThemeGreen, 3 = ctxCandStage, ThemeBlue, ThemeMuted)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =If(3 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(3 < ctxCandStage, UniChar(10003) & " ", "") & "Approval"
+                        Wrap: |-
+                          =true
+                  - Stage4Text_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Stage 4, Acceptance: " & If(4 < ctxCandStage, "done", If(4 = ctxCandStage, "current", "later"))
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =If(4 < ctxCandStage, ThemeGreen, 4 = ctxCandStage, ThemeBlue, ThemeMuted)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =If(4 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(4 < ctxCandStage, UniChar(10003) & " ", "") & "Acceptance"
+                        Wrap: |-
+                          =true
+                  - Stage5Text_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Stage 5, Documents: " & If(5 < ctxCandStage, "done", If(5 = ctxCandStage, "current", "later"))
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =If(5 < ctxCandStage, ThemeGreen, 5 = ctxCandStage, ThemeBlue, ThemeMuted)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =If(5 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(5 < ctxCandStage, UniChar(10003) & " ", "") & "Documents"
+                        Wrap: |-
+                          =true
+                  - Stage6Text_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Stage 6, Setup: " & If(6 < ctxCandStage, "done", If(6 = ctxCandStage, "current", "later"))
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =If(6 < ctxCandStage, ThemeGreen, 6 = ctxCandStage, ThemeBlue, ThemeMuted)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =If(6 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(6 < ctxCandStage, UniChar(10003) & " ", "") & "Setup"
+                        Wrap: |-
+                          =true
+                  - Stage7Text_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Stage 7, Closed: " & If(7 < ctxCandStage, "done", If(7 = ctxCandStage, "current", "later"))
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =If(7 < ctxCandStage, ThemeGreen, 7 = ctxCandStage, ThemeBlue, ThemeMuted)
+                        FillPortions: |-
+                          =1
+                        FontWeight: |-
+                          =If(7 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(7 < ctxCandStage, UniChar(10003) & " ", "") & "Closed"
+                        Wrap: |-
+                          =true
+            # UX-08: the next step card. The button shows only when the case is in My tasks (TasksCases), that is, it waits for the user's role.
+            - NextStepCard_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  BorderColor: |-
+                    =ThemeBorder
+                  BorderThickness: |-
+                    =1
+                  Fill: |-
+                    =ThemeCard
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =8
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
+                    =16
+                  RadiusBottomLeft: |-
+                    =8
+                  RadiusBottomRight: |-
+                    =8
+                  RadiusTopLeft: |-
+                    =8
+                  RadiusTopRight: |-
+                    =8
+                Children:
+                  - NextStepHeading_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Next step"
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =16
+                        Text: |-
+                          ="Next step"
+                  - NextStepText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Next step text"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          =ctxCandPage.NextStep
+                        Wrap: |-
+                          =true
+                  - NextStepWaitingText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Waiting for"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeMuted
+                        Size: |-
+                          =14
+                        Text: |-
+                          ="Waiting for: " & If(IsBlank(ctxCandPage.WaitingFor), "nobody", ctxCandPage.WaitingFor)
+                        Wrap: |-
+                          =true
+                  - NextStepButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Open the next step"
+                        Appearance: |-
+                          =ButtonAppearance.Primary
+                        BasePaletteColor: |-
+                          =ThemeBlue
+                        Height: |-
+                          =40
+                        Text: |-
+                          ="Open next step"
+                        Visible: |-
+                          =!IsBlank(LookUp(TasksCases, ID = SelectedCaseId))
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =If(
+                              UserRole = "DOO", Navigate(DooReviewScreen, ScreenTransition.None),
+                              UserRole = "MD", Navigate(MdReviewScreen, ScreenTransition.None),
+                              UserRole = "Accounts", Navigate(PayrollConfirmScreen, ScreenTransition.None),
+                              Navigate(CaseTrackerScreen, ScreenTransition.None)
+                          )
+            # UX-08: tabs. Accounts sees only Overview and Setup.
+            - CandidateTabList_CandPage:
+                Control: ModernTabList
+                Properties:
+                  AccessibleLabel: |-
+                    ="Candidate sections"
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  Default: |-
+                    ={Value: "Overview"}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =Filter(Table({Value: "Overview"}, {Value: "Offer"}, {Value: "Documents"}, {Value: "Setup"}, {Value: "History"}), UserRole <> "Accounts" || Value in ["Overview", "Setup"])
+            - OverviewTab_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =8
+                  Visible: |-
+                    =CandidateTabList_CandPage.Selected.Value = "Overview"
+                Children:
+                  - ContactHeading_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Contact"
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =16
+                        Text: |-
+                          ="Contact"
+                  - ContactText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Contact details"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          ="Email: " & ctxCandPage.Email & Char(10) & "Phone: " & ctxCandPage.Phone
+                        Wrap: |-
+                          =true
+                  - JobHeading_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Job"
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =16
+                        Text: |-
+                          ="Job"
+                  - JobText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Job details"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          ="Position: " & ctxCandPage.Role & Char(10) & "Department: " & ctxCandPage.Department & Char(10) & "Employment type: " & ctxCandPage.EmploymentType & Char(10) & "Location: " & ctxCandPage.WorkLocation & Char(10) & "Manager: " & ctxCandPage.ReportingManager & Char(10) & "Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy")
+                        Wrap: |-
+                          =true
+                  # UX-08 AC3: the pay block is shown only when CanViewCompensation is true.
+                  - PayCard_CandPage:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =8
+                        Visible: |-
+                          =CanViewCompensation
+                      Children:
+                        - PayHeading_CandPage:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Pay"
+                              Color: |-
+                                =ThemeText
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Size: |-
+                                =16
+                              Text: |-
+                                ="Pay"
+                        - PayText_CandPage:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: |-
+                                ="Pay details"
+                              AutoHeight: |-
+                                =true
+                              Color: |-
+                                =ThemeText
+                              Size: |-
+                                =14
+                              Text: |-
+                                ="Pay basis: " & ctxCandPage.PayBasis & Char(10) & "Currency: " & ctxCandPage.Currency & Char(10) & "Amount: " & Text(ctxCandPage.Compensation)
+                              Wrap: |-
+                                =true
+            - OfferTab_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =8
+                  Visible: |-
+                    =CandidateTabList_CandPage.Selected.Value = "Offer"
+                Children:
+                  - OfferText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Offer details"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          ="Offer template: " & ctxCandPage.OfferTemplateName & Char(10) & "Template version: " & ctxCandPage.OfferTemplateVersion & Char(10) & "Offer version: " & ctxCandPage.OfferDocumentVersion & Char(10) & "DOO approval: " & ctxCandPage.DooApprovalStatus & Char(10) & "MD approval: " & ctxCandPage.MdApprovalStatus & Char(10) & "Accepted on: " & Text(ctxCandPage.AcceptanceDate, "dd mmm yyyy")
+                        Wrap: |-
+                          =true
+            - DocumentsTab_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =8
+                  Visible: |-
+                    =CandidateTabList_CandPage.Selected.Value = "Documents"
+                Children:
+                  - DocumentsText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Documents status"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          ="Documents status: " & ctxCandPage.DocumentsStatus & Char(10) & "Required documents: " & ctxCandPage.RequiredDocuments
+                        Wrap: |-
+                          =true
+            - SetupTab_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =8
+                  Visible: |-
+                    =CandidateTabList_CandPage.Selected.Value = "Setup"
+                Children:
+                  - SetupText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Setup checklist"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          =If(IsBlank(ctxCandPage.SetupChecklist), "No setup checklist yet.", ctxCandPage.SetupChecklist)
+                        Wrap: |-
+                          =true
+            - HistoryTab_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =8
+                  Visible: |-
+                    =CandidateTabList_CandPage.Selected.Value = "History"
+                Children:
+                  - DecisionsHeading_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Decisions, newest first"
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =16
+                        Text: |-
+                          ="Decisions (newest first)"
+                  - DecisionsText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Decision history"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          =ctxCandDecisions
+                        Wrap: |-
+                          =true
+                  - NotificationsHeading_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Notifications, newest first"
+                        Color: |-
+                          =ThemeText
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        Size: |-
+                          =16
+                        Text: |-
+                          ="Notifications (newest first)"
+                  - NotificationsText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Notification log"
+                        AutoHeight: |-
+                          =true
+                        Color: |-
+                          =ThemeText
+                        Size: |-
+                          =14
+                        Text: |-
+                          =ctxCandNotifications
+                        Wrap: |-
+                          =true
