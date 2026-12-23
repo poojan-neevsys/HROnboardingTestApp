@@ -45,13 +45,27 @@ App:
           {Value: "None", Template: "", Version: "", Body: ""},
           {Value: "Emergency contact form", Template: "Emergency contact form", Version: "1.0", Body: "Emergency contact form for {Name}."}
       );
-      // ST-004: edit these rows to the real HR, DOO and MD sign-in emails (lower case) before publishing.
-      HrUserEmail = "hr@neevsys.com";
-      DooAssigneeEmail = "doo@neevsys.com";
-      MdUserEmail = "md@neevsys.com";
+      // UX-02 AC2: AppRoles holds one row per person and role (Title = email, lower case; Role = HR, DOO, MD or Accounts). The first row with each role gives its email. If there is no row, the fixed email is kept as the fallback.
+      HrUserEmail = Lower(Coalesce(First(Filter(AppRoles, Role = "HR")).Title, "hr@neevsys.com"));
+      DooAssigneeEmail = Lower(Coalesce(First(Filter(AppRoles, Role = "DOO")).Title, "doo@neevsys.com"));
+      MdUserEmail = Lower(Coalesce(First(Filter(AppRoles, Role = "MD")).Title, "md@neevsys.com"));
       // ST-011: the DOO assigned to every submitted offer is the DOO email above.
       // ST-045: the Accounts user is the PayrollAccountsEmail address below (assumption: no separate Accounts email is given in the story).
-      UserRole = If(Lower(User().Email) = HrUserEmail, "HR", Lower(User().Email) = DooAssigneeEmail, "DOO", Lower(User().Email) = MdUserEmail, "MD", Lower(User().Email) = PayrollAccountsEmail, "Accounts", "Other");
+      // UX-02 AC2: the roles this user holds in AppRoles, and the role chosen in AppUserSettings (ActiveRole).
+      MyAppRoles = Filter(AppRoles, Title = Lower(User().Email));
+      MyActiveRoleName = First(Filter(AppUserSettings, Title = Lower(User().Email))).ActiveRole;
+      // UX-02 AC2: UserRole is the ActiveRole when the user holds it in AppRoles, otherwise their first AppRoles role. With no AppRoles row, the fixed-email check below is used.
+      UserRole = If(
+          !IsBlank(MyActiveRoleName) && !IsBlank(First(Filter(MyAppRoles, Role = MyActiveRoleName)).Role),
+          MyActiveRoleName,
+          !IsBlank(First(MyAppRoles).Role),
+          First(MyAppRoles).Role,
+          Lower(User().Email) = HrUserEmail, "HR",
+          Lower(User().Email) = DooAssigneeEmail, "DOO",
+          Lower(User().Email) = MdUserEmail, "MD",
+          Lower(User().Email) = PayrollAccountsEmail, "Accounts",
+          "Other"
+      );
       // ST-033 AC1 (FR-043): role-based access at app level. Each restricted screen shows its content only when its rule here is true; anyone else sees a no-access message. Compensation (salary) is only shown to HR, DOO and MD.
       CanUseHrScreens = UserRole = "HR";
       CanUseDooScreen = UserRole = "DOO";
@@ -74,7 +88,8 @@ App:
       // ST-074 AC1 (BR-013): activation compares the approved start date with ActivationBusinessDay, the business day. A start date counts as due on its calendar day, so any time on that day is due (filter and check use the window [day, next day)). The business time zone is stored in the workflow configuration (WfBusinessTimeZone). Assumption: Power Fx has no time zone conversion for that zone, so the business day is Today() on the app's clock; the zone is not applied and this is reported as blocked.
       ActivationBusinessDay = Today();
       // ST-044 AC1 (FR-083): the ADP payroll setup request goes to this Accounts address only.
-      PayrollAccountsEmail = "accounts@neevsys.com";
+      // UX-02 AC2: first AppRoles row with Role = Accounts; fixed email as fallback.
+      PayrollAccountsEmail = Lower(Coalesce(First(Filter(AppRoles, Role = "Accounts")).Title, "accounts@neevsys.com"));
       // ST-045 AC1 (FR-095): only the Accounts user confirms or flags the payroll setup on PayrollConfirmScreen.
       CanUseAccountsPayroll = UserRole = "Accounts";
       // ST-075 AC1 (BR-014): leadership, proposal, HR and back-office roles require a laptop; this list is the rule used by LaptopRequestScreen.

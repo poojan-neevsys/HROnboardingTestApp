@@ -139,6 +139,53 @@
         { "name": "EventDate", "type": "dateTime" },
         { "name": "Details", "type": "note" }
       ]
+    },
+    {
+      "name": "AppRoles",
+      "columns": [
+        { "name": "Title", "type": "text" },
+        { "name": "Role", "type": "text" }
+      ]
+    },
+    {
+      "name": "AppUserSettings",
+      "columns": [
+        { "name": "Title", "type": "text" },
+        { "name": "ActiveRole", "type": "text" }
+      ]
+    },
+    {
+      "name": "AppChoices",
+      "columns": [
+        { "name": "Title", "type": "text" },
+        { "name": "Category", "type": "text" },
+        { "name": "SortOrder", "type": "number" },
+        { "name": "IsActive", "type": "boolean" }
+      ]
+    },
+    {
+      "name": "Requisitions",
+      "columns": [
+        { "name": "Title", "type": "text" },
+        { "name": "Position", "type": "text" },
+        { "name": "Department", "type": "text" },
+        { "name": "EmploymentType", "type": "text" },
+        { "name": "WorkLocation", "type": "text" },
+        { "name": "ReportingManager", "type": "text" },
+        { "name": "PayBasis", "type": "text" },
+        { "name": "Currency", "type": "text" },
+        { "name": "OfferTemplateName", "type": "text" },
+        { "name": "Status", "type": "text" }
+      ]
+    },
+    {
+      "name": "OfferLetterTemplates",
+      "columns": [
+        { "name": "Title", "type": "text" },
+        { "name": "Version", "type": "text" },
+        { "name": "Body", "type": "note" },
+        { "name": "IsActive", "type": "boolean" }
+      ]
     }
   ]
 }
