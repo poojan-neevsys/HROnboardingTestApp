@@ -2,14 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- Open a candidate at each stage number and confirm all seven stage names are fully visible, with completed stages green and checked, the current stage blue, and later stages grey.
-- Open a candidate that is and is not in My tasks for the active role; confirm the next-step button appears only for the case waiting for that role.
-- Open a candidate as a user with and without CanViewCompensation; confirm pay details are hidden when the value is false.
-
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
