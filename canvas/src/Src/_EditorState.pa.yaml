@@ -9,6 +9,7 @@
 EditorState:
   ScreensOrder:
     - HomeScreen
+    - TasksScreen
     - Screen1
     - OfferScreen
     - ResumeScreen

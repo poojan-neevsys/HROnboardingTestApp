@@ -155,6 +155,23 @@ Screens:
                           =44
                         OnSelect: |-
                           =Navigate(DashboardScreen, ScreenTransition.None)
+                  - NavMyTasks_Home:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="My tasks"
+                        Text: |-
+                          ="My tasks"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(TasksScreen, ScreenTransition.None)
                   - NavHome_Home:
                       Control: Button
                       Properties:

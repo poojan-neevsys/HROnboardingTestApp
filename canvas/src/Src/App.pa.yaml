@@ -156,5 +156,25 @@ App:
           ),
           CaseRuleNo
       );
+      // UX-04 AC1: the sidebar menu for every page. Target is the screen to open; until the new pages exist, the closest old screen is used. Settings is HR only.
+      AppMenu = Filter(
+          Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CaseTrackerScreen", HrOnly: false}, {Value: "Reports", Target: "DashboardScreen", HrOnly: false}, {Value: "Settings", Target: "ConfigurationScreen", HrOnly: true}),
+          HrOnly = false || CanUseHrScreens
+      );
+      // UX-04 AC3: the roles this user holds in AppRoles, for the role dropdown on TasksScreen. The dropdown is shown only when there is more than one.
+      // AppRoles holds one row per person and role, so each row is one choice. Table shape {Value} matches the dropdown's Items and Default.
+      MyRoleChoices = ForAll(MyAppRoles, {Value: Role});
+      // UX-04 AC2: the cases waiting for the current role, earliest start date first. DOO and MD see only offers assigned to them. Accounts sees cases whose PayrollStatus is "Awaiting Accounts confirmation". Other roles see the cases whose WaitingFor is their role.
+      TasksCases = SortByColumns(
+          Switch(
+              UserRole,
+              "DOO", Filter(CandidateCases, WaitingFor = "DOO" && Lower(DooAssignee) = Lower(User().Email)),
+              "MD", Filter(CandidateCases, WaitingFor = "MD" && Lower(MdAssignee) = Lower(User().Email)),
+              "Accounts", Filter(CandidateCases, PayrollStatus = "Awaiting Accounts confirmation"),
+              Filter(CandidateCases, WaitingFor = UserRole)
+          ),
+          "StartDate",
+          SortOrder.Ascending
+      );
     StartScreen: |-
       =HomeScreen

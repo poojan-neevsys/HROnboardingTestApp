@@ -2,6 +2,13 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- Open TasksScreen and check the 220-wide navy sidebar, 64-high top bar, white card, text sizing, and menu navigation.
+- Use sample cases for DOO, MD, Accounts, and another role; verify the visible cases, earliest start date first, empty message, and Open navigation.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
