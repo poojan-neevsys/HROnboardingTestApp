@@ -107,6 +107,8 @@
         { "name": "EmployeeNavigatorStatusDate", "type": "dateTime" },
         { "name": "EmployeeNavigatorEnrollmentStatus", "type": "text" },
         { "name": "EmployeeNavigatorEnrollmentStatusDate", "type": "dateTime" },
+        { "name": "PostStartI9Status", "type": "text" },
+        { "name": "PostStartI9StatusDate", "type": "dateTime" },
         { "name": "LaptopHrChoice", "type": "text" },
         { "name": "LaptopNeed", "type": "text" },
         { "name": "LaptopStatus", "type": "text" },
