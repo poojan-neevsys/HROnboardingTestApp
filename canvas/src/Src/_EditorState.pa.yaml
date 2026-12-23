@@ -31,3 +31,4 @@ EditorState:
     - AuditLogScreen
     - SettingsScreen
     - CandidatesScreen
+    - CandidateFormScreen

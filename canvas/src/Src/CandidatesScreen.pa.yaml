@@ -120,7 +120,8 @@ Screens:
                         Visible: |-
                           =CanUseHrScreens
                         OnSelect: |-
-                          =Navigate(Screen1, ScreenTransition.None)
+                          =Set(SelectedCaseId, Blank());
+                          Navigate(CandidateFormScreen, ScreenTransition.None)
             - FilterRow_Candidates:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
