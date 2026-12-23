@@ -11,8 +11,8 @@ Screens:
               ="You don't have access to this screen."
             Color: |-
               =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
+            AutoHeight: |-
+              =true
             Width: |-
               =320
             X: |-
@@ -314,8 +314,8 @@ Screens:
                                 =0
                               FontWeight: |-
                                 =FontWeight.Bold
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -331,8 +331,8 @@ Screens:
                                 =Align.Right
                               Color: |-
                                 =ColorFade(ThemeMuted, 0)
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -373,7 +373,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =290
+                                =88 + TitleRowRelease_HrRel.Height + HrRoleNotice.Height + Row1_HrRel.Height + HrReleaseNote.Height + BtnRowBack_HrRel.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -423,8 +423,8 @@ Screens:
                                             =1
                                           FontWeight: |-
                                             =FontWeight.Bold
-                                          Height: |-
-                                            =28
+                                          AutoHeight: |-
+                                            =true
                                           Size: |-
                                             =18
                                     - ReleaseStatusPill_HrRel:
@@ -465,8 +465,8 @@ Screens:
                                                   =ColorFade(If(ReleaseStatusText_HrRel.Text in ["Approved", "Released", "Onboarded"], ThemeGreen, ReleaseStatusText_HrRel.Text in ["Pending", "Open"], ThemeBlue, ReleaseStatusText_HrRel.Text in ["Returned", "Frozen"], ThemeAmber, ReleaseStatusText_HrRel.Text in ["Rejected", "Declined"], ThemeRed, ThemeMuted), -40%)
                                                 FillPortions: |-
                                                   =1
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                               - HrRoleNotice:
@@ -476,8 +476,8 @@ Screens:
                                       ="Only HR can open the release task queue."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -489,7 +489,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -519,8 +519,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - HrReleaseDropdown:
@@ -530,6 +530,10 @@ Screens:
                                                   =ThisItem.Value
                                                 Height: |-
                                                   =36
+                                                AccessibleLabel: |-
+                                                  ="Release tasks"
+                                                Width: |-
+                                                  =240
                                                 Items: |-
                                                   =AddColumns(Filter(Candidates, UserRole = "HR" && ReleaseTaskStatus = "Open" && IsInactive <> true &&ReleaseTaskAssignee = Lower(User().Email)), Value, Coalesce(PreferredName, LegalName) & " - " & Email & " - offer version " & ReleaseTaskVersion)
                                     - FieldSpacer_HrRel:
@@ -547,8 +551,8 @@ Screens:
                                       ="The candidate has not been emailed. HR releases the approved offer manually."
                                     Color: |-
                                       =ColorFade(ThemeMuted, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                               - BtnRowBack_HrRel:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -608,7 +612,7 @@ Screens:
                                           OnSelect: |-
                                             =Navigate(Screen1, ScreenTransition.None)
                                           Width: |-
-                                            =220
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                         - CardCorrection_HrRel:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -622,7 +626,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =270
+                                =64 + TitleRowCorrection_HrRel.Height + Row2_HrRel.Height + HrCorrectionComments.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -672,8 +676,8 @@ Screens:
                                             =1
                                           FontWeight: |-
                                             =FontWeight.Bold
-                                          Height: |-
-                                            =28
+                                          AutoHeight: |-
+                                            =true
                                           Size: |-
                                             =18
                                     - CorrectionStatusPill_HrRel:
@@ -714,8 +718,8 @@ Screens:
                                                   =ColorFade(If(CorrectionStatusText_HrRel.Text in ["Approved", "Released", "Onboarded"], ThemeGreen, CorrectionStatusText_HrRel.Text in ["Pending", "Open"], ThemeBlue, CorrectionStatusText_HrRel.Text in ["Returned", "Frozen"], ThemeAmber, CorrectionStatusText_HrRel.Text in ["Rejected", "Declined"], ThemeRed, ThemeMuted), -40%)
                                                 FillPortions: |-
                                                   =1
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                               - Row2_HrRel:
@@ -725,7 +729,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -755,8 +759,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - HrCorrectionDropdown:
@@ -766,6 +770,8 @@ Screens:
                                                   =ThisItem.Value
                                                 AccessibleLabel: |-
                                                   ="Correction tasks"
+                                                Width: |-
+                                                  =240
                                                 Height: |-
                                                   =36
                                                 Items: |-
@@ -787,5 +793,5 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =80
+                                    AutoHeight: |-
+                                      =true

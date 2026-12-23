@@ -11,8 +11,8 @@ Screens:
               ="You don't have access to this screen."
             Color: |-
               =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
+            AutoHeight: |-
+              =true
             Width: |-
               =320
             X: |-
@@ -314,8 +314,8 @@ Screens:
                                 =0
                               FontWeight: |-
                                 =FontWeight.Bold
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -331,8 +331,8 @@ Screens:
                                 =Align.Right
                               Color: |-
                                 =ColorFade(ThemeMuted, 0)
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -373,7 +373,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =270
+                                =CardCandidateTitle_Track.Height + If(TrackingRoleNotice.Visible, TrackingRoleNotice.Height + 36, 24) + Row1_Track.Height + BtnRowReq_Track.Height + 42
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -406,8 +406,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - TrackingRoleNotice:
@@ -417,8 +417,8 @@ Screens:
                                       ="Only HR can track documents."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -430,7 +430,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -460,8 +460,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - TrackingCandidateDropdown:
@@ -497,8 +497,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - RequiredDocsInput:
@@ -578,7 +578,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =430
+                                =CardStatusTitle_Track.Height + Row2_Track.Height + Row3_Track.Height + BtnRowStatus_Track.Height + 78 + If(ReReviewNotice.Visible, ReReviewNotice.Height + 12, 0) + If(TrackingError.Visible, TrackingError.Height + 12, 0)
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -611,8 +611,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - Row2_Track:
@@ -622,7 +622,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -652,8 +652,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - TrackingDocumentDropdown:
@@ -689,8 +689,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - TrackingStatusDropdown:
@@ -726,8 +726,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - TrackingReceivedDate:
@@ -757,8 +757,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - TrackingReviewerInput:
@@ -775,7 +775,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -805,8 +805,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - TrackingEvidenceInput:
@@ -831,8 +831,8 @@ Screens:
                                       ="A replacement for this document is waiting for re-review. Save the status Re-reviewed with reviewer and evidence to complete it."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =40
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -844,8 +844,8 @@ Screens:
                                       =If(ReReviewNotice.Visible && TrackingStatusDropdown.Selected.Value <> "Re-reviewed", "Only the status Re-reviewed can be saved until the replacement is re-reviewed.", "Select a candidate, document and status, and enter the received date, reviewer and evidence.")
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =40
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -930,7 +930,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =230
+                                =CardCorrectionTitle_Track.Height + Row4_Track.Height + BtnRowCorrection_Track.Height + 66
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -963,8 +963,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - Row4_Track:
@@ -974,7 +974,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =84
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -1004,8 +1004,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - CorrectionReasonInput:
@@ -1022,8 +1022,8 @@ Screens:
                                                   ="Select a candidate and document, and enter a reason."
                                                 Color: |-
                                                   =ColorFade(ThemeRed, 0)
-                                                Height: |-
-                                                  =18
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                                 Visible: |-
@@ -1090,7 +1090,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =300
+                                =CardHistoryTitle_Track.Height + TrackingHistoryLabel.Height + TrackStatusPillRow.Height + 66
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -1123,8 +1123,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - TrackingHistoryLabel:
@@ -1136,8 +1136,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =160
+                                    AutoHeight: |-
+                                      =true
                               - TrackStatusPillRow:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1160,8 +1160,8 @@ Screens:
                                             ="Latest status of the selected document:"
                                           Color: |-
                                             =ColorFade(ThemeMuted, 0)
-                                          Height: |-
-                                            =24
+                                          AutoHeight: |-
+                                            =true
                                           Size: |-
                                             =12
                                           Width: |-
@@ -1204,7 +1204,7 @@ Screens:
                                                   =ColorFade(If(TrackStatusPillText.Text = "Verified", ThemeGreen, TrackStatusPillText.Text in ["Re-review required", "Correction requested"], ThemeAmber, ThemeBlue), -40%)
                                                 FillPortions: |-
                                                   =1
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12

@@ -11,8 +11,8 @@ Screens:
               ="You don't have access to this screen."
             Color: |-
               =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
+            AutoHeight: |-
+              =true
             Width: |-
               =320
             X: |-
@@ -314,8 +314,8 @@ Screens:
                                 =0
                               FontWeight: |-
                                 =FontWeight.Bold
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -331,8 +331,8 @@ Screens:
                                 =Align.Right
                               Color: |-
                                 =ColorFade(ThemeMuted, 0)
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -373,7 +373,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =300
+                                =88 + CardQueueTitle_Doo.Height + DooRoleNotice.Height + Row1_Doo.Height + DooEmptyNotice.Height + BtnRowBack_Doo.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -406,8 +406,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - DooRoleNotice:
@@ -417,8 +417,8 @@ Screens:
                                       ="Only a DOO can open the review queue."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -430,7 +430,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -460,8 +460,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - DooQueueDropdown:
@@ -473,6 +473,8 @@ Screens:
                                                   ="Review queue"
                                                 Height: |-
                                                   =36
+                                                Width: |-
+                                                  =240
                                                 Items: |-
                                                   =AddColumns(Filter(Candidates, DooApprovalStatus = "Pending" && IsInactive <> true &&UserRole = "DOO"), Value, Coalesce(PreferredName, LegalName) & " - " & Email)
                                     - FieldSpacer_Doo:
@@ -490,8 +492,8 @@ Screens:
                                       ="No offers are waiting for review, or none is selected."
                                     Color: |-
                                       =ColorFade(ThemeMuted, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                                     Visible: |-
                                       =IsBlank(DooQueueDropdown.Selected.Email)
                               - BtnRowBack_Doo:
@@ -515,7 +517,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="Back to candidate details"
+                                            ="Back to home"
                                           BorderColor: |-
                                             =ColorFade(ThemeBorder, 0)
                                           BorderThickness: |-
@@ -529,7 +531,7 @@ Screens:
                                           OnSelect: |-
                                             =Navigate(HomeScreen, ScreenTransition.None)
                                           Width: |-
-                                            =220
+                                            =Max(96, 40 + 9 * Len(Self.Text))
                         - CardDetails_Doo:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -543,7 +545,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =450
+                                =64 + TitleRow_Doo.Height + DooDetails.Height + DooNotAssignedNotice.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -593,8 +595,8 @@ Screens:
                                             =1
                                           FontWeight: |-
                                             =FontWeight.Bold
-                                          Height: |-
-                                            =28
+                                          AutoHeight: |-
+                                            =true
                                           Size: |-
                                             =18
                                     - DooStatusPill_Doo:
@@ -635,8 +637,8 @@ Screens:
                                                   =ColorFade(If(DooStatusText_Doo.Text in ["Approved", "Released", "Onboarded"], ThemeGreen, DooStatusText_Doo.Text in ["Pending", "Open"], ThemeBlue, DooStatusText_Doo.Text in ["Returned", "Frozen"], ThemeAmber, DooStatusText_Doo.Text in ["Rejected", "Declined"], ThemeRed, ThemeMuted), -40%)
                                                 FillPortions: |-
                                                   =1
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                               - DooDetails:
@@ -660,8 +662,10 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =300
+                                    AutoHeight: |-
+                                      =true
+                                    VerticalAlign: |-
+                                      =VerticalAlign.Top
                               - DooNotAssignedNotice:
                                   Control: Label
                                   Properties:
@@ -669,8 +673,8 @@ Screens:
                                       ="You are not the assigned DOO for this offer, so you cannot decide."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -688,7 +692,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =210
+                                =64 + CardDecisionTitle_Doo.Height + FieldComments_Doo.Height + BtnRowDecision_Doo.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -721,8 +725,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - FieldComments_Doo:
@@ -732,7 +736,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -749,8 +753,8 @@ Screens:
                                             =ColorFade(ThemeText, 0)
                                           FontWeight: |-
                                             =FontWeight.Semibold
-                                          Height: |-
-                                            =20
+                                          AutoHeight: |-
+                                            =true
                                           Size: |-
                                             =13
                                     - DooReturnCommentsInput:
@@ -758,6 +762,8 @@ Screens:
                                         Properties:
                                           AccessibleLabel: |-
                                             ="Correction comments"
+                                          Width: |-
+                                            =240
                                           Height: |-
                                             =36
                               - BtnRowDecision_Doo:
