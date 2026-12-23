@@ -32,3 +32,4 @@ EditorState:
     - SettingsScreen
     - CandidatesScreen
     - CandidateFormScreen
+    - CandidateScreen

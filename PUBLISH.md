@@ -6,9 +6,9 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- AC1: choose a requisition and confirm its job fields fill in; change a field and confirm the changed value remains editable.
-- AC2: open a new candidate form and confirm no validation errors appear before leaving a field or saving.
-- AC3: save a candidate twice and confirm the second save updates the same candidate row.
+- Open a candidate at each stage number and confirm all seven stage names are fully visible, with completed stages green and checked, the current stage blue, and later stages grey.
+- Open a candidate that is and is not in My tasks for the active role; confirm the next-step button appears only for the case waiting for that role.
+- Open a candidate as a user with and without CanViewCompensation; confirm pay details are hidden when the value is false.
 
 ## Connect these SharePoint lists in Studio
 
