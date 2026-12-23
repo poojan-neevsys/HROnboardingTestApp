@@ -609,6 +609,8 @@ Screens:
                                       "Start date - " & Text(c.StartDate, "yyyy-mm-dd") & " - Reporting manager - " & c.ReportingManager & Char(10) &
                                       "Compensation - " & c.Compensation & " " & c.Currency & " " & c.PayBasis & Char(10) &
                                       "Approved terms - " & c.ApprovedTerms & Char(10) &
+                                      // ST-063 AC1: show the locked offer version the DOO is deciding on
+                                      "Locked offer version - " & c.SubmittedOfferVersion & " - locked - " & If(c.OfferLocked = true, "yes", "no") & Char(10) &
                                       "Offer template - " & c.OfferTemplateName & " v" & c.OfferTemplateVersion & " - document version " & c.OfferDocumentVersion & Char(10) &
                                       "Assigned DOO - " & c.DooAssignee & Char(10) & Char(10) &
                                       c.OfferLetterBody))
