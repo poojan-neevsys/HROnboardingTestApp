@@ -112,11 +112,16 @@ Screens:
             - LaptopCandidateEmailInput:
                 Control: TextInput
                 Properties:
+                  AccessibleLabel: |-
+                    ="Candidate email"
                   Height: |-
                     =40
             - LaptopNeedLabel:
                 Control: Label
                 Properties:
+                  # WCAG 2.1 AA (ST-082 AC2): status text is announced when it changes.
+                  Live: |-
+                    =Live.Polite
                   Text: |-
                     ="Laptop need: " & With({pc: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))}, If(IsBlank(pc), "No candidate selected", If(Lower(Trim(pc.Role)) in LaptopDefaultRoles, "Yes (default for this role)", If(IsBlank(pc.LaptopHrChoice), "Not set by HR", "HR choice: " & pc.LaptopHrChoice))))
                   Color: |-
@@ -126,6 +131,9 @@ Screens:
             - LaptopStatusLabel:
                 Control: Label
                 Properties:
+                  # WCAG 2.1 AA (ST-082 AC2): status text is announced when it changes.
+                  Live: |-
+                    =Live.Polite
                   Text: |-
                     ="Laptop status: " & With({pc: LookUp(Candidates, Email = Lower(Trim(LaptopCandidateEmailInput.Value)))}, If(IsBlank(pc), "No candidate selected", If(IsBlank(pc.LaptopStatus), "Not routed", pc.LaptopStatus)))
                   Color: |-
@@ -297,6 +305,8 @@ Screens:
             - LaptopWaiverInput:
                 Control: TextInput
                 Properties:
+                  AccessibleLabel: |-
+                    ="Waiver reason (required to approve a waiver)"
                   Height: |-
                     =40
             - ApproveLaptopWaiverButton:

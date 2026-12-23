@@ -112,11 +112,16 @@ Screens:
             - PayrollCandidateEmailInput:
                 Control: TextInput
                 Properties:
+                  AccessibleLabel: |-
+                    ="Candidate email"
                   Height: |-
                     =40
             - PayrollStatusLabel:
                 Control: Label
                 Properties:
+                  # WCAG 2.1 AA (ST-082 AC2): status text is announced when it changes.
+                  Live: |-
+                    =Live.Polite
                   Text: |-
                     ="Payroll status: " & With({pc: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Value)))}, If(IsBlank(pc), "No candidate selected", If(IsBlank(pc.PayrollStatus), "Not requested", pc.PayrollStatus)))
                   Color: |-
@@ -162,6 +167,8 @@ Screens:
             - PayrollMissingInfoInput:
                 Control: TextInput
                 Properties:
+                  AccessibleLabel: |-
+                    ="Missing payroll information (required to flag)"
                   Height: |-
                     =40
             - PayrollFlagButton:
