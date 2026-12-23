@@ -231,7 +231,7 @@ Screens:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Open offers (" & CountRows(OpenOffersGallery.AllItems) & ")"
+                                ="Open offers (" & CountRows(DashOpenOfferItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FontWeight: |-
@@ -240,18 +240,27 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        # AB#UI-04, criterion 2: list height follows its rows; empty lists show None.
+                        - OpenOffersNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashOpenOfferItems) = 0
                         - OpenOffersGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashOpenOfferItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =// ST-036 AC1: cases removed from the active list are excluded from every active list.
-                                Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank()))
+                                =DashOpenOfferItems
                             Children:
                               - OpenOffersTitle:
                                   Control: Label
@@ -266,6 +275,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - OpenOffersSubtitle:
                                   Control: Label
                                   Properties:
@@ -277,11 +288,15 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                         - ApprovalAgingHeading:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Approval aging, awaiting approval (" & CountRows(ApprovalAgingGallery.AllItems) & ")"
+                                ="Approval aging, awaiting approval (" & CountRows(DashApprovalAgingItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FontWeight: |-
@@ -290,17 +305,26 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        - ApprovalAgingNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashApprovalAgingItems) = 0
                         - ApprovalAgingGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashApprovalAgingItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && (MdApprovalStatus <> Blank() || DooApprovalStatus <> Blank()))
+                                =DashApprovalAgingItems
                             Children:
                               - ApprovalAgingTitle:
                                   Control: Label
@@ -315,6 +339,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - ApprovalAgingSubtitle:
                                   Control: Label
                                   Properties:
@@ -326,11 +352,15 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                         - OutstandingDocsHeading:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Outstanding documents (" & CountRows(OutstandingDocsGallery.AllItems) & ")"
+                                ="Outstanding documents (" & CountRows(DashOutstandingDocsItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FontWeight: |-
@@ -339,17 +369,26 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        - OutstandingDocsNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashOutstandingDocsItems) = 0
                         - OutstandingDocsGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashOutstandingDocsItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank() && DocumentsStatus <> "Complete")
+                                =DashOutstandingDocsItems
                             Children:
                               - OutstandingDocsTitle:
                                   Control: Label
@@ -364,6 +403,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - OutstandingDocsSubtitle:
                                   Control: Label
                                   Properties:
@@ -375,11 +416,15 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                         - UpcomingStartsHeading:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Upcoming starts (" & CountRows(UpcomingStartsGallery.AllItems) & ")"
+                                ="Upcoming starts (" & CountRows(DashUpcomingStartsItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FontWeight: |-
@@ -388,17 +433,26 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        - UpcomingStartsNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashUpcomingStartsItems) = 0
                         - UpcomingStartsGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashUpcomingStartsItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && StartDate >= Today())
+                                =DashUpcomingStartsItems
                             Children:
                               - UpcomingStartsTitle:
                                   Control: Label
@@ -413,6 +467,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - UpcomingStartsSubtitle:
                                   Control: Label
                                   Properties:
@@ -424,11 +480,15 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                         - TaskOwnersHeading:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Task owners, open cases (" & CountRows(TaskOwnersGallery.AllItems) & ")"
+                                ="Task owners, open cases (" & CountRows(DashTaskOwnersItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeText, 0)
                               FontWeight: |-
@@ -437,17 +497,26 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        - TaskOwnersNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashTaskOwnersItems) = 0
                         - TaskOwnersGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashTaskOwnersItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && (DooAssignee <> Blank() || MdAssignee <> Blank() || ReleaseTaskAssignee <> Blank() || CorrectionAssignee <> Blank()))
+                                =DashTaskOwnersItems
                             Children:
                               - TaskOwnersTitle:
                                   Control: Label
@@ -462,6 +531,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - TaskOwnersSubtitle:
                                   Control: Label
                                   Properties:
@@ -473,11 +544,15 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                         - OverdueWorkHeading:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Overdue work (" & CountRows(OverdueWorkGallery.AllItems) & ")"
+                                ="Overdue work (" & CountRows(DashOverdueWorkItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeRed, 0)
                               FontWeight: |-
@@ -486,17 +561,26 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        - OverdueWorkNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashOverdueWorkItems) = 0
                         - OverdueWorkGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashOverdueWorkItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =Filter(Candidates, StartDate < Today() && ConvertedToEmployee <> true && RemovedFromActive <> true && DeclineDate = Blank())
+                                =DashOverdueWorkItems
                             Children:
                               - OverdueWorkTitle:
                                   Control: Label
@@ -511,6 +595,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - OverdueWorkSubtitle:
                                   Control: Label
                                   Properties:
@@ -522,11 +608,15 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                         - ExceptionsHeading:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Cases with an exception (" & CountRows(ExceptionsGallery.AllItems) & ")"
+                                ="Cases with an exception (" & CountRows(DashExceptionItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeAmber, 0)
                               FontWeight: |-
@@ -535,17 +625,26 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        - ExceptionsNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashExceptionItems) = 0
                         - ExceptionsGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashExceptionItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =Filter(Candidates, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned")
+                                =DashExceptionItems
                             Children:
                               - ExceptionsTitle:
                                   Control: Label
@@ -560,6 +659,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - ExceptionsSubtitle:
                                   Control: Label
                                   Properties:
@@ -571,11 +672,15 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                         - CompletedCasesHeading:
                             Control: Label
                             Properties:
                               Text: |-
-                                ="Completed cases, converted to employee (" & CountRows(CompletedCasesGallery.AllItems) & ")"
+                                ="Completed cases, converted to employee (" & CountRows(DashCompletedCaseItems) & ")"
                               Color: |-
                                 =ColorFade(ThemeGreen, 0)
                               FontWeight: |-
@@ -584,17 +689,26 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                        - CompletedCasesNone:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="None"
+                              Visible: |-
+                                =CountRows(DashCompletedCaseItems) = 0
                         - CompletedCasesGallery:
                             Control: Gallery
-                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Variant: Vertical
                             Properties:
                               # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                               DelayItemLoading: |-
                                 =true
                               Height: |-
-                                =160
+                                =CountRows(DashCompletedCaseItems) * 56
+                              TemplateSize: |-
+                                =56
                               Items: |-
-                                =Filter(Candidates, ConvertedToEmployee = true)
+                                =DashCompletedCaseItems
                             Children:
                               - CompletedCasesTitle:
                                   Control: Label
@@ -609,6 +723,8 @@ Screens:
                                       =24
                                     Size: |-
                                       =14
+                                    Width: |-
+                                      =Parent.TemplateWidth
                               - CompletedCasesSubtitle:
                                   Control: Label
                                   Properties:
@@ -620,6 +736,10 @@ Screens:
                                       =24
                                     Size: |-
                                       =12
+                                    Width: |-
+                                      =Parent.TemplateWidth
+                                    Y: |-
+                                      =28
                   - FilterCard_Dashboard:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -670,169 +790,286 @@ Screens:
                                 =28
                               Size: |-
                                 =18
-                        - StageFilterLabel:
-                            Control: Label
+                        # AB#UI-04, criterion 4: filters in rows of up to four, each 240 wide.
+                        - FilterRow1_Dashboard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
                             Properties:
-                              Text: |-
-                                ="Stage"
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              Height: |-
-                                =20
-                              Size: |-
-                                =13
-                        - CasesStageDropdown:
-                            Control: ModernDropdown
+                              FillPortions: |-
+                                =0
+                              LayoutDirection: |-
+                                =LayoutDirection.Horizontal
+                              LayoutGap: |-
+                                =16
+                              LayoutWrap: |-
+                                =true
+                            Children:
+                              - StageFilterGroup:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Vertical
+                                    LayoutGap: |-
+                                      =4
+                                    Width: |-
+                                      =240
+                                  Children:
+                                    - StageFilterLabel:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Stage"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Height: |-
+                                            =20
+                                          Size: |-
+                                            =13
+                                    - CasesStageDropdown:
+                                        Control: ModernDropdown
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Stage filter"
+                                          ItemDisplayText: |-
+                                            =ThisItem.Value
+                                          Height: |-
+                                            =36
+                                          Items: |-
+                                            =Table({Value: "All stages"}, {Value: "Not started"}, {Value: "Offer submitted"}, {Value: "DOO review"}, {Value: "MD review"}, {Value: "HR release"}, {Value: "Accepted"}, {Value: "Declined"}, {Value: "Inactive"}, {Value: "Converted to employee"})
+                                          Width: |-
+                                            =240
+                              - OwnerFilterGroup:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Vertical
+                                    LayoutGap: |-
+                                      =4
+                                    Width: |-
+                                      =240
+                                  Children:
+                                    - OwnerFilterLabel:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Owner (email)"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Height: |-
+                                            =20
+                                          Size: |-
+                                            =13
+                                    - CasesOwnerInput:
+                                        Control: TextInput
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Owner filter, email of the DOO, MD, HR release or correction owner"
+                                          Height: |-
+                                            =36
+                                          Width: |-
+                                            =240
+                              - StartFromGroup:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Vertical
+                                    LayoutGap: |-
+                                      =4
+                                    Width: |-
+                                      =240
+                                  Children:
+                                    - StartFromLabel:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Start date from"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Height: |-
+                                            =20
+                                          Size: |-
+                                            =13
+                                    - CasesFromDate:
+                                        Control: DatePicker
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Start date from"
+                                          Height: |-
+                                            =36
+                                          Width: |-
+                                            =240
+                              - StartToGroup:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Vertical
+                                    LayoutGap: |-
+                                      =4
+                                    Width: |-
+                                      =240
+                                  Children:
+                                    - StartToLabel:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Start date to"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Height: |-
+                                            =20
+                                          Size: |-
+                                            =13
+                                    - CasesToDate:
+                                        Control: DatePicker
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Start date to"
+                                          Height: |-
+                                            =36
+                                          Width: |-
+                                            =240
+                        - FilterRow2_Dashboard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
                             Properties:
-                              AccessibleLabel: |-
-                                ="Stage filter"
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Height: |-
-                                =36
-                              Items: |-
-                                =Table({Value: "All stages"}, {Value: "Not started"}, {Value: "Offer submitted"}, {Value: "DOO review"}, {Value: "MD review"}, {Value: "HR release"}, {Value: "Accepted"}, {Value: "Declined"}, {Value: "Inactive"}, {Value: "Converted to employee"})
-                        - OwnerFilterLabel:
-                            Control: Label
-                            Properties:
-                              Text: |-
-                                ="Owner (email)"
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              Height: |-
-                                =20
-                              Size: |-
-                                =13
-                        - CasesOwnerInput:
-                            Control: TextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Owner filter, email of the DOO, MD, HR release or correction owner"
-                              Height: |-
-                                =36
-                        - StartFromLabel:
-                            Control: Label
-                            Properties:
-                              Text: |-
-                                ="Start date from"
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              Height: |-
-                                =20
-                              Size: |-
-                                =13
-                        - CasesFromDate:
-                            Control: DatePicker
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Start date from"
-                              Height: |-
-                                =36
-                        - StartToLabel:
-                            Control: Label
-                            Properties:
-                              Text: |-
-                                ="Start date to"
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              Height: |-
-                                =20
-                              Size: |-
-                                =13
-                        - CasesToDate:
-                            Control: DatePicker
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Start date to"
-                              Height: |-
-                                =36
-                        - OverdueFilterLabel:
-                            Control: Label
-                            Properties:
-                              Text: |-
-                                ="Overdue"
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              Height: |-
-                                =20
-                              Size: |-
-                                =13
-                        - CasesOverdueDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Overdue filter"
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Height: |-
-                                =36
-                              Items: |-
-                                =Table({Value: "Any"}, {Value: "Overdue"}, {Value: "Not overdue"})
-                        - ExceptionFilterLabel:
-                            Control: Label
-                            Properties:
-                              Text: |-
-                                ="Exception"
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              Height: |-
-                                =20
-                              Size: |-
-                                =13
-                        - CasesExceptionDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Exception filter"
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Height: |-
-                                =36
-                              Items: |-
-                                =Table({Value: "Any"}, {Value: "With exception"}, {Value: "No exception"})
-                        - NameFilterLabel:
-                            Control: Label
-                            Properties:
-                              Text: |-
-                                ="Name"
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              Height: |-
-                                =20
-                              Size: |-
-                                =13
-                        - CasesNameInput:
-                            Control: TextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Name filter, start of legal or preferred name"
-                              Height: |-
-                                =36
-                        - ResetFiltersButton:
-                            Control: Button
-                            Properties:
-                              Text: |-
-                                ="Clear filters"
-                              FontColor: |-
-                                =ColorFade(ThemeText, 0)
-                              BasePaletteColor: |-
-                                =ColorFade(ThemeCard, 0)
-                              Height: |-
-                                =40
-                              OnSelect: |-
-                                =Reset(CasesStageDropdown); Reset(CasesOwnerInput); Reset(CasesFromDate); Reset(CasesToDate); Reset(CasesOverdueDropdown); Reset(CasesExceptionDropdown); Reset(CasesNameInput)
-                              Width: |-
-                                =160
+                              FillPortions: |-
+                                =0
+                              LayoutDirection: |-
+                                =LayoutDirection.Horizontal
+                              LayoutGap: |-
+                                =16
+                              LayoutWrap: |-
+                                =true
+                            Children:
+                              - OverdueFilterGroup:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Vertical
+                                    LayoutGap: |-
+                                      =4
+                                    Width: |-
+                                      =240
+                                  Children:
+                                    - OverdueFilterLabel:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Overdue"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Height: |-
+                                            =20
+                                          Size: |-
+                                            =13
+                                    - CasesOverdueDropdown:
+                                        Control: ModernDropdown
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Overdue filter"
+                                          ItemDisplayText: |-
+                                            =ThisItem.Value
+                                          Height: |-
+                                            =36
+                                          Items: |-
+                                            =Table({Value: "Any"}, {Value: "Overdue"}, {Value: "Not overdue"})
+                                          Width: |-
+                                            =240
+                              - ExceptionFilterGroup:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Vertical
+                                    LayoutGap: |-
+                                      =4
+                                    Width: |-
+                                      =240
+                                  Children:
+                                    - ExceptionFilterLabel:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Exception"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Height: |-
+                                            =20
+                                          Size: |-
+                                            =13
+                                    - CasesExceptionDropdown:
+                                        Control: ModernDropdown
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Exception filter"
+                                          ItemDisplayText: |-
+                                            =ThisItem.Value
+                                          Height: |-
+                                            =36
+                                          Items: |-
+                                            =Table({Value: "Any"}, {Value: "With exception"}, {Value: "No exception"})
+                                          Width: |-
+                                            =240
+                              - NameFilterGroup:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: |-
+                                      =LayoutDirection.Vertical
+                                    LayoutGap: |-
+                                      =4
+                                    Width: |-
+                                      =240
+                                  Children:
+                                    - NameFilterLabel:
+                                        Control: Label
+                                        Properties:
+                                          Text: |-
+                                            ="Name"
+                                          Color: |-
+                                            =ColorFade(ThemeText, 0)
+                                          Height: |-
+                                            =20
+                                          Size: |-
+                                            =13
+                                    - CasesNameInput:
+                                        Control: TextInput
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Name filter, start of legal or preferred name"
+                                          Height: |-
+                                            =36
+                                          Width: |-
+                                            =240
+                              - ResetFiltersButton:
+                                  Control: Button
+                                  Properties:
+                                    Text: |-
+                                      ="Clear filters"
+                                    FontColor: |-
+                                      =ColorFade(ThemeText, 0)
+                                    BasePaletteColor: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    Height: |-
+                                      =40
+                                    OnSelect: |-
+                                      =Reset(CasesStageDropdown); Reset(CasesOwnerInput); Reset(CasesFromDate); Reset(CasesToDate); Reset(CasesOverdueDropdown); Reset(CasesExceptionDropdown); Reset(CasesNameInput)
+                                    Width: |-
+                                      =160
                   - CountRow_Dashboard:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
                       Properties:
+                        # AB#UI-04, criterion 1: three equal count boxes in one row, number above name.
                         FillPortions: |-
                           =0
-                        Height: |-
-                          =64
                         LayoutAlignItems: |-
-                          =LayoutAlignItems.Center
+                          =LayoutAlignItems.Stretch
                         LayoutDirection: |-
                           =LayoutDirection.Horizontal
                         LayoutGap: |-
@@ -840,41 +1077,171 @@ Screens:
                         Visible: |-
                           =UserRole = "HR"
                       Children:
-                        - MatchingCountLabel:
-                            Control: Label
+                        - MatchingCountBox:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
                             Properties:
-                              Text: |-
-                                ="Matching cases: " & CountRows(CasesGallery.AllItems)
-                              Color: |-
-                                =ColorFade(ThemeText, 0)
-                              FontWeight: |-
-                                =FontWeight.Bold
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =1
                               Height: |-
-                                =32
-                              Size: |-
-                                =16
-                        - OverdueCountLabel:
-                            Control: Label
+                                =96
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =4
+                              PaddingBottom: |-
+                                =12
+                              PaddingLeft: |-
+                                =12
+                              PaddingRight: |-
+                                =12
+                              PaddingTop: |-
+                                =12
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - MatchingCountNumber:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =Text(CountRows(CasesGallery.AllItems))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =24
+                              - MatchingCountName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Matching cases"
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
+                        - OverdueCountBox:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
                             Properties:
-                              Text: |-
-                                ="Overdue: " & CountRows(Filter(CasesGallery.AllItems, StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank()))
-                              Color: |-
-                                =ColorFade(ThemeRed, 0)
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =1
                               Height: |-
-                                =32
-                              Size: |-
-                                =14
-                        - ExceptionCountLabel:
-                            Control: Label
+                                =96
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =4
+                              PaddingBottom: |-
+                                =12
+                              PaddingLeft: |-
+                                =12
+                              PaddingRight: |-
+                                =12
+                              PaddingTop: |-
+                                =12
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - OverdueCountNumber:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =Text(CountRows(Filter(CasesGallery.AllItems, StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank())))
+                                    Color: |-
+                                      =ColorFade(ThemeRed, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =24
+                              - OverdueCountName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Overdue"
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
+                        - ExceptionCountBox:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
                             Properties:
-                              Text: |-
-                                ="With exception: " & CountRows(Filter(CasesGallery.AllItems, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned"))
-                              Color: |-
-                                =ColorFade(ThemeAmber, 0)
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =1
                               Height: |-
-                                =32
-                              Size: |-
-                                =14
+                                =96
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =4
+                              PaddingBottom: |-
+                                =12
+                              PaddingLeft: |-
+                                =12
+                              PaddingRight: |-
+                                =12
+                              PaddingTop: |-
+                                =12
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - ExceptionCountNumber:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      =Text(CountRows(Filter(CasesGallery.AllItems, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned")))
+                                    Color: |-
+                                      =ColorFade(ThemeAmber, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =24
+                              - ExceptionCountName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="With exception"
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
                   - NotifyOwnersButton:
                       Control: Button
                       Properties:
@@ -894,7 +1261,7 @@ Screens:
                           =200
                   - CasesGallery:
                       Control: Gallery
-                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                      Variant: Vertical
                       Properties:
                         # ST-079 NFR-001: delay item loading so the dashboard load stays within the 3 s p95 target.
                         DelayItemLoading: |-
@@ -910,6 +1277,9 @@ Screens:
                             (CasesOverdueDropdown.Selected.Value = Blank() || CasesOverdueDropdown.Selected.Value = "Any" || (CasesOverdueDropdown.Selected.Value = "Overdue" && StartDate < Today() && ConvertedToEmployee <> true && DeclineDate = Blank()) || (CasesOverdueDropdown.Selected.Value = "Not overdue" && (StartDate = Blank() || StartDate >= Today() || ConvertedToEmployee = true || DeclineDate <> Blank()))) &&
                             (CasesExceptionDropdown.Selected.Value = Blank() || CasesExceptionDropdown.Selected.Value = "Any" || (CasesExceptionDropdown.Selected.Value = "With exception" && (CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned")) || (CasesExceptionDropdown.Selected.Value = "No exception" && CorrectionStatus <> "Open" && ConditionsStatus <> "Pending" && DocumentsStatus <> "Returned")) &&
                             (CasesStageDropdown.Selected.Value = Blank() || CasesStageDropdown.Selected.Value = "All stages" || (CasesStageDropdown.Selected.Value = "Converted to employee" && ConvertedToEmployee = true) || (CasesStageDropdown.Selected.Value = "Inactive" && ConvertedToEmployee <> true && IsInactive = true) || (CasesStageDropdown.Selected.Value = "Declined" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate <> Blank()) || (CasesStageDropdown.Selected.Value = "Accepted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank()) || (CasesStageDropdown.Selected.Value = "HR release" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "MD review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "DOO review" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus <> Blank()) || (CasesStageDropdown.Selected.Value = "Offer submitted" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank())) || (CasesStageDropdown.Selected.Value = "Not started" && ConvertedToEmployee <> true && IsInactive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && MdApprovalStatus = Blank() && DooApprovalStatus = Blank() && OfferLocked <> true && SubmittedOfferVersion = Blank())))
+                        # AB#UI-04, criterion 3: name on the first line, details on the second, full row width.
+                        TemplateSize: |-
+                          =56
                         Visible: |-
                           =UserRole = "HR"
                       Children:
@@ -926,9 +1296,15 @@ Screens:
                                 =24
                               Size: |-
                                 =14
+                              Width: |-
+                                =Parent.TemplateWidth
                         - Subtitle1:
                             Control: Label
                             Properties:
+                              Y: |-
+                                =28
+                              Width: |-
+                                =Parent.TemplateWidth
                               Text: |-
                                 =With({s: ThisItem}, "Stage: " & If(s.ConvertedToEmployee = true, "Converted to employee", s.IsInactive = true, "Inactive", !IsBlank(s.DeclineDate), "Declined", !IsBlank(s.AcceptanceDate), "Accepted", !IsBlank(s.ReleaseTaskStatus), "HR release", !IsBlank(s.MdApprovalStatus), "MD review", !IsBlank(s.DooApprovalStatus), "DOO review", s.OfferLocked = true || !IsBlank(s.SubmittedOfferVersion), "Offer submitted", "Not started") & ". Start: " & If(IsBlank(s.StartDate), "not set", Text(s.StartDate, "yyyy-mm-dd")) & ". Owners: DOO " & Coalesce(s.DooAssignee, "not assigned") & ", MD " & Coalesce(s.MdAssignee, "not assigned") & ".")
                               Color: |-

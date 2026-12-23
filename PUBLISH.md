@@ -6,8 +6,10 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- On each of the five screens, display long label/message text and confirm it remains fully visible without clipped lines.
-- Open the DOO and MD review screens with and without selected offers, and confirm hidden notices do not leave blank card space.
+- Open the dashboard and confirm all three count boxes appear in one row, with each count above its name.
+- Open the dashboard with empty and populated readiness lists; confirm every heading is visible and empty lists show “None.”
+- Open both screens with populated lists; confirm each row spans the list width and its name and details are readable on separate lines.
+- Open the dashboard at a narrow and a wide window size; confirm filters wrap into rows and each filter remains at least 240 wide.
 
 ## Connect these SharePoint lists in Studio
 
