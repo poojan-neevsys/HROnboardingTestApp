@@ -656,7 +656,7 @@ Screens:
                                           FillPortions: |-
                                             =0
                                           Height: |-
-                                            =320
+                                            =40 + 56 + QuickActionsTitle_Offer.Height + ReleaseOfferButton_Offer.Height + ReleaseOfferHint_Offer.Height + OfferActionReasonInput_Offer.Height + FreezeOfferButton_Offer.Height + FreezeOfferHint_Offer.Height + RevertOfferButton_Offer.Height + RevertOfferHint_Offer.Height
                                           LayoutAlignItems: |-
                                             =LayoutAlignItems.Stretch
                                           LayoutDirection: |-
@@ -689,8 +689,10 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Bold
-                                                Height: |-
-                                                  =28
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =18
                                           - ReleaseOfferButton_Offer:
@@ -716,8 +718,10 @@ Screens:
                                                   ="Sends the offer letter once DOO and MD have approved the current version."
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =12
                                           # ST-066 AC1: reason required for freeze and revert; read by the Freeze and Revert buttons below.
@@ -758,8 +762,10 @@ Screens:
                                                   ="Pauses the offer for the selected candidate."
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =12
                                           - RevertOfferButton_Offer:
@@ -790,8 +796,10 @@ Screens:
                                                   ="Lifts an active freeze on the selected candidate's offer."
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =12
                                     - CardDetails_Offer:
@@ -807,7 +815,7 @@ Screens:
                                           FillPortions: |-
                                             =0
                                           Height: |-
-                                            =670
+                                            =40 + 96 + CardDetailsTitle_Offer.Height + Row1_Offer.Height + OfferLockedNotice.Height + OfferIncompleteNotice.Height + OfferFileError.Height + OfferPreviewLabel.Height + OfferPreview.Height + SendEligibilityNotice.Height + BtnRowNav_Offer.Height
                                           LayoutAlignItems: |-
                                             =LayoutAlignItems.Stretch
                                           LayoutDirection: |-
@@ -840,8 +848,10 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Bold
-                                                Height: |-
-                                                  =28
+                                                AutoHeight: |-
+                                                  =true
+                                                AlignInContainer: |-
+                                                  =AlignInContainer.Stretch
                                                 Size: |-
                                                   =18
                                           - Row1_Offer:
@@ -851,7 +861,9 @@ Screens:
                                                 FillPortions: |-
                                                   =0
                                                 Height: |-
-                                                  =84
+                                                  =120
+                                                LayoutWrap: |-
+                                                  =true
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Stretch
                                                 LayoutDirection: |-
@@ -881,8 +893,10 @@ Screens:
                                                               =ColorFade(ThemeText, 0)
                                                             FontWeight: |-
                                                               =FontWeight.Semibold
-                                                            Height: |-
-                                                              =20
+                                                            AutoHeight: |-
+                                                              =true
+                                                            AlignInContainer: |-
+                                                              =AlignInContainer.Stretch
                                                             Size: |-
                                                               =13
                                                       - OfferEmailInput:
@@ -899,8 +913,10 @@ Screens:
                                                               ="No existing candidate has this email."
                                                             Color: |-
                                                               =ColorFade(ThemeRed, 0)
-                                                            Height: |-
-                                                              =18
+                                                            AutoHeight: |-
+                                                              =true
+                                                            AlignInContainer: |-
+                                                              =AlignInContainer.Stretch
                                                             Size: |-
                                                               =12
                                                             Visible: |-
@@ -927,8 +943,10 @@ Screens:
                                                               =ColorFade(ThemeText, 0)
                                                             FontWeight: |-
                                                               =FontWeight.Semibold
-                                                            Height: |-
-                                                              =20
+                                                            AutoHeight: |-
+                                                              =true
+                                                            AlignInContainer: |-
+                                                              =AlignInContainer.Stretch
                                                             Size: |-
                                                               =13
                                                       - OfferTemplateDropdown:
@@ -949,8 +967,10 @@ Screens:
                                                               ="Select a template."
                                                             Color: |-
                                                               =ColorFade(ThemeRed, 0)
-                                                            Height: |-
-                                                              =18
+                                                            AutoHeight: |-
+                                                              =true
+                                                            AlignInContainer: |-
+                                                              =AlignInContainer.Stretch
                                                             Size: |-
                                                               =12
                                                             Visible: |-
@@ -1118,7 +1138,7 @@ Screens:
                                           FillPortions: |-
                                             =0
                                           Height: |-
-                                            =470
+                                            =484
                                           LayoutAlignItems: |-
                                             =LayoutAlignItems.Stretch
                                           LayoutDirection: |-
@@ -1162,7 +1182,7 @@ Screens:
                                                 FillPortions: |-
                                                   =0
                                                 Height: |-
-                                                  =62
+                                                  =120
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Stretch
                                                 LayoutDirection: |-
@@ -1173,16 +1193,18 @@ Screens:
                                                 - AcceptVersionLabel:
                                                     Control: Label
                                                     Properties:
+                                                      AutoHeight: |-
+                                                        =true
                                                       Text: |-
                                                         ="Accepted offer document version *"
                                                       Color: |-
                                                         =ColorFade(ThemeText, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
                                                       Size: |-
                                                         =13
+                                                      Width: |-
+                                                        =Parent.Width
                                                 - AcceptVersionInput:
                                                     Control: TextInput
                                                     Properties:
@@ -1190,19 +1212,23 @@ Screens:
                                                         ="Accepted offer document version"
                                                       Height: |-
                                                         =36
+                                                      Width: |-
+                                                        =Max(240, Parent.Width)
                                           - AcceptEvidenceLabel:
                                               Control: Label
                                               Properties:
+                                                AutoHeight: |-
+                                                  =true
                                                 Text: |-
                                                   ="Signed evidence file *"
                                                 Color: |-
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
                                                 Size: |-
                                                   =13
+                                                Width: |-
+                                                  =Parent.Width
                                           - AcceptanceForm:
                                               Control: Form
                                               Layout: Vertical
@@ -1317,8 +1343,10 @@ Screens:
                                                   If(IsBlank(First(AcceptEvidenceInput.Attachments).Name), "Attach the signed evidence file.","Ready to record acceptance."))))))))
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =48
+                                                AutoHeight: |-
+                                                  =true
+                                                Width: |-
+                                                  =Parent.Width
                                     - CardDecline_Offer:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1332,7 +1360,7 @@ Screens:
                                           FillPortions: |-
                                             =0
                                           Height: |-
-                                            =270
+                                            =300
                                           LayoutAlignItems: |-
                                             =LayoutAlignItems.Stretch
                                           LayoutDirection: |-
@@ -1376,7 +1404,7 @@ Screens:
                                                 FillPortions: |-
                                                   =0
                                                 Height: |-
-                                                  =62
+                                                  =120
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Stretch
                                                 LayoutDirection: |-
@@ -1387,16 +1415,18 @@ Screens:
                                                 - DeclineReasonLabel:
                                                     Control: Label
                                                     Properties:
+                                                      AutoHeight: |-
+                                                        =true
                                                       Text: |-
                                                         ="Decline reason (optional)"
                                                       Color: |-
                                                         =ColorFade(ThemeText, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
                                                       Size: |-
                                                         =13
+                                                      Width: |-
+                                                        =Parent.Width
                                                 - DeclineReasonInput:
                                                     Control: TextInput
                                                     Properties:
@@ -1468,8 +1498,10 @@ Screens:
                                                   If(c.IsInactive = true, "Candidate declined on " & Text(c.DeclineDate, "yyyy-mm-dd") & ". The case is inactive and no further tasks will start.", "The candidate has not declined.")))
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =48
+                                                AutoHeight: |-
+                                                  =true
+                                                Width: |-
+                                                  =Parent.Width
                                     - CardCorrection_Offer:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1483,7 +1515,7 @@ Screens:
                                           FillPortions: |-
                                             =0
                                           Height: |-
-                                            =230
+                                            =260
                                           LayoutAlignItems: |-
                                             =LayoutAlignItems.Stretch
                                           LayoutDirection: |-
@@ -1527,7 +1559,7 @@ Screens:
                                                 FillPortions: |-
                                                   =0
                                                 Height: |-
-                                                  =62
+                                                  =120
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Stretch
                                                 LayoutDirection: |-
@@ -1551,16 +1583,18 @@ Screens:
                                                       - RequestedCorrectionLabel:
                                                           Control: Label
                                                           Properties:
+                                                            AutoHeight: |-
+                                                              =true
                                                             Text: |-
                                                               ="Correction requested by the candidate *"
                                                             Color: |-
                                                               =ColorFade(ThemeText, 0)
                                                             FontWeight: |-
                                                               =FontWeight.Semibold
-                                                            Height: |-
-                                                              =20
                                                             Size: |-
                                                               =13
+                                                            Width: |-
+                                                              =Parent.Width
                                                       - RequestedCorrectionInput:
                                                           Control: TextInput
                                                           Properties:
@@ -1584,16 +1618,18 @@ Screens:
                                                       - RequestedCorrectionTypeLabel:
                                                           Control: Label
                                                           Properties:
+                                                            AutoHeight: |-
+                                                              =true
                                                             Text: |-
                                                               ="Type of change *"
                                                             Color: |-
                                                               =ColorFade(ThemeText, 0)
                                                             FontWeight: |-
                                                               =FontWeight.Semibold
-                                                            Height: |-
-                                                              =20
                                                             Size: |-
                                                               =13
+                                                            Width: |-
+                                                              =Parent.Width
                                                       - RequestedCorrectionTypeDropdown:
                                                           Control: ModernDropdown
                                                           Properties:
@@ -1613,8 +1649,10 @@ Screens:
                                                   If(RequestedCorrectionTypeDropdown.Selected.Value = "Material change", "Saving a material change issues a new offer version that needs DOO and MD approval again. Generate it first.", "Saving records the correction. Approvals stay as they are."))))
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =48
+                                                AutoHeight: |-
+                                                  =true
+                                                Width: |-
+                                                  =Parent.Width
                                     - CardConditions_Offer:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1628,7 +1666,7 @@ Screens:
                                           FillPortions: |-
                                             =0
                                           Height: |-
-                                            =270
+                                            =300
                                           LayoutAlignItems: |-
                                             =LayoutAlignItems.Stretch
                                           LayoutDirection: |-
@@ -1672,7 +1710,7 @@ Screens:
                                                 FillPortions: |-
                                                   =0
                                                 Height: |-
-                                                  =62
+                                                  =120
                                                 LayoutAlignItems: |-
                                                   =LayoutAlignItems.Stretch
                                                 LayoutDirection: |-
@@ -1683,16 +1721,18 @@ Screens:
                                                 - ConditionsLabel:
                                                     Control: Label
                                                     Properties:
+                                                      AutoHeight: |-
+                                                        =true
                                                       Text: |-
                                                         ="Conditions of the conditional acceptance *"
                                                       Color: |-
                                                         =ColorFade(ThemeText, 0)
                                                       FontWeight: |-
                                                         =FontWeight.Semibold
-                                                      Height: |-
-                                                        =20
                                                       Size: |-
                                                         =13
+                                                      Width: |-
+                                                        =Parent.Width
                                                 - ConditionsInput:
                                                     Control: TextInput
                                                     Properties:
@@ -1768,8 +1808,10 @@ Screens:
                                                   "Conditions unresolved. The acceptance is not final.  Conditions: " & c.AcceptanceConditions)))))
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =48
+                                                AutoHeight: |-
+                                                  =true
+                                                Width: |-
+                                                  =Parent.Width
                                     - CardRevised_Offer:
                                         Control: GroupContainer@1.5.0
                                         Variant: AutoLayout
@@ -1783,7 +1825,7 @@ Screens:
                                           FillPortions: |-
                                             =0
                                           Height: |-
-                                            =200
+                                            =168
                                           LayoutAlignItems: |-
                                             =LayoutAlignItems.Stretch
                                           LayoutDirection: |-
@@ -1888,8 +1930,10 @@ Screens:
                                                   "Ready. Issuing version " & OfferGenerated.DocVersion & " supersedes version " & c.OfferDocumentVersion & " and requires DOO then MD approval.")))))
                                                 Color: |-
                                                   =ColorFade(ThemeMuted, 0)
-                                                Height: |-
-                                                  =48
+                                                AutoHeight: |-
+                                                  =true
+                                                Width: |-
+                                                  =Parent.Width
                               - RightCol_Offer:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
