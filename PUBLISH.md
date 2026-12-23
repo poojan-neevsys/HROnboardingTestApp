@@ -2,13 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- Open a case assigned to the current DOO or MD and try each decision; confirm unauthorized users cannot decide, successful saves navigate to My tasks, and failures do not navigate.
-- Leave the comment blank or enter only whitespace: Return to HR and Reject should be disabled; enter a comment and confirm either action saves it.
-
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:

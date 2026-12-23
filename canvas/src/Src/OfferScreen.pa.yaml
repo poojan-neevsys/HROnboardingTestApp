@@ -2478,7 +2478,7 @@ Screens:
                                                     Control: Button
                                                     Properties:
                                                       Text: |-
-                                                        ="Send packet to candidate"
+                                                        =If(ConfirmSendOffer = true, "Confirm: send packet to candidate", "Send packet to candidate")
                                                       FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
@@ -2491,6 +2491,8 @@ Screens:
                                                         =// ST-010 AC1: send only when DOO and MD approved the exact, nonblank current version
                                                         // ST-010 AC2: on failure nothing is recorded, so the offer stays unsent
                                                         // ST-010 AC3: on success record the returned message ID
+                                                        // AB#UX-11, criterion 1: the first press asks for confirmation; the second press sends
+                                                        If(ConfirmSendOffer = true, Set(ConfirmSendOffer, false);
                                                         With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
                                                         // ST-019 AC1: an inactive (declined) case never starts the send task
                                                         // AB#338b231d, ST-066 AC2: a frozen case blocks the send
@@ -2499,15 +2501,16 @@ Screens:
                                                         // A retained ID is reused only for the same candidate, offer version and packet content
                                                         If(PendingOfferMessage.Email <> c.Email || PendingOfferMessage.Version <> c.OfferDocumentVersion || PendingOfferMessage.Packet <> c.PacketDocuments || IsBlank(PendingOfferMessage.Id),
                                                         // AB#338b231d, ST-083 AC1: the email carries no packet document content (sensitive documents stay out of emails); the candidate is told the packet is ready and asked to contact HR
-                                                        Set(SentMessageId, IfError(Office365Outlook.SendEmailV2(c.Email, "Your offer packet", "Your offer packet is ready. Please contact HR to receive your documents."); "sent-" & Text(GUID()), ""));
+                                                        Set(SentMessageId, IfError(Office365Outlook.SendEmailV2(c.Email, "Your offer packet", Substitute("Your offer packet is ready." & Char(10) & "Please contact HR to receive your documents.", Char(10), "<br>"), {IsHtml: true});"sent-" & Text(GUID()), ""));
                                                         Set(PendingOfferMessage, {Email: c.Email, Version: c.OfferDocumentVersion, Packet: c.PacketDocuments, Id: SentMessageId}));
                                                         If(IsBlank(PendingOfferMessage.Id),
                                                         Notify("The packet could not be sent. The offer remains unsent.", NotificationType.Error),
-                                                        Patch(Candidates, c, {OfferMessageId: PendingOfferMessage.Id});
+                                                        Patch(Candidates, c, {OfferMessageId: PendingOfferMessage.Id, ReleaseTaskStatus: "Released"});
                                                         If(IsEmpty(Errors(Candidates)),
                                                         Set(PendingOfferMessage, {Email: "", Version: "", Packet: "", Id: ""});
                                                         Notify("Packet sent and message ID recorded.", NotificationType.Success),
                                                         Notify("The message ID could not be saved, so the offer is not marked as sent. Select Send again to retry saving.", NotificationType.Error)))))
+                                                        , Set(ConfirmSendOffer, true); Notify("Select Send packet to candidate again to confirm.", NotificationType.Warning))
                                                       Width: |-
                                                         =210
                                                 - QuickSendHint_Offer:
