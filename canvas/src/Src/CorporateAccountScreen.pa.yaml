@@ -143,12 +143,63 @@ Screens:
                     If(CountRows(Split(Trim(c.LegalName), " ")) < 2,
                     Notify("The candidate legal name needs a first and last name.", NotificationType.Error),
                     With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Value) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Value) & "@" & CorporateEmailDomain},
+                    // ST-073 AC2 (BR-012): on a collision nothing is staged; the collision is logged on the candidate for the administrator (HR) to resolve.
                     If(!IsBlank(LookUp(Candidates, CorporateUPN = upn)) || !IsBlank(LookUp(Candidates, Email = upn)),
-                    Notify("That corporate email already exists. No account was staged.", NotificationType.Error),
+                    // ST-073 AC2: the collision is logged on the candidate and its status marks it for the administrator (HR, HrUserEmail) to resolve through ResolveCollisionButton. The log write is checked before the user is told it was recorded.
+                    With({collisionLine: c.NotificationLog & Char(10) & "ST-073 collision on " & Text(Today(), "yyyy-mm-dd") & ": " & upn & " already exists. Resolution by administrator " & HrUserEmail & " is required."},
+                    Patch(Candidates, c, {NotificationLog: collisionLine, AccountStatus: "Collision pending administrator resolution"});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("That corporate email already exists. No account was staged. The administrator has been asked to resolve it.", NotificationType.Error),
+                    Notify("The collision could not be logged. Try again.", NotificationType.Error))),
                     Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary"});
                     If(IsEmpty(Errors(Candidates)),
                     Notify("Corporate email " & upn & " recorded with sign-in disabled.", NotificationType.Success),
                     Notify("The account could not be recorded.", NotificationType.Error)))))))))
+            - CollisionResolveLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Resolve a corporate email collision (administrator): enter a different firstname.lastname@neevsys.com address for the candidate"
+                  Height: |-
+                    =40
+            - CollisionResolutionInput:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Resolved corporate email"
+                  Placeholder: |-
+                    ="For example: firstname.lastname2@neevsys.com"
+                  Height: |-
+                    =40
+                  Width: |-
+                    =320
+            - ResolveCollisionButton:
+                Control: ModernButton
+                Properties:
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Resolve collision"
+                  Height: |-
+                    =40
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  OnSelect: |-
+                    =// ST-073 AC2 (BR-012): an administrator resolves a pending collision by recording a different firstname.lastname@domain address. The new address is checked for the domain and format and for collisions before anything is written. Only a candidate whose status is pending resolution can be changed.
+                    With({c: LookUp(Candidates, Email = Lower(Trim(CandidateEmailInput.Value))), newUpn: Lower(Trim(CollisionResolutionInput.Text)), suffix: "@" & CorporateEmailDomain},
+                    If(!CanUseHrScreens || IsBlank(c),
+                    Notify("Enter the candidate email. Only HR can resolve a collision.", NotificationType.Error),
+                    If(c.AccountStatus <> "Collision pending administrator resolution",
+                    Notify("No collision is pending for this candidate.", NotificationType.Error),
+                    If(Len(newUpn) <= Len(suffix) || Right(newUpn, Len(suffix)) <> suffix || Find(".", newUpn) < 2 || Find(".", newUpn) >= Len(newUpn) - Len(suffix),
+                    Notify("Enter the resolved email as firstname.lastname" & suffix & ".", NotificationType.Error),
+                    If(!IsBlank(LookUp(Candidates, CorporateUPN = newUpn)) || !IsBlank(LookUp(Candidates, Email = newUpn)),
+                    Notify("That corporate email already exists. Choose another.", NotificationType.Error),
+                    With({resolvedLine: c.NotificationLog & Char(10) & "ST-073 collision resolved on " & Text(Today(), "yyyy-mm-dd") & " by administrator " & HrUserEmail & ": " & newUpn & " recorded."},
+                    Patch(Candidates, c, {CorporateUPN: newUpn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary", NotificationLog: resolvedLine});
+                    If(IsEmpty(Errors(Candidates)),
+                    Notify("Corporate email " & newUpn & " recorded with sign-in disabled.", NotificationType.Success),
+                    Notify("The resolution could not be saved.", NotificationType.Error))))))))
             - EnableSignInButton:
                 Control: Button
                 Properties:
