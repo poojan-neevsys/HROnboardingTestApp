@@ -1,0 +1,158 @@
+Screens:
+  AuditLogScreen:
+    Properties:
+      Fill: |-
+        =ColorFade(ThemeBg, 0)
+    Children:
+      - NoAccessLabel_AuditLog:
+          Control: ModernText
+          Properties:
+            Text: |-
+              ="You don't have access to this screen."
+            Width: |-
+              =320
+            Height: |-
+              =40
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - AuditLogBody:
+          # AB#ST-084, NFR-006: audit events are versioned and attributable. Each event is a new AuditEvents row;
+          # the screen only creates rows and shows them. No control edits or patches an existing row, so users cannot edit an event.
+          # AB#ST-084, criterion 1: the in-app guard is create-only. The AuditEvents SharePoint list must also grant HR users
+          # Add/View only (no Edit or Delete) in SharePoint itself; lists.json cannot set list permissions.
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+            Visible: |-
+              =CanUseHrScreens
+          Children:
+            - AuditLogTitle:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Audit log: versioned events with the actor (read only)"
+                  Width: |-
+                    =Parent.Width
+            - AuditRecordKeyLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Record key (for example, the candidate email)"
+                  Width: |-
+                    =Parent.Width
+            - AuditRecordKeyInput:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Record key"
+                  Placeholder: |-
+                    ="For example: candidate@neevsys.com"
+                  Width: |-
+                    =Parent.Width
+            - AuditEventTypeLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Event type"
+                  Width: |-
+                    =Parent.Width
+            - AuditEventTypeInput:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Event type"
+                  Placeholder: |-
+                    ="For example: offer approved"
+                  Width: |-
+                    =Parent.Width
+            - AuditDetailsLabel:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Details"
+                  Width: |-
+                    =Parent.Width
+            - AuditDetailsInput:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Details"
+                  Placeholder: |-
+                    ="Describe the event"
+                  Width: |-
+                    =Parent.Width
+            - RecordAuditEventButton:
+                # AB#ST-084, criterion 2: the version is the next number for the record key and the actor is the signed-in user.
+                Control: ModernButton
+                Properties:
+                  AccessibleLabel: |-
+                    ="Record audit event"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Record event"
+                  Height: |-
+                    =40
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  OnSelect: |-
+                    =If(CanUseHrScreens && !IsBlank(Trim(AuditRecordKeyInput.Text)) && !IsBlank(Trim(AuditEventTypeInput.Text)) && !IsBlank(Trim(AuditDetailsInput.Text)), Patch(AuditEvents, Defaults(AuditEvents), {Title: Trim(AuditRecordKeyInput.Text), RecordKey: Trim(AuditRecordKeyInput.Text), EventType: Trim(AuditEventTypeInput.Text), Version: Coalesce(First(Sort(Filter(AuditEvents, RecordKey = Trim(AuditRecordKeyInput.Text)), Version, SortOrder.Descending)).Version, 0) + 1, Actor: User().Email, EventDate: Now(), Details: Trim(AuditDetailsInput.Text)}); If(IsEmpty(Errors(AuditEvents)), Notify("Audit event recorded.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error)), Notify("Only HR can record audit events. Enter a record key, event type and details.", NotificationType.Error))
+            - AuditEventGallery:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  AccessibleLabel: |-
+                    ="Audit events"
+                  Height: |-
+                    =400
+                  Items: |-
+                    =Sort(AuditEvents, EventDate, SortOrder.Descending)
+                  TemplateSize: |-
+                    =48
+                  Visible: |-
+                    =CanUseHrScreens
+                Children:
+                  - AuditEventItemText:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="Version " & ThisItem.Version & " | " & ThisItem.EventType & " | " & ThisItem.RecordKey & " | Actor: " & ThisItem.Actor & " | " & Text(ThisItem.EventDate, "yyyy-mm-dd hh:mm") & " | " & ThisItem.Details
+                        Wrap: |-
+                          =true
+                        Width: |-
+                          =Parent.TemplateWidth
+            - AuditBackButton:
+                Control: ModernButton
+                Properties:
+                  AccessibleLabel: |-
+                    ="Back to dashboard"
+                  Text: |-
+                    ="Back to dashboard"
+                  Height: |-
+                    =40
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  OnSelect: |-
+                    =Navigate(DashboardScreen, ScreenTransition.None)
