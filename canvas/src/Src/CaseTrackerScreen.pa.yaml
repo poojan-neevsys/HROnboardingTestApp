@@ -431,6 +431,18 @@ Screens:
                                             =36
                                           Width: |-
                                             =96
+                                    # ST-066 AC1: reason required for freeze and revert; read by the Freeze and Revert row buttons.
+                                    - OnboardingActionReasonInput_Tracker:
+                                        Control: TextInput
+                                        Properties:
+                                          AccessibleLabel: |-
+                                            ="Reason for freeze or revert"
+                                          HintText: |-
+                                            ="Reason for freeze or revert (required)"
+                                          Height: |-
+                                            =36
+                                          Width: |-
+                                            =280
                               # UI-07 (ST-061): Onboarding Requests table. Columns: Offer ID (link), Employee Name, Job Title, Department, Joining Date, Status (colored badge), Last Updated, row actions. Rows come from colOnboardingRequests and are reloaded after each action.
                               - OnboardingTableHeader_Tracker:
                                   Control: GroupContainer@1.5.0
@@ -671,8 +683,11 @@ Screens:
                                                       Visible: |-
                                                         =ThisItem.FreezeStatus <> "Frozen"
                                                       OnSelect: |-
-                                                        =Patch(Candidates, ThisItem, {FreezeStatus: "Frozen", FreezeChangedOn: Now()});
-                                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding request frozen.", NotificationType.Success), Notify("The onboarding request could not be frozen.", NotificationType.Error));
+                                                        =// ST-066 AC1: freeze needs a reason and an eligible request (not already frozen, reverted, accepted, inactive, onboarded or removed)
+                                                        If(Len(Trim(OnboardingActionReasonInput_Tracker.Value)) = 0 || ThisItem.FreezeStatus = "Frozen" || ThisItem.CorrectionStatus = "Reverted" || !IsBlank(ThisItem.AcceptanceDate) || ThisItem.IsInactive = true || ThisItem.ConvertedToEmployee = true || ThisItem.RemovedFromActive = true,
+                                                        Notify("The onboarding request cannot be frozen. Enter a reason and choose an eligible request.", NotificationType.Error),
+                                                        Patch(Candidates, ThisItem, {FreezeStatus: "Frozen", FreezeReason: Trim(OnboardingActionReasonInput_Tracker.Value), FreezeChangedOn: Now()});
+                                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding request frozen.", NotificationType.Success), Notify("The onboarding request could not be frozen.", NotificationType.Error)));
                                                         ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
                                                 - ResumeRowButton_Tracker:
                                                     Control: Button
@@ -711,8 +726,11 @@ Screens:
                                                       Width: |-
                                                         =84
                                                       OnSelect: |-
-                                                        =Patch(Candidates, ThisItem, {CorrectionStatus: "Reverted", CorrectionCreatedOn: Now()});
-                                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding request reverted.", NotificationType.Success), Notify("The onboarding request could not be reverted.", NotificationType.Error));
+                                                        =// ST-066 AC1: revert needs a reason and an eligible request (not already reverted, inactive, onboarded or removed)
+                                                        If(Len(Trim(OnboardingActionReasonInput_Tracker.Value)) = 0 || ThisItem.CorrectionStatus = "Reverted" || ThisItem.IsInactive = true || ThisItem.ConvertedToEmployee = true || ThisItem.RemovedFromActive = true,
+                                                        Notify("The onboarding request cannot be reverted. Enter a reason and choose an eligible request.", NotificationType.Error),
+                                                        Patch(Candidates, ThisItem, {CorrectionStatus: "Reverted", RevertReason: Trim(OnboardingActionReasonInput_Tracker.Value), CorrectionCreatedOn: Now()});
+                                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding request reverted.", NotificationType.Success), Notify("The onboarding request could not be reverted.", NotificationType.Error)));
                                                         ClearCollect(colOnboardingRequests, Filter(Candidates, RemovedFromActive <> true))
                                                 - MoreRowButton_Tracker:
                                                     Control: Button
@@ -1541,8 +1559,9 @@ Screens:
                                     OnSelect: |-
                                       =// ST-051 AC2 (FR-088): a task is marked done only if it is not done yet and its prerequisite is done. Tasks whose prerequisites are met are not blocked by each other, so they can be marked in any order. ST-053 AC1 (FR-094): confirming a step needs verification evidence; who confirmed, when, the evidence and the external ID are recorded in SetupEvidence and DecisionHistory. ST-053 AC2 (FR-094): an override of the prerequisite check needs a reason and is audited in DecisionHistory.
                                       With({c: LookUp(Candidates, Email = TrackerCandidateDropdown.Selected.Email), task: SetupTaskDropdown.Selected.Task, evidence: Trim(SetupEvidenceInput.Value), externalId: Trim(SetupExternalIdInput.Value), overrideChosen: SetupOverrideDropdown.Selected.Value = "Yes", overrideReason: Trim(SetupOverrideReasonInput.Value)},
-                                      If(UserRole <> "HR" || IsBlank(c.Email) || IsBlank(c.SetupChecklist) || IsBlank(task) || IsBlank(evidence),
-                                      Notify("The task cannot be confirmed. Generate the checklist, choose a task and enter the verification evidence.", NotificationType.Error),
+                                      // AB#338b231d, ST-066 AC2: provisioning (setup task confirmation) is blocked while the case is frozen
+                                      If(UserRole <> "HR" || IsBlank(c.Email) || IsBlank(c.SetupChecklist) || IsBlank(task) || IsBlank(evidence) || c.FreezeStatus = "Frozen",
+                                      Notify("The task cannot be confirmed. Generate the checklist, choose a task and enter the verification evidence. A frozen case cannot be provisioned.", NotificationType.Error),
                                       With({done: Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10), prereq: LookUp(Table({Task: "Confirm offer accepted", Owner: HrUserEmail, DueDays: 0, DependsOn: ""}, {Task: "Prepare employee folder", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Create corporate account", Owner: HrUserEmail, DueDays: 2, DependsOn: "Confirm offer accepted"}, {Task: "Order laptop", Owner: HrUserEmail, DueDays: 5, DependsOn: "Confirm offer accepted"}, {Task: "Set up payroll", Owner: PayrollAccountsEmail, DueDays: 3, DependsOn: "Confirm offer accepted"}), Task = task).DependsOn},
                                       With({prereqMissing: prereq <> "" && IsBlank(Find(Char(10) & prereq & Char(10), done))},
                                       If(!IsBlank(Find(Char(10) & task & Char(10), done)) || (prereqMissing && !overrideChosen),

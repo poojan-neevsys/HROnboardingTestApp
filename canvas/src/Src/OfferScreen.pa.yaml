@@ -674,6 +674,16 @@ Screens:
                                                   =24
                                                 Size: |-
                                                   =12
+                                          # ST-066 AC1: reason required for freeze and revert; read by the Freeze and Revert buttons below.
+                                          - OfferActionReasonInput_Offer:
+                                              Control: TextInput
+                                              Properties:
+                                                AccessibleLabel: |-
+                                                  ="Reason for freeze or revert"
+                                                HintText: |-
+                                                  ="Reason for freeze or revert (required)"
+                                                Height: |-
+                                                  =36
                                           - FreezeOfferButton_Offer:
                                               Control: Button
                                               Properties:
@@ -689,7 +699,12 @@ Screens:
                                                 DisplayMode: |-
                                                   =If(UserRole = "HR" && With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, !IsBlank(c.Email) && c.IsInactive <> true && c.ConvertedToEmployee <> true && IsBlank(c.AcceptanceDate) && c.FreezeStatus <> "Frozen"), DisplayMode.Edit, DisplayMode.Disabled)
                                                 OnSelect: |-
-                                                  =With({rec: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, Patch(Candidates, rec, {FreezeStatus: "Frozen", FreezeChangedOn: Now()}); If(IsEmpty(Errors(Candidates)), Notify("Offer frozen.", NotificationType.Success), Notify("The offer could not be frozen.", NotificationType.Error)))
+                                                  =// ST-066 AC1: freeze needs a reason and an eligible offer (not already frozen, reverted, onboarded, removed or inactive)
+                                                  With({rec: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                                                  If(Len(Trim(OfferActionReasonInput_Offer.Value)) = 0 || IsBlank(rec.Email) || rec.FreezeStatus = "Frozen" || rec.CorrectionStatus = "Reverted" || rec.ConvertedToEmployee = true || rec.RemovedFromActive = true || rec.IsInactive = true,
+                                                  Notify("The offer cannot be frozen. Enter a reason and choose an eligible offer.", NotificationType.Error),
+                                                  Patch(Candidates, rec, {FreezeStatus: "Frozen", FreezeReason: Trim(OfferActionReasonInput_Offer.Value), FreezeChangedOn: Now()});
+                                                  If(IsEmpty(Errors(Candidates)), Notify("Offer frozen.", NotificationType.Success), Notify("The offer could not be frozen.", NotificationType.Error))))
                                           - FreezeOfferHint_Offer:
                                               Control: Label
                                               Properties:
@@ -716,7 +731,12 @@ Screens:
                                                 DisplayMode: |-
                                                   =If(UserRole = "HR" && With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, !IsBlank(c.Email) && c.FreezeStatus = "Frozen"), DisplayMode.Edit, DisplayMode.Disabled)
                                                 OnSelect: |-
-                                                  =With({rec: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, Patch(Candidates, rec, {FreezeStatus: "", FreezeChangedOn: Now()}); If(IsEmpty(Errors(Candidates)), Notify("Freeze reverted.", NotificationType.Success), Notify("The freeze could not be reverted.", NotificationType.Error)))
+                                                  =// ST-066 AC1: revert needs a reason and a frozen offer (not reverted, onboarded, removed or inactive)
+                                                  With({rec: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
+                                                  If(Len(Trim(OfferActionReasonInput_Offer.Value)) = 0 || IsBlank(rec.Email) || rec.FreezeStatus <> "Frozen" || rec.ConvertedToEmployee = true || rec.RemovedFromActive = true || rec.IsInactive = true,
+                                                  Notify("The freeze cannot be reverted. Enter a reason and choose a frozen offer.", NotificationType.Error),
+                                                  Patch(Candidates, rec, {FreezeStatus: "", FreezeChangedOn: Now()});
+                                                  If(IsEmpty(Errors(Candidates)), Notify("Freeze reverted.", NotificationType.Success), Notify("The freeze could not be reverted.", NotificationType.Error))))
                                           - RevertOfferHint_Offer:
                                               Control: Label
                                               Properties:
@@ -2339,8 +2359,9 @@ Screens:
                                                         =// ST-015 AC2: a corrected resubmission resets the approvals, so it starts again at the DOO
                                                         // ST-008 AC1 and AC2: record one pending DOO approval per candidate and version on the candidate (blocked once locked), then lock the offer version
                                                         // AB#338b231d, ST-065 AC1: block submission when a required offer field is missing or the saved version is not approval-ready (no template, version, file name, document version or letter body)
+                                                        // AB#338b231d, ST-066 AC2: a frozen case cannot start DOO approval
                                                         With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
-                                                        If(UserRole <> "HR" || c.IsInactive = true || c.OfferLocked = true || IsBlank(c.OfferTemplateName) || IsBlank(c.OfferTemplateVersion) || IsBlank(c.OfferFileName) || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
+                                                        If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || c.OfferLocked = true || IsBlank(c.OfferTemplateName) || IsBlank(c.OfferTemplateVersion) || IsBlank(c.OfferFileName) || IsBlank(c.OfferDocumentVersion) || IsBlank(c.OfferLetterBody) || IsBlank(c.LegalName) || IsBlank(c.Phone) || IsBlank(c.Role) || IsBlank(c.Department) || IsBlank(c.StartDate) || IsBlank(c.Compensation) || IsBlank(c.PayBasis) || IsBlank(c.Currency),
                                                         Notify("The draft cannot be submitted. It is incomplete or already submitted.", NotificationType.Error),
                                                         Patch(Candidates, c, {OfferLocked: true, SubmittedOfferVersion: c.OfferDocumentVersion, DooApprovalStatus: "Pending", DooApprovalVersion: c.OfferDocumentVersion, DooAssignee: DooAssigneeEmail, MdApprovalStatus: "", MdApprovalVersion: "", CorrectionStatus: If(c.CorrectionStatus = "Open", "Done", c.CorrectionStatus)});
                                                         If(IsEmpty(Errors(Candidates)), Notify("Offer submitted for DOO review and locked.", NotificationType.Success), Notify("The offer could not be locked.", NotificationType.Error))))
@@ -2382,7 +2403,7 @@ Screens:
                                                       FontColor: |-
                                                         =ColorFade(ThemeCard, 0)
                                                       DisplayMode: |-
-                                                        =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && c.IsInactive <> true && !OfferCandidateError.Visible && !IsBlank(c.OfferDocumentVersion) && c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.MdApprovalVersion = c.OfferDocumentVersion && !IsBlank(c.PacketDocuments) && IsBlank(c.OfferMessageId), DisplayMode.Edit, DisplayMode.Disabled))
+                                                        =With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))}, If(UserRole = "HR" && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && !OfferCandidateError.Visible && !IsBlank(c.OfferDocumentVersion) && c.DooApprovalStatus = "Approved" && c.MdApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.MdApprovalVersion = c.OfferDocumentVersion && !IsBlank(c.PacketDocuments) && IsBlank(c.OfferMessageId), DisplayMode.Edit, DisplayMode.Disabled))
                                                       BasePaletteColor: |-
                                                         =ColorFade(ThemeGreen, 0)
                                                       Height: |-
@@ -2393,7 +2414,8 @@ Screens:
                                                         // ST-010 AC3: on success record the returned message ID
                                                         With({c: LookUp(Candidates, Email = Trim(OfferEmailInput.Value))},
                                                         // ST-019 AC1: an inactive (declined) case never starts the send task
-                                                        If(UserRole <> "HR" || c.IsInactive = true || IsBlank(c.OfferDocumentVersion) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion || IsBlank(c.PacketDocuments) || !IsBlank(c.OfferMessageId),
+                                                        // AB#338b231d, ST-066 AC2: a frozen case blocks the send
+                                                        If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || IsBlank(c.OfferDocumentVersion) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion || IsBlank(c.PacketDocuments) || !IsBlank(c.OfferMessageId),
                                                         Notify("The packet cannot be sent. Both the DOO and the MD must approve the current offer version, and a saved packet is required.", NotificationType.Error),
                                                         // A retained ID is reused only for the same candidate, offer version and packet content
                                                         If(PendingOfferMessage.Email <> c.Email || PendingOfferMessage.Version <> c.OfferDocumentVersion || PendingOfferMessage.Packet <> c.PacketDocuments || IsBlank(PendingOfferMessage.Id),
