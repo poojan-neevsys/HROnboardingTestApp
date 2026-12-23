@@ -1,0 +1,581 @@
+# UX-07: HR-only candidate form. Adds a candidate (SelectedCaseId blank) or edits SelectedCaseId. Saves never start an approval.
+Screens:
+  CandidateFormScreen:
+    Properties:
+      Fill: |-
+        =ThemeBg
+      OnVisible: |-
+        =UpdateContext({ctxCand: LookUp(Candidates, ID = SelectedCaseId), ctxJob: Blank(), ctxSaveAttempt: false, ctxFirstTouched: false, ctxLastTouched: false, ctxEmailTouched: false});
+        // UX-07: job and pay are read-only while an offer is submitted (OfferLocked or SubmittedOfferVersion set), unless it was returned (CorrectionStatus = "Returned").
+        UpdateContext({ctxLocked: (ctxCand.OfferLocked = true || !IsBlank(ctxCand.SubmittedOfferVersion)) && ctxCand.CorrectionStatus <> "Returned"})
+    Children:
+      - NoAccessLabel_CF:
+          Control: ModernText
+          Properties:
+            AccessibleLabel: |-
+              ="No access message"
+            Text: |-
+              ="You don't have access to this screen."
+            Color: |-
+              =ThemeText
+            Height: |-
+              =40
+            Width: |-
+              =320
+            X: |-
+              =24
+            Y: |-
+              =24
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - NoAccessHomeButton_CF:
+          Control: ModernButton
+          Properties:
+            AccessibleLabel: |-
+              ="Go to Home"
+            Text: |-
+              ="Home"
+            Height: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            X: |-
+              =NoAccessLabel_CF.X + NoAccessLabel_CF.Width + 12
+            Y: |-
+              =24
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =Not(CanUseHrScreens)
+      - FormRoot_CF:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Visible: |-
+              =CanUseHrScreens
+            Fill: |-
+              =ThemeBg
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutGap: |-
+              =12
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+          Children:
+            - FormTitle_CF:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    =If(IsBlank(SelectedCaseId), "Page title: New candidate", "Page title: Edit candidate")
+                  Text: |-
+                    =If(IsBlank(SelectedCaseId), "New candidate", "Edit candidate")
+                  Color: |-
+                    =ThemeText
+                  FontWeight: |-
+                    =FontWeight.Bold
+                  Size: |-
+                    =20
+            - RequisitionLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Requisition"
+                  Color: |-
+                    =ThemeMuted
+            - RequisitionDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Requisition"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormRequisitionChoices
+                  Default: |-
+                    ={Value: ctxCand.RequisitionRef}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  OnChange: |-
+                    =UpdateContext({ctxJob: LookUp(Requisitions, Title = RequisitionDropdown_CF.Selected.Value)})
+                  Width: |-
+                    =400
+            - RequisitionFilledText_CF:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    ="Requisition filled in"
+                  Text: |-
+                    ="Filled in from " & RequisitionDropdown_CF.Selected.Value & ". You can change any field."
+                  Color: |-
+                    =ThemeMuted
+                  Size: |-
+                    =14
+                  Visible: |-
+                    =!IsBlank(RequisitionDropdown_CF.Selected.Value)
+            - FirstNameLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="First name"
+                  Color: |-
+                    =ThemeMuted
+            - FirstNameInput_CF:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="First name"
+                  Default: |-
+                    =First(Split(Trim(ctxCand.LegalName), " ")).Value
+                  Placeholder: |-
+                    ="First name"
+                  Required: |-
+                    =true
+                  TriggerOutput: |-
+                    =TriggerOutput.FocusOut
+                  OnChange: |-
+                    =UpdateContext({ctxFirstTouched: true})
+                  ValidationState: |-
+                    =If((ctxFirstTouched || ctxSaveAttempt) && IsBlank(Trim(FirstNameInput_CF.Text)), ValidationState.Error, ValidationState.None)
+                  Width: |-
+                    =400
+            - FirstNameError_CF:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    ="First name error"
+                  Text: |-
+                    ="Enter a first name."
+                  Color: |-
+                    =ThemeRed
+                  Size: |-
+                    =12
+                  Visible: |-
+                    =(ctxFirstTouched || ctxSaveAttempt) && IsBlank(Trim(FirstNameInput_CF.Text))
+            - LastNameLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Last name"
+                  Color: |-
+                    =ThemeMuted
+            - LastNameInput_CF:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Last name"
+                  Default: |-
+                    =Trim(Right(ctxCand.LegalName, Len(ctxCand.LegalName) - Len(First(Split(ctxCand.LegalName, " ")).Value)))
+                  Placeholder: |-
+                    ="Last name"
+                  Required: |-
+                    =true
+                  TriggerOutput: |-
+                    =TriggerOutput.FocusOut
+                  OnChange: |-
+                    =UpdateContext({ctxLastTouched: true})
+                  ValidationState: |-
+                    =If((ctxLastTouched || ctxSaveAttempt) && IsBlank(Trim(LastNameInput_CF.Text)), ValidationState.Error, ValidationState.None)
+                  Width: |-
+                    =400
+            - LastNameError_CF:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    ="Last name error"
+                  Text: |-
+                    ="Enter a last name."
+                  Color: |-
+                    =ThemeRed
+                  Size: |-
+                    =12
+                  Visible: |-
+                    =(ctxLastTouched || ctxSaveAttempt) && IsBlank(Trim(LastNameInput_CF.Text))
+            - PreferredNameLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Preferred name"
+                  Color: |-
+                    =ThemeMuted
+            - PreferredNameInput_CF:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Preferred name"
+                  Default: |-
+                    =ctxCand.PreferredName
+                  Width: |-
+                    =400
+            - EmailLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Email"
+                  Color: |-
+                    =ThemeMuted
+            - EmailInput_CF:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Email"
+                  Default: |-
+                    =ctxCand.Email
+                  Placeholder: |-
+                    ="name@example.com"
+                  Required: |-
+                    =true
+                  TriggerOutput: |-
+                    =TriggerOutput.FocusOut
+                  OnChange: |-
+                    =UpdateContext({ctxEmailTouched: true})
+                  ValidationState: |-
+                    =If((ctxEmailTouched || ctxSaveAttempt) && (IsBlank(Trim(EmailInput_CF.Text)) || !("@" in Trim(EmailInput_CF.Text)) || !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1)))), ValidationState.Error, ValidationState.None)
+                  Width: |-
+                    =400
+            - EmailError_CF:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    ="Email error"
+                  Text: |-
+                    =If(IsBlank(Trim(EmailInput_CF.Text)), "Enter an email.", !("@" in Trim(EmailInput_CF.Text)), "Enter a valid email.", "This email is already used by another candidate.")
+                  Color: |-
+                    =ThemeRed
+                  Size: |-
+                    =12
+                  Visible: |-
+                    =(ctxEmailTouched || ctxSaveAttempt) && (IsBlank(Trim(EmailInput_CF.Text)) || !("@" in Trim(EmailInput_CF.Text)) || !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1))))
+            - PhoneLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Phone"
+                  Color: |-
+                    =ThemeMuted
+            - PhoneInput_CF:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Phone"
+                  Default: |-
+                    =ctxCand.Phone
+                  Width: |-
+                    =400
+            - PositionLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Position"
+                  Color: |-
+                    =ThemeMuted
+            - PositionDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Position"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormPositionChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.Position, ctxCand.Role)}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - DepartmentLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Department"
+                  Color: |-
+                    =ThemeMuted
+            - DepartmentDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Department"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormDepartmentChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.Department, ctxCand.Department)}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - EmploymentTypeLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Employment type"
+                  Color: |-
+                    =ThemeMuted
+            - EmploymentTypeDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Employment type"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormEmploymentTypeChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.EmploymentType, ctxCand.EmploymentType)}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - LocationLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Location"
+                  Color: |-
+                    =ThemeMuted
+            - LocationDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Location"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormLocationChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.WorkLocation, ctxCand.WorkLocation)}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - ManagerLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Manager"
+                  Color: |-
+                    =ThemeMuted
+            - ManagerDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Manager"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormManagerChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.ReportingManager, ctxCand.ReportingManager)}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - StartDateLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Start date"
+                  Color: |-
+                    =ThemeMuted
+            - StartDatePicker_CF:
+                Control: ModernDatePicker
+                Properties:
+                  AccessibleLabel: |-
+                    ="Start date"
+                  DefaultDate: |-
+                    =ctxCand.StartDate
+                  Placeholder: |-
+                    ="Pick a start date"
+                  Width: |-
+                    =400
+            - PayBasisLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Pay basis"
+                  Color: |-
+                    =ThemeMuted
+            - PayBasisDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Pay basis"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormPayBasisChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.PayBasis, ctxCand.PayBasis)}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - CurrencyLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Currency"
+                  Color: |-
+                    =ThemeMuted
+            - CurrencyDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Currency"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormCurrencyChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.Currency, ctxCand.Currency)}
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - AmountLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Amount"
+                  Color: |-
+                    =ThemeMuted
+            - AmountInput_CF:
+                Control: ModernNumberInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Amount"
+                  Default: |-
+                    =ctxCand.Compensation
+                  DisplayMode: |-
+                    =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                  Width: |-
+                    =400
+            - OfferTemplateLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Offer template"
+                  Color: |-
+                    =ThemeMuted
+            - OfferTemplateDropdown_CF:
+                Control: ModernDropdown
+                Properties:
+                  AccessibleLabel: |-
+                    ="Offer template"
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =FormOfferTemplateChoices
+                  Default: |-
+                    ={Value: Coalesce(ctxJob.OfferTemplateName, ctxCand.OfferTemplateName)}
+                  Width: |-
+                    =400
+            - ExtraTermsLabel_CF:
+                Control: ModernText
+                Properties:
+                  Text: |-
+                    ="Extra terms"
+                  Color: |-
+                    =ThemeMuted
+            - ExtraTermsInput_CF:
+                Control: ModernTextInput
+                Properties:
+                  AccessibleLabel: |-
+                    ="Extra terms"
+                  Default: |-
+                    =ctxCand.ApprovedTerms
+                  Type: |-
+                    =TextInputType.Multiline
+                  Width: |-
+                    =400
+            - FormButtonRow_CF:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: |-
+                    =LayoutDirection.Horizontal
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Center
+                  LayoutGap: |-
+                    =12
+                  Height: |-
+                    =48
+                Children:
+                  - CancelButton_CF:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Cancel"
+                        Appearance: |-
+                          =ButtonAppearance.Outline
+                        Text: |-
+                          ="Cancel"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =Navigate(CandidatesScreen, ScreenTransition.None)
+                  - SaveDraftButton_CF:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Save as draft"
+                        Appearance: |-
+                          =ButtonAppearance.Outline
+                        Text: |-
+                          ="Save as draft"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =UpdateContext({ctxSaveAttempt: true});
+                          If(
+                              !CanUseHrScreens,
+                              Notify("Only HR can save candidates.", NotificationType.Error),
+                              Or(IsBlank(Trim(FirstNameInput_CF.Text)), IsBlank(Trim(LastNameInput_CF.Text)), IsBlank(Trim(EmailInput_CF.Text)), !("@" in Trim(EmailInput_CF.Text)), !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1)))),
+                              Notify("Fix the highlighted fields before saving.", NotificationType.Error),
+                              Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: true}).ID);
+                              If(IsEmpty(Errors(Candidates)), Notify("Saved as draft.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+                          )
+                  - SaveContinueButton_CF:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          ="Save and continue"
+                        Appearance: |-
+                          =ButtonAppearance.Primary
+                        BasePaletteColor: |-
+                          =ThemeBlue
+                        Text: |-
+                          ="Save and continue"
+                        Height: |-
+                          =40
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        OnSelect: |-
+                          =UpdateContext({ctxSaveAttempt: true});
+                          If(
+                              !CanUseHrScreens,
+                              Notify("Only HR can save candidates.", NotificationType.Error),
+                              Or(IsBlank(Trim(FirstNameInput_CF.Text)), IsBlank(Trim(LastNameInput_CF.Text)), IsBlank(Trim(EmailInput_CF.Text)), !("@" in Trim(EmailInput_CF.Text)), !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1)))),
+                              Notify("Fix the highlighted fields before saving.", NotificationType.Error),
+                              Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: true}).ID);
+                              If(IsEmpty(Errors(Candidates)), Notify("Saved.", NotificationType.Success); Navigate(CaseTrackerScreen, ScreenTransition.None), Notify("Not saved. Try again.", NotificationType.Error))
+                          )

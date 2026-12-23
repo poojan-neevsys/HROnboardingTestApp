@@ -6,8 +6,9 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- On CandidatesScreen, enter a matching search term, choose a stage and status, confirm all three filters apply together, then select Clear filters and confirm all candidates return.
-- Select a candidate row and confirm the case opens with that candidate selected.
+- AC1: choose a requisition and confirm its job fields fill in; change a field and confirm the changed value remains editable.
+- AC2: open a new candidate form and confirm no validation errors appear before leaving a field or saving.
+- AC3: save a candidate twice and confirm the second save updates the same candidate row.
 
 ## Connect these SharePoint lists in Studio
 
