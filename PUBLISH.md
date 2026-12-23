@@ -6,10 +6,10 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Open the dashboard and confirm all three count boxes appear in one row, with each count above its name.
-- Open the dashboard with empty and populated readiness lists; confirm every heading is visible and empty lists show “None.”
-- Open both screens with populated lists; confirm each row spans the list width and its name and details are readable on separate lines.
-- Open the dashboard at a narrow and a wide window size; confirm filters wrap into rows and each filter remains at least 240 wide.
+- Open each screen as an authorized user and confirm the navy sidebar, title and user name are visible, with task content displayed in white cards on grey.
+- Check long labels and help/status text on all three screens; confirm text grows to fit and stretches across its container without clipping.
+- Inspect each task card on all three screens; confirm every input renders at least 320 pixels wide and its action button appears below the related input(s) in that card.
+- Open each screen as a user without the required access; confirm only the no-access message and Home button are visible, and Home navigates to HomeScreen.
 
 ## Connect these SharePoint lists in Studio
 

@@ -4,57 +4,34 @@ Screens:
       Fill: |-
         =ColorFade(ThemeBg, 0)
     Children:
-      - NoAccessLabel_PayrollConfirmScreen:
-          Control: Label
-          Properties:
-            Text: |-
-              ="You don't have access to this screen."
-            Color: |-
-              =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
-            Width: |-
-              =320
-            X: |-
-              =24
-            Y: |-
-              =24
-            Visible: |-
-              =Not(CanUseAccountsPayroll)
-      - NoAccessHomeButton_PayrollConfirmScreen:
-          Control: ModernButton
-          Properties:
-            Text: |-
-              ="Home"
-            Height: |-
-              =40
-            Width: |-
-              =Max(96, 40 + 9 * Len(Self.Text))
-            X: |-
-              =NoAccessLabel_PayrollConfirmScreen.X + NoAccessLabel_PayrollConfirmScreen.Width + 12
-            Y: |-
-              =24
-            OnSelect: |-
-              =Navigate(HomeScreen, ScreenTransition.None)
-            Visible: |-
-              =Not(CanUseAccountsPayroll)
-      - PayrollRootContainer:
+      - NoAccessCard_Payroll:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
             Visible: |-
-              =CanUseAccountsPayroll
-            # UI-10 / ST-064 AC1: white rounded card inset on the light grey screen background, sized to fit a 1366 x 768 screen.
+              =Not(CanUseAccountsPayroll)
             Fill: |-
               =ColorFade(ThemeCard, 0)
             X: |-
               =24
             Y: |-
               =24
-            Height: |-
-              =Parent.Height - 48
             Width: |-
-              =Parent.Width - 48
+              =420
+            Height: |-
+              =40 + 12 + NoAccessLabel_PayrollConfirmScreen.Height + NoAccessHomeButton_PayrollConfirmScreen.Height
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingTop: |-
+              =20
+            PaddingBottom: |-
+              =20
+            PaddingLeft: |-
+              =20
+            PaddingRight: |-
+              =20
             RadiusTopLeft: |-
               =8
             RadiusTopRight: |-
@@ -63,138 +40,504 @@ Screens:
               =8
             RadiusBottomRight: |-
               =8
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutGap: |-
-              =12
-            PaddingLeft: |-
-              =24
-            PaddingRight: |-
-              =24
-            PaddingTop: |-
-              =24
           Children:
-            - PayrollTitleLabel:
-                Control: Label
+            - NoAccessLabel_PayrollConfirmScreen:
+                Control: ModernText
                 Properties:
                   Text: |-
-                    ="Confirm payroll setup"
+                    ="You don't have access to this screen."
                   Color: |-
                     =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Height: |-
-                    =32
-                  Size: |-
-                    =22
-            - PayrollHelpLabel:
-                Control: Label
+                  AutoHeight: |-
+                    =true
+                  Wrap: |-
+                    =true
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  Visible: |-
+                    =Not(CanUseAccountsPayroll)
+            - NoAccessHomeButton_PayrollConfirmScreen:
+                Control: ModernButton
                 Properties:
                   Text: |-
-                    ="The payroll task is complete only when Accounts confirms the payroll setup. Sending the request is not enough. HR is notified when the task is confirmed or flagged."
-                  Color: |-
-                    =ColorFade(ThemeMuted, 0)
-                  Height: |-
-                    =40
-                  Size: |-
-                    =13
-            - PayrollCandidateEmailLabel:
-                Control: Label
-                Properties:
-                  Text: |-
-                    ="Candidate email"
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Semibold
-                  Height: |-
-                    =24
-            - PayrollCandidateEmailInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Candidate email"
-                  Height: |-
-                    =40
-            - PayrollStatusLabel:
-                Control: Label
-                Properties:
-                  # WCAG 2.1 AA (ST-082 AC2): status text is announced when it changes.
-                  Live: |-
-                    =Live.Polite
-                  Text: |-
-                    ="Payroll status: " & With({pc: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Value)))}, If(IsBlank(pc), "No candidate selected", If(IsBlank(pc.PayrollStatus), "Not requested", pc.PayrollStatus)))
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  Height: |-
-                    =24
-            - PayrollConfirmButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Confirm payroll setup"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeBlue, 0)
+                    ="Home"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  AlignInContainer: |-
+                    =AlignInContainer.Start
                   Height: |-
                     =40
                   Width: |-
-                    =240
+                    =Max(96, 40 + 9 * Len(Self.Text))
                   OnSelect: |-
-                    =// ST-045 AC1 (FR-095): the payroll task completes only when Accounts confirms here. Only a request awaiting confirmation can be confirmed. ST-045 AC2 (FR-095): the outcome and the HR notification are written to the candidate record in one Patch (HrNotificationStatus is set to Pending, which queues the HR notification). If the write fails, nothing is recorded and the user is told.
-                    With({c: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Value)))},
-                    If(!CanUseAccountsPayroll || IsBlank(c),
-                    Notify("Enter the email of a candidate with a record. Only Accounts can confirm payroll setup.", NotificationType.Error),
-                    If(c.PayrollStatus <> "Awaiting Accounts confirmation",
-                    Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
-                    With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup confirmed by Accounts on " & Text(Today(), "yyyy-mm-dd") & ". HR notification queued for " & HrUserEmail & "."},
-                    Patch(Candidates, c, {PayrollStatus: "Confirmed", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup confirmed " & Text(Today(), "yyyy-mm-dd")});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Payroll setup confirmed for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Success),
-                    Notify("The payroll confirmation could not be recorded.", NotificationType.Error))))))
-            - PayrollMissingInfoLabel:
-                Control: Label
+                    =Navigate(HomeScreen, ScreenTransition.None)
+                  Visible: |-
+                    =Not(CanUseAccountsPayroll)
+      - PayrollRootContainer:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Visible: |-
+              =CanUseAccountsPayroll
+            Fill: |-
+              =ColorFade(ThemeBg, 0)
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =Parent.Width
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Horizontal
+            LayoutGap: |-
+              =0
+          Children:
+            - Sidebar_Payroll:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
                 Properties:
-                  Text: |-
-                    ="Missing payroll information (required to flag)"
-                  Color: |-
-                    =ColorFade(ThemeText, 0)
-                  FontWeight: |-
-                    =FontWeight.Semibold
-                  Height: |-
-                    =24
-            - PayrollMissingInfoInput:
-                Control: TextInput
-                Properties:
-                  AccessibleLabel: |-
-                    ="Missing payroll information (required to flag)"
-                  Height: |-
-                    =40
-            - PayrollFlagButton:
-                Control: Button
-                Properties:
-                  Text: |-
-                    ="Flag missing information"
-                  FontColor: |-
-                    =ColorFade(ThemeCard, 0)
-                  BasePaletteColor: |-
-                    =ColorFade(ThemeRed, 0)
-                  Height: |-
-                    =40
+                  Fill: |-
+                    =ColorFade(ThemeNavy, 0)
+                  FillPortions: |-
+                    =0
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =12
+                  PaddingBottom: |-
+                    =16
+                  PaddingLeft: |-
+                    =16
+                  PaddingRight: |-
+                    =16
+                  PaddingTop: |-
+                    =16
                   Width: |-
                     =240
-                  OnSelect: |-
-                    =// ST-045 AC1 (FR-095): Accounts flags missing payroll information instead of confirming; the task is not complete. ST-045 AC2 (FR-095): the flag, its reason and the HR notification are written to the candidate record in one Patch (HrNotificationStatus is set to Pending).
-                    With({c: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Value)))},
-                    If(!CanUseAccountsPayroll || IsBlank(c),
-                    Notify("Enter the email of a candidate with a record. Only Accounts can flag payroll setup.", NotificationType.Error),
-                    If(c.PayrollStatus <> "Awaiting Accounts confirmation",
-                    Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
-                    If(IsBlank(Trim(PayrollMissingInfoInput.Value)),
-                    Notify("Enter the missing payroll information before flagging.", NotificationType.Error),
-                    With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup flagged by Accounts on " & Text(Today(), "yyyy-mm-dd") & ": missing information - " & Trim(PayrollMissingInfoInput.Value) & ". HR notification queued for " & HrUserEmail & "."},
-                    Patch(Candidates, c, {PayrollStatus: "Missing information", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup flagged " & Text(Today(), "yyyy-mm-dd")});
-                    If(IsEmpty(Errors(Candidates)),
-                    Notify("Payroll setup flagged for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Warning),
-                    Notify("The payroll flag could not be recorded.", NotificationType.Error)))))))
+                Children:
+                  - AppTitle_Payroll:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          ="HR Onboarding Portal"
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        FontWeight: |-
+                          =FontWeight.Bold
+                        AutoHeight: |-
+                          =true
+                        Wrap: |-
+                          =true
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Size: |-
+                          =16
+                  - NavHome_Payroll:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Home"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HomeScreen, ScreenTransition.None)
+                  - NavPayroll_Payroll:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Confirm payroll setup"
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(PayrollConfirmScreen, ScreenTransition.None)
+                        Visible: |-
+                          =CanUseAccountsPayroll
+            - Main_Payroll:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: |-
+                    =1
+                  LayoutAlignItems: |-
+                    =LayoutAlignItems.Stretch
+                  LayoutDirection: |-
+                    =LayoutDirection.Vertical
+                  LayoutGap: |-
+                    =0
+                Children:
+                  - TopBar_Payroll:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
+                          =ColorFade(ThemeCard, 0)
+                        FillPortions: |-
+                          =0
+                        Height: |-
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                      Children:
+                        - PayrollTitleLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Confirm payroll setup"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Size: |-
+                                =22
+                              AutoHeight: |-
+                                =true
+                              Wrap: |-
+                                =true
+                              FillPortions: |-
+                                =1
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                        - TopUser_Payroll:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                =User().FullName & " - " & UserRole
+                              Align: |-
+                                =Align.Right
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              AutoHeight: |-
+                                =true
+                              Wrap: |-
+                                =true
+                              FillPortions: |-
+                                =0
+                              Width: |-
+                                =320
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                  - Content_Payroll:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: |-
+                          =ColorFade(ThemeBg, 0)
+                        FillPortions: |-
+                          =1
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =12
+                        LayoutOverflowY: |-
+                          =LayoutOverflow.Scroll
+                        PaddingBottom: |-
+                          =16
+                        PaddingLeft: |-
+                          =16
+                        PaddingRight: |-
+                          =16
+                        PaddingTop: |-
+                          =16
+                      Children:
+                        - ConfirmCard_Payroll:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 60 + ConfirmTitleLabel.Height + ConfirmHelpLabel.Height + PayrollCandidateEmailLabel.Height + PayrollCandidateEmailInput.Height + PayrollStatusLabel.Height + PayrollConfirmButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - ConfirmTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Confirm payroll setup"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - ConfirmHelpLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="The payroll task is complete only when Accounts confirms the payroll setup. Sending the request is not enough. HR is notified when the task is confirmed or flagged."
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    Size: |-
+                                      =13
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollCandidateEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollCandidateEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - PayrollStatusLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Payroll status: " & With({pc: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Text)))}, If(IsBlank(pc), "No candidate selected", If(IsBlank(pc.PayrollStatus), "Not requested", pc.PayrollStatus)))
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollConfirmButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Confirm payroll setup"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-045 AC1 (FR-095): the payroll task completes only when Accounts confirms here. Only a request awaiting confirmation can be confirmed. ST-045 AC2 (FR-095): the outcome and the HR notification are written to the candidate record in one Patch (HrNotificationStatus is set to Pending, which queues the HR notification). If the write fails, nothing is recorded and the user is told.
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(PayrollCandidateEmailInput.Text)))},
+                                      If(!CanUseAccountsPayroll || IsBlank(c),
+                                      Notify("Enter the email of a candidate with a record. Only Accounts can confirm payroll setup.", NotificationType.Error),
+                                      If(c.PayrollStatus <> "Awaiting Accounts confirmation",
+                                      Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
+                                      With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup confirmed by Accounts on " & Text(Today(), "yyyy-mm-dd") & ". HR notification queued for " & HrUserEmail & "."},
+                                      Patch(Candidates, c, {PayrollStatus: "Confirmed", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup confirmed " & Text(Today(), "yyyy-mm-dd")});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Payroll setup confirmed for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Success),
+                                      Notify("The payroll confirmation could not be recorded.", NotificationType.Error))))))
+                        - FlagCard_Payroll:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =0
+                              Height: |-
+                                =40 + 60 + FlagTitleLabel.Height + PayrollFlagEmailLabel.Height + PayrollFlagEmailInput.Height + PayrollMissingInfoLabel.Height + PayrollMissingInfoInput.Height + PayrollFlagButton.Height
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - FlagTitleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Flag missing payroll information"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Bold
+                                    Size: |-
+                                      =18
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollFlagEmailLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Candidate email"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollFlagEmailInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Candidate email for flag"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - PayrollMissingInfoLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Missing payroll information (required to flag)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    Wrap: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - PayrollMissingInfoInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Missing payroll information (required to flag)"
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =320
+                              - PayrollFlagButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Flag missing information"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Start
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-045 AC1 (FR-095): Accounts flags missing payroll information instead of confirming; the task is not complete. ST-045 AC2 (FR-095): the flag, its reason and the HR notification are written to the candidate record in one Patch (HrNotificationStatus is set to Pending).
+                                      With({c: LookUp(Candidates, Email = Lower(Trim(PayrollFlagEmailInput.Text)))},
+                                      If(!CanUseAccountsPayroll || IsBlank(c),
+                                      Notify("Enter the email of a candidate with a record. Only Accounts can flag payroll setup.", NotificationType.Error),
+                                      If(c.PayrollStatus <> "Awaiting Accounts confirmation",
+                                      Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
+                                      If(IsBlank(Trim(PayrollMissingInfoInput.Text)),
+                                      Notify("Enter the missing payroll information before flagging.", NotificationType.Error),
+                                      With({logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup flagged by Accounts on " & Text(Today(), "yyyy-mm-dd") & ": missing information - " & Trim(PayrollMissingInfoInput.Text) & ". HR notification queued for " & HrUserEmail & "."},
+                                      Patch(Candidates, c, {PayrollStatus: "Missing information", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup flagged " & Text(Today(), "yyyy-mm-dd")});
+                                      If(IsEmpty(Errors(Candidates)),
+                                      Notify("Payroll setup flagged for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Warning),
+                                      Notify("The payroll flag could not be recorded.", NotificationType.Error)))))))
