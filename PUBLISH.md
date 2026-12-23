@@ -2,6 +2,13 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- On each of the five screens, display long label/message text and confirm it remains fully visible without clipped lines.
+- Open the DOO and MD review screens with and without selected offers, and confirm hidden notices do not leave blank card space.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:

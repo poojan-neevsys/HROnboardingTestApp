@@ -11,8 +11,8 @@ Screens:
               ="You don't have access to this screen."
             Color: |-
               =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
+            AutoHeight: |-
+              =true
             Width: |-
               =320
             X: |-
@@ -314,8 +314,8 @@ Screens:
                                 =0
                               FontWeight: |-
                                 =FontWeight.Bold
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -331,8 +331,8 @@ Screens:
                                 =Align.Right
                               Color: |-
                                 =ColorFade(ThemeMuted, 0)
-                              Height: |-
-                                =32
+                              AutoHeight: |-
+                                =true
                               Wrap: |-
                                 =false
                               Width: |-
@@ -373,7 +373,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =260
+                                =40 + CardCandidateTitle_Accept.Height + If(AcceptanceRoleNotice.Visible, AcceptanceRoleNotice.Height + 36, 24) + Row1_Accept.Height + BtnRowNav_Accept.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -406,8 +406,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - AcceptanceRoleNotice:
@@ -417,8 +417,8 @@ Screens:
                                       ="Only HR can review acceptances."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
@@ -430,7 +430,7 @@ Screens:
                                     FillPortions: |-
                                       =0
                                     Height: |-
-                                      =62
+                                      =120
                                     LayoutAlignItems: |-
                                       =LayoutAlignItems.Stretch
                                     LayoutDirection: |-
@@ -460,8 +460,8 @@ Screens:
                                                   =ColorFade(ThemeText, 0)
                                                 FontWeight: |-
                                                   =FontWeight.Semibold
-                                                Height: |-
-                                                  =20
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =13
                                           - AcceptanceCandidateDropdown:
@@ -551,7 +551,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =430
+                                =40 + CardDetailsTitle_Accept.Height + AcceptanceSummary.Height + AcceptanceDocumentsLabel.Height + AcceptanceConditionsLabel.Height + AcceptPillRow.Height + 48
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -584,8 +584,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - AcceptanceSummary:
@@ -597,8 +597,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =60
+                                    AutoHeight: |-
+                                      =true
                               - AcceptanceDocumentsLabel:
                                   Control: Label
                                   Properties:
@@ -608,8 +608,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =120
+                                    AutoHeight: |-
+                                      =true
                               - AcceptanceConditionsLabel:
                                   Control: Label
                                   Properties:
@@ -619,8 +619,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     Fill: |-
                                       =ColorFade(ThemeCard, 0)
-                                    Height: |-
-                                      =80
+                                    AutoHeight: |-
+                                      =true
                               - AcceptPillRow:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -643,8 +643,8 @@ Screens:
                                             ="Documents:"
                                           Color: |-
                                             =ColorFade(ThemeMuted, 0)
-                                          Height: |-
-                                            =24
+                                          AutoHeight: |-
+                                            =true
                                           Size: |-
                                             =12
                                           Width: |-
@@ -687,8 +687,8 @@ Screens:
                                                   =ColorFade(If(AcceptDocsPillText.Text = "Resolved", ThemeGreen, AcceptDocsPillText.Text = "Returned", ThemeAmber, ThemeBlue), -40%)
                                                 FillPortions: |-
                                                   =1
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                                     - AcceptCondPillCaption:
@@ -698,8 +698,8 @@ Screens:
                                             ="Conditions:"
                                           Color: |-
                                             =ColorFade(ThemeMuted, 0)
-                                          Height: |-
-                                            =24
+                                          AutoHeight: |-
+                                            =true
                                           Size: |-
                                             =12
                                           Width: |-
@@ -742,8 +742,8 @@ Screens:
                                                   =ColorFade(If(AcceptCondPillText.Text = "Resolved", ThemeGreen, ThemeBlue), -40%)
                                                 FillPortions: |-
                                                   =1
-                                                Height: |-
-                                                  =24
+                                                AutoHeight: |-
+                                                  =true
                                                 Size: |-
                                                   =12
                         - CardConvert_Accept:
@@ -759,7 +759,7 @@ Screens:
                               FillPortions: |-
                                 =0
                               Height: |-
-                                =190
+                                =40 + CardConvertTitle_Accept.Height + If(ConversionBlockedMessage.Visible, ConversionBlockedMessage.Height + 24, 12) + BtnRowConvert_Accept.Height
                               LayoutAlignItems: |-
                                 =LayoutAlignItems.Stretch
                               LayoutDirection: |-
@@ -792,8 +792,8 @@ Screens:
                                       =ColorFade(ThemeText, 0)
                                     FontWeight: |-
                                       =FontWeight.Bold
-                                    Height: |-
-                                      =28
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =18
                               - ConversionBlockedMessage:
@@ -803,8 +803,8 @@ Screens:
                                       ="Conversion is blocked: record the candidate's acceptance, resolve all returned documents and conditions, and verify every required pre-start document, first."
                                     Color: |-
                                       =ColorFade(ThemeRed, 0)
-                                    Height: |-
-                                      =24
+                                    AutoHeight: |-
+                                      =true
                                     Size: |-
                                       =12
                                     Visible: |-
