@@ -580,29 +580,38 @@ Screens:
                                       =360
                                     Items: |-
                                       =colOnboardingRequests
+                                    # AB#UI-04, criterion 3: each row has three lines (name and status, details, actions), so the row is taller.
                                     TemplateSize: |-
-                                      =48
+                                      =104
                                     Width: |-
                                       =Parent.Width
                                   Children:
                                     - OnboardingRowContainer_Tracker:
                                         Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
+                                        Variant: GridLayout
                                         Properties:
                                           Height: |-
-                                            =44
-                                          LayoutAlignItems: |-
-                                            =LayoutAlignItems.Center
-                                          LayoutDirection: |-
-                                            =LayoutDirection.Horizontal
-                                          LayoutGap: |-
+                                            =100
+                                          LayoutGridColumns: |-
                                             =8
+                                          LayoutGridRows: |-
+                                            =3
+                                          LayoutGap: |-
+                                            =4
                                           Width: |-
                                             =Parent.Width
                                         Children:
                                           - OnboardingOfferIdLink_Tracker:
                                               Control: Button
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =1
+                                                LayoutGridRowEnd: |-
+                                                  =2
+                                                LayoutGridColumnStart: |-
+                                                  =1
+                                                LayoutGridColumnEnd: |-
+                                                  =2
                                                 Text: |-
                                                   =Text(ThisItem.ID)
                                                 AccessibleLabel: |-
@@ -619,6 +628,14 @@ Screens:
                                           - OnboardingEmployeeName_Tracker:
                                               Control: Label
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =1
+                                                LayoutGridRowEnd: |-
+                                                  =2
+                                                LayoutGridColumnStart: |-
+                                                  =2
+                                                LayoutGridColumnEnd: |-
+                                                  =7
                                                 Text: |-
                                                   =Coalesce(ThisItem.PreferredName, ThisItem.LegalName)
                                                 FillPortions: |-
@@ -628,6 +645,14 @@ Screens:
                                           - OnboardingJobTitle_Tracker:
                                               Control: Label
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =2
+                                                LayoutGridRowEnd: |-
+                                                  =3
+                                                LayoutGridColumnStart: |-
+                                                  =1
+                                                LayoutGridColumnEnd: |-
+                                                  =3
                                                 Text: |-
                                                   =ThisItem.Role
                                                 FillPortions: |-
@@ -637,6 +662,14 @@ Screens:
                                           - OnboardingDepartment_Tracker:
                                               Control: Label
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =2
+                                                LayoutGridRowEnd: |-
+                                                  =3
+                                                LayoutGridColumnStart: |-
+                                                  =3
+                                                LayoutGridColumnEnd: |-
+                                                  =5
                                                 Text: |-
                                                   =ThisItem.Department
                                                 FillPortions: |-
@@ -646,6 +679,14 @@ Screens:
                                           - OnboardingJoiningDate_Tracker:
                                               Control: Label
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =2
+                                                LayoutGridRowEnd: |-
+                                                  =3
+                                                LayoutGridColumnStart: |-
+                                                  =5
+                                                LayoutGridColumnEnd: |-
+                                                  =7
                                                 Text: |-
                                                   =Text(ThisItem.StartDate, "dd mmm yyyy")
                                                 FillPortions: |-
@@ -656,6 +697,14 @@ Screens:
                                           - OnboardingStatusBadge_Tracker:
                                               Control: Label
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =1
+                                                LayoutGridRowEnd: |-
+                                                  =2
+                                                LayoutGridColumnStart: |-
+                                                  =7
+                                                LayoutGridColumnEnd: |-
+                                                  =9
                                                 Text: |-
                                                   =With({st: If(ThisItem.ConvertedToEmployee = true, "Onboarded", ThisItem.FreezeStatus = "Frozen", "Frozen", ThisItem.CorrectionStatus = "Reverted", "Reverted", ThisItem.IsDraft = true, "Draft", !IsBlank(ThisItem.AcceptanceDate) && !IsBlank(ThisItem.AcceptanceConditions) && ThisItem.ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(ThisItem.AcceptanceDate), "Accepted", !IsBlank(ThisItem.OfferMessageId), "Offer Released", "In Approval")}, st)
                                                 # ST-067 AC1 (BR-003): a conditional acceptance (acceptance recorded, conditions not resolved) is not final: it shows as "Conditionally Accepted" and stays in the Offer Released count.
@@ -671,6 +720,14 @@ Screens:
                                           - OnboardingLastUpdated_Tracker:
                                               Control: Label
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =2
+                                                LayoutGridRowEnd: |-
+                                                  =3
+                                                LayoutGridColumnStart: |-
+                                                  =7
+                                                LayoutGridColumnEnd: |-
+                                                  =9
                                                 Text: |-
                                                   =Text(ThisItem.Modified, "dd mmm yyyy")
                                                 FillPortions: |-
@@ -681,6 +738,14 @@ Screens:
                                               Control: GroupContainer@1.5.0
                                               Variant: AutoLayout
                                               Properties:
+                                                LayoutGridRowStart: |-
+                                                  =3
+                                                LayoutGridRowEnd: |-
+                                                  =4
+                                                LayoutGridColumnStart: |-
+                                                  =1
+                                                LayoutGridColumnEnd: |-
+                                                  =9
                                                 Height: |-
                                                   =44
                                                 LayoutAlignItems: |-
@@ -690,7 +755,7 @@ Screens:
                                                 LayoutGap: |-
                                                   =4
                                                 Width: |-
-                                                  =420
+                                                  =440
                                               Children:
                                                 - ReleaseRowButton_Tracker:
                                                     Control: Button

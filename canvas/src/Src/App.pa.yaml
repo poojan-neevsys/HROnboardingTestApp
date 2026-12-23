@@ -20,6 +20,16 @@ App:
       ThemeGreen = ColorValue("#16A34A");
       ThemeAmber = ColorValue("#EAB308");
       ThemeRed = ColorValue("#DC2626");
+      // AB#UI-04, criterion 2: dashboard list sources. Each list's heading count, "None" check and row height read these, not the gallery's AllItems, because DelayItemLoading leaves AllItems empty until rows load. Same filters as before.
+      // ST-036 AC1: cases removed from the active list are excluded from every active list.
+      DashOpenOfferItems = Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank()));
+      DashApprovalAgingItems = Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && ReleaseTaskStatus = Blank() && (MdApprovalStatus <> Blank() || DooApprovalStatus <> Blank()));
+      DashOutstandingDocsItems = Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate <> Blank() && DocumentsStatus <> "Complete");
+      DashUpcomingStartsItems = Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && StartDate >= Today());
+      DashTaskOwnersItems = Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && (DooAssignee <> Blank() || MdAssignee <> Blank() || ReleaseTaskAssignee <> Blank() || CorrectionAssignee <> Blank()));
+      DashOverdueWorkItems = Filter(Candidates, StartDate < Today() && ConvertedToEmployee <> true && RemovedFromActive <> true && DeclineDate = Blank());
+      DashExceptionItems = Filter(Candidates, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned");
+      DashCompletedCaseItems = Filter(Candidates, ConvertedToEmployee = true);
       // ST-005: versioned offer templates. Body holds the letter text; {Name}, {Role}, {Department}, {StartDate} and {Manager} are filled in from the candidate.
       OfferTemplates = Table(
           {Value: "Standard offer letter", Version: "1.0", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the role of {Role} in {Department}, starting on {StartDate}." & Char(10) & "Reporting manager: {Manager}"},
