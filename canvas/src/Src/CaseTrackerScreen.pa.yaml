@@ -289,7 +289,7 @@ Screens:
                                         Control: Button
                                         Properties:
                                           Text: |-
-                                            ="Offer Released (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && IsDraft <> true && OfferMessageId <> Blank() && ConvertedToEmployee <> true && FreezeStatus <> "Frozen" && CorrectionStatus <> "Reverted" && AcceptanceDate = Blank())) & ")"
+                                            ="Offer Released (" & CountRows(Filter(colOnboardingRequests, RemovedFromActive <> true && IsDraft <> true && OfferMessageId <> Blank() && ConvertedToEmployee <> true && FreezeStatus <> "Frozen" && CorrectionStatus <> "Reverted" && (AcceptanceDate = Blank() || (!IsBlank(AcceptanceConditions) && ConditionsStatus <> "Resolved")))) & ")"
                                           AccessibleLabel: |-
                                             ="Show offer released onboarding requests"
                                           BasePaletteColor: |-
@@ -614,10 +614,11 @@ Screens:
                                               Control: Label
                                               Properties:
                                                 Text: |-
-                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, st)
-                                                # UI-08 (ST-062), AC1: one colour per state. Draft grey, In Approval and Offer Released blue, Frozen amber, Reverted red, Onboarded green.
+                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate) && !IsBlank(AcceptanceConditions) && ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, st)
+                                                # ST-067 AC1 (BR-003): a conditional acceptance (acceptance recorded, conditions not resolved) is not final: it shows as "Conditionally Accepted" and stays in the Offer Released count.
+                                          # UI-08 (ST-062), AC1: one colour per state. Draft grey, In Approval and Offer Released blue, Frozen amber, Reverted red, Onboarded green.
                                                 Fill: |-
-                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, Switch(st, "Onboarded", ColorFade(ThemeGreen, 0), "Frozen", ColorFade(ThemeAmber, 0), "Reverted", ColorFade(ThemeRed, 0), "Draft", ColorFade(ThemeMuted, 0), "In Approval", ColorFade(ThemeBlue, 0), "Offer Released", ColorFade(ThemeBlue, 0), ColorFade(ThemeBlue, 0)))
+                                                  =With({st: If(ConvertedToEmployee = true, "Onboarded", FreezeStatus = "Frozen", "Frozen", CorrectionStatus = "Reverted", "Reverted", IsDraft = true, "Draft", !IsBlank(AcceptanceDate) && !IsBlank(AcceptanceConditions) && ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(AcceptanceDate), "Accepted", !IsBlank(OfferMessageId), "Offer Released", "In Approval")}, Switch(st, "Onboarded", ColorFade(ThemeGreen, 0), "Frozen", ColorFade(ThemeAmber, 0), "Reverted", ColorFade(ThemeRed, 0), "Draft", ColorFade(ThemeMuted, 0), "In Approval", ColorFade(ThemeBlue, 0), "Offer Released", ColorFade(ThemeBlue, 0), "Conditionally Accepted", ColorFade(ThemeBlue, 0), ColorFade(ThemeBlue, 0)))
                                                 Color: |-
                                                   =ColorFade(ThemeCard, 0)
                                                 FillPortions: |-
@@ -1630,7 +1631,8 @@ Screens:
                                   Control: Label
                                   Properties:
                                     Text: |-
-                                      =With({s: TrackerCandidateDropdown.Selected}, "Current state: " & If(s.ConvertedToEmployee = true, "Converted to employee", s.IsInactive = true, "Inactive", !IsBlank(s.DeclineDate), "Declined", !IsBlank(s.AcceptanceDate), "Accepted", !IsBlank(s.ReleaseTaskStatus), "HR release: " & s.ReleaseTaskStatus, !IsBlank(s.MdApprovalStatus), "MD review: " & s.MdApprovalStatus, !IsBlank(s.DooApprovalStatus), "DOO review: " & s.DooApprovalStatus, s.OfferLocked = true || !IsBlank(s.SubmittedOfferVersion), "Offer submitted", "Not started"))
+                                      =// ST-067 AC1 (BR-003): a conditional acceptance (acceptance recorded, conditions not resolved) is not final, so it is not reported as "Accepted".
+                                      With({s: TrackerCandidateDropdown.Selected}, "Current state: " & If(s.ConvertedToEmployee = true, "Converted to employee", s.IsInactive = true, "Inactive", !IsBlank(s.DeclineDate), "Declined", !IsBlank(s.AcceptanceDate) && !IsBlank(s.AcceptanceConditions) && s.ConditionsStatus <> "Resolved", "Conditionally Accepted", !IsBlank(s.AcceptanceDate), "Accepted", !IsBlank(s.ReleaseTaskStatus), "HR release: " & s.ReleaseTaskStatus, !IsBlank(s.MdApprovalStatus), "MD review: " & s.MdApprovalStatus, !IsBlank(s.DooApprovalStatus), "DOO review: " & s.DooApprovalStatus, s.OfferLocked = true || !IsBlank(s.SubmittedOfferVersion), "Offer submitted", "Not started"))
                                     Color: |-
                                       =ColorFade(ThemeText, 0)
                                     Height: |-
