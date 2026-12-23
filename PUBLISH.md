@@ -6,10 +6,10 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Open each screen as an authorized user and confirm the navy sidebar, title and user name are visible, with task content displayed in white cards on grey.
-- Check long labels and help/status text on all three screens; confirm text grows to fit and stretches across its container without clipping.
-- Inspect each task card on all three screens; confirm every input renders at least 320 pixels wide and its action button appears below the related input(s) in that card.
-- Open each screen as a user without the required access; confirm only the no-access message and Home button are visible, and Home navigates to HomeScreen.
+- Open each of the five screens as an HR user and confirm the sidebar, title/user top bar, and white-card layout are visible.
+- On each screen, inspect labels and help/status text at a narrow window width; confirm wrapping does not clip the text.
+- Open LaptopRequestScreen and confirm both button pairs appear side by side; open EmployeeNavigatorScreen and confirm each card shows its status above its buttons.
+- Open a restricted screen as a user without access; confirm only the no-access message and Home button appear, and Home navigates successfully.
 
 ## Connect these SharePoint lists in Studio
 

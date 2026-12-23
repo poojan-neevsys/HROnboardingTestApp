@@ -15,16 +15,16 @@ Screens:
         =ColorFade(ThemeBg, 0)
     Children:
       - NoAccessLabel_ConfigurationScreen:
-          Control: Label
+          Control: ModernText
           Properties:
             Text: |-
               ="You don't have access to this screen."
+            AutoHeight: |-
+              =true
             Color: |-
               =ColorFade(ThemeText, 0)
-            Height: |-
-              =40
             Width: |-
-              =320
+              =Parent.Width - 48
             X: |-
               =24
             Y: |-
@@ -41,14 +41,15 @@ Screens:
             Width: |-
               =Max(96, 40 + 9 * Len(Self.Text))
             X: |-
-              =NoAccessLabel_ConfigurationScreen.X + NoAccessLabel_ConfigurationScreen.Width + 12
-            Y: |-
               =24
+            Y: |-
+              =NoAccessLabel_ConfigurationScreen.Y + NoAccessLabel_ConfigurationScreen.Height + 12
             OnSelect: |-
               =Navigate(HomeScreen, ScreenTransition.None)
             Visible: |-
               =Not(CanUseHrScreens)
       - Root_Config:
+          # UI-06: standard layout (navy sidebar, top bar, white cards on the grey background), copied from ResumeScreen.
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
@@ -58,69 +59,264 @@ Screens:
               =ColorFade(ThemeBg, 0)
             Height: |-
               =Parent.Height
+            Width: |-
+              =Parent.Width
             LayoutAlignItems: |-
               =LayoutAlignItems.Stretch
             LayoutDirection: |-
-              =LayoutDirection.Vertical
+              =LayoutDirection.Horizontal
             LayoutGap: |-
               =0
-            Width: |-
-              =Parent.Width
           Children:
-            - ConfigTopBar:
+            - Sidebar_Config:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
-                  BorderColor: |-
-                    =ColorFade(ThemeBorder, 0)
-                  BorderThickness: |-
-                    =1
                   Fill: |-
-                    =ColorFade(ThemeCard, 0)
+                    =ColorFade(ThemeNavy, 0)
                   FillPortions: |-
                     =0
-                  Height: |-
-                    =64
                   LayoutAlignItems: |-
-                    =LayoutAlignItems.Center
+                    =LayoutAlignItems.Stretch
                   LayoutDirection: |-
-                    =LayoutDirection.Horizontal
+                    =LayoutDirection.Vertical
                   LayoutGap: |-
+                    =4
+                  PaddingBottom: |-
                     =16
                   PaddingLeft: |-
-                    =24
+                    =16
                   PaddingRight: |-
-                    =24
+                    =16
+                  PaddingTop: |-
+                    =16
+                  Width: |-
+                    =240
                 Children:
-                  - ConfigTitleLabel:
-                      Control: Label
+                  - AppTitle_Config:
+                      Control: ModernText
                       Properties:
                         Text: |-
-                          ="Workflow configuration"
+                          ="HR Onboarding Portal"
                         Color: |-
-                          =ColorFade(ThemeText, 0)
-                        FillPortions: |-
-                          =1
+                          =ColorFade(ThemeCard, 0)
                         FontWeight: |-
                           =FontWeight.Bold
-                        Height: |-
-                          =32
+                        AutoHeight: |-
+                          =true
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
                         Size: |-
-                          =22
-                  - ConfigUserLabel:
-                      Control: Label
+                          =16
+                  - NavHome_Config:
+                      Control: ModernButton
                       Properties:
                         Text: |-
-                          =User().FullName & " - " & UserRole
+                          ="Home"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
                         Align: |-
-                          =Align.Right
+                          =Align.Left
                         Color: |-
-                          =ColorFade(ThemeMuted, 0)
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
                         Height: |-
-                          =32
-                        Width: |-
-                          =320
-            - ConfigContent:
+                          =44
+                        OnSelect: |-
+                          =Navigate(HomeScreen, ScreenTransition.None)
+                  - NavIntake_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Candidate intake"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(Screen1, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavOffer_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Offer"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(OfferScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavResume_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Resume"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(ResumeScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavPacket_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Packet"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(PacketScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavDoo_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="DOO review"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DooReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "DOO"
+                  - NavMd_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="MD review"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(MdReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "MD"
+                  - NavAccept_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Acceptance review"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(AcceptanceReviewScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavTrack_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="Document tracking"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(DocumentTrackingScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+                  - NavRelease_Config:
+                      Control: ModernButton
+                      Properties:
+                        Text: |-
+                          ="HR release"
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        Align: |-
+                          =Align.Left
+                        Color: |-
+                          =ColorFade(ThemeCard, 0)
+                        BasePaletteColor: |-
+                          =ColorFade(ThemeNavy, 0)
+                        AlignInContainer: |-
+                          =AlignInContainer.Stretch
+                        Height: |-
+                          =44
+                        OnSelect: |-
+                          =Navigate(HrReleaseScreen, ScreenTransition.None)
+                        Visible: |-
+                          =UserRole = "HR"
+            - Main_Config:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
@@ -131,176 +327,319 @@ Screens:
                   LayoutDirection: |-
                     =LayoutDirection.Vertical
                   LayoutGap: |-
-                    =12
-                  LayoutOverflowY: |-
-                    =LayoutOverflow.Scroll
-                  PaddingBottom: |-
-                    =24
-                  PaddingLeft: |-
-                    =24
-                  PaddingRight: |-
-                    =24
-                  PaddingTop: |-
-                    =24
+                    =0
                 Children:
-                  - ConfigHelpLabel:
-                      Control: Label
+                  - ConfigTopBar:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
                       Properties:
-                        Text: |-
-                          ="Every change is saved and recorded in the workflow configuration audit trail with the user and the time."
-                        Color: |-
-                          =ColorFade(ThemeMuted, 0)
-                        Height: |-
-                          =24
-                        Size: |-
-                          =13
-                  - ApproversLabel:
-                      Control: Label
-                      Properties:
-                        Text: |-
-                          ="Approvers (email addresses, separated by semicolons)"
-                        Color: |-
-                          =ColorFade(ThemeText, 0)
-                        FontWeight: |-
-                          =FontWeight.Semibold
-                        Height: |-
-                          =24
-                  - ApproversInput:
-                      Control: TextInput
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Approvers (email addresses, separated by semicolons)"
-                        Value: |-
-                          =LookUp(ConfigCurrent, Title = "Approvers").SettingValue
-                        Height: |-
-                          =40
-                  - TemplatesLabel:
-                      Control: Label
-                      Properties:
-                        Text: |-
-                          ="Templates (offer and packet template names and versions)"
-                        Color: |-
-                          =ColorFade(ThemeText, 0)
-                        FontWeight: |-
-                          =FontWeight.Semibold
-                        Height: |-
-                          =24
-                  - TemplatesInput:
-                      Control: TextInput
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Templates (offer and packet template names and versions)"
-                        Value: |-
-                          =LookUp(ConfigCurrent, Title = "Templates").SettingValue
-                        Height: |-
-                          =40
-                  - TaskApplicabilityLabel:
-                      Control: Label
-                      Properties:
-                        Text: |-
-                          ="Task applicability (which workflow tasks apply)"
-                        Color: |-
-                          =ColorFade(ThemeText, 0)
-                        FontWeight: |-
-                          =FontWeight.Semibold
-                        Height: |-
-                          =24
-                  - TaskApplicabilityInput:
-                      Control: TextInput
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Task applicability (which workflow tasks apply)"
-                        Value: |-
-                          =LookUp(ConfigCurrent, Title = "TaskApplicability").SettingValue
-                        Height: |-
-                          =40
-                  - DueDateOffsetsLabel:
-                      Control: Label
-                      Properties:
-                        Text: |-
-                          ="Due-date offsets (days after the trigger for each task)"
-                        Color: |-
-                          =ColorFade(ThemeText, 0)
-                        FontWeight: |-
-                          =FontWeight.Semibold
-                        Height: |-
-                          =24
-                  - DueDateOffsetsInput:
-                      Control: TextInput
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Due-date offsets (days after the trigger for each task)"
-                        Value: |-
-                          =LookUp(ConfigCurrent, Title = "DueDateOffsets").SettingValue
-                        Height: |-
-                          =40
-                  - BusinessTimeZoneLabel:
-                      Control: Label
-                      Properties:
-                        Text: |-
-                          ="Business time zone"
-                        Color: |-
-                          =ColorFade(ThemeText, 0)
-                        FontWeight: |-
-                          =FontWeight.Semibold
-                        Height: |-
-                          =24
-                  - BusinessTimeZoneInput:
-                      Control: TextInput
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Business time zone"
-                        Value: |-
-                          =LookUp(ConfigCurrent, Title = "BusinessTimeZone").SettingValue
-                        Height: |-
-                          =40
-                  - ContactsLabel:
-                      Control: Label
-                      Properties:
-                        Text: |-
-                          ="Contacts (name and email for workflow questions)"
-                        Color: |-
-                          =ColorFade(ThemeText, 0)
-                        FontWeight: |-
-                          =FontWeight.Semibold
-                        Height: |-
-                          =24
-                  - ContactsInput:
-                      Control: TextInput
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Contacts (name and email for workflow questions)"
-                        Value: |-
-                          =LookUp(ConfigCurrent, Title = "Contacts").SettingValue
-                        Height: |-
-                          =40
-                  - SaveConfigButton:
-                      Control: Button
-                      Properties:
-                        Text: |-
-                          ="Save configuration"
-                        FontColor: |-
+                        BorderColor: |-
+                          =ColorFade(ThemeBorder, 0)
+                        BorderThickness: |-
+                          =1
+                        Fill: |-
                           =ColorFade(ThemeCard, 0)
-                        BasePaletteColor: |-
-                          =ColorFade(ThemeBlue, 0)
+                        FillPortions: |-
+                          =0
                         Height: |-
-                          =40
-                        Width: |-
-                          =240
-                        OnSelect: |-
-                          =// ST-038 AC1 (FR-093): the six settings and their audit lines are written in one Patch of the workflow configuration record, so a failed write saves nothing and is reported as an error
-                          If(Not(CanUseHrScreens) || IsBlank(Trim(ApproversInput.Value)) || IsBlank(Trim(TemplatesInput.Value)) || IsBlank(Trim(TaskApplicabilityInput.Value)) || IsBlank(Trim(DueDateOffsetsInput.Value)) || IsBlank(Trim(BusinessTimeZoneInput.Value)) || IsBlank(Trim(ContactsInput.Value)),
-                          Notify("Enter every workflow setting. Only HR can save changes.", NotificationType.Error),
-                          Refresh(Candidates);
-                          If(IsBlank(LookUp(Candidates, Email = WorkflowConfigKey)), Patch(Candidates, Defaults(Candidates), {Email: WorkflowConfigKey, LegalName: "Workflow configuration", IsInactive: true}));
-                          With({rec: LookUp(Candidates, Email = WorkflowConfigKey)},
-                          ClearCollect(ConfigChanges, Filter(Table(
-                              {Setting: "Approvers", OldValue: Coalesce(rec.WfApprovers, ""), NewValue: Trim(ApproversInput.Value)},
-                              {Setting: "Templates", OldValue: Coalesce(rec.WfTemplates, ""), NewValue: Trim(TemplatesInput.Value)},
-                              {Setting: "TaskApplicability", OldValue: Coalesce(rec.WfTaskApplicability, ""), NewValue: Trim(TaskApplicabilityInput.Value)},
-                              {Setting: "DueDateOffsets", OldValue: Coalesce(rec.WfDueDateOffsets, ""), NewValue: Trim(DueDateOffsetsInput.Value)},
-                              {Setting: "BusinessTimeZone", OldValue: Coalesce(rec.WfBusinessTimeZone, ""), NewValue: Trim(BusinessTimeZoneInput.Value)},
-                              {Setting: "Contacts", OldValue: Coalesce(rec.WfContacts, ""), NewValue: Trim(ContactsInput.Value)}
-                          ), OldValue <> NewValue));
-                          Patch(Candidates, rec, {WfApprovers: Trim(ApproversInput.Value), WfTemplates: Trim(TemplatesInput.Value), WfTaskApplicability: Trim(TaskApplicabilityInput.Value), WfDueDateOffsets: Trim(DueDateOffsetsInput.Value), WfBusinessTimeZone: Trim(BusinessTimeZoneInput.Value), WfContacts: Trim(ContactsInput.Value), DecisionHistory: Coalesce(rec.DecisionHistory, "") & Concat(ConfigChanges,Text(Now(), DateTimeFormat.UTC) & " | CONFIG | " & Setting & " | " & Lower(User().Email) & " | from " & OldValue & " to " & NewValue & Char(10))}));
-                          If(IsEmpty(Errors(Candidates)), Notify("Workflow configuration saved and audited.", NotificationType.Success), Notify("The configuration could not be saved.", NotificationType.Error)))
+                          =64
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Center
+                        LayoutDirection: |-
+                          =LayoutDirection.Horizontal
+                        LayoutGap: |-
+                          =16
+                        PaddingLeft: |-
+                          =24
+                        PaddingRight: |-
+                          =24
+                      Children:
+                        - ConfigTitleLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                ="Workflow configuration"
+                              Color: |-
+                                =ColorFade(ThemeText, 0)
+                              FillPortions: |-
+                                =1
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              AutoHeight: |-
+                                =true
+                              Size: |-
+                                =22
+                        - ConfigUserLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: |-
+                                =User().FullName & " - " & UserRole
+                              Align: |-
+                                =Align.Right
+                              Color: |-
+                                =ColorFade(ThemeMuted, 0)
+                              AutoHeight: |-
+                                =true
+                              Width: |-
+                                =Max(280, 40 + 8 * Len(Self.Text))
+                  - ConfigContent:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: |-
+                          =1
+                        LayoutAlignItems: |-
+                          =LayoutAlignItems.Stretch
+                        LayoutDirection: |-
+                          =LayoutDirection.Vertical
+                        LayoutGap: |-
+                          =12
+                        LayoutOverflowY: |-
+                          =LayoutOverflow.Scroll
+                        PaddingBottom: |-
+                          =16
+                        PaddingLeft: |-
+                          =16
+                        PaddingRight: |-
+                          =16
+                        PaddingTop: |-
+                          =16
+                      Children:
+                        - ConfigCard:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: |-
+                                =AlignInContainer.Stretch
+                              BorderColor: |-
+                                =ColorFade(ThemeBorder, 0)
+                              BorderThickness: |-
+                                =1
+                              Fill: |-
+                                =ColorFade(ThemeCard, 0)
+                              FillPortions: |-
+                                =1
+                              LayoutAlignItems: |-
+                                =LayoutAlignItems.Stretch
+                              LayoutDirection: |-
+                                =LayoutDirection.Vertical
+                              LayoutGap: |-
+                                =12
+                              LayoutOverflowY: |-
+                                =LayoutOverflow.Scroll
+                              PaddingBottom: |-
+                                =20
+                              PaddingLeft: |-
+                                =20
+                              PaddingRight: |-
+                                =20
+                              PaddingTop: |-
+                                =20
+                              RadiusBottomLeft: |-
+                                =8
+                              RadiusBottomRight: |-
+                                =8
+                              RadiusTopLeft: |-
+                                =8
+                              RadiusTopRight: |-
+                                =8
+                            Children:
+                              - ConfigHelpLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Every change is saved and recorded in the workflow configuration audit trail with the user and the time."
+                                    Color: |-
+                                      =ColorFade(ThemeMuted, 0)
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    Size: |-
+                                      =13
+                              - ApproversLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Approvers (email addresses, separated by semicolons)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - ApproversInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Approvers (email addresses, separated by semicolons)"
+                                    Default: |-
+                                      =LookUp(ConfigCurrent, Title = "Approvers").SettingValue
+                                    Height: |-
+                                      =40
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    LayoutMinWidth: |-
+                                      =320
+                              - TemplatesLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Templates (offer and packet template names and versions)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - TemplatesInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Templates (offer and packet template names and versions)"
+                                    Default: |-
+                                      =LookUp(ConfigCurrent, Title = "Templates").SettingValue
+                                    Height: |-
+                                      =40
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    LayoutMinWidth: |-
+                                      =320
+                              - TaskApplicabilityLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Task applicability (which workflow tasks apply)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - TaskApplicabilityInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Task applicability (which workflow tasks apply)"
+                                    Default: |-
+                                      =LookUp(ConfigCurrent, Title = "TaskApplicability").SettingValue
+                                    Height: |-
+                                      =40
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    LayoutMinWidth: |-
+                                      =320
+                              - DueDateOffsetsLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Due-date offsets (days after the trigger for each task)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - DueDateOffsetsInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Due-date offsets (days after the trigger for each task)"
+                                    Default: |-
+                                      =LookUp(ConfigCurrent, Title = "DueDateOffsets").SettingValue
+                                    Height: |-
+                                      =40
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    LayoutMinWidth: |-
+                                      =320
+                              - BusinessTimeZoneLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Business time zone"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - BusinessTimeZoneInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Business time zone"
+                                    Default: |-
+                                      =LookUp(ConfigCurrent, Title = "BusinessTimeZone").SettingValue
+                                    Height: |-
+                                      =40
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    LayoutMinWidth: |-
+                                      =320
+                              - ContactsLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: |-
+                                      ="Contacts (name and email for workflow questions)"
+                                    Color: |-
+                                      =ColorFade(ThemeText, 0)
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                                    AutoHeight: |-
+                                      =true
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                              - ContactsInput:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: |-
+                                      ="Contacts (name and email for workflow questions)"
+                                    Default: |-
+                                      =LookUp(ConfigCurrent, Title = "Contacts").SettingValue
+                                    Height: |-
+                                      =40
+                                    AlignInContainer: |-
+                                      =AlignInContainer.Stretch
+                                    LayoutMinWidth: |-
+                                      =320
+                              - SaveConfigButton:
+                                  Control: ModernButton
+                                  Properties:
+                                    Text: |-
+                                      ="Save configuration"
+                                    Color: |-
+                                      =ColorFade(ThemeCard, 0)
+                                    BasePaletteColor: |-
+                                      =ColorFade(ThemeBlue, 0)
+                                    Height: |-
+                                      =40
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    OnSelect: |-
+                                      =// ST-038 AC1 (FR-093): the six settings and their audit lines are written in one Patch of the workflow configuration record, so a failed write saves nothing and is reported as an error
+                                      If(Not(CanUseHrScreens) || IsBlank(Trim(ApproversInput.Text)) || IsBlank(Trim(TemplatesInput.Text)) || IsBlank(Trim(TaskApplicabilityInput.Text)) || IsBlank(Trim(DueDateOffsetsInput.Text)) || IsBlank(Trim(BusinessTimeZoneInput.Text)) || IsBlank(Trim(ContactsInput.Text)),
+                                      Notify("Enter every workflow setting. Only HR can save changes.", NotificationType.Error),
+                                      Refresh(Candidates);
+                                      If(IsBlank(LookUp(Candidates, Email = WorkflowConfigKey)), Patch(Candidates, Defaults(Candidates), {Email: WorkflowConfigKey, LegalName: "Workflow configuration", IsInactive: true}));
+                                      With({rec: LookUp(Candidates, Email = WorkflowConfigKey)},
+                                      ClearCollect(ConfigChanges, Filter(Table(
+                                          {Setting: "Approvers", OldValue: Coalesce(rec.WfApprovers, ""), NewValue: Trim(ApproversInput.Text)},
+                                          {Setting: "Templates", OldValue: Coalesce(rec.WfTemplates, ""), NewValue: Trim(TemplatesInput.Text)},
+                                          {Setting: "TaskApplicability", OldValue: Coalesce(rec.WfTaskApplicability, ""), NewValue: Trim(TaskApplicabilityInput.Text)},
+                                          {Setting: "DueDateOffsets", OldValue: Coalesce(rec.WfDueDateOffsets, ""), NewValue: Trim(DueDateOffsetsInput.Text)},
+                                          {Setting: "BusinessTimeZone", OldValue: Coalesce(rec.WfBusinessTimeZone, ""), NewValue: Trim(BusinessTimeZoneInput.Text)},
+                                          {Setting: "Contacts", OldValue: Coalesce(rec.WfContacts, ""), NewValue: Trim(ContactsInput.Text)}
+                                      ), OldValue <> NewValue));
+                                      Patch(Candidates, rec, {WfApprovers: Trim(ApproversInput.Text), WfTemplates: Trim(TemplatesInput.Text), WfTaskApplicability: Trim(TaskApplicabilityInput.Text), WfDueDateOffsets: Trim(DueDateOffsetsInput.Text), WfBusinessTimeZone: Trim(BusinessTimeZoneInput.Text), WfContacts: Trim(ContactsInput.Text), DecisionHistory: Coalesce(rec.DecisionHistory, "") & Concat(ConfigChanges,Text(Now(), DateTimeFormat.UTC) & " | CONFIG | " & Setting & " | " & Lower(User().Email) & " | from " & OldValue & " to " & NewValue & Char(10))}));
+                                      If(IsEmpty(Errors(Candidates)), Notify("Workflow configuration saved and audited.", NotificationType.Success), Notify("The configuration could not be saved.", NotificationType.Error)))
