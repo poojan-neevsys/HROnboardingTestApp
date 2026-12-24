@@ -2,6 +2,14 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- At stage 6, click Enable sign-in with each prerequisite missing, then with all three present; verify it blocks the incomplete cases and saves the enabled status for the complete case.
+- Select Payroll as HR and request payroll setup, then as Accounts confirm it and separately flag it with missing-information text; verify the role-gated controls and resulting status/messages.
+- At stage 6, select each section and verify the Account, Payroll, and Checklist content changes; confirm no email field is presented.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
