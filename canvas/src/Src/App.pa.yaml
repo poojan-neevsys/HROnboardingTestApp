@@ -188,16 +188,18 @@ App:
           {Cat: "WorkAuthorization", Val: "Authorized to work", Ord: 1}, {Cat: "WorkAuthorization", Val: "Needs sponsorship", Ord: 2}, {Cat: "WorkAuthorization", Val: "Not confirmed", Ord: 3}
       );
       // UX-07: dropdown choices for CandidateFormScreen. Value is the text saved on the candidate. Choices come from AppChoices (by Category) and the active OfferLetterTemplates.
-      FormPositionChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Position"), "SortOrder", SortOrder.Ascending), {Value: Title});
-      FormDepartmentChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Department"), "SortOrder", SortOrder.Ascending), {Value: Title});
-      FormEmploymentTypeChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "EmploymentType"), "SortOrder", SortOrder.Ascending), {Value: Title});
-      FormLocationChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Location"), "SortOrder", SortOrder.Ascending), {Value: Title});
-      FormManagerChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Manager"), "SortOrder", SortOrder.Ascending), {Value: Title});
-      FormPayBasisChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "PayBasis"), "SortOrder", SortOrder.Ascending), {Value: Title});
-      FormCurrencyChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Currency"), "SortOrder", SortOrder.Ascending), {Value: Title});
+      // UX-21 AC3: only active AppChoices rows (IsActive = true) are offered.
+      FormPositionChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Position", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      FormDepartmentChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Department", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      FormEmploymentTypeChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "EmploymentType", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      FormLocationChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Location", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      FormManagerChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Manager", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      FormPayBasisChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "PayBasis", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      FormCurrencyChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Currency", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormOfferTemplateChoices = ForAll(Filter(OfferLetterTemplates, IsActive = true), {Value: Title});
-      // UX-07: the requisition dropdown lists every requisition by its Title (for example REQ-1).
-      FormRequisitionChoices = ForAll(Requisitions, {Value: Title});
+      // UX-07: the requisition dropdown lists requisitions by Title (for example REQ-1).
+      // UX-21 AC3: only requisitions with Status "Open" are offered.
+      FormRequisitionChoices = ForAll(Filter(Requisitions, Status = "Open"), {Value: Title});
     OnStart: |-
       =Set(SelectedCaseId, Blank())
     StartScreen: |-
