@@ -6,9 +6,8 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- change a candidate's StageNo through 1–7 and confirm all seven stage parts and labels remain visible and the current stage is indicated.
-- test StageNo 2, 3, 4, 5, and 6 and confirm only the matching Offer, Documents, or Setup step container appears.
-- view a candidate with CanViewCompensation true and false; confirm pay is visible only for true, including in the decision summary.
+- Open an offer with a long letter and confirm the full letter remains visible; also check that only the assigned DOO or MD sees the approval card.
+- With a blank and then whitespace-only comment, click Return to HR and Reject; confirm each shows the notice and neither saves a decision.
 
 ## Connect these SharePoint lists in Studio
 

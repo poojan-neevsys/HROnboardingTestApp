@@ -689,6 +689,7 @@ Screens:
                   DropShadow: |-
                     =DropShadow.None
                 Children:
+                  # AB#UX-34, criterion 1: left column (400 wide) shows the offer details and the offer letter.
                   - OfferText_CandPage:
                       Control: ModernText
                       Properties:
@@ -697,15 +698,15 @@ Screens:
                         Y: |-
                           =0
                         Width: |-
-                          =742
+                          =400
                         Height: |-
-                          =130
+                          =424
                         AutoHeight: |-
                           =true
                         AccessibleLabel: |-
                           ="Offer details"
                         Text: |-
-                          ="Offer template: " & ctxCandPage.OfferTemplateName & Char(10) & "Template version: " & ctxCandPage.OfferTemplateVersion & Char(10) & "Offer version: " & ctxCandPage.OfferDocumentVersion & Char(10) & "DOO approval: " & ctxCandPage.DooApprovalStatus & Char(10) & "MD approval: " & ctxCandPage.MdApprovalStatus & Char(10) & "Accepted on: " & Text(ctxCandPage.AcceptanceDate, "dd mmm yyyy")
+                          ="Position: " & Coalesce(ctxCandPage.Role, "") & Char(10) & "Department: " & Coalesce(ctxCandPage.Department, "") & If(CanViewCompensation, Char(10) & "Pay: " & Text(ctxCandPage.Compensation) & " " & Coalesce(ctxCandPage.Currency, "") & " " & Coalesce(ctxCandPage.PayBasis, ""), "") & Char(10) & "Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy") & Char(10) & "Manager: " & Coalesce(ctxCandPage.ReportingManager, "") & Char(10) & "Type: " & Coalesce(ctxCandPage.EmploymentType, "") & Char(10) & Char(10) & "Offer letter, version " & Coalesce(ctxCandPage.OfferDocumentVersion, "") & Char(10) & Coalesce(ctxCandPage.OfferLetterBody, "")
                         Size: |-
                           =14
                         Color: |-
@@ -713,18 +714,19 @@ Screens:
                         Wrap: |-
                           =true
                   # UX-10: "Your decision" card. Shows only when this case is in the user's My tasks (TasksCases): it waits for this DOO or MD and is assigned to them.
+                  # AB#UX-34, criterion 1: right column (320 wide) holds the approval.
                   - DecisionCard_CandPage:
                       Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         X: |-
-                          =0
+                          =416
                         Y: |-
-                          =140
+                          =0
                         Width: |-
-                          =742
+                          =320
                         Height: |-
-                          =284
+                          =424
                         Fill: |-
                           =ThemeCard
                         BorderColor: |-
@@ -744,7 +746,7 @@ Screens:
                               Y: |-
                                 =12
                               Width: |-
-                                =710
+                                =288
                               Height: |-
                                 =24
                               AutoHeight: |-
@@ -759,111 +761,26 @@ Screens:
                                 =UiInk
                               FontWeight: |-
                                 =FontWeight.Semibold
-                        - DecisionSummary_CandPage:
-                            Control: ModernText
-                            Properties:
-                              X: |-
-                                =16
-                              Y: |-
-                                =40
-                              Width: |-
-                                =710
-                              Height: |-
-                                =72
-                              AutoHeight: |-
-                                =true
-                              AccessibleLabel: |-
-                                ="Offer summary"
-                              Text: |-
-                                ="Candidate: " & ctxCandPage.DisplayName & Char(10) & "Position: " & ctxCandPage.Role & Char(10) & "Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy") & Char(10) & "Offer version: " & ctxCandPage.OfferDocumentVersion & If(CanViewCompensation, Char(10) & "Compensation: " & Text(ctxCandPage.Compensation) & " " & ctxCandPage.Currency & " " & ctxCandPage.PayBasis, "")
-                              Size: |-
-                                =14
-                              Color: |-
-                                =UiInk
-                              Wrap: |-
-                                =true
-                        - DecisionCommentLabel_CandPage:
-                            Control: ModernText
-                            Properties:
-                              X: |-
-                                =16
-                              Y: |-
-                                =116
-                              Width: |-
-                                =710
-                              Height: |-
-                                =20
-                              AutoHeight: |-
-                                =true
-                              AccessibleLabel: |-
-                                ="Decision comment label"
-                              Text: |-
-                                ="Comment"
-                              Size: |-
-                                =13
-                              Color: |-
-                                =UiInk
-                              FontWeight: |-
-                                =FontWeight.Semibold
-                        - DecisionCommentInput_CandPage:
-                            Control: ModernTextInput
-                            Properties:
-                              X: |-
-                                =16
-                              Y: |-
-                                =138
-                              Width: |-
-                                =710
-                              Height: |-
-                                =36
-                              AccessibleLabel: |-
-                                ="Decision comment"
-                              Placeholder: |-
-                                ="Required to return or reject"
-                        - DecisionCommentHint_CandPage:
-                            Control: ModernText
-                            Properties:
-                              X: |-
-                                =16
-                              Y: |-
-                                =178
-                              Width: |-
-                                =710
-                              Height: |-
-                                =18
-                              AutoHeight: |-
-                                =true
-                              AccessibleLabel: |-
-                                ="Comment needed notice"
-                              Text: |-
-                                ="A comment is required to return or reject the offer."
-                              Size: |-
-                                =12
-                              Color: |-
-                                =UiMuted
-                              Visible: |-
-                                =IsBlank(Trim(DecisionCommentInput_CandPage.Text))
-                              Wrap: |-
-                                =true
+                        # AB#UX-34, criterion 1: main button. The DOO sends to the MD; the MD gives the final approval.
                         - DecisionApproveButton_CandPage:
                             Control: ModernButton
                             Properties:
                               X: |-
                                 =16
                               Y: |-
-                                =210
+                                =44
                               Width: |-
                                 =Max(96, 40 + 9 * Len(Self.Text))
                               Height: |-
                                 =40
                               AccessibleLabel: |-
-                                ="Approve offer"
+                                =If(UserRole = "DOO", "Approve and send to the MD", "Approve")
                               Appearance: |-
                                 =ButtonAppearance.Primary
                               BasePaletteColor: |-
                                 =UiTeal
                               Text: |-
-                                ="Approve"
+                                =If(UserRole = "DOO", "Approve and send to the MD", "Approve")
                               OnSelect: |-
                                 =// AB#UX-10, criterion 1: only the assigned DOO or MD decides, on the current version. The saves match DooReviewScreen and MdReviewScreen.
                                 // ST-017 AC1: reload first so a replayed decision sees the current status
@@ -882,13 +799,79 @@ Screens:
                                 )
                                 )
                                 )
+                        # AB#UX-34, criterion 1-2: "Something to change?" comment box (110 high) and the return and reject buttons. They stay clickable; without a comment they show "Add a comment first." and save nothing.
+                        - DecisionCommentLabel_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =16
+                              Y: |-
+                                =100
+                              Width: |-
+                                =288
+                              Height: |-
+                                =20
+                              AutoHeight: |-
+                                =true
+                              AccessibleLabel: |-
+                                ="Something to change?"
+                              Text: |-
+                                ="Something to change?"
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                        - DecisionCommentInput_CandPage:
+                            Control: ModernTextInput
+                            Properties:
+                              X: |-
+                                =16
+                              Y: |-
+                                =124
+                              Width: |-
+                                =288
+                              Height: |-
+                                =110
+                              AccessibleLabel: |-
+                                ="Decision comment"
+                              Placeholder: |-
+                                ="Required to return or reject"
+                              Type: |-
+                                =TextInputType.Multiline
+                        - DecisionCommentHint_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =16
+                              Y: |-
+                                =240
+                              Width: |-
+                                =288
+                              Height: |-
+                                =20
+                              AutoHeight: |-
+                                =true
+                              AccessibleLabel: |-
+                                ="Add a comment first notice"
+                              Text: |-
+                                ="Add a comment first."
+                              Size: |-
+                                =12
+                              Color: |-
+                                =UiRed
+                              Visible: |-
+                                =IsBlank(Trim(DecisionCommentInput_CandPage.Text))
+                              Wrap: |-
+                                =true
                         - DecisionReturnButton_CandPage:
                             Control: ModernButton
                             Properties:
                               X: |-
-                                =DecisionApproveButton_CandPage.X + DecisionApproveButton_CandPage.Width + 12
+                                =16
                               Y: |-
-                                =210
+                                =268
                               Width: |-
                                 =Max(96, 40 + 9 * Len(Self.Text))
                               Height: |-
@@ -898,7 +881,7 @@ Screens:
                               Appearance: |-
                                 =ButtonAppearance.Outline
                               DisplayMode: |-
-                                =If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+                                =DisplayMode.Edit
                               Text: |-
                                 ="Return to HR"
                               OnSelect: |-
@@ -907,7 +890,7 @@ Screens:
                                 Refresh(Candidates);
                                 If(
                                 IsBlank(Trim(DecisionCommentInput_CandPage.Text)),
-                                Notify("A comment is required to return the offer.", NotificationType.Error),
+                                Notify("Add a comment first.", NotificationType.Error),
                                 With({c: LookUp(Candidates, ID = SelectedCaseId)},
                                 With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
                                 isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
@@ -929,7 +912,7 @@ Screens:
                               X: |-
                                 =DecisionReturnButton_CandPage.X + DecisionReturnButton_CandPage.Width + 12
                               Y: |-
-                                =210
+                                =268
                               Width: |-
                                 =Max(96, 40 + 9 * Len(Self.Text))
                               Height: |-
@@ -940,8 +923,10 @@ Screens:
                                 =ButtonAppearance.Outline
                               BasePaletteColor: |-
                                 =UiRed
+                              Color: |-
+                                =UiRed
                               DisplayMode: |-
-                                =If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+                                =DisplayMode.Edit
                               Text: |-
                                 ="Reject"
                               OnSelect: |-
@@ -950,7 +935,7 @@ Screens:
                                 Refresh(Candidates);
                                 If(
                                 IsBlank(Trim(DecisionCommentInput_CandPage.Text)),
-                                Notify("A comment is required to reject the offer.", NotificationType.Error),
+                                Notify("Add a comment first.", NotificationType.Error),
                                 With({c: LookUp(Candidates, ID = SelectedCaseId)},
                                 With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
                                 isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
