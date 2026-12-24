@@ -37,6 +37,8 @@ Screens:
                     =172
                   Height: |-
                     =28
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     ="HR Onboarding"
                   Text: |-
@@ -135,6 +137,8 @@ Screens:
                     =172
                   Height: |-
                     =24
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     ="Signed in as " & User().FullName
                   Text: |-
@@ -156,6 +160,8 @@ Screens:
                     =172
                   Height: |-
                     =20
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
                   Text: |-
@@ -203,6 +209,8 @@ Screens:
               =700
             Height: |-
               =38
+            AutoHeight: |-
+              =true
             AccessibleLabel: |-
               =If(IsEmpty(TasksCases), "Nothing needs you right now", CountRows(TasksCases) = 1, "1 thing needs you", CountRows(TasksCases) & " things need you")
             Text: |-
@@ -224,6 +232,8 @@ Screens:
               =700
             Height: |-
               =24
+            AutoHeight: |-
+              =true
             AccessibleLabel: |-
               =If(!(UserRole in ["HR", "DOO", "MD", "Accounts"]), "You don't have a role yet. Ask HR to add you.", IsEmpty(TasksCases), "New work shows up here by itself.", "Earliest start date first. Everything else is waiting for someone else.")
             Text: |-
@@ -299,6 +309,8 @@ Screens:
                     =300
                   Height: |-
                     =26
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     =ThisItem.DisplayName
                   Text: |-
@@ -320,6 +332,8 @@ Screens:
                     =300
                   Height: |-
                     =24
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     =If(IsBlank(ThisItem.Role), "No position yet", ThisItem.Role & If(IsBlank(ThisItem.Department), "", ", " & ThisItem.Department))
                   Text: |-
@@ -339,6 +353,8 @@ Screens:
                     =350
                   Height: |-
                     =26
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     =If(
                         UserRole = "Accounts", "Payroll setup needs your check",
@@ -396,6 +412,8 @@ Screens:
                     =350
                   Height: |-
                     =24
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     =Switch(
                         ThisItem.NextStep,
@@ -433,6 +451,8 @@ Screens:
                     =170
                   Height: |-
                     =26
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     =If(
                         IsBlank(ThisItem.StartDate), "No start date",
@@ -464,6 +484,8 @@ Screens:
                     =170
                   Height: |-
                     =24
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
                     ="Start date " & Text(ThisItem.StartDate, "mmm d, yyyy")
                   Text: |-
@@ -546,6 +568,8 @@ Screens:
               =400
             Height: |-
               =28
+            AutoHeight: |-
+              =true
             AccessibleLabel: |-
               ="Waiting for others"
             Text: |-
@@ -569,6 +593,8 @@ Screens:
               =700
             Height: |-
               =24
+            AutoHeight: |-
+              =true
             AccessibleLabel: |-
               =CountRows(Filter(CandidateCases, WaitingFor = "DOO")) & " with the DOO     " & CountRows(Filter(CandidateCases, WaitingFor = "MD")) & " with the MD     " & CountRows(Filter(CandidateCases, PayrollStatus = "Awaiting Accounts confirmation")) & " with Accounts"
             Text: |-

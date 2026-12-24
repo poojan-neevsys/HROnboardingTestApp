@@ -213,4 +213,4 @@ App:
     OnStart: |-
       =Set(SelectedCaseId, Blank())
     StartScreen: |-
-      =HomeScreen
+      =TasksScreen

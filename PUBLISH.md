@@ -2,12 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- For a non-Accounts user, click Open next step at stages 1–6 and confirm stage 1 opens CandidateFormScreen, stages 2–4 select Offer, stage 5 selects Documents, and stage 6 selects Setup.
-
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
