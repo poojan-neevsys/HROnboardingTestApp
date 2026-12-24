@@ -99,6 +99,7 @@ Screens:
                                 =Switch(
                                     ThisItem.Target,
                                     "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
+                                    "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
                                     "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
                                     "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
                                     "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),

@@ -19,9 +19,9 @@ Screens:
             Width: |-
               =320
             X: |-
-              =24
+              =244
             Y: |-
-              =24
+              =88
             Visible: |-
               =Not(CanUseHrScreens)
       - NoAccessHomeButton_Candidates:
@@ -38,23 +38,175 @@ Screens:
             X: |-
               =NoAccessLabel_Candidates.X + NoAccessLabel_Candidates.Width + 12
             Y: |-
-              =24
+              =88
             OnSelect: |-
               =Navigate(HomeScreen, ScreenTransition.None)
             Visible: |-
               =Not(CanUseHrScreens)
+      # UX-20: sidebar and top bar, same as TasksScreen. The page container sits to the right of the sidebar and below the top bar.
+      - Sidebar_Candidates:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            X: |-
+              =0
+            Y: |-
+              =0
+            Fill: |-
+              =ThemeNavy
+            Height: |-
+              =Parent.Height
+            Width: |-
+              =220
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Stretch
+            LayoutDirection: |-
+              =LayoutDirection.Vertical
+            LayoutGap: |-
+              =12
+            PaddingBottom: |-
+              =16
+            PaddingLeft: |-
+              =16
+            PaddingRight: |-
+              =16
+            PaddingTop: |-
+              =16
+          Children:
+            - SidebarTitle_Candidates:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    ="HR Onboarding Portal"
+                  Text: |-
+                    ="HR Onboarding Portal"
+                  Color: |-
+                    =ThemeCard
+                  FontWeight: |-
+                    =FontWeight.Bold
+                  Size: |-
+                    =16
+                  Height: |-
+                    =32
+            - MenuGallery_Candidates:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  AccessibleLabel: |-
+                    ="Main menu"
+                  AlignInContainer: |-
+                    =AlignInContainer.Stretch
+                  Items: |-
+                    =AppMenu
+                  TemplateSize: |-
+                    =44
+                  Height: |-
+                    =240
+                Children:
+                  - MenuButton_Candidates:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: |-
+                          =ThisItem.Value
+                        Text: |-
+                          =ThisItem.Value
+                        Align: |-
+                          =Align.Left
+                        Appearance: |-
+                          =ButtonAppearance.Transparent
+                        BasePaletteColor: |-
+                          =If(ThisItem.Target = "CandidatesScreen", ThemeBlue, ThemeNavy)
+                        Color: |-
+                          =ThemeCard
+                        Height: |-
+                          =36
+                        Width: |-
+                          =Parent.TemplateWidth
+                        OnSelect: |-
+                          =Switch(
+                              ThisItem.Target,
+                              "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
+                              "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
+                              "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
+                              "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
+                              "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
+                              "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
+                          )
+      - TopBar_Candidates:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            X: |-
+              =220
+            Y: |-
+              =0
+            BorderColor: |-
+              =ThemeBorder
+            BorderThickness: |-
+              =1
+            Fill: |-
+              =ThemeCard
+            Height: |-
+              =64
+            Width: |-
+              =Parent.Width - 220
+            LayoutAlignItems: |-
+              =LayoutAlignItems.Center
+            LayoutDirection: |-
+              =LayoutDirection.Horizontal
+            LayoutGap: |-
+              =12
+            PaddingLeft: |-
+              =24
+            PaddingRight: |-
+              =24
+          Children:
+            - PageTitle_TopBar_Candidates:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    ="Page title: Candidates"
+                  Text: |-
+                    ="Candidates"
+                  Color: |-
+                    =ThemeText
+                  FontWeight: |-
+                    =FontWeight.Bold
+                  Size: |-
+                    =20
+                  Width: |-
+                    =200
+            - TopUser_Candidates:
+                Control: ModernText
+                Properties:
+                  AccessibleLabel: |-
+                    ="Signed in user"
+                  Text: |-
+                    =User().FullName
+                  Align: |-
+                    =Align.Right
+                  Color: |-
+                    =ThemeMuted
+                  Size: |-
+                    =14
+                  FillPortions: |-
+                    =1
       - Root_Candidates:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
+            X: |-
+              =220
+            Y: |-
+              =64
             Visible: |-
               =CanUseHrScreens
             Fill: |-
               =ThemeBg
             Height: |-
-              =Parent.Height
+              =Parent.Height - 64
             Width: |-
-              =Parent.Width
+              =Parent.Width - 220
             LayoutDirection: |-
               =LayoutDirection.Vertical
             LayoutAlignItems: |-
