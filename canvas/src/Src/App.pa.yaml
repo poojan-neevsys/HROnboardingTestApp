@@ -110,7 +110,7 @@ App:
           If(
               CaseClosureStatus = "Closed" || CaseClosureStatus = "Closed by exception", 1,
               !IsBlank(DeclineDate), 2,
-              CaseClosureStatus = "Exception pending", 4,
+              CaseClosureStatus = "Exception pending approval", 4,
               ConvertedToEmployee = true, 5,
               !IsBlank(AcceptanceDate) && (IsBlank(AcceptanceConditions) || ConditionsStatus = "Resolved" || ConditionsStatus = "Approved"), 6,
               !IsBlank(AcceptanceDate) && !IsBlank(AcceptanceConditions) && ConditionsStatus <> "Resolved" && ConditionsStatus <> "Approved", 7,
@@ -158,7 +158,7 @@ App:
       );
       // UX-04 AC1: the sidebar menu for every page. Target is the screen to open; until the new pages exist, the closest old screen is used. Settings is HR only.
       AppMenu = Filter(
-          Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CaseTrackerScreen", HrOnly: false}, {Value: "Reports", Target: "DashboardScreen", HrOnly: false}, {Value: "Settings", Target: "SettingsScreen", HrOnly: true}),
+          Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CandidatesScreen", HrOnly: false}, {Value: "Reports", Target: "DashboardScreen", HrOnly: false}, {Value: "Settings", Target: "SettingsScreen", HrOnly: true}),
           HrOnly = false || CanUseHrScreens
       );
       // UX-04 AC3: the roles this user holds in AppRoles, for the role dropdown on TasksScreen. The dropdown is shown only when there is more than one.

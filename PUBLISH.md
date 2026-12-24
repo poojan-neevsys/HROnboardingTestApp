@@ -2,6 +2,14 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- On a case with CaseClosureStatus “Exception pending approval”, sign in as the MD and confirm the case appears in My tasks.
+- Select Candidates in the sidebar on TasksScreen and confirm CandidatesScreen opens.
+- Visit SettingsScreen, CandidatesScreen, CandidateFormScreen, and CandidateScreen; confirm each shows the sidebar and top bar and that its menu items navigate to their targets.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
