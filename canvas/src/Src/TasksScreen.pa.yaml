@@ -2,405 +2,580 @@ Screens:
   TasksScreen:
     Properties:
       Fill: |-
-        =ThemeBg
+        =UiPage
     Children:
-      - Root_Tasks:
+      # Sidebar. Sizes match the approved design (1366 x 768).
+      - Sidebar_Tasks:
           Control: GroupContainer@1.5.0
-          Variant: AutoLayout
+          Variant: ManualLayout
           Properties:
-            Fill: |-
-              =ThemeBg
-            Height: |-
-              =Parent.Height
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Stretch
-            LayoutDirection: |-
-              =LayoutDirection.Horizontal
-            LayoutGap: |-
+            X: |-
+              =0
+            Y: |-
               =0
             Width: |-
-              =Parent.Width
+              =208
+            Height: |-
+              =Parent.Height
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
           Children:
-            - Sidebar_Tasks:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+            - AppTitle_Tasks:
+                Control: ModernText
                 Properties:
-                  Fill: |-
-                    =ThemeNavy
-                  FillPortions: |-
-                    =0
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =12
-                  PaddingBottom: |-
-                    =16
-                  PaddingLeft: |-
-                    =16
-                  PaddingRight: |-
-                    =16
-                  PaddingTop: |-
-                    =16
+                  X: |-
+                    =24
+                  Y: |-
+                    =24
                   Width: |-
-                    =220
+                    =172
+                  Height: |-
+                    =28
+                  AccessibleLabel: |-
+                    ="HR Onboarding"
+                  Text: |-
+                    ="HR Onboarding"
+                  Size: |-
+                    =17
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - MenuGallery_Tasks:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  X: |-
+                    =12
+                  Y: |-
+                    =72
+                  Width: |-
+                    =184
+                  Height: |-
+                    =200
+                  AccessibleLabel: |-
+                    ="Main menu"
+                  Items: |-
+                    =AppMenu
+                  TemplateSize: |-
+                    =48
+                  TemplatePadding: |-
+                    =0
                 Children:
-                  - SidebarTitle_Tasks:
-                      Control: ModernText
+                  - MenuItem_Tasks:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
                       Properties:
-                        AccessibleLabel: |-
-                          ="HR Onboarding Portal"
-                        Text: |-
-                          ="HR Onboarding Portal"
-                        Color: |-
-                          =ThemeCard
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =16
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =184
                         Height: |-
-                          =32
-                  - MenuGallery_Tasks:
-                      Control: Gallery
-                      Variant: Vertical
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Main menu"
-                        AlignInContainer: |-
-                          =AlignInContainer.Stretch
-                        Items: |-
-                          =AppMenu
-                        TemplateSize: |-
                           =44
-                        Height: |-
-                          =240
+                        Fill: |-
+                          =If(ThisItem.Target = "TasksScreen", UiTealTint, ThemeCard)
+                        DropShadow: |-
+                          =DropShadow.None
+                        RadiusTopLeft: |-
+                          =6
+                        RadiusTopRight: |-
+                          =6
+                        RadiusBottomLeft: |-
+                          =6
+                        RadiusBottomRight: |-
+                          =6
                       Children:
                         - MenuButton_Tasks:
                             Control: ModernButton
                             Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =184
+                              Height: |-
+                                =44
                               AccessibleLabel: |-
                                 =ThisItem.Value
                               Text: |-
-                                =ThisItem.Value
+                                =ThisItem.Value & If(ThisItem.Target = "TasksScreen" && CountRows(TasksCases) > 0, " (" & CountRows(TasksCases) & ")", "")
                               Align: |-
                                 =Align.Left
                               Appearance: |-
                                 =ButtonAppearance.Transparent
                               BasePaletteColor: |-
-                                =If(ThisItem.Target = "TasksScreen", ThemeBlue, ThemeNavy)
+                                =UiTeal
                               Color: |-
-                                =ThemeCard
-                              Height: |-
-                                =36
-                              Width: |-
-                                =Parent.TemplateWidth
+                                =If(ThisItem.Target = "TasksScreen", UiTealDark, UiInk)
                               OnSelect: |-
                                 =Switch(
                                     ThisItem.Target,
                                     "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
                                     "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
-                                    "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
                                     "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
-                                    "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
                                     "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
                                 )
-            - Main_Tasks:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+            - UserName_Tasks:
+                Control: ModernText
                 Properties:
-                  FillPortions: |-
-                    =1
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 116
+                  Width: |-
+                    =172
+                  Height: |-
+                    =24
+                  AccessibleLabel: |-
+                    ="Signed in as " & User().FullName
+                  Text: |-
+                    =User().FullName
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - RoleCaption_Tasks:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 88
+                  Width: |-
+                    =172
+                  Height: |-
+                    =20
+                  AccessibleLabel: |-
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
+                  Text: |-
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
+                  Size: |-
+                    =12
+                  Color: |-
+                    =UiMuted
+            - RoleDropdown_Tasks:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 64
+                  Width: |-
+                    =160
+                  Height: |-
+                    =36
+                  AccessibleLabel: |-
+                    ="Working as"
+                  Items: |-
+                    =MyRoleChoices
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Default: |-
+                    =LookUp(MyRoleChoices, Value = UserRole)
+                  Visible: |-
+                    =CountRows(MyRoleChoices) > 1
+                  OnChange: |-
+                    =If(
+                        IsBlank(LookUp(MyAppRoles, Role = RoleDropdown_Tasks.Selected.Value)),
+                        Notify("Choose one of your roles.", NotificationType.Error),
+                        Patch(AppUserSettings, If(IsBlank(LookUp(AppUserSettings, Title = Lower(User().Email))), Defaults(AppUserSettings), LookUp(AppUserSettings, Title = Lower(User().Email))), {Title: Lower(User().Email), ActiveRole: RoleDropdown_Tasks.Selected.Value});
+                        If(!IsEmpty(Errors(AppUserSettings)), Notify("Role not saved. Try again.", NotificationType.Error))
+                    )
+      - PageTitle_Tasks:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =32
+            Width: |-
+              =700
+            Height: |-
+              =38
+            AccessibleLabel: |-
+              =If(IsEmpty(TasksCases), "Nothing needs you right now", CountRows(TasksCases) = 1, "1 thing needs you", CountRows(TasksCases) & " things need you")
+            Text: |-
+              =If(IsEmpty(TasksCases), "Nothing needs you right now", CountRows(TasksCases) = 1, "1 thing needs you", CountRows(TasksCases) & " things need you")
+            Size: |-
+              =26
+            Color: |-
+              =UiInk
+            FontWeight: |-
+              =FontWeight.Semibold
+      - PageHint_Tasks:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =74
+            Width: |-
+              =700
+            Height: |-
+              =24
+            AccessibleLabel: |-
+              =If(!(UserRole in ["HR", "DOO", "MD", "Accounts"]), "You don't have a role yet. Ask HR to add you.", IsEmpty(TasksCases), "New work shows up here by itself.", "Earliest start date first. Everything else is waiting for someone else.")
+            Text: |-
+              =If(!(UserRole in ["HR", "DOO", "MD", "Accounts"]), "You don't have a role yet. Ask HR to add you.", IsEmpty(TasksCases), "New work shows up here by itself.", "Earliest start date first. Everything else is waiting for someone else.")
+            Size: |-
+              =14
+            Color: |-
+              =UiMuted
+      - NewCandidateButton_Tasks:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =1176
+            Y: |-
+              =44
+            Width: |-
+              =150
+            Height: |-
+              =44
+            AccessibleLabel: |-
+              ="New candidate"
+            Text: |-
+              ="New candidate"
+            Appearance: |-
+              =ButtonAppearance.Primary
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =ThemeCard
+            OnSelect: |-
+              =Set(SelectedCaseId, Blank());
+              Navigate(CandidateFormScreen, ScreenTransition.None)
+            Visible: |-
+              =CanUseHrScreens
+      # One row per task: who, what is wrong, when they start, and the button for the job.
+      - TasksGallery:
+          Control: Gallery
+          Variant: Vertical
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =132
+            Width: |-
+              =1078
+            Height: |-
+              =Min(CountRows(TasksCases) * 84, 504)
+            AccessibleLabel: |-
+              ="Things that need you"
+            Items: |-
+              =TasksCases
+            TemplateSize: |-
+              =84
+            TemplatePadding: |-
+              =0
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            Visible: |-
+              =!IsEmpty(TasksCases)
+          Children:
+            - TaskName_Tasks:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =16
+                  Width: |-
+                    =300
+                  Height: |-
+                    =26
+                  AccessibleLabel: |-
+                    =ThisItem.DisplayName
+                  Text: |-
+                    =ThisItem.DisplayName
+                  Size: |-
+                    =16
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - TaskPosition_Tasks:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =44
+                  Width: |-
+                    =300
+                  Height: |-
+                    =24
+                  AccessibleLabel: |-
+                    =If(IsBlank(ThisItem.Role), "No position yet", ThisItem.Role & If(IsBlank(ThisItem.Department), "", ", " & ThisItem.Department))
+                  Text: |-
+                    =If(IsBlank(ThisItem.Role), "No position yet", ThisItem.Role & If(IsBlank(ThisItem.Department), "", ", " & ThisItem.Department))
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiMuted
+            - TaskIssue_Tasks:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =340
+                  Y: |-
+                    =16
+                  Width: |-
+                    =350
+                  Height: |-
+                    =26
+                  AccessibleLabel: |-
+                    =If(
+                        UserRole = "Accounts", "Payroll setup needs your check",
+                        Switch(
+                            ThisItem.NextStep,
+                            "Complete the details", "Details not finished",
+                            "Create the offer letter", "Details complete, no offer yet",
+                            "Submit the offer", "Offer letter ready to submit",
+                            "Fix the offer and submit it again", "Offer returned by " & Coalesce(ThisItem.CorrectionReturnedBy, "the reviewer"),
+                            "Revise the offer", "Offer rejected",
+                            "Send the offer", "Offer approved, ready to send",
+                            "Record the reply", "Offer sent, waiting for the reply",
+                            "Resolve the conditions", "Accepted with conditions",
+                            "Collect and verify documents", "Offer accepted, documents needed",
+                            "Finish the setup tasks", "Hired, setup not finished",
+                            "DOO approval", "Offer needs your approval",
+                            "MD approval", "Offer needs your approval",
+                            "Approve closing with open tasks", "HR wants to close with open tasks",
+                            ThisItem.NextStep
+                        )
+                    )
+                  Text: |-
+                    =If(
+                        UserRole = "Accounts", "Payroll setup needs your check",
+                        Switch(
+                            ThisItem.NextStep,
+                            "Complete the details", "Details not finished",
+                            "Create the offer letter", "Details complete, no offer yet",
+                            "Submit the offer", "Offer letter ready to submit",
+                            "Fix the offer and submit it again", "Offer returned by " & Coalesce(ThisItem.CorrectionReturnedBy, "the reviewer"),
+                            "Revise the offer", "Offer rejected",
+                            "Send the offer", "Offer approved, ready to send",
+                            "Record the reply", "Offer sent, waiting for the reply",
+                            "Resolve the conditions", "Accepted with conditions",
+                            "Collect and verify documents", "Offer accepted, documents needed",
+                            "Finish the setup tasks", "Hired, setup not finished",
+                            "DOO approval", "Offer needs your approval",
+                            "MD approval", "Offer needs your approval",
+                            "Approve closing with open tasks", "HR wants to close with open tasks",
+                            ThisItem.NextStep
+                        )
+                    )
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - TaskDetail_Tasks:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =340
+                  Y: |-
+                    =44
+                  Width: |-
+                    =350
+                  Height: |-
+                    =24
+                  AccessibleLabel: |-
+                    =Switch(
+                        ThisItem.NextStep,
+                        "Fix the offer and submit it again", Coalesce(ThisItem.CorrectionComments, "No comment given"),
+                        "Send the offer", "DOO and MD approved version " & ThisItem.OfferDocumentVersion,
+                        "Resolve the conditions", ThisItem.AcceptanceConditions,
+                        "On hold", Coalesce(ThisItem.FreezeReason, "No reason given"),
+                        "DOO approval", "Version " & ThisItem.OfferDocumentVersion,
+                        "MD approval", "Approved by the DOO, version " & ThisItem.OfferDocumentVersion,
+                        Coalesce(ThisItem.RequisitionRef, "No requisition")
+                    )
+                  Text: |-
+                    =Switch(
+                        ThisItem.NextStep,
+                        "Fix the offer and submit it again", Coalesce(ThisItem.CorrectionComments, "No comment given"),
+                        "Send the offer", "DOO and MD approved version " & ThisItem.OfferDocumentVersion,
+                        "Resolve the conditions", ThisItem.AcceptanceConditions,
+                        "On hold", Coalesce(ThisItem.FreezeReason, "No reason given"),
+                        "DOO approval", "Version " & ThisItem.OfferDocumentVersion,
+                        "MD approval", "Approved by the DOO, version " & ThisItem.OfferDocumentVersion,
+                        Coalesce(ThisItem.RequisitionRef, "No requisition")
+                    )
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiMuted
+            - TaskWhen_Tasks:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =706
+                  Y: |-
+                    =16
+                  Width: |-
+                    =170
+                  Height: |-
+                    =26
+                  AccessibleLabel: |-
+                    =If(
+                        IsBlank(ThisItem.StartDate), "No start date",
+                        With(
+                            {days: DateDiff(Today(), ThisItem.StartDate, TimeUnit.Days)},
+                            If(days < 0, "Start date passed", days = 0, "Starts today", days = 1, "Starts tomorrow", "Starts in " & days & " days")
+                        )
+                    )
+                  Text: |-
+                    =If(
+                        IsBlank(ThisItem.StartDate), "No start date",
+                        With(
+                            {days: DateDiff(Today(), ThisItem.StartDate, TimeUnit.Days)},
+                            If(days < 0, "Start date passed", days = 0, "Starts today", days = 1, "Starts tomorrow", "Starts in " & days & " days")
+                        )
+                    )
+                  Size: |-
+                    =14
+                  Color: |-
+                    =If(!IsBlank(ThisItem.StartDate) && DateDiff(Today(), ThisItem.StartDate, TimeUnit.Days) <= 7, UiRed, UiInk)
+            - TaskDate_Tasks:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =706
+                  Y: |-
+                    =44
+                  Width: |-
+                    =170
+                  Height: |-
+                    =24
+                  AccessibleLabel: |-
+                    ="Start date " & Text(ThisItem.StartDate, "mmm d, yyyy")
+                  Text: |-
+                    =If(IsBlank(ThisItem.StartDate), "", Text(ThisItem.StartDate, "mmm d, yyyy"))
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiMuted
+            - TaskButton_Tasks:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =892
+                  Y: |-
+                    =20
+                  Width: |-
+                    =154
+                  Height: |-
+                    =44
+                  AccessibleLabel: |-
+                    =Self.Text & " for " & ThisItem.DisplayName
+                  Text: |-
+                    =If(
+                        UserRole = "Accounts", "Check payroll",
+                        Switch(
+                            ThisItem.NextStep,
+                            "Complete the details", "Finish details",
+                            "Create the offer letter", "Create offer",
+                            "Submit the offer", "Submit offer",
+                            "Fix the offer and submit it again", "Fix offer",
+                            "Revise the offer", "Revise offer",
+                            "Send the offer", "Send offer",
+                            "Record the reply", "Record reply",
+                            "Resolve the conditions", "Resolve",
+                            "Collect and verify documents", "Check documents",
+                            "Finish the setup tasks", "Continue setup",
+                            "DOO approval", "Review offer",
+                            "MD approval", "Review offer",
+                            "Approve closing with open tasks", "Review",
+                            "Open"
+                        )
+                    )
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  BasePaletteColor: |-
+                    =UiTeal
+                  Color: |-
+                    =UiTeal
+                  OnSelect: |-
+                    =Set(SelectedCaseId, ThisItem.ID);
+                    If(
+                        ThisItem.NextStep = "Complete the details" && CanUseHrScreens,
+                        Navigate(CandidateFormScreen, ScreenTransition.None),
+                        Navigate(CandidateScreen, ScreenTransition.None)
+                    )
+            - TaskLine_Tasks:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  X: |-
                     =0
-                Children:
-                  - TopBar_Tasks:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        FillPortions: |-
-                          =0
-                        Height: |-
-                          =64
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Center
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutGap: |-
-                          =12
-                        PaddingLeft: |-
-                          =24
-                        PaddingRight: |-
-                          =24
-                      Children:
-                        - PageTitle_Tasks:
-                            Control: ModernText
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Page title: My tasks"
-                              Text: |-
-                                ="My tasks"
-                              Color: |-
-                                =ThemeText
-                              FontWeight: |-
-                                =FontWeight.Bold
-                              Size: |-
-                                =20
-                              Width: |-
-                                =200
-                        - TopUser_Tasks:
-                            Control: ModernText
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Signed in user"
-                              Text: |-
-                                =User().FullName
-                              Align: |-
-                                =Align.Right
-                              Color: |-
-                                =ThemeMuted
-                              Size: |-
-                                =14
-                              FillPortions: |-
-                                =1
-                        - RoleLabel_Tasks:
-                            Control: ModernText
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Role label"
-                              Text: |-
-                                ="Role"
-                              Color: |-
-                                =ThemeMuted
-                              Size: |-
-                                =14
-                              Width: |-
-                                =48
-                              Visible: |-
-                                =CountRows(MyRoleChoices) > 1
-                        - RoleDropdown_Tasks:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Active role"
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =MyRoleChoices
-                              Default: |-
-                                =LookUp(MyRoleChoices, Value = UserRole)
-                              DisplayMode: |-
-                                =DisplayMode.Edit
-                              Width: |-
-                                =200
-                              Visible: |-
-                                =CountRows(MyRoleChoices) > 1
-                              OnChange: |-
-                                =If(
-                                    IsBlank(LookUp(MyAppRoles, Role = RoleDropdown_Tasks.Selected.Value)),
-                                    Notify("Choose one of your roles.", NotificationType.Error),
-                                    Patch(AppUserSettings, If(IsBlank(LookUp(AppUserSettings, Title = Lower(User().Email))), Defaults(AppUserSettings), LookUp(AppUserSettings, Title = Lower(User().Email))), {Title: Lower(User().Email), ActiveRole: RoleDropdown_Tasks.Selected.Value});
-                                    If(IsEmpty(Errors(AppUserSettings)), Notify("Role saved.", NotificationType.Success), Notify("Role not saved. Try again.", NotificationType.Error))
-                                )
-                  - Content_Tasks:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        FillPortions: |-
-                          =1
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =12
-                        LayoutOverflowY: |-
-                          =LayoutOverflow.Scroll
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                      Children:
-                        - CasesCard_Tasks:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              BorderColor: |-
-                                =ThemeBorder
-                              BorderThickness: |-
-                                =1
-                              Fill: |-
-                                =ThemeCard
-                              FillPortions: |-
-                                =1
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutGap: |-
-                                =12
-                              PaddingBottom: |-
-                                =16
-                              PaddingLeft: |-
-                                =16
-                              PaddingRight: |-
-                                =16
-                              PaddingTop: |-
-                                =16
-                              RadiusBottomLeft: |-
-                                =8
-                              RadiusBottomRight: |-
-                                =8
-                              RadiusTopLeft: |-
-                                =8
-                              RadiusTopRight: |-
-                                =8
-                            Children:
-                              - CasesHeading_Tasks:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Waiting for you"
-                                    Text: |-
-                                      ="Waiting for you"
-                                    Color: |-
-                                      =ThemeText
-                                    FontWeight: |-
-                                      =FontWeight.Bold
-                                    Size: |-
-                                      =16
-                                    Height: |-
-                                      =28
-                              - EmptyText_Tasks:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Nothing is waiting for you."
-                                    Text: |-
-                                      ="Nothing is waiting for you."
-                                    Color: |-
-                                      =ThemeMuted
-                                    Size: |-
-                                      =14
-                                    Visible: |-
-                                      =IsEmpty(TasksCases)
-                              - TasksGallery:
-                                  Control: Gallery
-                                  Variant: Vertical
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Cases waiting for you"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    FillPortions: |-
-                                      =1
-                                    Items: |-
-                                      =TasksCases
-                                    TemplateSize: |-
-                                      =64
-                                    Visible: |-
-                                      =!IsEmpty(TasksCases)
-                                  Children:
-                                    - CaseRow_Tasks:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
-                                        Properties:
-                                          Height: |-
-                                            =Parent.TemplateHeight
-                                          LayoutAlignItems: |-
-                                            =LayoutAlignItems.Center
-                                          LayoutDirection: |-
-                                            =LayoutDirection.Horizontal
-                                          LayoutGap: |-
-                                            =12
-                                          Width: |-
-                                            =Parent.TemplateWidth
-                                        Children:
-                                          - CaseNameText_Tasks:
-                                              Control: ModernText
-                                              Properties:
-                                                AccessibleLabel: |-
-                                                  ="Name: " & ThisItem.DisplayName
-                                                Text: |-
-                                                  =ThisItem.DisplayName
-                                                FontWeight: |-
-                                                  =FontWeight.Bold
-                                                Color: |-
-                                                  =ThemeText
-                                                Size: |-
-                                                  =14
-                                                FillPortions: |-
-                                                  =2
-                                          - CasePositionText_Tasks:
-                                              Control: ModernText
-                                              Properties:
-                                                AccessibleLabel: |-
-                                                  ="Position: " & ThisItem.DisplayName
-                                                Text: |-
-                                                  ="Position: " & ThisItem.Role
-                                                Color: |-
-                                                  =ThemeText
-                                                Size: |-
-                                                  =14
-                                                FillPortions: |-
-                                                  =2
-                                          - CaseNextStepText_Tasks:
-                                              Control: ModernText
-                                              Properties:
-                                                AccessibleLabel: |-
-                                                  ="Next step: " & ThisItem.DisplayName
-                                                Text: |-
-                                                  ="Next step: " & ThisItem.NextStep
-                                                Color: |-
-                                                  =ThemeText
-                                                Size: |-
-                                                  =14
-                                                FillPortions: |-
-                                                  =2
-                                          - CaseStartText_Tasks:
-                                              Control: ModernText
-                                              Properties:
-                                                AccessibleLabel: |-
-                                                  ="Start date: " & ThisItem.DisplayName
-                                                Text: |-
-                                                  ="Start date: " & Text(ThisItem.StartDate, "dd mmm yyyy")
-                                                Color: |-
-                                                  =ThemeText
-                                                Size: |-
-                                                  =14
-                                                FillPortions: |-
-                                                  =2
-                                          - OpenCaseButton_Tasks:
-                                              Control: ModernButton
-                                              Properties:
-                                                AccessibleLabel: |-
-                                                  ="Open case for " & ThisItem.DisplayName
-                                                Text: |-
-                                                  ="Open"
-                                                Appearance: |-
-                                                  =ButtonAppearance.Primary
-                                                BasePaletteColor: |-
-                                                  =ThemeBlue
-                                                Color: |-
-                                                  =ThemeCard
-                                                Height: |-
-                                                  =36
-                                                Width: |-
-                                                  =Max(96, 40 + 9 * Len(Self.Text))
-                                                OnSelect: |-
-                                                  =Set(SelectedCaseId, ThisItem.ID);
-                                                  Navigate(CandidateScreen, ScreenTransition.None)
+                  Y: |-
+                    =83
+                  Width: |-
+                    =1078
+                  Height: |-
+                    =1
+                  Fill: |-
+                    =UiRowLine
+                  DropShadow: |-
+                    =DropShadow.None
+      - WaitingHeading_Tasks:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =If(IsEmpty(TasksCases), 200, TasksGallery.Y + TasksGallery.Height + 24)
+            Width: |-
+              =400
+            Height: |-
+              =28
+            AccessibleLabel: |-
+              ="Waiting for others"
+            Text: |-
+              ="Waiting for others"
+            Size: |-
+              =16
+            Color: |-
+              =UiInk
+            FontWeight: |-
+              =FontWeight.Semibold
+            Visible: |-
+              =CanUseHrScreens
+      - WaitingText_Tasks:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =WaitingHeading_Tasks.Y + 32
+            Width: |-
+              =700
+            Height: |-
+              =24
+            AccessibleLabel: |-
+              =CountRows(Filter(CandidateCases, WaitingFor = "DOO")) & " with the DOO     " & CountRows(Filter(CandidateCases, WaitingFor = "MD")) & " with the MD     " & CountRows(Filter(CandidateCases, PayrollStatus = "Awaiting Accounts confirmation")) & " with Accounts"
+            Text: |-
+              =CountRows(Filter(CandidateCases, WaitingFor = "DOO")) & " with the DOO     " & CountRows(Filter(CandidateCases, WaitingFor = "MD")) & " with the MD     " & CountRows(Filter(CandidateCases, PayrollStatus = "Awaiting Accounts confirmation")) & " with Accounts"
+            Size: |-
+              =14
+            Color: |-
+              =UiInk
+            Visible: |-
+              =CanUseHrScreens

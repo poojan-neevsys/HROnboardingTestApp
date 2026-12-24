@@ -20,6 +20,16 @@ App:
       ThemeGreen = ColorValue("#16A34A");
       ThemeAmber = ColorValue("#EAB308");
       ThemeRed = ColorValue("#DC2626");
+      // Colours of the redesigned pages.
+      UiTeal = ColorValue("#0F766E");
+      UiTealDark = ColorValue("#0B5750");
+      UiTealTint = ColorValue("#E3F2F0");
+      UiInk = ColorValue("#17232B");
+      UiMuted = ColorValue("#55636C");
+      UiLine = ColorValue("#DFE5E7");
+      UiRowLine = ColorValue("#E8EDEE");
+      UiPage = ColorValue("#F6F8F8");
+      UiRed = ColorValue("#A32A1E");
       // AB#UI-04, criterion 2: dashboard list sources. Each list's heading count, "None" check and row height read these, not the gallery's AllItems, because DelayItemLoading leaves AllItems empty until rows load. Same filters as before.
       // ST-036 AC1: cases removed from the active list are excluded from every active list.
       DashOpenOfferItems = Filter(Candidates, ConvertedToEmployee <> true && IsInactive <> true && RemovedFromActive <> true && DeclineDate = Blank() && AcceptanceDate = Blank() && (OfferLocked = true || SubmittedOfferVersion <> Blank()));
@@ -152,7 +162,7 @@ App:
                   )
               ),
               DisplayName,
-              Coalesce(PreferredName, LegalName)
+              Coalesce(PreferredName, LegalName, Title, "No name")
           ),
           CaseRuleNo
       );
