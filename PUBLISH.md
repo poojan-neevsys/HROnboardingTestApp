@@ -6,8 +6,7 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Open Settings > Workflow, confirm all six fields appear and save a valid change; the configuration should save and show a success notification.
-- Save the unchanged workflow configuration; an audit entry should still be added to the workflow configuration audit trail.
+- As HR, click Mark received, Verify, Ask for a correction, and Replacement received; confirm each save records the current date and signed-in user and refreshes the displayed status.
 
 ## Connect these SharePoint lists in Studio
 

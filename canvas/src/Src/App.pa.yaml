@@ -210,6 +210,8 @@ App:
       // UX-07: the requisition dropdown lists requisitions by Title (for example REQ-1).
       // UX-21 AC3: only requisitions with Status "Open" are offered.
       FormRequisitionChoices = ForAll(Filter(Requisitions, Status = "Open"), {Value: Title});
+      // AB#UX-12, criterion 2: document types offered when HR adds a document to the checklist (active AppChoices rows in Category DocumentType).
+      DocumentTypeChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "DocumentType", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
     OnStart: |-
       =Set(SelectedCaseId, Blank())
     StartScreen: |-
