@@ -969,7 +969,8 @@ Screens:
                   DropShadow: |-
                     =DropShadow.None
                 Children:
-                  - DocumentsText_CandPage:
+                  # AB#UX-12, criterion 1: "3 of 5 verified" summary. Rows are built from RequiredDocuments (";" separated) and the newest DocumentTracking line per document (lines are newest first, "Doc|Status|yyyy-mm-dd|Reviewer|Evidence").
+                  - DocsSummary_CandPage:
                       Control: ModernText
                       Properties:
                         X: |-
@@ -979,19 +980,383 @@ Screens:
                         Width: |-
                           =742
                         Height: |-
-                          =60
+                          =28
                         AutoHeight: |-
                           =true
                         AccessibleLabel: |-
-                          ="Documents status"
+                          ="Document checklist summary"
                         Text: |-
-                          ="Documents status: " & ctxCandPage.DocumentsStatus & Char(10) & "Required documents: " & ctxCandPage.RequiredDocuments
+                          =With(
+                              {rows: ForAll(
+                                  Filter(ForAll(Split(Coalesce(ctxCandPage.RequiredDocuments, ""), ";"), {Name: Trim(Value)}), !IsBlank(Name)),
+                                  With({n: Name}, {Name: n, Status: IfError(Index(Split(Coalesce(First(Filter(Split(Coalesce(ctxCandPage.DocumentTracking, ""), Char(10)), StartsWith(Value, n & "|"))).Value, ""), "|"), 2).Value, "")})
+                              )},
+                              CountRows(Filter(rows, Status = "Verified")) & " of " & CountRows(rows) & " verified"
+                          )
+                        Size: |-
+                          =16
+                        Color: |-
+                          =UiInk
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                  # Add a document: the dropdown offers DocumentType choices that are not on the list yet.
+                  - AddDocLabel_CandPage:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =40
+                        Width: |-
+                          =340
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          ="Document to add"
+                        Text: |-
+                          ="Document to add"
+                        Size: |-
+                          =13
+                        Color: |-
+                          =UiInk
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                  - AddDocDropdown_CandPage:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =62
+                        Width: |-
+                          =340
+                        Height: |-
+                          =36
+                        AccessibleLabel: |-
+                          ="Document to add"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =Filter(DocumentTypeChoices, !(Value in ForAll(Split(Coalesce(ctxCandPage.RequiredDocuments, ""), ";"), Trim(Value))))
+                        DisplayMode: |-
+                          =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                  # Adds ";" and the name to the end of RequiredDocuments (no duplicate check, as the story asks).
+                  - AddDocButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        X: |-
+                          =352
+                        Y: |-
+                          =62
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Height: |-
+                          =36
+                        AccessibleLabel: |-
+                          ="Add document to the checklist"
+                        Text: |-
+                          ="Add document"
+                        Appearance: |-
+                          =ButtonAppearance.Primary
+                        BasePaletteColor: |-
+                          =UiTeal
+                        DisplayMode: |-
+                          =If(CanUseHrScreens && !IsBlank(AddDocDropdown_CandPage.Selected.Value), DisplayMode.Edit, DisplayMode.Disabled)
+                        OnSelect: |-
+                          =If(
+                              !CanUseHrScreens || IsBlank(AddDocDropdown_CandPage.Selected.Value),
+                              Notify("Choose a document to add.", NotificationType.Error),
+                              With(
+                                  {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                  Patch(Candidates, c, {RequiredDocuments: Trim(Coalesce(c.RequiredDocuments, "") & If(IsBlank(c.RequiredDocuments), "", ";") & AddDocDropdown_CandPage.Selected.Value)});
+                                  UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                  UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                  If(IsEmpty(Errors(Candidates)), Reset(AddDocDropdown_CandPage); Notify("Document added to the checklist.", NotificationType.Success), Notify("The document could not be added.", NotificationType.Error))
+                              )
+                          )
+                  # Empty list: the standard documents can be added in one step.
+                  - EmptyDocsText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =110
+                        Width: |-
+                          =742
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          ="No documents on the checklist yet"
+                        Text: |-
+                          ="No documents on the checklist yet."
                         Size: |-
                           =14
                         Color: |-
-                          =UiInk
-                        Wrap: |-
+                          =UiMuted
+                        Visible: |-
+                          =IsBlank(Trim(Coalesce(ctxCandPage.RequiredDocuments, "")))
+                  - AddStandardDocsButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =140
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Height: |-
+                          =36
+                        AccessibleLabel: |-
+                          ="Add the standard documents"
+                        Text: |-
+                          ="Add the standard documents"
+                        Appearance: |-
+                          =ButtonAppearance.Outline
+                        BasePaletteColor: |-
+                          =UiTeal
+                        DisplayMode: |-
+                          =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                        Visible: |-
+                          =IsBlank(Trim(Coalesce(ctxCandPage.RequiredDocuments, "")))
+                        OnSelect: |-
+                          =If(
+                              !CanUseHrScreens,
+                              Notify("Only HR can update documents.", NotificationType.Error),
+                              With(
+                                  {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                  Patch(Candidates, c, {RequiredDocuments: Concat(Filter(Table({Value: "Signed offer letter"}, {Value: "I-9"}, {Value: Coalesce(c.PacketTaxForm, "")}, {Value: "Photo ID"}, {Value: "Direct deposit form"}), !IsBlank(Value)), Value, ";")});
+                                  UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                  UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                  If(IsEmpty(Errors(Candidates)), Notify("Standard documents added.", NotificationType.Success), Notify("The documents could not be added.", NotificationType.Error))
+                              )
+                          )
+                  # One row per required document: its newest status and only the next buttons. Saves write "Doc|Status|date|reviewer|" to DocumentTracking (newest first) and reload ctxCandPage and ctxCandStage as OnVisible does.
+                  - DocGallery_CandPage:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =110
+                        Width: |-
+                          =742
+                        Height: |-
+                          =300
+                        AccessibleLabel: |-
+                          ="Required documents"
+                        Items: |-
+                          =ForAll(
+                              Filter(ForAll(Split(Coalesce(ctxCandPage.RequiredDocuments, ""), ";"), {Name: Trim(Value)}), !IsBlank(Name)),
+                              With({n: Name}, {Name: n, Status: IfError(Index(Split(Coalesce(First(Filter(Split(Coalesce(ctxCandPage.DocumentTracking, ""), Char(10)), StartsWith(Value, n & "|"))).Value, ""), "|"), 2).Value, "")})
+                          )
+                        TemplateSize: |-
+                          =56
+                        TemplatePadding: |-
+                          =0
+                        ShowScrollbar: |-
                           =true
+                        Visible: |-
+                          =!IsBlank(Trim(Coalesce(ctxCandPage.RequiredDocuments, "")))
+                      Children:
+                        - DocNameText_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =16
+                              Width: |-
+                                =240
+                              Height: |-
+                                =24
+                              AutoHeight: |-
+                                =true
+                              AccessibleLabel: |-
+                                =ThisItem.Name
+                              Text: |-
+                                =ThisItem.Name
+                              Size: |-
+                                =14
+                              Color: |-
+                                =UiInk
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                        - DocStatusText_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =250
+                              Y: |-
+                                =16
+                              Width: |-
+                                =140
+                              Height: |-
+                                =24
+                              AutoHeight: |-
+                                =true
+                              AccessibleLabel: |-
+                                ="Status of " & ThisItem.Name & ": " & If(IsBlank(ThisItem.Status), "Not received", ThisItem.Status)
+                              Text: |-
+                                ="Status: " & If(IsBlank(ThisItem.Status), "Not received", ThisItem.Status)
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiMuted
+                        - MarkReceivedButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =8
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Mark received " & ThisItem.Name
+                              Text: |-
+                                ="Mark received"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              Visible: |-
+                                =IsBlank(ThisItem.Status)
+                              OnSelect: |-
+                                =If(
+                                    !CanUseHrScreens,
+                                    Notify("Only HR can update documents.", NotificationType.Error),
+                                    With(
+                                        {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                        Patch(Candidates, c, {DocumentTracking: ThisItem.Name & "|Received|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(User().FullName, "|", "/") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Document status saved.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error))
+                                    )
+                                )
+                        - VerifyButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =8
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Verify " & ThisItem.Name
+                              Text: |-
+                                ="Verify"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              Visible: |-
+                                =ThisItem.Status = "Received" || ThisItem.Status = "Replacement received"
+                              OnSelect: |-
+                                =If(
+                                    !CanUseHrScreens,
+                                    Notify("Only HR can update documents.", NotificationType.Error),
+                                    With(
+                                        {c: LookUp(Candidates, ID = SelectedCaseId), docName: ThisItem.Name},
+                                        With(
+                                            {newTracking: docName & "|Verified|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(User().FullName, "|", "/") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)},
+                                            With(
+                                                {reqRows: ForAll(Split(Coalesce(c.RequiredDocuments, ""), ";"), With({n: Trim(Value)}, {DocName: n, DocStatus: IfError(Index(Split(Coalesce(First(Filter(Split(newTracking, Char(10)), StartsWith(Value, n & "|"))).Value, ""), "|"), 2).Value, "")}))},
+                                                Patch(Candidates, c, {
+                                                    DocumentTracking: newTracking,
+                                                    DocumentsStatus: If(CountRows(Filter(reqRows, !IsBlank(DocName) && DocStatus <> "Verified")) = 0, "Resolved", c.DocumentsStatus)
+                                                });
+                                                UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                                UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                                If(IsEmpty(Errors(Candidates)), Notify("Document verified.", NotificationType.Success), Notify("The document status could not be saved.", NotificationType.Error))
+                                            )
+                                        )
+                                    )
+                                )
+                        - AskCorrectionButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =508
+                              Y: |-
+                                =8
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Ask for a correction to " & ThisItem.Name
+                              Text: |-
+                                ="Ask for a correction"
+                              Appearance: |-
+                                =ButtonAppearance.Outline
+                              BasePaletteColor: |-
+                                =UiRed
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              Visible: |-
+                                =ThisItem.Status = "Received" || ThisItem.Status = "Replacement received"
+                              OnSelect: |-
+                                =If(
+                                    !CanUseHrScreens,
+                                    Notify("Only HR can update documents.", NotificationType.Error),
+                                    With(
+                                        {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                        Patch(Candidates, c, {DocumentTracking: ThisItem.Name & "|Correction requested|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(User().FullName, "|", "/") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Correction request saved.", NotificationType.Success), Notify("The correction request could not be saved.", NotificationType.Error))
+                                    )
+                                )
+                        - ReplacementButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =8
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Replacement received for " & ThisItem.Name
+                              Text: |-
+                                ="Replacement received"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              Visible: |-
+                                =ThisItem.Status = "Correction requested"
+                              OnSelect: |-
+                                =If(
+                                    !CanUseHrScreens,
+                                    Notify("Only HR can update documents.", NotificationType.Error),
+                                    With(
+                                        {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                        Patch(Candidates, c, {DocumentTracking: ThisItem.Name & "|Replacement received|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(User().FullName, "|", "/") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Replacement recorded.", NotificationType.Success), Notify("The replacement could not be saved.", NotificationType.Error))
+                                    )
+                                )
             # UX-33 AC2: SetupStep_CandPage holds stage 6.
             - SetupStep_CandPage:
                 Control: GroupContainer@1.5.0
