@@ -252,6 +252,30 @@ Screens:
               =CanUseHrScreens
             OnSelect: |-
               =Navigate(CandidateFormScreen, ScreenTransition.None)
+      # UX-17 AC1: HR-only More menu for rare actions. It opens MorePanel_CandPage, which shows only the actions that are possible for this case.
+      - MoreButton_CandPage:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =EditDetailsButton_CandPage.X - 12 - Self.Width
+            Y: |-
+              =24
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =36
+            AccessibleLabel: |-
+              ="More actions for this case"
+            Text: |-
+              ="More"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            BasePaletteColor: |-
+              =UiTeal
+            Visible: |-
+              =UserRole = "HR"
+            OnSelect: |-
+              =UpdateContext({ctxMoreOpen: !Coalesce(ctxMoreOpen, false), ctxMoreRec: LookUp(Candidates, ID = SelectedCaseId)})
       - NameText_CandPage:
           Control: ModernText
           Properties:
