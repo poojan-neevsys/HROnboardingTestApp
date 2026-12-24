@@ -2,6 +2,14 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- On CandidatesScreen, enter a candidate search term and change stage and status; confirm the list and count reflect all three filters together.
+- Select Open on a candidate row; confirm CandidateScreen opens for that candidate.
+- Compare the Candidates sidebar colours, dimensions, and text sizes with TasksScreen, and confirm Candidates is visibly marked as current; TasksScreen was not included in the provided files.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
