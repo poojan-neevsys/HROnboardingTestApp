@@ -133,7 +133,7 @@ Screens:
                                     "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
                                     "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
                                     "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
-                                    "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
+                                    "ReportsScreen", Navigate(ReportsScreen, ScreenTransition.None), "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
                                 )
             - UserName_CandPage:
                 Control: ModernText
