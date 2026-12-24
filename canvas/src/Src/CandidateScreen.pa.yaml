@@ -2052,9 +2052,10 @@ Screens:
                                     )
                                     )
                                 )
-                  # Checklist section: the existing setup checklist text.
-                  - SetupText_CandPage:
-                      Control: ModernText
+                  # AB#UX-16: Checklist section. Five setup tasks with owner and due date; Mark done needs a note. Close case works when all are done; the MD can close anyway with a reason (same rules and saves as CaseTrackerScreen).
+                  - SetupChecklistSection_CandPage:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
                       Properties:
                         X: |-
                           =0
@@ -2063,21 +2064,465 @@ Screens:
                         Width: |-
                           =742
                         Height: |-
-                          =60
-                        AutoHeight: |-
-                          =true
-                        AccessibleLabel: |-
-                          ="Setup checklist"
-                        Text: |-
-                          =If(IsBlank(ctxCandPage.SetupChecklist), "No setup checklist yet.", ctxCandPage.SetupChecklist)
-                        Size: |-
-                          =14
-                        Color: |-
-                          =UiInk
-                        Wrap: |-
-                          =true
+                          =656
                         Visible: |-
                           =Coalesce(ctxCandSetupSection, "Account") = "Checklist"
+                        DropShadow: |-
+                          =DropShadow.None
+                      Children:
+                        - SetupChecklistTitle_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =742
+                              Height: |-
+                                =28
+                              AccessibleLabel: |-
+                                ="Setup checklist"
+                              Text: |-
+                                ="Setup checklist"
+                              Size: |-
+                                =18
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Color: |-
+                                =UiInk
+                              Wrap: |-
+                                =true
+                        - SetupChecklistHelp_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =32
+                              Width: |-
+                                =742
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Checklist rule"
+                              Text: |-
+                                ="Mark each task done with a note. Close case works when all five tasks are done."
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiMuted
+                              Wrap: |-
+                                =true
+                        - SetupChecklistHeadTask_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =76
+                              Width: |-
+                                =200
+                              Height: |-
+                                =20
+                              AccessibleLabel: |-
+                                ="Task"
+                              Text: |-
+                                ="Task"
+                              Size: |-
+                                =13
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Color: |-
+                                =UiInk
+                        - SetupChecklistHeadOwner_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =210
+                              Y: |-
+                                =76
+                              Width: |-
+                                =190
+                              Height: |-
+                                =20
+                              AccessibleLabel: |-
+                                ="Owner"
+                              Text: |-
+                                ="Owner"
+                              Size: |-
+                                =13
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Color: |-
+                                =UiInk
+                        - SetupChecklistHeadDue_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =410
+                              Y: |-
+                                =76
+                              Width: |-
+                                =100
+                              Height: |-
+                                =20
+                              AccessibleLabel: |-
+                                ="Due date"
+                              Text: |-
+                                ="Due date"
+                              Size: |-
+                                =13
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Color: |-
+                                =UiInk
+                        - SetupChecklistHeadStatus_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =520
+                              Y: |-
+                                =76
+                              Width: |-
+                                =90
+                              Height: |-
+                                =20
+                              AccessibleLabel: |-
+                                ="Status"
+                              Text: |-
+                                ="Status"
+                              Size: |-
+                                =13
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Color: |-
+                                =UiInk
+                        # The task list is the same for every case. Done = the task name is in Candidates.SetupTasksDone (one name per line), as CaseTrackerScreen reads it.
+                        - SetupChecklistGallery_CandPage:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =100
+                              Width: |-
+                                =742
+                              Height: |-
+                                =240
+                              TemplateSize: |-
+                                =48
+                              AccessibleLabel: |-
+                                ="Setup tasks"
+                              Items: |-
+                                =With(
+                                    {rec: LookUp(Candidates, ID = SelectedCaseId)},
+                                    AddColumns(SetupTaskRows, IsDone, !IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(rec.SetupTasksDone, "") & Char(10))))
+                                )
+                            Children:
+                              - SetupTaskNameText_CandPage:
+                                  Control: ModernText
+                                  Properties:
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =6
+                                    Width: |-
+                                      =200
+                                    Height: |-
+                                      =36
+                                    VerticalAlign: |-
+                                      =VerticalAlign.Middle
+                                    AccessibleLabel: |-
+                                      =ThisItem.Task
+                                    Text: |-
+                                      =ThisItem.Task
+                                    Size: |-
+                                      =14
+                                    Color: |-
+                                      =UiInk
+                                    Wrap: |-
+                                      =true
+                              - SetupTaskOwnerText_CandPage:
+                                  Control: ModernText
+                                  Properties:
+                                    X: |-
+                                      =210
+                                    Y: |-
+                                      =6
+                                    Width: |-
+                                      =190
+                                    Height: |-
+                                      =36
+                                    VerticalAlign: |-
+                                      =VerticalAlign.Middle
+                                    AccessibleLabel: |-
+                                      ="Owner of " & ThisItem.Task
+                                    Text: |-
+                                      =ThisItem.Owner
+                                    Size: |-
+                                      =13
+                                    Color: |-
+                                      =UiInk
+                                    Wrap: |-
+                                      =true
+                              - SetupTaskDueText_CandPage:
+                                  Control: ModernText
+                                  Properties:
+                                    X: |-
+                                      =410
+                                    Y: |-
+                                      =6
+                                    Width: |-
+                                      =100
+                                    Height: |-
+                                      =36
+                                    VerticalAlign: |-
+                                      =VerticalAlign.Middle
+                                    AccessibleLabel: |-
+                                      ="Due date of " & ThisItem.Task
+                                    Text: |-
+                                      =Text(DateAdd(Today(), ThisItem.DueDays, TimeUnit.Days), "yyyy-mm-dd")
+                                    Size: |-
+                                      =13
+                                    Color: |-
+                                      =UiInk
+                              - SetupTaskStatusText_CandPage:
+                                  Control: ModernText
+                                  Properties:
+                                    X: |-
+                                      =520
+                                    Y: |-
+                                      =6
+                                    Width: |-
+                                      =90
+                                    Height: |-
+                                      =36
+                                    VerticalAlign: |-
+                                      =VerticalAlign.Middle
+                                    AccessibleLabel: |-
+                                      ="Status of " & ThisItem.Task
+                                    Text: |-
+                                      =If(ThisItem.IsDone, "Done", "Open")
+                                    Size: |-
+                                      =13
+                                    FontWeight: |-
+                                      =If(ThisItem.IsDone, FontWeight.Semibold, FontWeight.Normal)
+                                    Color: |-
+                                      =If(ThisItem.IsDone, ColorFade(ThemeGreen, 0), UiInk)
+                              - SetupTaskDoneButton_CandPage:
+                                  Control: ModernButton
+                                  Properties:
+                                    X: |-
+                                      =620
+                                    Y: |-
+                                      =6
+                                    Width: |-
+                                      =Max(96, 40 + 9 * Len(Self.Text))
+                                    Height: |-
+                                      =36
+                                    AccessibleLabel: |-
+                                      ="Mark done: " & ThisItem.Task
+                                    Text: |-
+                                      ="Mark done"
+                                    Appearance: |-
+                                      =ButtonAppearance.Primary
+                                    BasePaletteColor: |-
+                                      =UiTeal
+                                    DisplayMode: |-
+                                      =If(ThisItem.IsDone, DisplayMode.Disabled, DisplayMode.Edit)
+                                    OnSelect: |-
+                                      =With(
+                                          {rec: LookUp(Candidates, ID = SelectedCaseId), t: ThisItem.Task},
+                                          If(!(UserRole in ["HR", "DOO", "MD", "Accounts"]) || IsBlank(rec), Notify("Only HR, DOO, MD or Accounts can mark a task done.", NotificationType.Error),
+                                          IsBlank(Trim(SetupTaskNoteInput_CandPage.Text)), Notify("Enter a note before marking the task done.", NotificationType.Error),
+                                          !IsBlank(Find(Char(10) & t & Char(10), Char(10) & Coalesce(rec.SetupTasksDone, "") & Char(10))), Notify("This task is already done.", NotificationType.Information),
+                                          With(
+                                              {logLine: Coalesce(rec.NotificationLog, "") & Char(10) & "ST-054 task '" & t & "' marked done by " & User().Email & " on " & Text(Today(), "yyyy-mm-dd") & ": " & Trim(SetupTaskNoteInput_CandPage.Text)},
+                                              Patch(Candidates, rec, {SetupTasksDone: Coalesce(rec.SetupTasksDone, "") & Char(10) & t, NotificationLog: logLine});
+                                              UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                              UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                              If(IsEmpty(Errors(Candidates)), Notify("Task marked done: " & t & ".", NotificationType.Success), Notify("The task could not be saved.", NotificationType.Error))
+                                          )
+                                          )
+                                      )
+                        - SetupTaskNoteLabel_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =352
+                              Width: |-
+                                =742
+                              Height: |-
+                                =20
+                              AccessibleLabel: |-
+                                ="Note for the task"
+                              Text: |-
+                                ="Note for the task (required to mark done) *"
+                              Size: |-
+                                =13
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Color: |-
+                                =UiInk
+                        - SetupTaskNoteInput_CandPage:
+                            Control: ModernTextInput
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =374
+                              Width: |-
+                                =500
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Note for the task (required to mark done)"
+                              Placeholder: |-
+                                ="For example: offer accepted by email"
+                        - SetupOpenTasksText_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =420
+                              Width: |-
+                                =742
+                              Height: |-
+                                =56
+                              AccessibleLabel: |-
+                                ="Open tasks and case status"
+                              Text: |-
+                                =With(
+                                    {rec: LookUp(Candidates, ID = SelectedCaseId)},
+                                    With(
+                                        {open: Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(rec.SetupTasksDone, "") & Char(10))))},
+                                        If(CountRows(open) = 0, "All five tasks are done.", "Open tasks: " & Concat(open, Task, ", ") & ".") & Char(10) & "Case status: " & Coalesce(rec.CaseClosureStatus, "Open")
+                                    )
+                                )
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                              Wrap: |-
+                                =true
+                        - SetupCloseCaseButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =484
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Close case"
+                              Text: |-
+                                ="Close case"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Visible: |-
+                                =CanUseHrScreens
+                              OnSelect: |-
+                                =With(
+                                    {rec: LookUp(Candidates, ID = SelectedCaseId)},
+                                    With(
+                                        {open: Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(rec.SetupTasksDone, "") & Char(10))))},
+                                        If(!CanUseHrScreens || IsBlank(rec), Notify("Only HR can close the case.", NotificationType.Error),
+                                        rec.CaseClosureStatus = "Closed" || rec.CaseClosureStatus = "Closed by exception", Notify("This case is already closed.", NotificationType.Information),
+                                        CountRows(open) > 0 && rec.CaseClosureStatus <> "Exception approved", Notify("The case cannot be closed. Open tasks: " & Concat(open, Task, ", ") & ".", NotificationType.Error),
+                                        Patch(Candidates, rec, {CaseClosureStatus: If(CountRows(open) > 0, "Closed by exception", "Closed"), CaseClosedOn: Now()});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Onboarding case closed.", NotificationType.Success), Notify("The case could not be closed.", NotificationType.Error))
+                                        )
+                                    )
+                                )
+                        - SetupCloseReasonLabel_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =536
+                              Width: |-
+                                =742
+                              Height: |-
+                                =20
+                              AccessibleLabel: |-
+                                ="Reason to close with open tasks"
+                              Text: |-
+                                ="Reason to close with open tasks (MD only) *"
+                              Size: |-
+                                =13
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Color: |-
+                                =UiInk
+                              Visible: |-
+                                =UserRole = "MD"
+                        - SetupCloseReasonInput_CandPage:
+                            Control: ModernTextInput
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =558
+                              Width: |-
+                                =500
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Reason to close with open tasks"
+                              Placeholder: |-
+                                ="For example: client accepted the start date"
+                              Visible: |-
+                                =UserRole = "MD"
+                        - SetupCloseAnywayButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =606
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Close anyway with open tasks"
+                              Text: |-
+                                ="Close anyway"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiRed
+                              Visible: |-
+                                =UserRole = "MD"
+                              OnSelect: |-
+                                =With(
+                                    {rec: LookUp(Candidates, ID = SelectedCaseId)},
+                                    With(
+                                        {open: Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(rec.SetupTasksDone, "") & Char(10))))},
+                                        If(UserRole <> "MD" || IsBlank(rec), Notify("Only the MD can close a case with open tasks.", NotificationType.Error),
+                                        IsBlank(Trim(SetupCloseReasonInput_CandPage.Text)), Notify("Enter a reason before closing with open tasks.", NotificationType.Error),
+                                        CountRows(open) = 0, Notify("No tasks are open. Use Close case.", NotificationType.Information),
+                                        rec.CaseClosureStatus = "Closed" || rec.CaseClosureStatus = "Closed by exception", Notify("This case is already closed.", NotificationType.Information),
+                                        Patch(Candidates, rec, {CaseClosureStatus: "Closed by exception", CaseClosureReason: Trim(SetupCloseReasonInput_CandPage.Text), CaseClosureRequestedBy: User().Email, CaseClosureApprovedBy: User().Email, CaseClosedOn: Now()});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Case closed with open tasks. MD approval recorded.", NotificationType.Warning), Notify("The case could not be closed.", NotificationType.Error))
+                                        )
+                                    )
+                                )
                   # Laptop and Benefits are not filled by this story.
                   - SetupOtherSectionText_CandPage:
                       Control: ModernText
