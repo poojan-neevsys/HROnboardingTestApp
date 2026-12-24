@@ -33,3 +33,4 @@ EditorState:
     - CandidatesScreen
     - CandidateFormScreen
     - CandidateScreen
+    - ReportsScreen

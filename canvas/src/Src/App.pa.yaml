@@ -170,7 +170,7 @@ App:
       );
       // UX-04 AC1: the sidebar menu for every page. Target is the screen to open; until the new pages exist, the closest old screen is used. Settings is HR only.
       AppMenu = Filter(
-          Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CandidatesScreen", HrOnly: false}, {Value: "Reports", Target: "DashboardScreen", HrOnly: false}, {Value: "Settings", Target: "SettingsScreen", HrOnly: true}),
+          Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CandidatesScreen", HrOnly: false}, {Value: "Reports", Target: "ReportsScreen", HrOnly: false}, {Value: "Settings", Target: "SettingsScreen", HrOnly: true}),
           HrOnly = false || CanUseHrScreens
       );
       // UX-04 AC3: the roles this user holds in AppRoles, for the role dropdown on TasksScreen. The dropdown is shown only when there is more than one.
@@ -214,6 +214,18 @@ App:
       FormRequisitionChoices = ForAll(Filter(Requisitions, Status = "Open"), {Value: Title});
       // AB#UX-12, criterion 2: document types offered when HR adds a document to the checklist (active AppChoices rows in Category DocumentType).
       DocumentTypeChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "DocumentType", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      // UX-18 (ReportsScreen): every number comes from CandidateCases (AC1). Active = not in the Closed stage and not declined (DeclineDate blank).
+      ReportActiveCases = Filter(CandidateCases, StageName <> "Closed" && DeclineDate = Blank());
+      ReportWaitingCases = Filter(ReportActiveCases, WaitingFor = "DOO" || WaitingFor = "MD");
+      ReportStartingCases = Filter(ReportActiveCases, StartDate >= Today() && StartDate <= DateAdd(Today(), 14, TimeUnit.Days));
+      ReportOverdueCases = Filter(ReportActiveCases, StartDate <> Blank() && StartDate < Today() && ConvertedToEmployee <> true);
+      // Needs attention: active cases, overdue first, then earliest start date. IsOverdue is the same test as ReportOverdueCases.
+      ReportAttentionAll = SortByColumns(AddColumns(ReportActiveCases, IsOverdue, StartDate <> Blank() && StartDate < Today() && ConvertedToEmployee <> true), "IsOverdue", SortOrder.Descending, "StartDate", SortOrder.Ascending);
+      // UX-18 AC2: the department dropdown lists the active departments; with no selection the list shows every department.
+      ReportDepartmentChoices = FormDepartmentChoices;
+      // Candidates by stage: one row per stage name used by CandidateCases.StageName.
+      ReportStageRows = ForAll(Table({StageLabel: "Details"}, {StageLabel: "Offer"}, {StageLabel: "Approval"}, {StageLabel: "Acceptance"}, {StageLabel: "Documents"}, {StageLabel: "Setup"}, {StageLabel: "Closed"}), {StageLabel: StageLabel, StageTotal: CountRows(Filter(CandidateCases, StageName = StageLabel))});
+      ReportStageMax = Max(1, Max(ReportStageRows, StageTotal));
     OnStart: |-
       =Set(SelectedCaseId, Blank())
     StartScreen: |-
