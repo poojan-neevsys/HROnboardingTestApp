@@ -2,1508 +2,1816 @@ Screens:
   SettingsScreen:
     Properties:
       Fill: |-
-        =ThemeBg
+        =UiPage
       OnVisible: |-
         =If(CanUseHrScreens, Refresh(AppChoices); Refresh(AppRoles); Refresh(OfferLetterTemplates); Refresh(Requisitions))
     Children:
-      # UX-05: HR-only Settings page. Tabs: Choices, Requisitions, Offer templates, Roles. Each tab has a list on the left and a form on the right, with Save, New and Delete. Every save checks CanUseHrScreens.
+      # UX-05: HR-only Settings page. Tabs: Choices, Requisitions, Offer templates, Roles. Each tab has a list box on the left and a form box on the right, with Save, New and Delete. Every save checks CanUseHrScreens.
+      # UX-35: rebuilt in the TasksScreen design. ManualLayout containers, same sidebar, colours and text sizes.
       - NoAccessLabel_Settings:
           Control: ModernText
           Properties:
+            X: |-
+              =248
+            Y: |-
+              =88
+            Width: |-
+              =700
+            Height: |-
+              =24
             AutoHeight: |-
               =true
             Text: |-
               ="You don't have access to this screen."
-            Width: |-
-              =Parent.Width - 268
-            X: |-
-              =244
-            Y: |-
-              =88
             Visible: |-
               =Not(CanUseHrScreens)
       - NoAccessHomeButton_Settings:
           Control: ModernButton
           Properties:
-            Text: |-
-              ="Home"
-            Height: |-
-              =40
+            X: |-
+              =248
+            Y: |-
+              =124
             Width: |-
               =Max(96, 40 + 9 * Len(Self.Text))
-            X: |-
-              =244
-            Y: |-
-              =NoAccessLabel_Settings.Y + NoAccessLabel_Settings.Height + 12
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Home"
+            Text: |-
+              ="Home"
             OnSelect: |-
               =Navigate(HomeScreen, ScreenTransition.None)
             Visible: |-
               =Not(CanUseHrScreens)
-      # UX-20: sidebar and top bar, same as TasksScreen. The page container sits to the right of the sidebar and below the top bar.
+      # Sidebar: same as TasksScreen. The current page (SettingsScreen) is marked with the teal tint.
       - Sidebar_Settings:
           Control: GroupContainer@1.5.0
-          Variant: AutoLayout
+          Variant: ManualLayout
           Properties:
             X: |-
               =0
             Y: |-
               =0
-            Fill: |-
-              =ThemeNavy
+            Width: |-
+              =208
             Height: |-
               =Parent.Height
-            Width: |-
-              =220
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Stretch
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutGap: |-
-              =12
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
           Children:
-            - SidebarTitle_Settings:
+            - AppTitle_Settings:
                 Control: ModernText
                 Properties:
-                  AccessibleLabel: |-
-                    ="HR Onboarding Portal"
-                  Text: |-
-                    ="HR Onboarding Portal"
-                  Color: |-
-                    =ThemeCard
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
-                    =16
+                  X: |-
+                    =24
+                  Y: |-
+                    =24
+                  Width: |-
+                    =172
                   Height: |-
-                    =32
+                    =28
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="HR Onboarding"
+                  Text: |-
+                    ="HR Onboarding"
+                  Size: |-
+                    =17
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
             - MenuGallery_Settings:
                 Control: Gallery
                 Variant: Vertical
                 Properties:
+                  X: |-
+                    =12
+                  Y: |-
+                    =72
+                  Width: |-
+                    =184
+                  Height: |-
+                    =CountRows(AppMenu) * 48
                   AccessibleLabel: |-
                     ="Main menu"
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
                   Items: |-
                     =AppMenu
                   TemplateSize: |-
-                    =44
-                  Height: |-
-                    =240
+                    =48
+                  TemplatePadding: |-
+                    =0
                 Children:
-                  - MenuButton_Settings:
-                      Control: ModernButton
+                  - MenuItem_Settings:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
                       Properties:
-                        AccessibleLabel: |-
-                          =ThisItem.Value
-                        Text: |-
-                          =ThisItem.Value
-                        Align: |-
-                          =Align.Left
-                        Appearance: |-
-                          =ButtonAppearance.Transparent
-                        BasePaletteColor: |-
-                          =If(ThisItem.Target = "SettingsScreen", ThemeBlue, ThemeNavy)
-                        Color: |-
-                          =ThemeCard
-                        Height: |-
-                          =36
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
                         Width: |-
-                          =Parent.TemplateWidth
-                        OnSelect: |-
-                          =Switch(
-                              ThisItem.Target,
-                              "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
-                              "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
-                              "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
-                              "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
-                              "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
-                              "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
-                          )
-      - TopBar_Settings:
-          Control: GroupContainer@1.5.0
-          Variant: AutoLayout
-          Properties:
-            X: |-
-              =220
-            Y: |-
-              =0
-            BorderColor: |-
-              =ThemeBorder
-            BorderThickness: |-
-              =1
-            Fill: |-
-              =ThemeCard
-            Height: |-
-              =64
-            Width: |-
-              =Parent.Width - 220
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Center
-            LayoutDirection: |-
-              =LayoutDirection.Horizontal
-            LayoutGap: |-
-              =12
-            PaddingLeft: |-
-              =24
-            PaddingRight: |-
-              =24
-          Children:
-            - PageTitle_Settings:
+                          =184
+                        Height: |-
+                          =44
+                        Fill: |-
+                          =If(ThisItem.Target = "SettingsScreen", UiTealTint, ThemeCard)
+                        DropShadow: |-
+                          =DropShadow.None
+                        RadiusTopLeft: |-
+                          =6
+                        RadiusTopRight: |-
+                          =6
+                        RadiusBottomLeft: |-
+                          =6
+                        RadiusBottomRight: |-
+                          =6
+                      Children:
+                        - MenuButton_Settings:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =184
+                              Height: |-
+                                =44
+                              AccessibleLabel: |-
+                                =ThisItem.Value
+                              Text: |-
+                                =ThisItem.Value
+                              Align: |-
+                                =Align.Left
+                              Appearance: |-
+                                =ButtonAppearance.Transparent
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Color: |-
+                                =If(ThisItem.Target = "SettingsScreen", UiTealDark, UiInk)
+                              OnSelect: |-
+                                =Switch(
+                                    ThisItem.Target,
+                                    "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
+                                    "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
+                                    "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
+                                    "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
+                                    "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
+                                    "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
+                                )
+            - UserName_Settings:
                 Control: ModernText
                 Properties:
-                  AccessibleLabel: |-
-                    ="Page title: Settings"
-                  Text: |-
-                    ="Settings"
-                  Color: |-
-                    =ThemeText
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
-                    =20
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 116
                   Width: |-
-                    =200
-            - TopUser_Settings:
-                Control: ModernText
-                Properties:
+                    =172
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
-                    ="Signed in user"
+                    ="Signed in as " & User().FullName
                   Text: |-
                     =User().FullName
-                  Align: |-
-                    =Align.Right
-                  Color: |-
-                    =ThemeMuted
                   Size: |-
                     =14
-                  FillPortions: |-
-                    =1
-      - SettingsRoot:
-          Control: GroupContainer@1.5.0
-          Variant: AutoLayout
-          Properties:
-            X: |-
-              =220
-            Y: |-
-              =64
-            Fill: |-
-              =ThemeBg
-            Height: |-
-              =Parent.Height - 64
-            Width: |-
-              =Parent.Width - 220
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Stretch
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutGap: |-
-              =12
-            LayoutOverflowY: |-
-              =LayoutOverflow.Scroll
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
-            Visible: |-
-              =CanUseHrScreens
-          Children:
-            - SettingsTitleLabel:
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - RoleCaption_Settings:
                 Control: ModernText
                 Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 88
+                  Width: |-
+                    =172
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
-                    ="Settings"
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
                   Text: |-
-                    ="Settings"
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
+                  Size: |-
+                    =12
+                  Color: |-
+                    =UiMuted
+            - RoleDropdown_Settings:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 64
+                  Width: |-
+                    =160
+                  Height: |-
+                    =36
+                  AccessibleLabel: |-
+                    ="Working as"
+                  Items: |-
+                    =MyRoleChoices
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Default: |-
+                    =LookUp(MyRoleChoices, Value = UserRole)
+                  Visible: |-
+                    =CountRows(MyRoleChoices) > 1
+                  OnChange: |-
+                    =If(
+                        IsBlank(LookUp(MyAppRoles, Role = RoleDropdown_Settings.Selected.Value)),
+                        Notify("Choose one of your roles.", NotificationType.Error),
+                        Patch(AppUserSettings, If(IsBlank(LookUp(AppUserSettings, Title = Lower(User().Email))), Defaults(AppUserSettings), LookUp(AppUserSettings, Title = Lower(User().Email))), {Title: Lower(User().Email), ActiveRole: RoleDropdown_Settings.Selected.Value});
+                        If(!IsEmpty(Errors(AppUserSettings)), Notify("Role not saved. Try again.", NotificationType.Error))
+                    )
+      # Page title and top-right links.
+      - PageTitle_Settings:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =32
+            Width: |-
+              =700
+            Height: |-
+              =38
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Settings"
+            Text: |-
+              ="Settings"
+            Size: |-
+              =26
+            Color: |-
+              =UiInk
+            FontWeight: |-
+              =FontWeight.Semibold
+      - FlowMonitorLink_Settings:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =1342 - Self.Width
+            Y: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Flow monitor"
+            Text: |-
+              ="Flow monitor"
+            Appearance: |-
+              =ButtonAppearance.Transparent
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =UiTealDark
+            OnSelect: |-
+              =Navigate(FlowMonitorScreen, ScreenTransition.None)
+      - AuditLogLink_Settings:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =FlowMonitorLink_Settings.X - 16 - Self.Width
+            Y: |-
+              =40
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Audit log"
+            Text: |-
+              ="Audit log"
+            Appearance: |-
+              =ButtonAppearance.Transparent
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =UiTealDark
+            OnSelect: |-
+              =Navigate(AuditLogScreen, ScreenTransition.None)
+      - SettingsTabs:
+          Control: ModernTabList
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =92
+            Width: |-
+              =700
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Settings tabs"
+            Default: |-
+              ={Value: "Choices"}
+            ItemDisplayText: |-
+              =ThisItem.Value
+            Items: |-
+              =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Roles"})
+            Visible: |-
+              =CanUseHrScreens
+      # ---------- Choices tab (AppChoices) ----------
+      - ChoicesListBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =140
+            Width: |-
+              =400
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Choices"
+          Children:
+            - ChoicesListLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =368
+                  Height: |-
+                    =24
+                  Text: |-
+                    ="Choices (category: value)"
                   AutoHeight: |-
                     =true
                   FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
-                    =22
-            - SettingsTabs:
-                Control: ModernTabList
+                    =FontWeight.Semibold
+                  Color: |-
+                    =UiInk
+            - AddStarterButton:
+                Control: ModernButton
                 Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =48
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
                   AccessibleLabel: |-
-                    ="Settings tabs"
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
+                    ="Add starter values"
+                  Text: |-
+                    ="Add starter values"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Visible: |-
+                    =IsEmpty(AppChoices)
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || !IsEmpty(AppChoices),
+                        Notify("Starter values can only be added when there are no choices. Only HR can add them.", NotificationType.Error),
+                        ForAll(StarterChoiceRows, Patch(AppChoices, Defaults(AppChoices), {Title: Val, Category: Cat, SortOrder: Ord, IsActive: true}));
+                        ForAll(OfferTemplates, Patch(OfferLetterTemplates, Defaults(OfferLetterTemplates), {Title: Value, Version: Version, Body: Body, IsActive: true}));
+                        If(IsEmpty(Errors(AppChoices)) && IsEmpty(Errors(OfferLetterTemplates)), Notify("Starter values added.", NotificationType.Success), Notify("Starter values were not fully added. Try again.", NotificationType.Error))
+                    )
+            - ChoicesGallery:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =96
+                  Width: |-
+                    =368
+                  Height: |-
+                    =468
+                  AccessibleLabel: |-
+                    ="Choices list"
+                  Items: |-
+                    =SortByColumns(AppChoices, "Category", SortOrder.Ascending, "SortOrder", SortOrder.Ascending)
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditChoice: ThisItem})
+                  TemplateSize: |-
+                    =40
+                Children:
+                  - ChoicesRowText:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =8
+                        Y: |-
+                          =8
+                        Width: |-
+                          =Parent.TemplateWidth - 16
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          =ThisItem.Category & ": " & ThisItem.Title
+                        Text: |-
+                          =ThisItem.Category & ": " & ThisItem.Title
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
+      - ChoicesFormBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =672
+            Y: |-
+              =140
+            Width: |-
+              =654
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Choices"
+          Children:
+            - ChoiceCategoryLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Category"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ChoiceCategoryDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Category"
                   Default: |-
-                    ={Value: "Choices"}
+                    ={Value: SettingsEditChoice.Category}
                   ItemDisplayText: |-
                     =ThisItem.Value
                   Items: |-
-                    =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Roles"})
-            # ---------- Choices tab (AppChoices) ----------
-            - ChoicesPanel:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                    =Table({Value: "Department"}, {Value: "Position"}, {Value: "EmploymentType"}, {Value: "Location"}, {Value: "Manager"}, {Value: "Currency"}, {Value: "PayBasis"}, {Value: "Status"}, {Value: "DocumentType"}, {Value: "WorkAuthorization"})
+                  Required: |-
+                    =true
+            - ChoiceValueLabel:
+                Control: ModernText
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  FillPortions: |-
-                    =1
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Horizontal
-                  LayoutGap: |-
+                  X: |-
+                    =346
+                  Y: |-
                     =16
-                  Visible: |-
-                    =SettingsTabs.Selected.Value = "Choices"
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Value"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ChoiceValueInput:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Value"
+                  Default: |-
+                    =SettingsEditChoice.Title
+                  Placeholder: |-
+                    ="For example: IT"
+                  Required: |-
+                    =true
+            - ChoiceOrderLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =96
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Sort order"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ChoiceOrderInput:
+                Control: ModernNumberInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =120
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Sort order"
+                  Default: |-
+                    =Coalesce(SettingsEditChoice.SortOrder, 0)
+                  Min: |-
+                    =0
+            - ChoiceActiveToggle:
+                Control: ModernToggle
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =120
+                  Width: |-
+                    =290
+                  Height: |-
+                    =32
+                  AccessibleLabel: |-
+                    ="Active"
+                  Default: |-
+                    =Coalesce(SettingsEditChoice.IsActive, true)
+                  Label: |-
+                    ="Active"
+            - ChoiceSaveButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Save"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Save"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(Trim(ChoiceValueInput.Text)) || IsBlank(ChoiceCategoryDropdown.Selected.Value),
+                        Notify("Enter a category and a value. Only HR can save changes.", NotificationType.Error),
+                        With(
+                            {rec: {Title: Trim(ChoiceValueInput.Text), Category: ChoiceCategoryDropdown.Selected.Value, SortOrder: Coalesce(ChoiceOrderInput.Value, 0), IsActive: ChoiceActiveToggle.Checked}},
+                            UpdateContext({SettingsEditChoice: If(IsBlank(SettingsEditChoice), Patch(AppChoices, Defaults(AppChoices), rec), Patch(AppChoices, SettingsEditChoice, rec))});
+                            If(IsEmpty(Errors(AppChoices)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+                        )
+                    )
+            - ChoiceNewButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =ChoiceSaveButton.X + ChoiceSaveButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="New"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="New"
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditChoice: Blank()});
+                    Reset(ChoiceCategoryDropdown);
+                    Reset(ChoiceValueInput);
+                    Reset(ChoiceOrderInput);
+                    Reset(ChoiceActiveToggle)
+            - ChoiceDeleteButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =ChoiceNewButton.X + ChoiceNewButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Delete"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="Delete"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(SettingsEditChoice),
+                        Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
+                        Remove(AppChoices, SettingsEditChoice);
+                        UpdateContext({SettingsEditChoice: Blank()});
+                        If(IsEmpty(Errors(AppChoices)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
+                    )
+      # ---------- Requisitions tab (Requisitions) ----------
+      - ReqListBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =140
+            Width: |-
+              =400
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Requisitions"
+          Children:
+            - ReqListLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =368
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Requisitions"
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Color: |-
+                    =UiInk
+            - ReqGallery:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =56
+                  Width: |-
+                    =368
+                  Height: |-
+                    =508
+                  AccessibleLabel: |-
+                    ="Requisitions list"
+                  Items: |-
+                    =SortByColumns(Requisitions, "Title", SortOrder.Ascending)
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditReq: ThisItem})
+                  TemplateSize: |-
+                    =40
                 Children:
-                  - ChoicesListCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
+                  - ReqRowText:
+                      Control: ModernText
                       Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
+                        X: |-
                           =8
-                        LayoutOverflowY: |-
-                          =LayoutOverflow.Scroll
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
+                        Y: |-
                           =8
                         Width: |-
-                          =360
-                      Children:
-                        - ChoicesListLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Choices (category: value)"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                              FontWeight: |-
-                                =FontWeight.Semibold
-                        - AddStarterButton:
-                            Control: ModernButton
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Add starter values"
-                              Text: |-
-                                ="Add starter values"
-                              Appearance: |-
-                                =ButtonAppearance.Outline
-                              Height: |-
-                                =40
-                              Width: |-
-                                =Max(96, 40 + 9 * Len(Self.Text))
-                              Visible: |-
-                                =IsEmpty(AppChoices)
-                              OnSelect: |-
-                                =If(
-                                    !CanUseHrScreens || !IsEmpty(AppChoices),
-                                    Notify("Starter values can only be added when there are no choices. Only HR can add them.", NotificationType.Error),
-                                    ForAll(StarterChoiceRows, Patch(AppChoices, Defaults(AppChoices), {Title: Val, Category: Cat, SortOrder: Ord, IsActive: true}));
-                                    ForAll(OfferTemplates, Patch(OfferLetterTemplates, Defaults(OfferLetterTemplates), {Title: Value, Version: Version, Body: Body, IsActive: true}));
-                                    If(IsEmpty(Errors(AppChoices)) && IsEmpty(Errors(OfferLetterTemplates)), Notify("Starter values added.", NotificationType.Success), Notify("Starter values were not fully added. Try again.", NotificationType.Error))
-                                )
-                        - ChoicesGallery:
-                            Control: Gallery
-                            Variant: Vertical
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Choices list"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Height: |-
-                                =440
-                              Items: |-
-                                =SortByColumns(AppChoices, "Category", SortOrder.Ascending, "SortOrder", SortOrder.Ascending)
-                              OnSelect: |-
-                                =UpdateContext({SettingsEditChoice: ThisItem})
-                              TemplateSize: |-
-                                =40
-                            Children:
-                              - ChoicesRowText:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      =ThisItem.Category & ": " & ThisItem.Title
-                                    Text: |-
-                                      =ThisItem.Category & ": " & ThisItem.Title
-                                    Width: |-
-                                      =Parent.TemplateWidth
-                  - ChoicesFormCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        FillPortions: |-
-                          =1
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =8
-                        LayoutOverflowY: |-
-                          =LayoutOverflow.Scroll
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
-                          =8
-                      Children:
-                        - ChoiceCategoryLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Category"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ChoiceCategoryDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Category"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditChoice.Category}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =Table({Value: "Department"}, {Value: "Position"}, {Value: "EmploymentType"}, {Value: "Location"}, {Value: "Manager"}, {Value: "Currency"}, {Value: "PayBasis"}, {Value: "Status"}, {Value: "DocumentType"}, {Value: "WorkAuthorization"})
-                              Required: |-
-                                =true
-                        - ChoiceValueLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Value"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ChoiceValueInput:
-                            Control: ModernTextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Value"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                =SettingsEditChoice.Title
-                              Placeholder: |-
-                                ="For example: IT"
-                              Required: |-
-                                =true
-                        - ChoiceOrderLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Sort order"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ChoiceOrderInput:
-                            Control: ModernNumberInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Sort order"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                =Coalesce(SettingsEditChoice.SortOrder, 0)
-                              Min: |-
-                                =0
-                        - ChoiceActiveToggle:
-                            Control: ModernToggle
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Active"
-                              Default: |-
-                                =Coalesce(SettingsEditChoice.IsActive, true)
-                              Label: |-
-                                ="Active"
-                        - ChoiceButtonRow:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Center
-                              LayoutDirection: |-
-                                =LayoutDirection.Horizontal
-                              LayoutGap: |-
-                                =8
-                            Children:
-                              - ChoiceSaveButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Save"
-                                    Appearance: |-
-                                      =ButtonAppearance.Primary
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Save"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(Trim(ChoiceValueInput.Text)) || IsBlank(ChoiceCategoryDropdown.Selected.Value),
-                                          Notify("Enter a category and a value. Only HR can save changes.", NotificationType.Error),
-                                          With(
-                                              {rec: {Title: Trim(ChoiceValueInput.Text), Category: ChoiceCategoryDropdown.Selected.Value, SortOrder: Coalesce(ChoiceOrderInput.Value, 0), IsActive: ChoiceActiveToggle.Checked}},
-                                              UpdateContext({SettingsEditChoice: If(IsBlank(SettingsEditChoice), Patch(AppChoices, Defaults(AppChoices), rec), Patch(AppChoices, SettingsEditChoice, rec))});
-                                              If(IsEmpty(Errors(AppChoices)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
-                                          )
-                                      )
-                              - ChoiceNewButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="New"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="New"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =UpdateContext({SettingsEditChoice: Blank()});
-                                      Reset(ChoiceCategoryDropdown);
-                                      Reset(ChoiceValueInput);
-                                      Reset(ChoiceOrderInput);
-                                      Reset(ChoiceActiveToggle)
-                              - ChoiceDeleteButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Delete"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Delete"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(SettingsEditChoice),
-                                          Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
-                                          Remove(AppChoices, SettingsEditChoice);
-                                          UpdateContext({SettingsEditChoice: Blank()});
-                                          If(IsEmpty(Errors(AppChoices)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
-                                      )
-            # ---------- Requisitions tab (Requisitions) ----------
-            - RequisitionsPanel:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                          =Parent.TemplateWidth - 16
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          =ThisItem.Title
+                        Text: |-
+                          =ThisItem.Title
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
+      - ReqFormBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =672
+            Y: |-
+              =140
+            Width: |-
+              =654
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Requisitions"
+          Children:
+            # Two fields per row, each 290 wide: left at X 16, right at X 346. Row labels at Y 16, 96, 176, 256, 336; inputs 24 below.
+            - ReqRefLabel:
+                Control: ModernText
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  FillPortions: |-
-                    =1
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Horizontal
-                  LayoutGap: |-
+                  X: |-
                     =16
-                  Visible: |-
-                    =SettingsTabs.Selected.Value = "Requisitions"
+                  Y: |-
+                    =16
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Reference"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqRefInput:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Reference"
+                  Default: |-
+                    =SettingsEditReq.Title
+                  Placeholder: |-
+                    ="For example: REQ-001"
+                  Required: |-
+                    =true
+            - ReqPositionLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =16
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Position"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqPositionDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Position"
+                  Default: |-
+                    ={Value: SettingsEditReq.Position}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "Position"), {Value: Title})
+            - ReqDepartmentLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =96
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Department"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqDepartmentDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =120
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Department"
+                  Default: |-
+                    ={Value: SettingsEditReq.Department}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "Department"), {Value: Title})
+            - ReqEmploymentTypeLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =96
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Employment type"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqEmploymentTypeDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =120
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Employment type"
+                  Default: |-
+                    ={Value: SettingsEditReq.EmploymentType}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "EmploymentType"), {Value: Title})
+            - ReqLocationLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =176
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Work location"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqLocationDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =200
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Work location"
+                  Default: |-
+                    ={Value: SettingsEditReq.WorkLocation}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "Location"), {Value: Title})
+            - ReqManagerLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =176
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Reporting manager"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqManagerDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =200
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Reporting manager"
+                  Default: |-
+                    ={Value: SettingsEditReq.ReportingManager}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "Manager"), {Value: Title})
+            - ReqPayBasisLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =256
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Pay basis"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqPayBasisDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =280
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Pay basis"
+                  Default: |-
+                    ={Value: SettingsEditReq.PayBasis}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "PayBasis"), {Value: Title})
+            - ReqCurrencyLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =256
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Currency"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqCurrencyDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =280
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Currency"
+                  Default: |-
+                    ={Value: SettingsEditReq.Currency}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "Currency"), {Value: Title})
+            - ReqOfferTemplateLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =336
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Offer template"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqOfferTemplateDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =360
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Offer template"
+                  Default: |-
+                    ={Value: SettingsEditReq.OfferTemplateName}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(OfferLetterTemplates, {Value: Title})
+            - ReqStatusLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =336
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Status"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqStatusDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =360
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Status"
+                  Default: |-
+                    ={Value: SettingsEditReq.Status}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "Status"), {Value: Title})
+            - ReqSaveButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Save"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Save"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(Trim(ReqRefInput.Text)),
+                        Notify("Enter a reference. Only HR can save changes.", NotificationType.Error),
+                        With(
+                            {rec: {Title: Trim(ReqRefInput.Text), Position: ReqPositionDropdown.Selected.Value, Department: ReqDepartmentDropdown.Selected.Value, EmploymentType: ReqEmploymentTypeDropdown.Selected.Value, WorkLocation: ReqLocationDropdown.Selected.Value, ReportingManager: ReqManagerDropdown.Selected.Value, PayBasis: ReqPayBasisDropdown.Selected.Value, Currency: ReqCurrencyDropdown.Selected.Value, OfferTemplateName: ReqOfferTemplateDropdown.Selected.Value, Status: ReqStatusDropdown.Selected.Value}},
+                            UpdateContext({SettingsEditReq: If(IsBlank(SettingsEditReq), Patch(Requisitions, Defaults(Requisitions), rec), Patch(Requisitions, SettingsEditReq, rec))});
+                            If(IsEmpty(Errors(Requisitions)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+                        )
+                    )
+            - ReqNewButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =ReqSaveButton.X + ReqSaveButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="New"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="New"
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditReq: Blank()});
+                    Reset(ReqRefInput);
+                    Reset(ReqPositionDropdown);
+                    Reset(ReqDepartmentDropdown);
+                    Reset(ReqEmploymentTypeDropdown);
+                    Reset(ReqLocationDropdown);
+                    Reset(ReqManagerDropdown);
+                    Reset(ReqPayBasisDropdown);
+                    Reset(ReqCurrencyDropdown);
+                    Reset(ReqOfferTemplateDropdown);
+                    Reset(ReqStatusDropdown)
+            - ReqDeleteButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =ReqNewButton.X + ReqNewButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Delete"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="Delete"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(SettingsEditReq),
+                        Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
+                        Remove(Requisitions, SettingsEditReq);
+                        UpdateContext({SettingsEditReq: Blank()});
+                        If(IsEmpty(Errors(Requisitions)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
+                    )
+      # ---------- Offer templates tab (OfferLetterTemplates) ----------
+      - TplListBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =140
+            Width: |-
+              =400
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Offer templates"
+          Children:
+            - TplListLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =368
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Offer templates"
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Color: |-
+                    =UiInk
+            - TplGallery:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =56
+                  Width: |-
+                    =368
+                  Height: |-
+                    =508
+                  AccessibleLabel: |-
+                    ="Offer templates list"
+                  Items: |-
+                    =SortByColumns(OfferLetterTemplates, "Title", SortOrder.Ascending, "Version", SortOrder.Ascending)
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditTpl: ThisItem})
+                  TemplateSize: |-
+                    =40
                 Children:
-                  - ReqListCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
+                  - TplRowText:
+                      Control: ModernText
                       Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
+                        X: |-
                           =8
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
+                        Y: |-
                           =8
                         Width: |-
-                          =360
-                      Children:
-                        - ReqListLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Requisitions"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                              FontWeight: |-
-                                =FontWeight.Semibold
-                        - ReqGallery:
-                            Control: Gallery
-                            Variant: Vertical
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Requisitions list"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Height: |-
-                                =440
-                              Items: |-
-                                =SortByColumns(Requisitions, "Title", SortOrder.Ascending)
-                              OnSelect: |-
-                                =UpdateContext({SettingsEditReq: ThisItem})
-                              TemplateSize: |-
-                                =40
-                            Children:
-                              - ReqRowText:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      =ThisItem.Title
-                                    Text: |-
-                                      =ThisItem.Title
-                                    Width: |-
-                                      =Parent.TemplateWidth
-                  - ReqFormCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        FillPortions: |-
-                          =1
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =8
-                        LayoutOverflowY: |-
-                          =LayoutOverflow.Scroll
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
-                          =8
-                      Children:
-                        - ReqRefLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Reference"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqRefInput:
-                            Control: ModernTextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Reference"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                =SettingsEditReq.Title
-                              Placeholder: |-
-                                ="For example: REQ-001"
-                              Required: |-
-                                =true
-                        - ReqPositionLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Position"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqPositionDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Position"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.Position}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "Position"), {Value: Title})
-                        - ReqDepartmentLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Department"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqDepartmentDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Department"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.Department}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "Department"), {Value: Title})
-                        - ReqEmploymentTypeLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Employment type"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqEmploymentTypeDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Employment type"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.EmploymentType}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "EmploymentType"), {Value: Title})
-                        - ReqLocationLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Work location"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqLocationDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Work location"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.WorkLocation}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "Location"), {Value: Title})
-                        - ReqManagerLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Reporting manager"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqManagerDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Reporting manager"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.ReportingManager}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "Manager"), {Value: Title})
-                        - ReqPayBasisLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Pay basis"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqPayBasisDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Pay basis"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.PayBasis}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "PayBasis"), {Value: Title})
-                        - ReqCurrencyLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Currency"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqCurrencyDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Currency"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.Currency}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "Currency"), {Value: Title})
-                        - ReqOfferTemplateLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Offer template"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqOfferTemplateDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Offer template"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.OfferTemplateName}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(OfferLetterTemplates, {Value: Title})
-                        - ReqStatusLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Status"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - ReqStatusDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Status"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditReq.Status}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =ForAll(Filter(AppChoices, Category = "Status"), {Value: Title})
-                        - ReqButtonRow:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Center
-                              LayoutDirection: |-
-                                =LayoutDirection.Horizontal
-                              LayoutGap: |-
-                                =8
-                            Children:
-                              - ReqSaveButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Save"
-                                    Appearance: |-
-                                      =ButtonAppearance.Primary
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Save"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(Trim(ReqRefInput.Text)),
-                                          Notify("Enter a reference. Only HR can save changes.", NotificationType.Error),
-                                          With(
-                                              {rec: {Title: Trim(ReqRefInput.Text), Position: ReqPositionDropdown.Selected.Value, Department: ReqDepartmentDropdown.Selected.Value, EmploymentType: ReqEmploymentTypeDropdown.Selected.Value, WorkLocation: ReqLocationDropdown.Selected.Value, ReportingManager: ReqManagerDropdown.Selected.Value, PayBasis: ReqPayBasisDropdown.Selected.Value, Currency: ReqCurrencyDropdown.Selected.Value, OfferTemplateName: ReqOfferTemplateDropdown.Selected.Value, Status: ReqStatusDropdown.Selected.Value}},
-                                              UpdateContext({SettingsEditReq: If(IsBlank(SettingsEditReq), Patch(Requisitions, Defaults(Requisitions), rec), Patch(Requisitions, SettingsEditReq, rec))});
-                                              If(IsEmpty(Errors(Requisitions)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
-                                          )
-                                      )
-                              - ReqNewButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="New"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="New"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =UpdateContext({SettingsEditReq: Blank()});
-                                      Reset(ReqRefInput);
-                                      Reset(ReqPositionDropdown);
-                                      Reset(ReqDepartmentDropdown);
-                                      Reset(ReqEmploymentTypeDropdown);
-                                      Reset(ReqLocationDropdown);
-                                      Reset(ReqManagerDropdown);
-                                      Reset(ReqPayBasisDropdown);
-                                      Reset(ReqCurrencyDropdown);
-                                      Reset(ReqOfferTemplateDropdown);
-                                      Reset(ReqStatusDropdown)
-                              - ReqDeleteButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Delete"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Delete"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(SettingsEditReq),
-                                          Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
-                                          Remove(Requisitions, SettingsEditReq);
-                                          UpdateContext({SettingsEditReq: Blank()});
-                                          If(IsEmpty(Errors(Requisitions)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
-                                      )
-            # ---------- Offer templates tab (OfferLetterTemplates) ----------
-            - TemplatesPanel:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                          =Parent.TemplateWidth - 16
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          =ThisItem.Title & " version " & ThisItem.Version
+                        Text: |-
+                          =ThisItem.Title & " v" & ThisItem.Version
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
+      - TplFormBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =672
+            Y: |-
+              =140
+            Width: |-
+              =654
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Offer templates"
+          Children:
+            - TplTitleLabel:
+                Control: ModernText
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  FillPortions: |-
-                    =1
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Horizontal
-                  LayoutGap: |-
+                  X: |-
                     =16
-                  Visible: |-
-                    =SettingsTabs.Selected.Value = "Offer templates"
+                  Y: |-
+                    =16
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Title"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - TplTitleInput:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Title"
+                  Default: |-
+                    =SettingsEditTpl.Title
+                  Placeholder: |-
+                    ="For example: Standard offer letter"
+                  Required: |-
+                    =true
+            - TplVersionLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =16
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Version"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - TplVersionInput:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Version"
+                  Default: |-
+                    =SettingsEditTpl.Version
+                  Placeholder: |-
+                    ="For example: 1.0"
+            - TplBodyLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =96
+                  Width: |-
+                    =622
+                  Height: |-
+                    =40
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Body (use {Name}, {Role}, {Department}, {StartDate} and {Manager} to fill in details)"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - TplBodyInput:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =152
+                  Width: |-
+                    =622
+                  Height: |-
+                    =180
+                  AccessibleLabel: |-
+                    ="Body"
+                  Default: |-
+                    =SettingsEditTpl.Body
+                  Type: |-
+                    =TextInputType.Multiline
+            - TplActiveToggle:
+                Control: ModernToggle
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =344
+                  Width: |-
+                    =290
+                  Height: |-
+                    =32
+                  AccessibleLabel: |-
+                    ="Active"
+                  Default: |-
+                    =Coalesce(SettingsEditTpl.IsActive, true)
+                  Label: |-
+                    ="Active"
+            - TplSaveButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Save"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Save"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(Trim(TplTitleInput.Text)),
+                        Notify("Enter a title. Only HR can save changes.", NotificationType.Error),
+                        With(
+                            {rec: {Title: Trim(TplTitleInput.Text), Version: Trim(TplVersionInput.Text), Body: TplBodyInput.Text, IsActive: TplActiveToggle.Checked}},
+                            UpdateContext({SettingsEditTpl: If(IsBlank(SettingsEditTpl), Patch(OfferLetterTemplates, Defaults(OfferLetterTemplates), rec), Patch(OfferLetterTemplates, SettingsEditTpl, rec))});
+                            If(IsEmpty(Errors(OfferLetterTemplates)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+                        )
+                    )
+            - TplNewButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =TplSaveButton.X + TplSaveButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="New"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="New"
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditTpl: Blank()});
+                    Reset(TplTitleInput);
+                    Reset(TplVersionInput);
+                    Reset(TplBodyInput);
+                    Reset(TplActiveToggle)
+            - TplDeleteButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =TplNewButton.X + TplNewButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Delete"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="Delete"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(SettingsEditTpl),
+                        Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
+                        Remove(OfferLetterTemplates, SettingsEditTpl);
+                        UpdateContext({SettingsEditTpl: Blank()});
+                        If(IsEmpty(Errors(OfferLetterTemplates)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
+                    )
+      # ---------- Roles tab (AppRoles) ----------
+      - RoleListBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =140
+            Width: |-
+              =400
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Roles"
+          Children:
+            - RoleListLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =368
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Roles (email and role)"
+                  FontWeight: |-
+                    =FontWeight.Semibold
+                  Color: |-
+                    =UiInk
+            - RoleGallery:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =56
+                  Width: |-
+                    =368
+                  Height: |-
+                    =508
+                  AccessibleLabel: |-
+                    ="Roles list"
+                  Items: |-
+                    =SortByColumns(AppRoles, "Title", SortOrder.Ascending, "Role", SortOrder.Ascending)
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditRole: ThisItem})
+                  TemplateSize: |-
+                    =40
                 Children:
-                  - TplListCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
+                  - RoleRowText:
+                      Control: ModernText
                       Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
+                        X: |-
                           =8
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
+                        Y: |-
                           =8
                         Width: |-
-                          =360
-                      Children:
-                        - TplListLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Offer templates"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                              FontWeight: |-
-                                =FontWeight.Semibold
-                        - TplGallery:
-                            Control: Gallery
-                            Variant: Vertical
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Offer templates list"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Height: |-
-                                =440
-                              Items: |-
-                                =SortByColumns(OfferLetterTemplates, "Title", SortOrder.Ascending, "Version", SortOrder.Ascending)
-                              OnSelect: |-
-                                =UpdateContext({SettingsEditTpl: ThisItem})
-                              TemplateSize: |-
-                                =40
-                            Children:
-                              - TplRowText:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      =ThisItem.Title & " version " & ThisItem.Version
-                                    Text: |-
-                                      =ThisItem.Title & " v" & ThisItem.Version
-                                    Width: |-
-                                      =Parent.TemplateWidth
-                  - TplFormCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        FillPortions: |-
-                          =1
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =8
-                        LayoutOverflowY: |-
-                          =LayoutOverflow.Scroll
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
-                          =8
-                      Children:
-                        - TplTitleLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Title"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - TplTitleInput:
-                            Control: ModernTextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Title"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                =SettingsEditTpl.Title
-                              Placeholder: |-
-                                ="For example: Standard offer letter"
-                              Required: |-
-                                =true
-                        - TplVersionLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Version"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - TplVersionInput:
-                            Control: ModernTextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Version"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                =SettingsEditTpl.Version
-                              Placeholder: |-
-                                ="For example: 1.0"
-                        - TplBodyLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Body (use {Name}, {Role}, {Department}, {StartDate} and {Manager} to fill in details)"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - TplBodyInput:
-                            Control: ModernTextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Body"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                =SettingsEditTpl.Body
-                              Height: |-
-                                =160
-                              Type: |-
-                                =TextInputType.Multiline
-                        - TplActiveToggle:
-                            Control: ModernToggle
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Active"
-                              Default: |-
-                                =Coalesce(SettingsEditTpl.IsActive, true)
-                              Label: |-
-                                ="Active"
-                        - TplButtonRow:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Center
-                              LayoutDirection: |-
-                                =LayoutDirection.Horizontal
-                              LayoutGap: |-
-                                =8
-                            Children:
-                              - TplSaveButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Save"
-                                    Appearance: |-
-                                      =ButtonAppearance.Primary
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Save"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(Trim(TplTitleInput.Text)),
-                                          Notify("Enter a title. Only HR can save changes.", NotificationType.Error),
-                                          With(
-                                              {rec: {Title: Trim(TplTitleInput.Text), Version: Trim(TplVersionInput.Text), Body: TplBodyInput.Text, IsActive: TplActiveToggle.Checked}},
-                                              UpdateContext({SettingsEditTpl: If(IsBlank(SettingsEditTpl), Patch(OfferLetterTemplates, Defaults(OfferLetterTemplates), rec), Patch(OfferLetterTemplates, SettingsEditTpl, rec))});
-                                              If(IsEmpty(Errors(OfferLetterTemplates)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
-                                          )
-                                      )
-                              - TplNewButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="New"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="New"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =UpdateContext({SettingsEditTpl: Blank()});
-                                      Reset(TplTitleInput);
-                                      Reset(TplVersionInput);
-                                      Reset(TplBodyInput);
-                                      Reset(TplActiveToggle)
-                              - TplDeleteButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Delete"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Delete"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(SettingsEditTpl),
-                                          Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
-                                          Remove(OfferLetterTemplates, SettingsEditTpl);
-                                          UpdateContext({SettingsEditTpl: Blank()});
-                                          If(IsEmpty(Errors(OfferLetterTemplates)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
-                                      )
-            # ---------- Roles tab (AppRoles) ----------
-            - RolesPanel:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                          =Parent.TemplateWidth - 16
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          =ThisItem.Title & " " & ThisItem.Role
+                        Text: |-
+                          =ThisItem.Title & " - " & ThisItem.Role
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
+      - RoleFormBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =672
+            Y: |-
+              =140
+            Width: |-
+              =654
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Roles"
+          Children:
+            - RoleEmailLabel:
+                Control: ModernText
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  FillPortions: |-
-                    =1
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Horizontal
-                  LayoutGap: |-
+                  X: |-
                     =16
-                  Visible: |-
-                    =SettingsTabs.Selected.Value = "Roles"
-                Children:
-                  - RoleListCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =8
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
-                          =8
-                        Width: |-
-                          =360
-                      Children:
-                        - RoleListLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Roles (email and role)"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                              FontWeight: |-
-                                =FontWeight.Semibold
-                        - RoleGallery:
-                            Control: Gallery
-                            Variant: Vertical
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Roles list"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Height: |-
-                                =440
-                              Items: |-
-                                =SortByColumns(AppRoles, "Title", SortOrder.Ascending, "Role", SortOrder.Ascending)
-                              OnSelect: |-
-                                =UpdateContext({SettingsEditRole: ThisItem})
-                              TemplateSize: |-
-                                =40
-                            Children:
-                              - RoleRowText:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      =ThisItem.Title & " " & ThisItem.Role
-                                    Text: |-
-                                      =ThisItem.Title & " - " & ThisItem.Role
-                                    Width: |-
-                                      =Parent.TemplateWidth
-                  - RoleFormCard:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
-                        Fill: |-
-                          =ThemeCard
-                        FillPortions: |-
-                          =1
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =8
-                        LayoutOverflowY: |-
-                          =LayoutOverflow.Scroll
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
-                          =8
-                      Children:
-                        - RoleEmailLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Email"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - RoleEmailInput:
-                            Control: ModernTextInput
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Email"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                =SettingsEditRole.Title
-                              Placeholder: |-
-                                ="name@company.com"
-                              Required: |-
-                                =true
-                        - RoleRoleLabel:
-                            Control: ModernText
-                            Properties:
-                              Text: |-
-                                ="Role"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              AutoHeight: |-
-                                =true
-                        - RoleRoleDropdown:
-                            Control: ModernDropdown
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Role"
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              Default: |-
-                                ={Value: SettingsEditRole.Role}
-                              ItemDisplayText: |-
-                                =ThisItem.Value
-                              Items: |-
-                                =Table({Value: "HR"}, {Value: "DOO"}, {Value: "MD"}, {Value: "Accounts"})
-                              Required: |-
-                                =true
-                        - RoleButtonRow:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Center
-                              LayoutDirection: |-
-                                =LayoutDirection.Horizontal
-                              LayoutGap: |-
-                                =8
-                            Children:
-                              - RoleSaveButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Save"
-                                    Appearance: |-
-                                      =ButtonAppearance.Primary
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Save"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(Trim(RoleEmailInput.Text)) || IsBlank(RoleRoleDropdown.Selected.Value),
-                                          Notify("Enter an email and a role. Only HR can save changes.", NotificationType.Error),
-                                          Lower(SettingsEditRole.Title) = Lower(User().Email) && SettingsEditRole.Role = "HR" && (RoleRoleDropdown.Selected.Value <> "HR" || Lower(Trim(RoleEmailInput.Text)) <> Lower(User().Email)),
-                                          Notify("You can't change or remove your own HR role.", NotificationType.Error),
-                                          With(
-                                              {rec: {Title: Lower(Trim(RoleEmailInput.Text)), Role: RoleRoleDropdown.Selected.Value}},
-                                              UpdateContext({SettingsEditRole: If(IsBlank(SettingsEditRole), Patch(AppRoles, Defaults(AppRoles), rec), Patch(AppRoles, SettingsEditRole, rec))});
-                                              If(IsEmpty(Errors(AppRoles)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
-                                          )
-                                      )
-                              - RoleNewButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="New"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="New"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =UpdateContext({SettingsEditRole: Blank()});
-                                      Reset(RoleEmailInput);
-                                      Reset(RoleRoleDropdown)
-                              - RoleDeleteButton:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Delete"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Delete"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =If(
-                                          !CanUseHrScreens || IsBlank(SettingsEditRole),
-                                          Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
-                                          Lower(SettingsEditRole.Title) = Lower(User().Email) && SettingsEditRole.Role = "HR",
-                                          Notify("You can't delete your own HR role.", NotificationType.Error),
-                                          Remove(AppRoles, SettingsEditRole);
-                                          UpdateContext({SettingsEditRole: Blank()});
-                                          If(IsEmpty(Errors(AppRoles)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
-                                      )
+                  Y: |-
+                    =16
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Email"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - RoleEmailInput:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Email"
+                  Default: |-
+                    =SettingsEditRole.Title
+                  Placeholder: |-
+                    ="name@company.com"
+                  Required: |-
+                    =true
+            - RoleRoleLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =16
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Role"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - RoleRoleDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =346
+                  Y: |-
+                    =40
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Role"
+                  Default: |-
+                    ={Value: SettingsEditRole.Role}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =Table({Value: "HR"}, {Value: "DOO"}, {Value: "MD"}, {Value: "Accounts"})
+                  Required: |-
+                    =true
+            - RoleSaveButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Save"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Save"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(Trim(RoleEmailInput.Text)) || IsBlank(RoleRoleDropdown.Selected.Value),
+                        Notify("Enter an email and a role. Only HR can save changes.", NotificationType.Error),
+                        Lower(SettingsEditRole.Title) = Lower(User().Email) && SettingsEditRole.Role = "HR" && (RoleRoleDropdown.Selected.Value <> "HR" || Lower(Trim(RoleEmailInput.Text)) <> Lower(User().Email)),
+                        Notify("You can't change or remove your own HR role.", NotificationType.Error),
+                        With(
+                            {rec: {Title: Lower(Trim(RoleEmailInput.Text)), Role: RoleRoleDropdown.Selected.Value}},
+                            UpdateContext({SettingsEditRole: If(IsBlank(SettingsEditRole), Patch(AppRoles, Defaults(AppRoles), rec), Patch(AppRoles, SettingsEditRole, rec))});
+                            If(IsEmpty(Errors(AppRoles)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+                        )
+                    )
+            - RoleNewButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =RoleSaveButton.X + RoleSaveButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="New"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="New"
+                  OnSelect: |-
+                    =UpdateContext({SettingsEditRole: Blank()});
+                    Reset(RoleEmailInput);
+                    Reset(RoleRoleDropdown)
+            - RoleDeleteButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =RoleNewButton.X + RoleNewButton.Width + 8
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Delete"
+                  Appearance: |-
+                    =ButtonAppearance.Outline
+                  Text: |-
+                    ="Delete"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(SettingsEditRole),
+                        Notify("Select a row to delete. Only HR can delete.", NotificationType.Error),
+                        Lower(SettingsEditRole.Title) = Lower(User().Email) && SettingsEditRole.Role = "HR",
+                        Notify("You can't delete your own HR role.", NotificationType.Error),
+                        Remove(AppRoles, SettingsEditRole);
+                        UpdateContext({SettingsEditRole: Blank()});
+                        If(IsEmpty(Errors(AppRoles)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
+                    )

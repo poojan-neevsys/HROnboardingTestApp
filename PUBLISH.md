@@ -6,8 +6,9 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Open an offer with a long letter and confirm the full letter remains visible; also check that only the assigned DOO or MD sees the approval card.
-- With a blank and then whitespace-only comment, click Return to HR and Reject; confirm each shows the notice and neither saves a decision.
+- Click Choices, Requisitions, Offer templates and Roles; confirm each tab displays its list and form, then exercise its save and delete controls to confirm the existing data fields are retained.
+- Check each tab at the app’s target screen size and confirm all fields and buttons are fully visible without overlap or clipping.
+- Compare the Settings sidebar, selected-menu treatment, colours and text sizes with TasksScreen.
 
 ## Connect these SharePoint lists in Studio
 
