@@ -1,1124 +1,1229 @@
 # UX-08: candidate page for SelectedCaseId. Reads the case from CandidateCases (App.pa.yaml) into ctxCandPage when the screen opens.
-# Shows name, position and start date, a seven-stage status bar, the next step (button only when it is the user's turn), an amber bar when on hold, and tabs.
+# UX-33: rebuilt in the TasksScreen design. No tabs: the page shows only the current step (OfferStep, DocumentsStep or SetupStep).
+# All containers are ManualLayout; sizes match TasksScreen (1366 x 768).
 Screens:
   CandidateScreen:
     Properties:
       Fill: |-
-        =ThemeBg
+        =UiPage
       OnVisible: |-
         =UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
-        // UX-08 AC1: stage number of the case; each stage is done (before it), current or later.
-        // UX-08 History: DecisionHistory and NotificationLog are appended oldest first, so the lines are reversed to show the newest first.
-        UpdateContext({ctxCandTab: "Overview", ctxCandStage: Coalesce(ctxCandPage.StageNo, 0),ctxCandDecisions: If(IsBlank(ctxCandPage.DecisionHistory), "No decisions yet.", With({lines: Split(ctxCandPage.DecisionHistory, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10)))), ctxCandNotifications: If(IsBlank(ctxCandPage.NotificationLog), "No notifications yet.", With({lines: Split(ctxCandPage.NotificationLog, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10))))})
+        // UX-33 AC1: stage number of the case. Stages before it are done, the current one is shown, later ones wait.
+        // UX-08 History: DecisionHistory is appended oldest first, so the five newest lines are shown newest first.
+        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0), ctxCandDecisions: With({lines: Filter(Split(Coalesce(ctxCandPage.DecisionHistory, ""), Char(10)), Trim(Value) <> "")}, If(CountRows(lines) = 0, "No decisions yet.", Concat(ForAll(Sequence(Min(5, CountRows(lines))), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10))))})
     Children:
-      # UX-20: sidebar and top bar, same as TasksScreen. The page container sits to the right of the sidebar and below the top bar.
+      # Sidebar. Same as TasksScreen; the menu marks the candidate pages (CandidatesScreen).
       - Sidebar_CandPage:
           Control: GroupContainer@1.5.0
-          Variant: AutoLayout
+          Variant: ManualLayout
           Properties:
             X: |-
               =0
             Y: |-
               =0
-            Fill: |-
-              =ThemeNavy
+            Width: |-
+              =208
             Height: |-
               =Parent.Height
-            Width: |-
-              =220
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Stretch
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutGap: |-
-              =12
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
           Children:
-            - SidebarTitle_CandPage:
+            - AppTitle_CandPage:
                 Control: ModernText
                 Properties:
-                  AccessibleLabel: |-
-                    ="HR Onboarding Portal"
-                  Text: |-
-                    ="HR Onboarding Portal"
-                  Color: |-
-                    =ThemeCard
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
-                    =16
+                  X: |-
+                    =24
+                  Y: |-
+                    =24
+                  Width: |-
+                    =172
                   Height: |-
-                    =32
+                    =28
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="HR Onboarding"
+                  Text: |-
+                    ="HR Onboarding"
+                  Size: |-
+                    =17
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
             - MenuGallery_CandPage:
                 Control: Gallery
                 Variant: Vertical
                 Properties:
+                  X: |-
+                    =12
+                  Y: |-
+                    =72
+                  Width: |-
+                    =184
+                  Height: |-
+                    =200
                   AccessibleLabel: |-
                     ="Main menu"
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
                   Items: |-
                     =AppMenu
                   TemplateSize: |-
-                    =44
-                  Height: |-
-                    =240
+                    =48
+                  TemplatePadding: |-
+                    =0
                 Children:
-                  - MenuButton_CandPage:
-                      Control: ModernButton
+                  - MenuItem_CandPage:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
                       Properties:
-                        AccessibleLabel: |-
-                          =ThisItem.Value
-                        Text: |-
-                          =ThisItem.Value
-                        Align: |-
-                          =Align.Left
-                        Appearance: |-
-                          =ButtonAppearance.Transparent
-                        BasePaletteColor: |-
-                          =If(ThisItem.Target = "CandidatesScreen", ThemeBlue, ThemeNavy)
-                        Color: |-
-                          =ThemeCard
-                        Height: |-
-                          =36
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
                         Width: |-
-                          =Parent.TemplateWidth
-                        OnSelect: |-
-                          =Switch(
-                              ThisItem.Target,
-                              "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
-                              "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
-                              "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
-                              "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
-                              "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
-                          )
-      - TopBar_CandPage:
-          Control: GroupContainer@1.5.0
-          Variant: AutoLayout
-          Properties:
-            X: |-
-              =220
-            Y: |-
-              =0
-            BorderColor: |-
-              =ThemeBorder
-            BorderThickness: |-
-              =1
-            Fill: |-
-              =ThemeCard
-            Height: |-
-              =64
-            Width: |-
-              =Parent.Width - 220
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Center
-            LayoutDirection: |-
-              =LayoutDirection.Horizontal
-            LayoutGap: |-
-              =12
-            PaddingLeft: |-
-              =24
-            PaddingRight: |-
-              =24
-          Children:
-            - PageTitle_CandPage:
+                          =184
+                        Height: |-
+                          =44
+                        Fill: |-
+                          =If(ThisItem.Target = "CandidatesScreen", UiTealTint, ThemeCard)
+                        DropShadow: |-
+                          =DropShadow.None
+                        RadiusTopLeft: |-
+                          =6
+                        RadiusTopRight: |-
+                          =6
+                        RadiusBottomLeft: |-
+                          =6
+                        RadiusBottomRight: |-
+                          =6
+                      Children:
+                        - MenuButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =184
+                              Height: |-
+                                =44
+                              AccessibleLabel: |-
+                                =ThisItem.Value
+                              Text: |-
+                                =ThisItem.Value
+                              Align: |-
+                                =Align.Left
+                              Appearance: |-
+                                =ButtonAppearance.Transparent
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Color: |-
+                                =If(ThisItem.Target = "CandidatesScreen", UiTealDark, UiInk)
+                              OnSelect: |-
+                                =Switch(
+                                    ThisItem.Target,
+                                    "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
+                                    "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
+                                    "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
+                                    "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
+                                    "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
+                                )
+            - UserName_CandPage:
                 Control: ModernText
                 Properties:
-                  AccessibleLabel: |-
-                    ="Page title: Candidate"
-                  Text: |-
-                    ="Candidate"
-                  Color: |-
-                    =ThemeText
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
-                    =20
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 116
                   Width: |-
-                    =200
-            - TopUser_CandPage:
-                Control: ModernText
-                Properties:
+                    =172
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
-                    ="Signed in user"
+                    ="Signed in as " & User().FullName
                   Text: |-
                     =User().FullName
-                  Align: |-
-                    =Align.Right
-                  Color: |-
-                    =ThemeMuted
                   Size: |-
                     =14
-                  FillPortions: |-
-                    =1
-      - Root_CandPage:
-          Control: GroupContainer@1.5.0
-          Variant: AutoLayout
-          Properties:
-            X: |-
-              =220
-            Y: |-
-              =64
-            Fill: |-
-              =ThemeBg
-            Height: |-
-              =Parent.Height - 64
-            Width: |-
-              =Parent.Width - 220
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Stretch
-            LayoutGap: |-
-              =12
-            LayoutOverflowY: |-
-              =LayoutOverflow.Scroll
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
-          Children:
-            - ButtonRow_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - RoleCaption_CandPage:
+                Control: ModernText
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Horizontal
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Center
-                  LayoutGap: |-
-                    =12
-                Children:
-                  - BackButton_CandPage:
-                      Control: ModernButton
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Back"
-                        Appearance: |-
-                          =ButtonAppearance.Outline
-                        Height: |-
-                          =40
-                        Text: |-
-                          ="Back"
-                        Width: |-
-                          =Max(96, 40 + 9 * Len(Self.Text))
-                        OnSelect: |-
-                          =If(CanUseHrScreens, Navigate(CandidatesScreen, ScreenTransition.None), Navigate(TasksScreen, ScreenTransition.None))
-                  - EditDetailsButton_CandPage:
-                      Control: ModernButton
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Edit details"
-                        Appearance: |-
-                          =ButtonAppearance.Primary
-                        BasePaletteColor: |-
-                          =ThemeBlue
-                        Height: |-
-                          =40
-                        Text: |-
-                          ="Edit details"
-                        Visible: |-
-                          =CanUseHrScreens
-                        Width: |-
-                          =Max(96, 40 + 9 * Len(Self.Text))
-                        OnSelect: |-
-                          =Navigate(CandidateFormScreen, ScreenTransition.None)
-            - HoldBar_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  Fill: |-
-                    =ThemeAmber
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =4
-                  PaddingBottom: |-
-                    =12
-                  PaddingLeft: |-
-                    =16
-                  PaddingRight: |-
-                    =16
-                  PaddingTop: |-
-                    =12
-                  RadiusBottomLeft: |-
-                    =8
-                  RadiusBottomRight: |-
-                    =8
-                  RadiusTopLeft: |-
-                    =8
-                  RadiusTopRight: |-
-                    =8
-                  Visible: |-
-                    =ctxCandPage.FreezeStatus = "Frozen"
-                Children:
-                  - HoldText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="On hold notice"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Text: |-
-                          ="On hold" & If(IsBlank(ctxCandPage.FreezeReason), "", ": " & ctxCandPage.FreezeReason)
-                        Wrap: |-
-                          =true
-            - HeaderCard_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  BorderColor: |-
-                    =ThemeBorder
-                  BorderThickness: |-
-                    =1
-                  Fill: |-
-                    =ThemeCard
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =6
-                  PaddingBottom: |-
-                    =16
-                  PaddingLeft: |-
-                    =16
-                  PaddingRight: |-
-                    =16
-                  PaddingTop: |-
-                    =16
-                  RadiusBottomLeft: |-
-                    =8
-                  RadiusBottomRight: |-
-                    =8
-                  RadiusTopLeft: |-
-                    =8
-                  RadiusTopRight: |-
-                    =8
-                Children:
-                  - NameText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Name: " & ctxCandPage.DisplayName
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =20
-                        Text: |-
-                          =ctxCandPage.DisplayName
-                        Wrap: |-
-                          =true
-                  - PositionText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Position: " & ctxCandPage.Role
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
-                        Text: |-
-                          ="Position: " & ctxCandPage.Role
-                        Wrap: |-
-                          =true
-                  - StartDateText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy")
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
-                        Text: |-
-                          ="Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy")
-                        Wrap: |-
-                          =true
-            # UX-08 AC1: the seven stages. Done = green with a check mark, current = blue, later = grey.
-            - StageBar_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Horizontal
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Start
-                  LayoutGap: |-
-                    =4
-                Children:
-                  - Stage1Text_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Stage 1, Details: " & If(1 < ctxCandStage, "done", If(1 = ctxCandStage, "current", "later"))
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =If(1 < ctxCandStage, ThemeGreen, 1 = ctxCandStage, ThemeBlue, ThemeMuted)
-                        FillPortions: |-
-                          =1
-                        FontWeight: |-
-                          =If(1 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
-                        Size: |-
-                          =14
-                        Text: |-
-                          =If(1 < ctxCandStage, UniChar(10003) & " ", "") & "Details"
-                        Wrap: |-
-                          =true
-                  - Stage2Text_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Stage 2, Offer: " & If(2 < ctxCandStage, "done", If(2 = ctxCandStage, "current", "later"))
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =If(2 < ctxCandStage, ThemeGreen, 2 = ctxCandStage, ThemeBlue, ThemeMuted)
-                        FillPortions: |-
-                          =1
-                        FontWeight: |-
-                          =If(2 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
-                        Size: |-
-                          =14
-                        Text: |-
-                          =If(2 < ctxCandStage, UniChar(10003) & " ", "") & "Offer"
-                        Wrap: |-
-                          =true
-                  - Stage3Text_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Stage 3, Approval: " & If(3 < ctxCandStage, "done", If(3 = ctxCandStage, "current", "later"))
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =If(3 < ctxCandStage, ThemeGreen, 3 = ctxCandStage, ThemeBlue, ThemeMuted)
-                        FillPortions: |-
-                          =1
-                        FontWeight: |-
-                          =If(3 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
-                        Size: |-
-                          =14
-                        Text: |-
-                          =If(3 < ctxCandStage, UniChar(10003) & " ", "") & "Approval"
-                        Wrap: |-
-                          =true
-                  - Stage4Text_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Stage 4, Acceptance: " & If(4 < ctxCandStage, "done", If(4 = ctxCandStage, "current", "later"))
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =If(4 < ctxCandStage, ThemeGreen, 4 = ctxCandStage, ThemeBlue, ThemeMuted)
-                        FillPortions: |-
-                          =1
-                        FontWeight: |-
-                          =If(4 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
-                        Size: |-
-                          =14
-                        Text: |-
-                          =If(4 < ctxCandStage, UniChar(10003) & " ", "") & "Acceptance"
-                        Wrap: |-
-                          =true
-                  - Stage5Text_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Stage 5, Documents: " & If(5 < ctxCandStage, "done", If(5 = ctxCandStage, "current", "later"))
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =If(5 < ctxCandStage, ThemeGreen, 5 = ctxCandStage, ThemeBlue, ThemeMuted)
-                        FillPortions: |-
-                          =1
-                        FontWeight: |-
-                          =If(5 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
-                        Size: |-
-                          =14
-                        Text: |-
-                          =If(5 < ctxCandStage, UniChar(10003) & " ", "") & "Documents"
-                        Wrap: |-
-                          =true
-                  - Stage6Text_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Stage 6, Setup: " & If(6 < ctxCandStage, "done", If(6 = ctxCandStage, "current", "later"))
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =If(6 < ctxCandStage, ThemeGreen, 6 = ctxCandStage, ThemeBlue, ThemeMuted)
-                        FillPortions: |-
-                          =1
-                        FontWeight: |-
-                          =If(6 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
-                        Size: |-
-                          =14
-                        Text: |-
-                          =If(6 < ctxCandStage, UniChar(10003) & " ", "") & "Setup"
-                        Wrap: |-
-                          =true
-                  - Stage7Text_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Stage 7, Closed: " & If(7 < ctxCandStage, "done", If(7 = ctxCandStage, "current", "later"))
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =If(7 < ctxCandStage, ThemeGreen, 7 = ctxCandStage, ThemeBlue, ThemeMuted)
-                        FillPortions: |-
-                          =1
-                        FontWeight: |-
-                          =If(7 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
-                        Size: |-
-                          =14
-                        Text: |-
-                          =If(7 < ctxCandStage, UniChar(10003) & " ", "") & "Closed"
-                        Wrap: |-
-                          =true
-            # UX-08: the next step card. The button shows only when the case is in My tasks (TasksCases), that is, it waits for the user's role.
-            - NextStepCard_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  BorderColor: |-
-                    =ThemeBorder
-                  BorderThickness: |-
-                    =1
-                  Fill: |-
-                    =ThemeCard
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =8
-                  PaddingBottom: |-
-                    =16
-                  PaddingLeft: |-
-                    =16
-                  PaddingRight: |-
-                    =16
-                  PaddingTop: |-
-                    =16
-                  RadiusBottomLeft: |-
-                    =8
-                  RadiusBottomRight: |-
-                    =8
-                  RadiusTopLeft: |-
-                    =8
-                  RadiusTopRight: |-
-                    =8
-                Children:
-                  - NextStepHeading_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Next step"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =16
-                        Text: |-
-                          ="Next step"
-                  - NextStepText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Next step text"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
-                        Text: |-
-                          =ctxCandPage.NextStep
-                        Wrap: |-
-                          =true
-                  - NextStepWaitingText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Waiting for"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeMuted
-                        Size: |-
-                          =14
-                        Text: |-
-                          ="Waiting for: " & If(IsBlank(ctxCandPage.WaitingFor), "nobody", ctxCandPage.WaitingFor)
-                        Wrap: |-
-                          =true
-                  - NextStepButton_CandPage:
-                      Control: ModernButton
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Open the next step"
-                        Appearance: |-
-                          =ButtonAppearance.Primary
-                        BasePaletteColor: |-
-                          =ThemeBlue
-                        Height: |-
-                          =40
-                        Text: |-
-                          ="Open next step"
-                        Visible: |-
-                          =!IsBlank(LookUp(TasksCases, ID = SelectedCaseId))
-                        Width: |-
-                          =Max(96, 40 + 9 * Len(Self.Text))
-                        # UX-22 AC1: stage 1 opens the candidate form; stages 2-4 open the Offer tab, 5 Documents, 6 Setup.
-                        # AC2: this button never opens the DOO, MD, payroll or case tracker screens.
-                        OnSelect: |-
-                          =Switch(
-                              ctxCandStage,
-                              1, Navigate(CandidateFormScreen, ScreenTransition.None),
-                              2, UpdateContext({ctxCandTab: "Offer"}),
-                              3, UpdateContext({ctxCandTab: "Offer"}),
-                              4, UpdateContext({ctxCandTab: "Offer"}),
-                              5, UpdateContext({ctxCandTab: "Documents"}),
-                              6, UpdateContext({ctxCandTab: "Setup"}),
-                              UpdateContext({ctxCandTab: "Overview"})
-                          )
-            # UX-08: tabs. Accounts sees only Overview and Setup.
-            - CandidateTabList_CandPage:
-                Control: ModernTabList
-                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 88
+                  Width: |-
+                    =172
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
-                    ="Candidate sections"
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  # UX-22: the tab follows ctxCandTab, which the next-step button sets.
-                  Default: |-
-                    ={Value: Coalesce(ctxCandTab, "Overview")}
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
+                  Text: |-
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
+                  Size: |-
+                    =12
+                  Color: |-
+                    =UiMuted
+            - RoleDropdown_CandPage:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 64
+                  Width: |-
+                    =160
+                  Height: |-
+                    =36
+                  AccessibleLabel: |-
+                    ="Working as"
+                  Items: |-
+                    =MyRoleChoices
                   ItemDisplayText: |-
                     =ThisItem.Value
-                  Items: |-
-                    =Filter(Table({Value: "Overview"}, {Value: "Offer"}, {Value: "Documents"}, {Value: "Setup"}, {Value: "History"}), UserRole <> "Accounts" || Value in ["Overview", "Setup"])
-            - OverviewTab_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =8
+                  Default: |-
+                    =LookUp(MyRoleChoices, Value = UserRole)
                   Visible: |-
-                    =CandidateTabList_CandPage.Selected.Value = "Overview"
-                Children:
-                  - ContactHeading_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Contact"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =16
-                        Text: |-
-                          ="Contact"
-                  - ContactText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Contact details"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
-                        Text: |-
-                          ="Email: " & ctxCandPage.Email & Char(10) & "Phone: " & ctxCandPage.Phone
-                        Wrap: |-
-                          =true
-                  - JobHeading_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Job"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =16
-                        Text: |-
-                          ="Job"
-                  - JobText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Job details"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
-                        Text: |-
-                          ="Position: " & ctxCandPage.Role & Char(10) & "Department: " & ctxCandPage.Department & Char(10) & "Employment type: " & ctxCandPage.EmploymentType & Char(10) & "Location: " & ctxCandPage.WorkLocation & Char(10) & "Manager: " & ctxCandPage.ReportingManager & Char(10) & "Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy")
-                        Wrap: |-
-                          =true
-                  # UX-08 AC3: the pay block is shown only when CanViewCompensation is true.
-                  - PayCard_CandPage:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        AlignInContainer: |-
-                          =AlignInContainer.Stretch
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =8
-                        Visible: |-
-                          =CanViewCompensation
-                      Children:
-                        - PayHeading_CandPage:
-                            Control: ModernText
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Pay"
-                              Color: |-
-                                =ThemeText
-                              FontWeight: |-
-                                =FontWeight.Bold
-                              Size: |-
-                                =16
-                              Text: |-
-                                ="Pay"
-                        - PayText_CandPage:
-                            Control: ModernText
-                            Properties:
-                              AccessibleLabel: |-
-                                ="Pay details"
-                              AutoHeight: |-
-                                =true
-                              Color: |-
-                                =ThemeText
-                              Size: |-
-                                =14
-                              Text: |-
-                                ="Pay basis: " & ctxCandPage.PayBasis & Char(10) & "Currency: " & ctxCandPage.Currency & Char(10) & "Amount: " & Text(ctxCandPage.Compensation)
-                              Wrap: |-
-                                =true
-            - OfferTab_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                    =CountRows(MyRoleChoices) > 1
+                  OnChange: |-
+                    =If(
+                        IsBlank(LookUp(MyAppRoles, Role = RoleDropdown_CandPage.Selected.Value)),
+                        Notify("Choose one of your roles.", NotificationType.Error),
+                        Patch(AppUserSettings, If(IsBlank(LookUp(AppUserSettings, Title = Lower(User().Email))), Defaults(AppUserSettings), LookUp(AppUserSettings, Title = Lower(User().Email))), {Title: Lower(User().Email), ActiveRole: RoleDropdown_CandPage.Selected.Value});
+                        If(!IsEmpty(Errors(AppUserSettings)), Notify("Role not saved. Try again.", NotificationType.Error))
+                    )
+      # Header: back link, name, position, department and start date. Edit details is for HR only.
+      - BackButton_CandPage:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =24
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =36
+            AccessibleLabel: |-
+              ="Back to candidates"
+            Text: |-
+              ="Back to candidates"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            BasePaletteColor: |-
+              =UiTeal
+            OnSelect: |-
+              =If(CanUseHrScreens, Navigate(CandidatesScreen, ScreenTransition.None), Navigate(TasksScreen, ScreenTransition.None))
+      - EditDetailsButton_CandPage:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =1326 - Self.Width
+            Y: |-
+              =24
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =36
+            AccessibleLabel: |-
+              ="Edit details"
+            Text: |-
+              ="Edit details"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            BasePaletteColor: |-
+              =UiTeal
+            Visible: |-
+              =CanUseHrScreens
+            OnSelect: |-
+              =Navigate(CandidateFormScreen, ScreenTransition.None)
+      - NameText_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =48
+            Width: |-
+              =918
+            Height: |-
+              =36
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Name: " & ctxCandPage.DisplayName
+            Text: |-
+              =ctxCandPage.DisplayName
+            Size: |-
+              =26
+            Color: |-
+              =UiInk
+            FontWeight: |-
+              =FontWeight.Semibold
+      - PositionText_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =86
+            Width: |-
+              =1078
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Position, department and start date"
+            Text: |-
+              ="Position: " & ctxCandPage.Role & "   Department: " & ctxCandPage.Department & "   Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy")
+            Size: |-
+              =14
+            Color: |-
+              =UiMuted
+      # On hold: a red line under the name with the reason.
+      - HoldText_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =106
+            Width: |-
+              =1078
+            Height: |-
+              =18
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="On hold notice"
+            Text: |-
+              ="On hold" & If(IsBlank(ctxCandPage.FreezeReason), "", ": " & ctxCandPage.FreezeReason)
+            Size: |-
+              =12
+            Color: |-
+              =UiRed
+            FontWeight: |-
+              =FontWeight.Semibold
+            Visible: |-
+              =ctxCandPage.FreezeStatus = "Frozen"
+      # UX-33 AC1: seven stage parts, 148 wide, 5 high, 7 apart, at Y 124. Done and current are UiTeal, later is UiLine.
+      - StagePart1_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =124
+            Width: |-
+              =148
+            Height: |-
+              =5
+            Fill: |-
+              =If(1 <= ctxCandStage, UiTeal, UiLine)
+            DropShadow: |-
+              =DropShadow.None
+      - StagePart2_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =403
+            Y: |-
+              =124
+            Width: |-
+              =148
+            Height: |-
+              =5
+            Fill: |-
+              =If(2 <= ctxCandStage, UiTeal, UiLine)
+            DropShadow: |-
+              =DropShadow.None
+      - StagePart3_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =558
+            Y: |-
+              =124
+            Width: |-
+              =148
+            Height: |-
+              =5
+            Fill: |-
+              =If(3 <= ctxCandStage, UiTeal, UiLine)
+            DropShadow: |-
+              =DropShadow.None
+      - StagePart4_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =713
+            Y: |-
+              =124
+            Width: |-
+              =148
+            Height: |-
+              =5
+            Fill: |-
+              =If(4 <= ctxCandStage, UiTeal, UiLine)
+            DropShadow: |-
+              =DropShadow.None
+      - StagePart5_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =868
+            Y: |-
+              =124
+            Width: |-
+              =148
+            Height: |-
+              =5
+            Fill: |-
+              =If(5 <= ctxCandStage, UiTeal, UiLine)
+            DropShadow: |-
+              =DropShadow.None
+      - StagePart6_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =1023
+            Y: |-
+              =124
+            Width: |-
+              =148
+            Height: |-
+              =5
+            Fill: |-
+              =If(6 <= ctxCandStage, UiTeal, UiLine)
+            DropShadow: |-
+              =DropShadow.None
+      - StagePart7_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =1178
+            Y: |-
+              =124
+            Width: |-
+              =148
+            Height: |-
+              =5
+            Fill: |-
+              =If(7 <= ctxCandStage, UiTeal, UiLine)
+            DropShadow: |-
+              =DropShadow.None
+      # Stage names under each part. The current name is bold.
+      - StageName1_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =134
+            Width: |-
+              =148
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage 1, Details: " & If(1 < ctxCandStage, "done", If(1 = ctxCandStage, "current", "later"))
+            Text: |-
+              ="Details"
+            Size: |-
+              =14
+            Color: |-
+              =If(1 <= ctxCandStage, UiInk, UiMuted)
+            FontWeight: |-
+              =If(1 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+      - StageName2_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =403
+            Y: |-
+              =134
+            Width: |-
+              =148
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage 2, Offer: " & If(2 < ctxCandStage, "done", If(2 = ctxCandStage, "current", "later"))
+            Text: |-
+              ="Offer"
+            Size: |-
+              =14
+            Color: |-
+              =If(2 <= ctxCandStage, UiInk, UiMuted)
+            FontWeight: |-
+              =If(2 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+      - StageName3_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =558
+            Y: |-
+              =134
+            Width: |-
+              =148
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage 3, Approval: " & If(3 < ctxCandStage, "done", If(3 = ctxCandStage, "current", "later"))
+            Text: |-
+              ="Approval"
+            Size: |-
+              =14
+            Color: |-
+              =If(3 <= ctxCandStage, UiInk, UiMuted)
+            FontWeight: |-
+              =If(3 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+      - StageName4_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =713
+            Y: |-
+              =134
+            Width: |-
+              =148
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage 4, Acceptance: " & If(4 < ctxCandStage, "done", If(4 = ctxCandStage, "current", "later"))
+            Text: |-
+              ="Acceptance"
+            Size: |-
+              =14
+            Color: |-
+              =If(4 <= ctxCandStage, UiInk, UiMuted)
+            FontWeight: |-
+              =If(4 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+      - StageName5_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =868
+            Y: |-
+              =134
+            Width: |-
+              =148
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage 5, Documents: " & If(5 < ctxCandStage, "done", If(5 = ctxCandStage, "current", "later"))
+            Text: |-
+              ="Documents"
+            Size: |-
+              =14
+            Color: |-
+              =If(5 <= ctxCandStage, UiInk, UiMuted)
+            FontWeight: |-
+              =If(5 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+      - StageName6_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =1023
+            Y: |-
+              =134
+            Width: |-
+              =148
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage 6, Setup: " & If(6 < ctxCandStage, "done", If(6 = ctxCandStage, "current", "later"))
+            Text: |-
+              ="Setup"
+            Size: |-
+              =14
+            Color: |-
+              =If(6 <= ctxCandStage, UiInk, UiMuted)
+            FontWeight: |-
+              =If(6 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+      - StageName7_CandPage:
+          Control: ModernText
+          Properties:
+            X: |-
+              =1178
+            Y: |-
+              =134
+            Width: |-
+              =148
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage 7, Closed: " & If(7 < ctxCandStage, "done", If(7 = ctxCandStage, "current", "later"))
+            Text: |-
+              ="Closed"
+            Size: |-
+              =14
+            Color: |-
+              =If(7 <= ctxCandStage, UiInk, UiMuted)
+            FontWeight: |-
+              =If(7 = ctxCandStage, FontWeight.Bold, FontWeight.Normal)
+      # UX-33: the step card. Only the step for the current stage is visible inside it.
+      - StepCard_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =184
+            Width: |-
+              =774
+            Height: |-
+              =540
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
+            DropShadow: |-
+              =DropShadow.None
+          Children:
+            - NextStepText_CandPage:
+                Control: ModernText
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =8
+                  X: |-
+                    =24
+                  Y: |-
+                    =24
+                  Width: |-
+                    =726
+                  Height: |-
+                    =32
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Next step: " & Coalesce(ctxCandPage.NextStep, "")
+                  Text: |-
+                    =Coalesce(ctxCandPage.NextStep, "")
+                  Size: |-
+                    =20
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - NextStepWaiting_CandPage:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =60
+                  Width: |-
+                    =726
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    =If(!IsBlank(LookUp(TasksCases, ID = SelectedCaseId)), "This is waiting for you", "Waiting for " & Coalesce(ctxCandPage.WaitingFor, "nobody"))
+                  Text: |-
+                    =If(!IsBlank(LookUp(TasksCases, ID = SelectedCaseId)), "This is waiting for you", "Waiting for " & Coalesce(ctxCandPage.WaitingFor, "nobody"))
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiMuted
+            # UX-33 AC2: OfferStep_CandPage holds stages 2 to 4.
+            - OfferStep_CandPage:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =100
+                  Width: |-
+                    =742
+                  Height: |-
+                    =424
                   Visible: |-
-                    =CandidateTabList_CandPage.Selected.Value = "Offer"
+                    =ctxCandStage >= 2 && ctxCandStage <= 4
+                  DropShadow: |-
+                    =DropShadow.None
                 Children:
                   - OfferText_CandPage:
                       Control: ModernText
                       Properties:
-                        AccessibleLabel: |-
-                          ="Offer details"
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =742
+                        Height: |-
+                          =130
                         AutoHeight: |-
                           =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
+                        AccessibleLabel: |-
+                          ="Offer details"
                         Text: |-
                           ="Offer template: " & ctxCandPage.OfferTemplateName & Char(10) & "Template version: " & ctxCandPage.OfferTemplateVersion & Char(10) & "Offer version: " & ctxCandPage.OfferDocumentVersion & Char(10) & "DOO approval: " & ctxCandPage.DooApprovalStatus & Char(10) & "MD approval: " & ctxCandPage.MdApprovalStatus & Char(10) & "Accepted on: " & Text(ctxCandPage.AcceptanceDate, "dd mmm yyyy")
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
                         Wrap: |-
                           =true
                   # UX-10: "Your decision" card. Shows only when this case is in the user's My tasks (TasksCases): it waits for this DOO or MD and is assigned to them.
                   - DecisionCard_CandPage:
                       Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
+                      Variant: ManualLayout
                       Properties:
-                        AlignInContainer: |-
-                          =AlignInContainer.Stretch
-                        BorderColor: |-
-                          =ThemeBorder
-                        BorderThickness: |-
-                          =1
+                        X: |-
+                          =0
+                        Y: |-
+                          =140
+                        Width: |-
+                          =742
+                        Height: |-
+                          =284
                         Fill: |-
                           =ThemeCard
-                        LayoutDirection: |-
-                          =LayoutDirection.Vertical
-                        LayoutGap: |-
-                          =8
-                        PaddingBottom: |-
-                          =16
-                        PaddingLeft: |-
-                          =16
-                        PaddingRight: |-
-                          =16
-                        PaddingTop: |-
-                          =16
-                        RadiusBottomLeft: |-
-                          =8
-                        RadiusBottomRight: |-
-                          =8
-                        RadiusTopLeft: |-
-                          =8
-                        RadiusTopRight: |-
-                          =8
+                        BorderColor: |-
+                          =UiLine
+                        BorderThickness: |-
+                          =1
+                        DropShadow: |-
+                          =DropShadow.None
                         Visible: |-
                           =(UserRole = "DOO" || UserRole = "MD") && !IsBlank(LookUp(TasksCases, ID = SelectedCaseId))
                       Children:
                         - DecisionHeading_CandPage:
                             Control: ModernText
                             Properties:
+                              X: |-
+                                =16
+                              Y: |-
+                                =12
+                              Width: |-
+                                =710
+                              Height: |-
+                                =24
+                              AutoHeight: |-
+                                =true
                               AccessibleLabel: |-
                                 ="Your decision"
-                              Color: |-
-                                =ThemeText
-                              FontWeight: |-
-                                =FontWeight.Bold
-                              Size: |-
-                                =16
                               Text: |-
                                 ="Your decision"
+                              Size: |-
+                                =16
+                              Color: |-
+                                =UiInk
+                              FontWeight: |-
+                                =FontWeight.Semibold
                         - DecisionSummary_CandPage:
                             Control: ModernText
                             Properties:
-                              AccessibleLabel: |-
-                                ="Offer summary"
+                              X: |-
+                                =16
+                              Y: |-
+                                =40
+                              Width: |-
+                                =710
+                              Height: |-
+                                =72
                               AutoHeight: |-
                                 =true
-                              Color: |-
-                                =ThemeText
-                              Size: |-
-                                =14
+                              AccessibleLabel: |-
+                                ="Offer summary"
                               Text: |-
                                 ="Candidate: " & ctxCandPage.DisplayName & Char(10) & "Position: " & ctxCandPage.Role & Char(10) & "Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy") & Char(10) & "Offer version: " & ctxCandPage.OfferDocumentVersion & If(CanViewCompensation, Char(10) & "Compensation: " & Text(ctxCandPage.Compensation) & " " & ctxCandPage.Currency & " " & ctxCandPage.PayBasis, "")
+                              Size: |-
+                                =14
+                              Color: |-
+                                =UiInk
                               Wrap: |-
                                 =true
                         - DecisionCommentLabel_CandPage:
                             Control: ModernText
                             Properties:
+                              X: |-
+                                =16
+                              Y: |-
+                                =116
+                              Width: |-
+                                =710
+                              Height: |-
+                                =20
+                              AutoHeight: |-
+                                =true
                               AccessibleLabel: |-
                                 ="Decision comment label"
-                              Color: |-
-                                =ThemeText
-                              FontWeight: |-
-                                =FontWeight.Semibold
-                              Size: |-
-                                =13
                               Text: |-
                                 ="Comment"
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                              FontWeight: |-
+                                =FontWeight.Semibold
                         - DecisionCommentInput_CandPage:
                             Control: ModernTextInput
                             Properties:
-                              AccessibleLabel: |-
-                                ="Decision comment"
+                              X: |-
+                                =16
+                              Y: |-
+                                =138
+                              Width: |-
+                                =710
                               Height: |-
                                 =36
+                              AccessibleLabel: |-
+                                ="Decision comment"
                               Placeholder: |-
                                 ="Required to return or reject"
-                              Width: |-
-                                =Parent.Width
                         - DecisionCommentHint_CandPage:
                             Control: ModernText
                             Properties:
-                              AccessibleLabel: |-
-                                ="Comment needed notice"
+                              X: |-
+                                =16
+                              Y: |-
+                                =178
+                              Width: |-
+                                =710
+                              Height: |-
+                                =18
                               AutoHeight: |-
                                 =true
-                              Color: |-
-                                =ThemeMuted
-                              Size: |-
-                                =12
+                              AccessibleLabel: |-
+                                ="Comment needed notice"
                               Text: |-
                                 ="A comment is required to return or reject the offer."
+                              Size: |-
+                                =12
+                              Color: |-
+                                =UiMuted
                               Visible: |-
                                 =IsBlank(Trim(DecisionCommentInput_CandPage.Text))
                               Wrap: |-
                                 =true
-                        - DecisionButtonRow_CandPage:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
+                        - DecisionApproveButton_CandPage:
+                            Control: ModernButton
                             Properties:
-                              AlignInContainer: |-
-                                =AlignInContainer.Stretch
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Center
-                              LayoutDirection: |-
-                                =LayoutDirection.Horizontal
-                              LayoutGap: |-
-                                =12
-                            Children:
-                              - DecisionApproveButton_CandPage:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Approve offer"
-                                    Appearance: |-
-                                      =ButtonAppearance.Primary
-                                    BasePaletteColor: |-
-                                      =ThemeGreen
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Approve"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =// AB#UX-10, criterion 1: only the assigned DOO or MD decides, on the current version. The saves match DooReviewScreen and MdReviewScreen.
-                                      // ST-017 AC1: reload first so a replayed decision sees the current status
-                                      Refresh(Candidates);
-                                      With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                      With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
-                                      isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
-                                      If(
-                                      isDoo,
-                                      Patch(Candidates, c, {DooApprovalStatus: "Approved", DooApprovalVersion: c.SubmittedOfferVersion, MdApprovalStatus: "Pending", MdAssignee: Lower(MdUserEmail), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Approved | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from Pending to Approved | " & If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), "No reason given", Trim(DecisionCommentInput_CandPage.Text)) & Char(10)});
-                                      If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: approved and routed to the MD.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
-                                      isMd,
-                                      Patch(Candidates, c, {MdApprovalStatus: "Approved", MdApprovalVersion: c.OfferDocumentVersion, ReleaseTaskStatus: "Open", ReleaseTaskVersion: c.OfferDocumentVersion, ReleaseTaskAssignee: Lower(HrUserEmail), ReleaseTaskCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | MD | Approved | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.MdApprovalStatus & " to Approved | " & If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), "No reason given", Trim(DecisionCommentInput_CandPage.Text)) & Char(10)});
-                                      If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: approved.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
-                                      Notify("Only the assigned DOO or MD can decide on this offer now.", NotificationType.Error)
-                                      )
-                                      )
-                                      )
-                              - DecisionReturnButton_CandPage:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Return to HR"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    DisplayMode: |-
-                                      =If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), DisplayMode.Disabled, DisplayMode.Edit)
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Return to HR"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =// AB#UX-10, criterion 2: return needs a comment. Criterion 1: only the assigned DOO or MD decides.
-                                      // ST-015 AC1: return with comments creates an HR correction task; no offer is sent
-                                      Refresh(Candidates);
-                                      If(
-                                      IsBlank(Trim(DecisionCommentInput_CandPage.Text)),
-                                      Notify("A comment is required to return the offer.", NotificationType.Error),
-                                      With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                      With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
-                                      isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
-                                      If(
-                                      isDoo,
-                                      Patch(Candidates, c, {DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(DecisionCommentInput_CandPage.Text), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "DOO", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.DooApprovalStatus & " to Returned | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
-                                      If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Offer returned to HR with comments.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
-                                      isMd,
-                                      Patch(Candidates, c, {MdApprovalStatus: "Returned", MdApprovalVersion: c.OfferDocumentVersion, DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(DecisionCommentInput_CandPage.Text), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "MD", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | MD | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.MdApprovalStatus & " to Returned | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
-                                      If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Offer returned to HR with comments.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
-                                      Notify("Only the assigned DOO or MD can decide on this offer now.", NotificationType.Error)
-                                      )
-                                      )
-                                      )
-                                      )
-                              - DecisionRejectButton_CandPage:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Reject offer"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    BasePaletteColor: |-
-                                      =ThemeRed
-                                    DisplayMode: |-
-                                      =If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), DisplayMode.Disabled, DisplayMode.Edit)
-                                    Height: |-
-                                      =40
-                                    Text: |-
-                                      ="Reject"
-                                    Width: |-
-                                      =Max(96, 40 + 9 * Len(Self.Text))
-                                    OnSelect: |-
-                                      =// AB#UX-10, criterion 2: reject needs a comment. Criterion 1: only the assigned DOO or MD decides.
-                                      // ST-066 AC2: a frozen case blocks rejection
-                                      Refresh(Candidates);
-                                      If(
-                                      IsBlank(Trim(DecisionCommentInput_CandPage.Text)),
-                                      Notify("A comment is required to reject the offer.", NotificationType.Error),
-                                      With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                      With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
-                                      isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
-                                      If(
-                                      isDoo,
-                                      Patch(Candidates, c, {DooApprovalStatus: "Rejected", DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Rejected | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from Pending to Rejected | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
-                                      If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: rejected.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
-                                      isMd,
-                                      Patch(Candidates, c, {MdApprovalStatus: "Rejected", MdApprovalVersion: c.OfferDocumentVersion, DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | MD | Rejected | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.MdApprovalStatus & " to Rejected | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
-                                      If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: rejected.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
-                                      Notify("Only the assigned DOO or MD can decide on this offer now.", NotificationType.Error)
-                                      )
-                                      )
-                                      )
-                                      )
-            - DocumentsTab_CandPage:
+                              X: |-
+                                =16
+                              Y: |-
+                                =210
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Approve offer"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Text: |-
+                                ="Approve"
+                              OnSelect: |-
+                                =// AB#UX-10, criterion 1: only the assigned DOO or MD decides, on the current version. The saves match DooReviewScreen and MdReviewScreen.
+                                // ST-017 AC1: reload first so a replayed decision sees the current status
+                                Refresh(Candidates);
+                                With({c: LookUp(Candidates, ID = SelectedCaseId)},
+                                With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
+                                isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
+                                If(
+                                isDoo,
+                                Patch(Candidates, c, {DooApprovalStatus: "Approved", DooApprovalVersion: c.SubmittedOfferVersion, MdApprovalStatus: "Pending", MdAssignee: Lower(MdUserEmail), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Approved | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from Pending to Approved | " & If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), "No reason given", Trim(DecisionCommentInput_CandPage.Text)) & Char(10)});
+                                If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: approved and routed to the MD.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
+                                isMd,
+                                Patch(Candidates, c, {MdApprovalStatus: "Approved", MdApprovalVersion: c.OfferDocumentVersion, ReleaseTaskStatus: "Open", ReleaseTaskVersion: c.OfferDocumentVersion, ReleaseTaskAssignee: Lower(HrUserEmail), ReleaseTaskCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | MD | Approved | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.MdApprovalStatus & " to Approved | " & If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), "No reason given", Trim(DecisionCommentInput_CandPage.Text)) & Char(10)});
+                                If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: approved.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
+                                Notify("Only the assigned DOO or MD can decide on this offer now.", NotificationType.Error)
+                                )
+                                )
+                                )
+                        - DecisionReturnButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =DecisionApproveButton_CandPage.X + DecisionApproveButton_CandPage.Width + 12
+                              Y: |-
+                                =210
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Return to HR"
+                              Appearance: |-
+                                =ButtonAppearance.Outline
+                              DisplayMode: |-
+                                =If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+                              Text: |-
+                                ="Return to HR"
+                              OnSelect: |-
+                                =// AB#UX-10, criterion 2: return needs a comment. Criterion 1: only the assigned DOO or MD decides.
+                                // ST-015 AC1: return with comments creates an HR correction task; no offer is sent
+                                Refresh(Candidates);
+                                If(
+                                IsBlank(Trim(DecisionCommentInput_CandPage.Text)),
+                                Notify("A comment is required to return the offer.", NotificationType.Error),
+                                With({c: LookUp(Candidates, ID = SelectedCaseId)},
+                                With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
+                                isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
+                                If(
+                                isDoo,
+                                Patch(Candidates, c, {DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(DecisionCommentInput_CandPage.Text), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "DOO", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.DooApprovalStatus & " to Returned | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
+                                If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Offer returned to HR with comments.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
+                                isMd,
+                                Patch(Candidates, c, {MdApprovalStatus: "Returned", MdApprovalVersion: c.OfferDocumentVersion, DooApprovalStatus: "Returned", OfferLocked: false, CorrectionStatus: "Open", CorrectionComments: Trim(DecisionCommentInput_CandPage.Text), CorrectionAssignee: Lower(HrUserEmail), CorrectionReturnedBy: "MD", CorrectionCreatedOn: Now(), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | MD | Returned | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.MdApprovalStatus & " to Returned | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
+                                If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Offer returned to HR with comments.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
+                                Notify("Only the assigned DOO or MD can decide on this offer now.", NotificationType.Error)
+                                )
+                                )
+                                )
+                                )
+                        - DecisionRejectButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =DecisionReturnButton_CandPage.X + DecisionReturnButton_CandPage.Width + 12
+                              Y: |-
+                                =210
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Reject offer"
+                              Appearance: |-
+                                =ButtonAppearance.Outline
+                              BasePaletteColor: |-
+                                =UiRed
+                              DisplayMode: |-
+                                =If(IsBlank(Trim(DecisionCommentInput_CandPage.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+                              Text: |-
+                                ="Reject"
+                              OnSelect: |-
+                                =// AB#UX-10, criterion 2: reject needs a comment. Criterion 1: only the assigned DOO or MD decides.
+                                // ST-066 AC2: a frozen case blocks rejection
+                                Refresh(Candidates);
+                                If(
+                                IsBlank(Trim(DecisionCommentInput_CandPage.Text)),
+                                Notify("A comment is required to reject the offer.", NotificationType.Error),
+                                With({c: LookUp(Candidates, ID = SelectedCaseId)},
+                                With({isDoo: UserRole = "DOO" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.DooAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Pending" && c.SubmittedOfferVersion = c.OfferDocumentVersion,
+                                isMd: UserRole = "MD" && !WorkAuthAutoDecisionAllowed && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && Lower(Coalesce(c.MdAssignee, "")) = Lower(User().Email) && c.DooApprovalStatus = "Approved" && c.DooApprovalVersion = c.OfferDocumentVersion && c.SubmittedOfferVersion = c.OfferDocumentVersion && c.MdApprovalStatus = "Pending"},
+                                If(
+                                isDoo,
+                                Patch(Candidates, c, {DooApprovalStatus: "Rejected", DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | DOO | Rejected | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from Pending to Rejected | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
+                                If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: rejected.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
+                                isMd,
+                                Patch(Candidates, c, {MdApprovalStatus: "Rejected", MdApprovalVersion: c.OfferDocumentVersion, DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), DateTimeFormat.UTC) & " | MD | Rejected | " & Lower(User().Email) & " | v" & c.OfferDocumentVersion & " | from " & c.MdApprovalStatus & " to Rejected | " & Trim(DecisionCommentInput_CandPage.Text) & Char(10)});
+                                If(IsEmpty(Errors(Candidates)), Reset(DecisionCommentInput_CandPage); Notify("Decision recorded: rejected.", NotificationType.Success); Navigate(TasksScreen, ScreenTransition.None), Notify("The decision could not be saved.", NotificationType.Error)),
+                                Notify("Only the assigned DOO or MD can decide on this offer now.", NotificationType.Error)
+                                )
+                                )
+                                )
+                                )
+            # UX-33 AC2: DocumentsStep_CandPage holds stage 5.
+            - DocumentsStep_CandPage:
                 Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                Variant: ManualLayout
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =8
+                  X: |-
+                    =16
+                  Y: |-
+                    =100
+                  Width: |-
+                    =742
+                  Height: |-
+                    =424
                   Visible: |-
-                    =CandidateTabList_CandPage.Selected.Value = "Documents"
+                    =ctxCandStage = 5
+                  DropShadow: |-
+                    =DropShadow.None
                 Children:
                   - DocumentsText_CandPage:
                       Control: ModernText
                       Properties:
-                        AccessibleLabel: |-
-                          ="Documents status"
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =742
+                        Height: |-
+                          =60
                         AutoHeight: |-
                           =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
+                        AccessibleLabel: |-
+                          ="Documents status"
                         Text: |-
                           ="Documents status: " & ctxCandPage.DocumentsStatus & Char(10) & "Required documents: " & ctxCandPage.RequiredDocuments
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
                         Wrap: |-
                           =true
-            - SetupTab_CandPage:
+            # UX-33 AC2: SetupStep_CandPage holds stage 6.
+            - SetupStep_CandPage:
                 Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                Variant: ManualLayout
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =8
+                  X: |-
+                    =16
+                  Y: |-
+                    =100
+                  Width: |-
+                    =742
+                  Height: |-
+                    =424
                   Visible: |-
-                    =CandidateTabList_CandPage.Selected.Value = "Setup"
+                    =ctxCandStage = 6
+                  DropShadow: |-
+                    =DropShadow.None
                 Children:
                   - SetupText_CandPage:
                       Control: ModernText
                       Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =742
+                        Height: |-
+                          =60
+                        AutoHeight: |-
+                          =true
                         AccessibleLabel: |-
                           ="Setup checklist"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
                         Text: |-
                           =If(IsBlank(ctxCandPage.SetupChecklist), "No setup checklist yet.", ctxCandPage.SetupChecklist)
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
                         Wrap: |-
                           =true
-            - HistoryTab_CandPage:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+      # UX-33 AC3: right column. Pay shows only when CanViewCompensation is true.
+      - RightColumn_CandPage:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =1046
+            Y: |-
+              =184
+            Width: |-
+              =280
+            Height: |-
+              =540
+            DropShadow: |-
+              =DropShadow.None
+          Children:
+            - EmailText_CandPage:
+                Control: ModernText
                 Properties:
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutGap: |-
-                    =8
+                  X: |-
+                    =0
+                  Y: |-
+                    =0
+                  Width: |-
+                    =280
+                  Height: |-
+                    =36
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Email: " & ctxCandPage.Email
+                  Text: |-
+                    ="Email: " & ctxCandPage.Email
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Wrap: |-
+                    =true
+            - PhoneText_CandPage:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =0
+                  Y: |-
+                    =40
+                  Width: |-
+                    =280
+                  Height: |-
+                    =36
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Phone: " & ctxCandPage.Phone
+                  Text: |-
+                    ="Phone: " & ctxCandPage.Phone
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Wrap: |-
+                    =true
+            - RequisitionText_CandPage:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =0
+                  Y: |-
+                    =80
+                  Width: |-
+                    =280
+                  Height: |-
+                    =36
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Requisition: " & Coalesce(ctxCandPage.RequisitionRef, "None")
+                  Text: |-
+                    ="Requisition: " & Coalesce(ctxCandPage.RequisitionRef, "None")
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Wrap: |-
+                    =true
+            - TypeLocationText_CandPage:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =0
+                  Y: |-
+                    =120
+                  Width: |-
+                    =280
+                  Height: |-
+                    =40
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Type and location"
+                  Text: |-
+                    ="Type: " & ctxCandPage.EmploymentType & Char(10) & "Location: " & ctxCandPage.WorkLocation
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Wrap: |-
+                    =true
+            - PayText_CandPage:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =0
+                  Y: |-
+                    =168
+                  Width: |-
+                    =280
+                  Height: |-
+                    =36
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Pay details"
+                  Text: |-
+                    ="Pay: " & ctxCandPage.PayBasis & ", " & ctxCandPage.Currency & " " & Text(ctxCandPage.Compensation)
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Wrap: |-
+                    =true
                   Visible: |-
-                    =CandidateTabList_CandPage.Selected.Value = "History"
-                Children:
-                  - DecisionsHeading_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Decisions, newest first"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =16
-                        Text: |-
-                          ="Decisions (newest first)"
-                  - DecisionsText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Decision history"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
-                        Text: |-
-                          =ctxCandDecisions
-                        Wrap: |-
-                          =true
-                  - NotificationsHeading_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Notifications, newest first"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =16
-                        Text: |-
-                          ="Notifications (newest first)"
-                  - NotificationsText_CandPage:
-                      Control: ModernText
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Notification log"
-                        AutoHeight: |-
-                          =true
-                        Color: |-
-                          =ThemeText
-                        Size: |-
-                          =14
-                        Text: |-
-                          =ctxCandNotifications
-                        Wrap: |-
-                          =true
+                    =CanViewCompensation
+            - DecisionsHeading_CandPage:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =0
+                  Y: |-
+                    =216
+                  Width: |-
+                    =280
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Latest decisions"
+                  Text: |-
+                    ="Latest decisions"
+                  Size: |-
+                    =16
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - DecisionsText_CandPage:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =0
+                  Y: |-
+                    =248
+                  Width: |-
+                    =280
+                  Height: |-
+                    =260
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Five newest decisions"
+                  Text: |-
+                    =ctxCandDecisions
+                  Size: |-
+                    =12
+                  Color: |-
+                    =UiMuted
+                  Wrap: |-
+                    =true

@@ -6,8 +6,9 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Use a short-height viewport, scroll through the whole form, and confirm the bottom buttons remain visible.
-- Compare the sidebar, active Candidates item, colours, and text sizes with TasksScreen. An empty-field save should show the missing-fields line and red borders for the missing required fields.
+- change a candidate's StageNo through 1–7 and confirm all seven stage parts and labels remain visible and the current stage is indicated.
+- test StageNo 2, 3, 4, 5, and 6 and confirm only the matching Offer, Documents, or Setup step container appears.
+- view a candidate with CanViewCompensation true and false; confirm pay is visible only for true, including in the decision summary.
 
 ## Connect these SharePoint lists in Studio
 
