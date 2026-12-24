@@ -3,8 +3,18 @@ Screens:
     Properties:
       Fill: |-
         =UiPage
+      # UX-36: the Workflow tab loads ConfigCurrent the same way ConfigurationScreen does.
       OnVisible: |-
-        =If(CanUseHrScreens, Refresh(AppChoices); Refresh(AppRoles); Refresh(OfferLetterTemplates); Refresh(Requisitions))
+        =If(CanUseHrScreens,
+        Refresh(AppChoices); Refresh(AppRoles); Refresh(OfferLetterTemplates); Refresh(Requisitions);
+        With({c: LookUp(Candidates, Email = WorkflowConfigKey)},
+        ClearCollect(ConfigCurrent,
+        {Title: "Approvers", SettingValue: Coalesce(c.WfApprovers, "")},
+        {Title: "Templates", SettingValue: Coalesce(c.WfTemplates, "")},
+        {Title: "TaskApplicability", SettingValue: Coalesce(c.WfTaskApplicability, "")},
+        {Title: "DueDateOffsets", SettingValue: Coalesce(c.WfDueDateOffsets, "")},
+        {Title: "BusinessTimeZone", SettingValue: Coalesce(c.WfBusinessTimeZone, "")},
+        {Title: "Contacts", SettingValue: Coalesce(c.WfContacts, "")})))
     Children:
       # UX-05: HR-only Settings page. Tabs: Choices, Requisitions, Offer templates, Roles. Each tab has a list box on the left and a form box on the right, with Save, New and Delete. Every save checks CanUseHrScreens.
       # UX-35: rebuilt in the TasksScreen design. ManualLayout containers, same sidebar, colours and text sizes.
@@ -328,7 +338,7 @@ Screens:
             ItemDisplayText: |-
               =ThisItem.Value
             Items: |-
-              =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Roles"})
+              =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Roles"}, {Value: "Workflow"})
             Visible: |-
               =CanUseHrScreens
       # ---------- Choices tab (AppChoices) ----------
@@ -1814,4 +1824,289 @@ Screens:
                         Remove(AppRoles, SettingsEditRole);
                         UpdateContext({SettingsEditRole: Blank()});
                         If(IsEmpty(Errors(AppRoles)), Notify("Deleted.", NotificationType.Success), Notify("Not deleted. Try again.", NotificationType.Error))
+                    )
+      # ---------- Workflow tab (ConfigCurrent; Candidates row WorkflowConfigKey) ----------
+      # UX-36: same fields, rules and audit trail as ConfigurationScreen, which is not changed.
+      # Each save writes the six settings and their CONFIG audit lines in one Patch, as ConfigurationScreen does.
+      - WorkflowBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =140
+            Width: |-
+              =700
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Workflow"
+          Children:
+            - WfHelpLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Every change is saved and recorded in the workflow configuration audit trail with the user and the time."
+                  Size: |-
+                    =13
+                  Color: |-
+                    =UiMuted
+            - WfApproversLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =64
+                  Width: |-
+                    =668
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Approvers (email addresses, separated by semicolons)"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - WfApproversInput_Settings:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =88
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Approvers (email addresses, separated by semicolons)"
+                  Default: |-
+                    =LookUp(ConfigCurrent, Title = "Approvers").SettingValue
+            - WfTemplatesLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =136
+                  Width: |-
+                    =668
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Templates (offer and packet template names and versions)"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - WfTemplatesInput_Settings:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =160
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Templates (offer and packet template names and versions)"
+                  Default: |-
+                    =LookUp(ConfigCurrent, Title = "Templates").SettingValue
+            - WfTaskApplicabilityLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =208
+                  Width: |-
+                    =668
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Task applicability (which workflow tasks apply)"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - WfTaskApplicabilityInput_Settings:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =232
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Task applicability (which workflow tasks apply)"
+                  Default: |-
+                    =LookUp(ConfigCurrent, Title = "TaskApplicability").SettingValue
+            - WfDueDateOffsetsLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =280
+                  Width: |-
+                    =668
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Due-date offsets (days after the trigger for each task)"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - WfDueDateOffsetsInput_Settings:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =304
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Due-date offsets (days after the trigger for each task)"
+                  Default: |-
+                    =LookUp(ConfigCurrent, Title = "DueDateOffsets").SettingValue
+            - WfBusinessTimeZoneLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =352
+                  Width: |-
+                    =668
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Business time zone"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - WfBusinessTimeZoneInput_Settings:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =376
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Business time zone"
+                  Default: |-
+                    =LookUp(ConfigCurrent, Title = "BusinessTimeZone").SettingValue
+            - WfContactsLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =424
+                  Width: |-
+                    =668
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Contacts (name and email for workflow questions)"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - WfContactsInput_Settings:
+                Control: ModernTextInput
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =448
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Contacts (name and email for workflow questions)"
+                  Default: |-
+                    =LookUp(ConfigCurrent, Title = "Contacts").SettingValue
+            # UX-36, criterion 2: every save writes an audit line to DecisionHistory, including a "no changes" line when nothing changed.
+            - WfSaveButton_Settings:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =512
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Save configuration"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Save configuration"
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(Trim(WfApproversInput_Settings.Text)) || IsBlank(Trim(WfTemplatesInput_Settings.Text)) || IsBlank(Trim(WfTaskApplicabilityInput_Settings.Text)) || IsBlank(Trim(WfDueDateOffsetsInput_Settings.Text)) || IsBlank(Trim(WfBusinessTimeZoneInput_Settings.Text)) || IsBlank(Trim(WfContactsInput_Settings.Text)),
+                        Notify("Enter every workflow setting. Only HR can save changes.", NotificationType.Error),
+                        Refresh(Candidates);
+                        If(IsBlank(LookUp(Candidates, Email = WorkflowConfigKey)), Patch(Candidates, Defaults(Candidates), {Email: WorkflowConfigKey, LegalName: "Workflow configuration", IsInactive: true}));
+                        With({rec: LookUp(Candidates, Email = WorkflowConfigKey)},
+                        ClearCollect(ConfigChanges, Filter(Table(
+                            {Setting: "Approvers", OldValue: Coalesce(rec.WfApprovers, ""), NewValue: Trim(WfApproversInput_Settings.Text)},
+                            {Setting: "Templates", OldValue: Coalesce(rec.WfTemplates, ""), NewValue: Trim(WfTemplatesInput_Settings.Text)},
+                            {Setting: "TaskApplicability", OldValue: Coalesce(rec.WfTaskApplicability, ""), NewValue: Trim(WfTaskApplicabilityInput_Settings.Text)},
+                            {Setting: "DueDateOffsets", OldValue: Coalesce(rec.WfDueDateOffsets, ""), NewValue: Trim(WfDueDateOffsetsInput_Settings.Text)},
+                            {Setting: "BusinessTimeZone", OldValue: Coalesce(rec.WfBusinessTimeZone, ""), NewValue: Trim(WfBusinessTimeZoneInput_Settings.Text)},
+                            {Setting: "Contacts", OldValue: Coalesce(rec.WfContacts, ""), NewValue: Trim(WfContactsInput_Settings.Text)}
+                        ), OldValue <> NewValue));
+                        Patch(Candidates, rec, {WfApprovers: Trim(WfApproversInput_Settings.Text), WfTemplates: Trim(WfTemplatesInput_Settings.Text), WfTaskApplicability: Trim(WfTaskApplicabilityInput_Settings.Text), WfDueDateOffsets: Trim(WfDueDateOffsetsInput_Settings.Text), WfBusinessTimeZone: Trim(WfBusinessTimeZoneInput_Settings.Text), WfContacts: Trim(WfContactsInput_Settings.Text), DecisionHistory: Coalesce(rec.DecisionHistory, "") & If(IsEmpty(ConfigChanges), Text(Now(), DateTimeFormat.UTC) & " | CONFIG | Save | " & Lower(User().Email) & " | no changes" & Char(10), Concat(ConfigChanges, Text(Now(), DateTimeFormat.UTC) & " | CONFIG | " & Setting & " | " & Lower(User().Email) & " | from " & OldValue & " to " & NewValue & Char(10)))}));
+                        If(IsEmpty(Errors(Candidates)), Notify("Workflow configuration saved and audited.", NotificationType.Success), Notify("The configuration could not be saved.", NotificationType.Error))
                     )

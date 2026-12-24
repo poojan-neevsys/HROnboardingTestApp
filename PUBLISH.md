@@ -6,9 +6,8 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Click Choices, Requisitions, Offer templates and Roles; confirm each tab displays its list and form, then exercise its save and delete controls to confirm the existing data fields are retained.
-- Check each tab at the app’s target screen size and confirm all fields and buttons are fully visible without overlap or clipping.
-- Compare the Settings sidebar, selected-menu treatment, colours and text sizes with TasksScreen.
+- Open Settings > Workflow, confirm all six fields appear and save a valid change; the configuration should save and show a success notification.
+- Save the unchanged workflow configuration; an audit entry should still be added to the workflow configuration audit trail.
 
 ## Connect these SharePoint lists in Studio
 
