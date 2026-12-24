@@ -35,7 +35,7 @@ Screens:
             Y: |-
               =24
             OnSelect: |-
-              =Navigate(HomeScreen, ScreenTransition.None)
+              =Navigate(TasksScreen, ScreenTransition.None)
             Visible: |-
               =Not(CanUseHrScreens)
       - Root_Accept:
