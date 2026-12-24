@@ -1,1199 +1,1339 @@
 # UX-07: HR-only candidate form. Adds a candidate (SelectedCaseId blank) or edits SelectedCaseId. Saves never start an approval.
-# UX-21: fields are in three white cards (Person, Job, Pay and offer), two per row.
+# UX-32: rebuilt in the TasksScreen design. Sidebar, colours and text sizes match TasksScreen. Manual layout only.
+# One white box with four parts (Job opening, Person, Job, Pay and offer), three fields per row.
+# Box coordinates below are relative to the box (X 248, Y 96 on the screen).
 Screens:
   CandidateFormScreen:
     Properties:
       Fill: |-
-        =ThemeBg
+        =UiPage
       OnVisible: |-
-        =UpdateContext({ctxCand: LookUp(Candidates, ID = SelectedCaseId), ctxJob: Blank(), ctxSaveAttempt: false, ctxFirstTouched: false, ctxLastTouched: false, ctxEmailTouched: false});
+        =UpdateContext({ctxCand: LookUp(Candidates, ID = SelectedCaseId), ctxJob: Blank(), ctxSaveAttempt: false, ctxFullCheck: false, ctxMissing: ""});
         // UX-07: job and pay are read-only while an offer is submitted (OfferLocked or SubmittedOfferVersion set), unless it was returned (CorrectionStatus = "Open").
         // UX-21 AC2: a returned offer has CorrectionStatus "Open", so job and pay unlock when it is "Open".
         UpdateContext({ctxLocked: (ctxCand.OfferLocked = true || !IsBlank(ctxCand.SubmittedOfferVersion)) && ctxCand.CorrectionStatus <> "Open"})
     Children:
-      - NoAccessLabel_CF:
-          Control: ModernText
-          Properties:
-            AccessibleLabel: |-
-              ="No access message"
-            Text: |-
-              ="You don't have access to this screen."
-            Color: |-
-              =ThemeText
-            Height: |-
-              =40
-            Width: |-
-              =320
-            X: |-
-              =244
-            Y: |-
-              =88
-            Visible: |-
-              =Not(CanUseHrScreens)
-      - NoAccessHomeButton_CF:
-          Control: ModernButton
-          Properties:
-            AccessibleLabel: |-
-              ="Go to Home"
-            Text: |-
-              ="Home"
-            Height: |-
-              =40
-            Width: |-
-              =Max(96, 40 + 9 * Len(Self.Text))
-            X: |-
-              =NoAccessLabel_CF.X + NoAccessLabel_CF.Width + 12
-            Y: |-
-              =88
-            OnSelect: |-
-              =Navigate(HomeScreen, ScreenTransition.None)
-            Visible: |-
-              =Not(CanUseHrScreens)
-      # UX-20: sidebar and top bar, same as TasksScreen. The page container sits to the right of the sidebar and below the top bar.
+      # Sidebar. Same as TasksScreen. The menu item for the current page (Candidates) is marked the same way.
       - Sidebar_CF:
           Control: GroupContainer@1.5.0
-          Variant: AutoLayout
+          Variant: ManualLayout
           Properties:
             X: |-
               =0
             Y: |-
               =0
-            Fill: |-
-              =ThemeNavy
+            Width: |-
+              =208
             Height: |-
               =Parent.Height
-            Width: |-
-              =220
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Stretch
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutGap: |-
-              =12
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
           Children:
-            - SidebarTitle_CF:
+            - AppTitle_CF:
                 Control: ModernText
                 Properties:
-                  AccessibleLabel: |-
-                    ="HR Onboarding Portal"
-                  Text: |-
-                    ="HR Onboarding Portal"
-                  Color: |-
-                    =ThemeCard
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
-                    =16
+                  X: |-
+                    =24
+                  Y: |-
+                    =24
+                  Width: |-
+                    =172
                   Height: |-
-                    =32
+                    =28
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="HR Onboarding"
+                  Text: |-
+                    ="HR Onboarding"
+                  Size: |-
+                    =17
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
             - MenuGallery_CF:
                 Control: Gallery
                 Variant: Vertical
                 Properties:
+                  X: |-
+                    =12
+                  Y: |-
+                    =72
+                  Width: |-
+                    =184
+                  Height: |-
+                    =CountRows(AppMenu) * 48
                   AccessibleLabel: |-
                     ="Main menu"
-                  AlignInContainer: |-
-                    =AlignInContainer.Stretch
                   Items: |-
                     =AppMenu
                   TemplateSize: |-
-                    =44
-                  Height: |-
-                    =240
+                    =48
+                  TemplatePadding: |-
+                    =0
                 Children:
-                  - MenuButton_CF:
-                      Control: ModernButton
+                  - MenuItem_CF:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
                       Properties:
-                        AccessibleLabel: |-
-                          =ThisItem.Value
-                        Text: |-
-                          =ThisItem.Value
-                        Align: |-
-                          =Align.Left
-                        Appearance: |-
-                          =ButtonAppearance.Transparent
-                        BasePaletteColor: |-
-                          =If(ThisItem.Target = "CandidatesScreen", ThemeBlue, ThemeNavy)
-                        Color: |-
-                          =ThemeCard
-                        Height: |-
-                          =36
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
                         Width: |-
-                          =Parent.TemplateWidth
-                        OnSelect: |-
-                          =Switch(
-                              ThisItem.Target,
-                              "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
-                              "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
-                              "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
-                              "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
-                              "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
-                              "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
-                          )
-      - TopBar_CF:
-          Control: GroupContainer@1.5.0
-          Variant: AutoLayout
-          Properties:
-            X: |-
-              =220
-            Y: |-
-              =0
-            BorderColor: |-
-              =ThemeBorder
-            BorderThickness: |-
-              =1
-            Fill: |-
-              =ThemeCard
-            Height: |-
-              =64
-            Width: |-
-              =Parent.Width - 220
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Center
-            LayoutDirection: |-
-              =LayoutDirection.Horizontal
-            LayoutGap: |-
-              =12
-            PaddingLeft: |-
-              =24
-            PaddingRight: |-
-              =24
-          Children:
-            - PageTitle_CF:
+                          =184
+                        Height: |-
+                          =44
+                        Fill: |-
+                          =If(ThisItem.Target = "CandidatesScreen", UiTealTint, ThemeCard)
+                        DropShadow: |-
+                          =DropShadow.None
+                        RadiusTopLeft: |-
+                          =6
+                        RadiusTopRight: |-
+                          =6
+                        RadiusBottomLeft: |-
+                          =6
+                        RadiusBottomRight: |-
+                          =6
+                      Children:
+                        - MenuButton_CF:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =184
+                              Height: |-
+                                =44
+                              AccessibleLabel: |-
+                                =ThisItem.Value
+                              Text: |-
+                                =ThisItem.Value & If(ThisItem.Target = "TasksScreen" && CountRows(TasksCases) > 0, " (" & CountRows(TasksCases) & ")", "")
+                              Align: |-
+                                =Align.Left
+                              Appearance: |-
+                                =ButtonAppearance.Transparent
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Color: |-
+                                =If(ThisItem.Target = "CandidatesScreen", UiTealDark, UiInk)
+                              OnSelect: |-
+                                =Switch(
+                                    ThisItem.Target,
+                                    "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
+                                    "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
+                                    "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
+                                    "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
+                                    "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
+                                    "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
+                                )
+            - UserName_CF:
                 Control: ModernText
                 Properties:
-                  AccessibleLabel: |-
-                    ="Page title: Candidate"
-                  Text: |-
-                    ="Candidate"
-                  Color: |-
-                    =ThemeText
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
-                    =20
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 116
                   Width: |-
-                    =200
-            - TopUser_CF:
-                Control: ModernText
-                Properties:
+                    =172
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
                   AccessibleLabel: |-
-                    ="Signed in user"
+                    ="Signed in as " & User().FullName
                   Text: |-
                     =User().FullName
-                  Align: |-
-                    =Align.Right
-                  Color: |-
-                    =ThemeMuted
                   Size: |-
                     =14
-                  FillPortions: |-
-                    =1
-      - FormRoot_CF:
-          Control: GroupContainer@1.5.0
-          Variant: AutoLayout
-          Properties:
-            X: |-
-              =220
-            Y: |-
-              =64
-            Visible: |-
-              =CanUseHrScreens
-            Fill: |-
-              =ThemeBg
-            Height: |-
-              =Parent.Height - 64
-            Width: |-
-              =Parent.Width - 220
-            LayoutDirection: |-
-              =LayoutDirection.Vertical
-            LayoutAlignItems: |-
-              =LayoutAlignItems.Stretch
-            LayoutGap: |-
-              =12
-            LayoutOverflowY: |-
-              =LayoutOverflow.Scroll
-            PaddingBottom: |-
-              =16
-            PaddingLeft: |-
-              =16
-            PaddingRight: |-
-              =16
-            PaddingTop: |-
-              =16
-          Children:
-            - FormTitle_CF:
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - RoleCaption_CF:
                 Control: ModernText
                 Properties:
-                  AccessibleLabel: |-
-                    =If(IsBlank(SelectedCaseId), "Page title: New candidate", "Page title: Edit candidate")
-                  Text: |-
-                    =If(IsBlank(SelectedCaseId), "New candidate", "Edit candidate")
-                  Color: |-
-                    =ThemeText
-                  FontWeight: |-
-                    =FontWeight.Bold
-                  Size: |-
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 88
+                  Width: |-
+                    =172
+                  Height: |-
                     =20
-            # UX-21: card 1, Person.
-            - Card_Person_CF:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
+                  Text: |-
+                    =If(CountRows(MyRoleChoices) > 1, "Working as", "Working as " & UserRole)
+                  Size: |-
+                    =12
+                  Color: |-
+                    =UiMuted
+            - RoleDropdown_CF:
+                Control: ModernDropdown
                 Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =Parent.Height - 64
+                  Width: |-
+                    =160
+                  Height: |-
+                    =36
+                  AccessibleLabel: |-
+                    ="Working as"
+                  Items: |-
+                    =MyRoleChoices
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Default: |-
+                    =LookUp(MyRoleChoices, Value = UserRole)
+                  Visible: |-
+                    =CountRows(MyRoleChoices) > 1
+                  OnChange: |-
+                    =If(
+                        IsBlank(LookUp(MyAppRoles, Role = RoleDropdown_CF.Selected.Value)),
+                        Notify("Choose one of your roles.", NotificationType.Error),
+                        Patch(AppUserSettings, If(IsBlank(LookUp(AppUserSettings, Title = Lower(User().Email))), Defaults(AppUserSettings), LookUp(AppUserSettings, Title = Lower(User().Email))), {Title: Lower(User().Email), ActiveRole: RoleDropdown_CF.Selected.Value});
+                        If(!IsEmpty(Errors(AppUserSettings)), Notify("Role not saved. Try again.", NotificationType.Error))
+                    )
+      # Access message for users without HR rights.
+      - NoAccessLabel_CF:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =96
+            Width: |-
+              =500
+            Height: |-
+              =24
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="No access message"
+            Text: |-
+              ="You don't have access to this screen."
+            Size: |-
+              =14
+            Color: |-
+              =UiMuted
+            Visible: |-
+              =!CanUseHrScreens
+      - NoAccessHomeButton_CF:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =128
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Go to Home"
+            Text: |-
+              ="Home"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            OnSelect: |-
+              =Navigate(HomeScreen, ScreenTransition.None)
+            Visible: |-
+              =!CanUseHrScreens
+      # Back link and page title, same top band as TasksScreen.
+      - BackButton_CF:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =24
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =32
+            AccessibleLabel: |-
+              ="Back to candidates"
+            Text: |-
+              ="Back to candidates"
+            Appearance: |-
+              =ButtonAppearance.Transparent
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =UiTealDark
+            OnSelect: |-
+              =Navigate(CandidatesScreen, ScreenTransition.None)
+            Visible: |-
+              =CanUseHrScreens
+      - PageTitle_CF:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =48
+            Width: |-
+              =700
+            Height: |-
+              =38
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              =If(IsBlank(SelectedCaseId), "Page title: New candidate", "Page title: Edit candidate")
+            Text: |-
+              =If(IsBlank(SelectedCaseId), "New candidate", "Edit candidate")
+            Size: |-
+              =26
+            Color: |-
+              =UiInk
+            FontWeight: |-
+              =FontWeight.Semibold
+            Visible: |-
+              =CanUseHrScreens
+      # Scroll viewport for the form. Grid layout is the only container type that scrolls; the box inside is manual.
+      - FormScroll_CF:
+          Control: GroupContainer@1.5.0
+          Variant: GridLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =96
+            Width: |-
+              =1078
+            Height: |-
+              =Parent.Height - 192
+            Fill: |-
+              =UiPage
+            DropShadow: |-
+              =DropShadow.None
+            LayoutGridColumns: |-
+              =1
+            LayoutGridRows: |-
+              =1
+            LayoutGridColumnMinWidth: |-
+              =1078
+            LayoutGridRowMinHeight: |-
+              =652
+            LayoutGap: |-
+              =0
+            LayoutOverflowY: |-
+              =LayoutOverflow.Scroll
+            Visible: |-
+              =CanUseHrScreens
+          Children:
+            # One white box. Children use X and Y relative to the box.
+            - FormBox_CF:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  X: |-
+                    =0
+                  Y: |-
+                    =0
+                  Width: |-
+                    =1078
+                  Height: |-
+                    =652
                   Fill: |-
                     =ThemeCard
                   BorderColor: |-
-                    =ThemeBorder
+                    =UiLine
                   BorderThickness: |-
                     =1
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutGap: |-
-                    =12
-                  PaddingBottom: |-
-                    =16
-                  PaddingLeft: |-
-                    =16
-                  PaddingRight: |-
-                    =16
-                  PaddingTop: |-
-                    =16
-                Children:
-                  - PersonCardTitle_CF:
-                      Control: ModernText
-                      Properties:
-                        Text: |-
-                          ="Person"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
-                        Size: |-
-                          =16
-                  - PersonRow1_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - FirstNameGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - FirstNameLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="First name"
-                                    Color: |-
-                                      =ThemeMuted
-                              - FirstNameInput_CF:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="First name"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    Default: |-
-                                      =First(Split(Trim(ctxCand.LegalName), " ")).Value
-                                    Placeholder: |-
-                                      ="First name"
-                                    Required: |-
-                                      =true
-                                    TriggerOutput: |-
-                                      =TriggerOutput.FocusOut
-                                    OnChange: |-
-                                      =UpdateContext({ctxFirstTouched: true})
-                                    ValidationState: |-
-                                      =If((ctxFirstTouched || ctxSaveAttempt) && IsBlank(Trim(FirstNameInput_CF.Text)), ValidationState.Error, ValidationState.None)
-                              - FirstNameError_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="First name error"
-                                    Text: |-
-                                      ="Enter a first name."
-                                    Color: |-
-                                      =ThemeRed
-                                    Size: |-
-                                      =12
-                                    Visible: |-
-                                      =(ctxFirstTouched || ctxSaveAttempt) && IsBlank(Trim(FirstNameInput_CF.Text))
-                        - LastNameGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - LastNameLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Last name"
-                                    Color: |-
-                                      =ThemeMuted
-                              - LastNameInput_CF:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Last name"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    Default: |-
-                                      =Trim(Right(ctxCand.LegalName, Len(ctxCand.LegalName) - Len(First(Split(ctxCand.LegalName, " ")).Value)))
-                                    Placeholder: |-
-                                      ="Last name"
-                                    Required: |-
-                                      =true
-                                    TriggerOutput: |-
-                                      =TriggerOutput.FocusOut
-                                    OnChange: |-
-                                      =UpdateContext({ctxLastTouched: true})
-                                    ValidationState: |-
-                                      =If((ctxLastTouched || ctxSaveAttempt) && IsBlank(Trim(LastNameInput_CF.Text)), ValidationState.Error, ValidationState.None)
-                              - LastNameError_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Last name error"
-                                    Text: |-
-                                      ="Enter a last name."
-                                    Color: |-
-                                      =ThemeRed
-                                    Size: |-
-                                      =12
-                                    Visible: |-
-                                      =(ctxLastTouched || ctxSaveAttempt) && IsBlank(Trim(LastNameInput_CF.Text))
-                  - PersonRow2_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - PreferredNameGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - PreferredNameLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Preferred name"
-                                    Color: |-
-                                      =ThemeMuted
-                              - PreferredNameInput_CF:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Preferred name"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    Default: |-
-                                      =ctxCand.PreferredName
-                        - EmailGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - EmailLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Email"
-                                    Color: |-
-                                      =ThemeMuted
-                              - EmailInput_CF:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Email"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    Default: |-
-                                      =ctxCand.Email
-                                    Placeholder: |-
-                                      ="name@example.com"
-                                    Required: |-
-                                      =true
-                                    TriggerOutput: |-
-                                      =TriggerOutput.FocusOut
-                                    OnChange: |-
-                                      =UpdateContext({ctxEmailTouched: true})
-                                    ValidationState: |-
-                                      =If((ctxEmailTouched || ctxSaveAttempt) && (IsBlank(Trim(EmailInput_CF.Text)) || !("@" in Trim(EmailInput_CF.Text)) || !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1)))), ValidationState.Error, ValidationState.None)
-                              - EmailError_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Email error"
-                                    Text: |-
-                                      =If(IsBlank(Trim(EmailInput_CF.Text)), "Enter an email.", !("@" in Trim(EmailInput_CF.Text)), "Enter a valid email.", "This email is already used by another candidate.")
-                                    Color: |-
-                                      =ThemeRed
-                                    Size: |-
-                                      =12
-                                    Visible: |-
-                                      =(ctxEmailTouched || ctxSaveAttempt) && (IsBlank(Trim(EmailInput_CF.Text)) || !("@" in Trim(EmailInput_CF.Text)) || !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1))))
-                  - PersonRow3_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - PhoneGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - PhoneLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Phone"
-                                    Color: |-
-                                      =ThemeMuted
-                              - PhoneInput_CF:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Phone"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    Default: |-
-                                      =ctxCand.Phone
-                                    Required: |-
-                                      =true
-                                    ValidationState: |-
-                                      =If(ctxSaveAttempt && IsBlank(Trim(PhoneInput_CF.Text)), ValidationState.Error, ValidationState.None)
-                              - PhoneError_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Phone error"
-                                    Text: |-
-                                      ="Enter a phone number."
-                                    Color: |-
-                                      =ThemeRed
-                                    Size: |-
-                                      =12
-                                    Visible: |-
-                                      =ctxSaveAttempt && IsBlank(Trim(PhoneInput_CF.Text))
-                        # UX-21 AC3: Manager shares the row with Phone (keeps two fields per row).
-                        - ManagerGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - ManagerLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Manager"
-                                    Color: |-
-                                      =ThemeMuted
-                              - ManagerDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Manager"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormManagerChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.ReportingManager, ctxCand.ReportingManager)}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    Required: |-
-                                      =true
-            # UX-21: card 2, Job.
-            - Card_Job_CF:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  Fill: |-
-                    =ThemeCard
-                  BorderColor: |-
-                    =ThemeBorder
-                  BorderThickness: |-
+                  DropShadow: |-
+                    =DropShadow.None
+                  LayoutGridColumnStart: |-
                     =1
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutGap: |-
-                    =12
-                  PaddingBottom: |-
-                    =16
-                  PaddingLeft: |-
-                    =16
-                  PaddingRight: |-
-                    =16
-                  PaddingTop: |-
-                    =16
+                  LayoutGridColumnEnd: |-
+                    =2
+                  LayoutGridRowStart: |-
+                    =1
+                  LayoutGridRowEnd: |-
+                    =2
                 Children:
-                  - JobCardTitle_CF:
+                  # Part 1: Job opening (Y 0 to 108). One field: requisition.
+                  - JobOpeningName_CF:
                       Control: ModernText
                       Properties:
+                        X: |-
+                          =24
+                        Y: |-
+                          =24
+                        Width: |-
+                          =180
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          ="Job opening"
                         Text: |-
-                          ="Job"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
+                          ="Job opening"
                         Size: |-
                           =16
+                        Color: |-
+                          =UiInk
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                  - RequisitionLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =24
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Requisition"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - RequisitionDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =44
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Requisition"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormRequisitionChoices
+                        Default: |-
+                          ={Value: ctxCand.RequisitionRef}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        OnChange: |-
+                          =UpdateContext({ctxJob: LookUp(Requisitions, Title = RequisitionDropdown_CF.Selected.Value)})
                   - RequisitionFilledText_CF:
                       Control: ModernText
                       Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =44
+                        Width: |-
+                          =520
+                        Height: |-
+                          =40
+                        AutoHeight: |-
+                          =true
                         AccessibleLabel: |-
                           ="Requisition filled in"
                         Text: |-
                           ="Filled in from " & RequisitionDropdown_CF.Selected.Value & ". You can change any field."
-                        Color: |-
-                          =ThemeMuted
                         Size: |-
                           =14
+                        Color: |-
+                          =UiMuted
                         Visible: |-
                           =!IsBlank(RequisitionDropdown_CF.Selected.Value)
-                  - JobRow1_CF:
+                  - Divider1_CF:
                       Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
+                      Variant: ManualLayout
                       Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - RequisitionGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - RequisitionLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Requisition"
-                                    Color: |-
-                                      =ThemeMuted
-                              - RequisitionDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Requisition"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormRequisitionChoices
-                                    Default: |-
-                                      ={Value: ctxCand.RequisitionRef}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    OnChange: |-
-                                      =UpdateContext({ctxJob: LookUp(Requisitions, Title = RequisitionDropdown_CF.Selected.Value)})
-                        - PositionGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - PositionLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Position"
-                                    Color: |-
-                                      =ThemeMuted
-                              - PositionDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Position"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormPositionChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.Position, ctxCand.Role)}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    Required: |-
-                                      =true
-                  - JobRow2_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - DepartmentGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - DepartmentLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Department"
-                                    Color: |-
-                                      =ThemeMuted
-                              - DepartmentDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Department"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormDepartmentChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.Department, ctxCand.Department)}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    Required: |-
-                                      =true
-                        - EmploymentTypeGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - EmploymentTypeLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Employment type"
-                                    Color: |-
-                                      =ThemeMuted
-                              - EmploymentTypeDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Employment type"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormEmploymentTypeChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.EmploymentType, ctxCand.EmploymentType)}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    Required: |-
-                                      =true
-                  - JobRow3_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - LocationGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - LocationLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Location"
-                                    Color: |-
-                                      =ThemeMuted
-                              - LocationDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Location"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormLocationChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.WorkLocation, ctxCand.WorkLocation)}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    Required: |-
-                                      =true
-                        - StartDateGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - StartDateLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Start date"
-                                    Color: |-
-                                      =ThemeMuted
-                              - StartDatePicker_CF:
-                                  Control: ModernDatePicker
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Start date"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    DefaultDate: |-
-                                      =ctxCand.StartDate
-                                    Placeholder: |-
-                                      ="Pick a start date"
-            # UX-21: card 3, Pay and offer.
-            - Card_Pay_CF:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  Fill: |-
-                    =ThemeCard
-                  BorderColor: |-
-                    =ThemeBorder
-                  BorderThickness: |-
-                    =1
-                  LayoutDirection: |-
-                    =LayoutDirection.Vertical
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Stretch
-                  LayoutGap: |-
-                    =12
-                  PaddingBottom: |-
-                    =16
-                  PaddingLeft: |-
-                    =16
-                  PaddingRight: |-
-                    =16
-                  PaddingTop: |-
-                    =16
-                Children:
-                  - PayCardTitle_CF:
+                        X: |-
+                          =0
+                        Y: |-
+                          =108
+                        Width: |-
+                          =1078
+                        Height: |-
+                          =1
+                        Fill: |-
+                          =UiRowLine
+                        DropShadow: |-
+                          =DropShadow.None
+                  # Part 2: Person (Y 109 to 289). Rows 72 apart. Labels 20 high, inputs 40 high.
+                  - PersonName_CF:
                       Control: ModernText
                       Properties:
+                        X: |-
+                          =24
+                        Y: |-
+                          =133
+                        Width: |-
+                          =180
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          ="Person"
                         Text: |-
-                          ="Pay and offer"
-                        Color: |-
-                          =ThemeText
-                        FontWeight: |-
-                          =FontWeight.Bold
+                          ="Person"
                         Size: |-
                           =16
-                  - PayRow1_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
+                        Color: |-
+                          =UiInk
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                  - FirstNameLabel_CF:
+                      Control: ModernText
                       Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - AmountGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - AmountLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Amount"
-                                    Color: |-
-                                      =ThemeMuted
-                              - AmountInput_CF:
-                                  Control: ModernNumberInput
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Amount"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    Default: |-
-                                      =ctxCand.Compensation
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                        - PayBasisGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - PayBasisLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Pay basis"
-                                    Color: |-
-                                      =ThemeMuted
-                              - PayBasisDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Pay basis"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormPayBasisChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.PayBasis, ctxCand.PayBasis)}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    Required: |-
-                                      =true
-                  - PayRow2_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - CurrencyGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - CurrencyLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Currency"
-                                    Color: |-
-                                      =ThemeMuted
-                              - CurrencyDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Currency"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormCurrencyChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.Currency, ctxCand.Currency)}
-                                    DisplayMode: |-
-                                      =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
-                                    Required: |-
-                                      =true
-                        - OfferTemplateGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - OfferTemplateLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Offer template"
-                                    Color: |-
-                                      =ThemeMuted
-                              - OfferTemplateDropdown_CF:
-                                  Control: ModernDropdown
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Offer template"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    ItemDisplayText: |-
-                                      =ThisItem.Value
-                                    Items: |-
-                                      =FormOfferTemplateChoices
-                                    Default: |-
-                                      ={Value: Coalesce(ctxJob.OfferTemplateName, ctxCand.OfferTemplateName)}
-                  - PayRow3_CF:
-                      Control: GroupContainer@1.5.0
-                      Variant: AutoLayout
-                      Properties:
-                        LayoutDirection: |-
-                          =LayoutDirection.Horizontal
-                        LayoutAlignItems: |-
-                          =LayoutAlignItems.Start
-                        LayoutGap: |-
-                          =12
-                      Children:
-                        - ExtraTermsGroup_CF:
-                            Control: GroupContainer@1.5.0
-                            Variant: AutoLayout
-                            Properties:
-                              FillPortions: |-
-                                =1
-                              LayoutDirection: |-
-                                =LayoutDirection.Vertical
-                              LayoutAlignItems: |-
-                                =LayoutAlignItems.Stretch
-                              LayoutGap: |-
-                                =4
-                            Children:
-                              - ExtraTermsLabel_CF:
-                                  Control: ModernText
-                                  Properties:
-                                    Text: |-
-                                      ="Extra terms"
-                                    Color: |-
-                                      =ThemeMuted
-                              - ExtraTermsInput_CF:
-                                  Control: ModernTextInput
-                                  Properties:
-                                    AccessibleLabel: |-
-                                      ="Extra terms"
-                                    AlignInContainer: |-
-                                      =AlignInContainer.Stretch
-                                    Default: |-
-                                      =ctxCand.ApprovedTerms
-                                    Type: |-
-                                      =TextInputType.Multiline
-            - FormButtonRow_CF:
-                Control: GroupContainer@1.5.0
-                Variant: AutoLayout
-                Properties:
-                  LayoutDirection: |-
-                    =LayoutDirection.Horizontal
-                  LayoutAlignItems: |-
-                    =LayoutAlignItems.Center
-                  LayoutGap: |-
-                    =12
-                  Height: |-
-                    =48
-                Children:
-                  - CancelButton_CF:
-                      Control: ModernButton
-                      Properties:
-                        AccessibleLabel: |-
-                          ="Cancel"
-                        Appearance: |-
-                          =ButtonAppearance.Outline
+                        X: |-
+                          =224
+                        Y: |-
+                          =133
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
                         Text: |-
-                          ="Cancel"
+                          ="First name"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - FirstNameInput_CF:
+                      Control: ModernTextInput
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =153
+                        Width: |-
+                          =260
                         Height: |-
                           =40
-                        Width: |-
-                          =Max(96, 40 + 9 * Len(Self.Text))
-                        OnSelect: |-
-                          =Navigate(CandidatesScreen, ScreenTransition.None)
-                  - SaveDraftButton_CF:
-                      Control: ModernButton
-                      Properties:
                         AccessibleLabel: |-
-                          ="Save as draft"
-                        Appearance: |-
-                          =ButtonAppearance.Outline
+                          ="First name"
+                        Default: |-
+                          =First(Split(Trim(ctxCand.LegalName), " ")).Value
+                        Placeholder: |-
+                          ="First name"
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxSaveAttempt && IsBlank(Trim(FirstNameInput_CF.Text)), ValidationState.Error, ValidationState.None)
+                  - LastNameLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =133
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
                         Text: |-
-                          ="Save as draft"
+                          ="Last name"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - LastNameInput_CF:
+                      Control: ModernTextInput
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =153
+                        Width: |-
+                          =260
                         Height: |-
                           =40
-                        Width: |-
-                          =Max(96, 40 + 9 * Len(Self.Text))
-                        OnSelect: |-
-                          =UpdateContext({ctxSaveAttempt: true});
-                          If(
-                              !CanUseHrScreens,
-                              Notify("Only HR can save candidates.", NotificationType.Error),
-                              Or(IsBlank(Trim(FirstNameInput_CF.Text)), IsBlank(Trim(LastNameInput_CF.Text)), IsBlank(Trim(EmailInput_CF.Text)), !("@" in Trim(EmailInput_CF.Text)), !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1)))),
-                              Notify("Fix the highlighted fields before saving.", NotificationType.Error),
-                              Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: true}).ID);
-                              If(IsEmpty(Errors(Candidates)), Notify("Saved as draft.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
-                          )
-                  - SaveContinueButton_CF:
-                      Control: ModernButton
-                      Properties:
                         AccessibleLabel: |-
-                          ="Save and continue"
-                        Appearance: |-
-                          =ButtonAppearance.Primary
-                        BasePaletteColor: |-
-                          =ThemeBlue
+                          ="Last name"
+                        Default: |-
+                          =Trim(Right(ctxCand.LegalName, Len(ctxCand.LegalName) - Len(First(Split(ctxCand.LegalName, " ")).Value)))
+                        Placeholder: |-
+                          ="Last name"
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxSaveAttempt && IsBlank(Trim(LastNameInput_CF.Text)), ValidationState.Error, ValidationState.None)
+                  - PreferredNameLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =133
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
                         Text: |-
-                          ="Save and continue"
+                          ="Preferred name"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - PreferredNameInput_CF:
+                      Control: ModernTextInput
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =153
+                        Width: |-
+                          =260
                         Height: |-
                           =40
+                        AccessibleLabel: |-
+                          ="Preferred name"
+                        Default: |-
+                          =ctxCand.PreferredName
+                  - EmailLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =205
                         Width: |-
-                          =Max(96, 40 + 9 * Len(Self.Text))
-                        OnSelect: |-
-                          =UpdateContext({ctxSaveAttempt: true});
-                          // UX-21 AC1: Save and continue sets IsDraft to false and is blocked while a required field is empty.
-                          If(
-                              !CanUseHrScreens,
-                              Notify("Only HR can save candidates.", NotificationType.Error),
-                              Or(IsBlank(Trim(FirstNameInput_CF.Text)), IsBlank(Trim(LastNameInput_CF.Text)), IsBlank(Trim(EmailInput_CF.Text)), !("@" in Trim(EmailInput_CF.Text)), !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1))), IsBlank(Trim(PhoneInput_CF.Text)), IsBlank(PositionDropdown_CF.Selected.Value), IsBlank(DepartmentDropdown_CF.Selected.Value), IsBlank(EmploymentTypeDropdown_CF.Selected.Value), IsBlank(LocationDropdown_CF.Selected.Value), IsBlank(StartDatePicker_CF.SelectedDate), IsBlank(ManagerDropdown_CF.Selected.Value), IsBlank(AmountInput_CF.Value), IsBlank(PayBasisDropdown_CF.Selected.Value), IsBlank(CurrencyDropdown_CF.Selected.Value)),
-                              Notify("Fill in every required field before saving.", NotificationType.Error),
-                              Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: false}).ID);
-                              If(IsEmpty(Errors(Candidates)), Notify("Saved.", NotificationType.Success); Navigate(CandidateScreen, ScreenTransition.None), Notify("Not saved. Try again.", NotificationType.Error))
-                          )
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Email"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - EmailInput_CF:
+                      Control: ModernTextInput
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =225
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Email"
+                        Default: |-
+                          =ctxCand.Email
+                        Placeholder: |-
+                          ="name@example.com"
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxSaveAttempt && (IsBlank(Trim(EmailInput_CF.Text)) || !("@" in Trim(EmailInput_CF.Text)) || !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1)))), ValidationState.Error, ValidationState.None)
+                  - PhoneLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =205
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Phone"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - PhoneInput_CF:
+                      Control: ModernTextInput
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =225
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Phone"
+                        Default: |-
+                          =ctxCand.Phone
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(Trim(PhoneInput_CF.Text)), ValidationState.Error, ValidationState.None)
+                  - Divider2_CF:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =289
+                        Width: |-
+                          =1078
+                        Height: |-
+                          =1
+                        Fill: |-
+                          =UiRowLine
+                        DropShadow: |-
+                          =DropShadow.None
+                  # Part 3: Job (Y 290 to 470).
+                  - JobName_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =24
+                        Y: |-
+                          =314
+                        Width: |-
+                          =180
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          ="Job"
+                        Text: |-
+                          ="Job"
+                        Size: |-
+                          =16
+                        Color: |-
+                          =UiInk
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                  - PositionLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =314
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Position"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - PositionDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =334
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Position"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormPositionChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.Position, ctxCand.Role)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(PositionDropdown_CF.Selected.Value), ValidationState.Error, ValidationState.None)
+                  - DepartmentLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =314
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Department"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - DepartmentDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =334
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Department"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormDepartmentChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.Department, ctxCand.Department)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(DepartmentDropdown_CF.Selected.Value), ValidationState.Error, ValidationState.None)
+                  - EmploymentTypeLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =314
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Employment type"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - EmploymentTypeDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =334
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Employment type"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormEmploymentTypeChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.EmploymentType, ctxCand.EmploymentType)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(EmploymentTypeDropdown_CF.Selected.Value), ValidationState.Error, ValidationState.None)
+                  - LocationLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =386
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Location"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - LocationDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =406
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Location"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormLocationChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.WorkLocation, ctxCand.WorkLocation)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(LocationDropdown_CF.Selected.Value), ValidationState.Error, ValidationState.None)
+                  - ManagerLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =386
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Manager"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - ManagerDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =406
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Manager"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormManagerChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.ReportingManager, ctxCand.ReportingManager)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(ManagerDropdown_CF.Selected.Value), ValidationState.Error, ValidationState.None)
+                  - StartDateLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =386
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Start date"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - StartDatePicker_CF:
+                      Control: ModernDatePicker
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =406
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Start date"
+                        DefaultDate: |-
+                          =ctxCand.StartDate
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Placeholder: |-
+                          ="Pick a start date"
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(StartDatePicker_CF.SelectedDate), ValidationState.Error, ValidationState.None)
+                  - Divider3_CF:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =470
+                        Width: |-
+                          =1078
+                        Height: |-
+                          =1
+                        Fill: |-
+                          =UiRowLine
+                        DropShadow: |-
+                          =DropShadow.None
+                  # Part 4: Pay and offer (Y 471 to 651).
+                  - PayName_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =24
+                        Y: |-
+                          =495
+                        Width: |-
+                          =180
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          ="Pay and offer"
+                        Text: |-
+                          ="Pay and offer"
+                        Size: |-
+                          =16
+                        Color: |-
+                          =UiInk
+                        FontWeight: |-
+                          =FontWeight.Semibold
+                  - AmountLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =495
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Amount"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - AmountInput_CF:
+                      Control: ModernNumberInput
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =515
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Amount"
+                        Default: |-
+                          =ctxCand.Compensation
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(AmountInput_CF.Value), ValidationState.Error, ValidationState.None)
+                  - PayBasisLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =495
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Pay basis"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - PayBasisDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =515
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Pay basis"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormPayBasisChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.PayBasis, ctxCand.PayBasis)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(PayBasisDropdown_CF.Selected.Value), ValidationState.Error, ValidationState.None)
+                  - CurrencyLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =495
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Currency"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - CurrencyDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =792
+                        Y: |-
+                          =515
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Currency"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormCurrencyChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.Currency, ctxCand.Currency)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
+                        Required: |-
+                          =true
+                        ValidationState: |-
+                          =If(ctxFullCheck && IsBlank(CurrencyDropdown_CF.Selected.Value), ValidationState.Error, ValidationState.None)
+                  - OfferTemplateLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =567
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Offer template"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - OfferTemplateDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =224
+                        Y: |-
+                          =587
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Offer template"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormOfferTemplateChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.OfferTemplateName, ctxCand.OfferTemplateName)}
+                  - ExtraTermsLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =567
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Extra terms"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - ExtraTermsInput_CF:
+                      Control: ModernTextInput
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =587
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Extra terms"
+                        Default: |-
+                          =ctxCand.ApprovedTerms
+                        Type: |-
+                          =TextInputType.Multiline
+      # Red line above the buttons. Names the required fields that were missing at the last save attempt.
+      - ErrorLine_CF:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =Parent.Height - 84
+            Width: |-
+              =1078
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Missing fields"
+            Text: |-
+              ="Missing: " & Mid(ctxMissing, 3) & "."
+            Size: |-
+              =14
+            Color: |-
+              =UiRed
+            Visible: |-
+              =CanUseHrScreens && ctxSaveAttempt && !IsBlank(ctxMissing)
+      # Buttons, bottom right. They stay on screen while the form scrolls.
+      - SaveContinueButton_CF:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =248 + 1078 - Self.Width
+            Y: |-
+              =Parent.Height - 52
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Save and continue"
+            Text: |-
+              ="Save and continue"
+            Appearance: |-
+              =ButtonAppearance.Primary
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =ThemeCard
+            Visible: |-
+              =CanUseHrScreens
+            OnSelect: |-
+              =UpdateContext({ctxSaveAttempt: true, ctxFullCheck: true, ctxMissing: If(IsBlank(Trim(FirstNameInput_CF.Text)), ", First name") & If(IsBlank(Trim(LastNameInput_CF.Text)), ", Last name") & If(IsBlank(Trim(EmailInput_CF.Text)) || !("@" in Trim(EmailInput_CF.Text)) || !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1))), ", Email") & If(IsBlank(Trim(PhoneInput_CF.Text)), ", Phone") & If(IsBlank(PositionDropdown_CF.Selected.Value), ", Position") & If(IsBlank(DepartmentDropdown_CF.Selected.Value), ", Department") & If(IsBlank(EmploymentTypeDropdown_CF.Selected.Value), ", Employment type") & If(IsBlank(LocationDropdown_CF.Selected.Value), ", Location") & If(IsBlank(ManagerDropdown_CF.Selected.Value), ", Manager") & If(IsBlank(StartDatePicker_CF.SelectedDate), ", Start date") & If(IsBlank(AmountInput_CF.Value), ", Amount") & If(IsBlank(PayBasisDropdown_CF.Selected.Value), ", Pay basis") & If(IsBlank(CurrencyDropdown_CF.Selected.Value), ", Currency")});
+              // UX-21 AC1: Save and continue sets IsDraft to false and is blocked while a required field is empty.
+              If(
+                  !CanUseHrScreens,
+                  Notify("Only HR can save candidates.", NotificationType.Error),
+                  !IsBlank(ctxMissing),
+                  Notify("Fill in every required field before saving.", NotificationType.Error),
+                  Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: false}).ID);
+                  If(IsEmpty(Errors(Candidates)), Notify("Saved.", NotificationType.Success); Navigate(CandidateScreen, ScreenTransition.None), Notify("Not saved. Try again.", NotificationType.Error))
+              )
+      - SaveDraftButton_CF:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =SaveContinueButton_CF.X - 12 - Self.Width
+            Y: |-
+              =Parent.Height - 52
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Save as draft"
+            Text: |-
+              ="Save as draft"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            Visible: |-
+              =CanUseHrScreens
+            OnSelect: |-
+              =UpdateContext({ctxSaveAttempt: true, ctxFullCheck: false, ctxMissing: If(IsBlank(Trim(FirstNameInput_CF.Text)), ", First name") & If(IsBlank(Trim(LastNameInput_CF.Text)), ", Last name") & If(IsBlank(Trim(EmailInput_CF.Text)) || !("@" in Trim(EmailInput_CF.Text)) || !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1))), ", Email")});
+              If(
+                  !CanUseHrScreens,
+                  Notify("Only HR can save candidates.", NotificationType.Error),
+                  !IsBlank(ctxMissing),
+                  Notify("Fix the highlighted fields before saving.", NotificationType.Error),
+                  Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: true}).ID);
+                  If(IsEmpty(Errors(Candidates)), Notify("Saved as draft.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+              )
+      - CancelButton_CF:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =SaveDraftButton_CF.X - 12 - Self.Width
+            Y: |-
+              =Parent.Height - 52
+            Width: |-
+              =Max(96, 40 + 9 * Len(Self.Text))
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Cancel"
+            Text: |-
+              ="Cancel"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            Visible: |-
+              =CanUseHrScreens
+            OnSelect: |-
+              =Navigate(CandidatesScreen, ScreenTransition.None)

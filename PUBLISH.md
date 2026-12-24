@@ -6,9 +6,8 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- On CandidatesScreen, enter a candidate search term and change stage and status; confirm the list and count reflect all three filters together.
-- Select Open on a candidate row; confirm CandidateScreen opens for that candidate.
-- Compare the Candidates sidebar colours, dimensions, and text sizes with TasksScreen, and confirm Candidates is visibly marked as current; TasksScreen was not included in the provided files.
+- Use a short-height viewport, scroll through the whole form, and confirm the bottom buttons remain visible.
+- Compare the sidebar, active Candidates item, colours, and text sizes with TasksScreen. An empty-field save should show the missing-fields line and red borders for the missing required fields.
 
 ## Connect these SharePoint lists in Studio
 
