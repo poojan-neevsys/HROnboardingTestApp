@@ -6,9 +6,9 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- On a case with CaseClosureStatus “Exception pending approval”, sign in as the MD and confirm the case appears in My tasks.
-- Select Candidates in the sidebar on TasksScreen and confirm CandidatesScreen opens.
-- Visit SettingsScreen, CandidatesScreen, CandidateFormScreen, and CandidateScreen; confirm each shows the sidebar and top bar and that its menu items navigate to their targets.
+- Leave each required field empty in turn and select Save and continue: no save should occur; fill them all and confirm the saved candidate is no longer a draft.
+- Open a candidate with CorrectionStatus Open and confirm its job and pay controls are editable.
+- Inspect the rendered form at the intended screen width and confirm the three white cards and side-by-side field rows appear as intended.
 
 ## Connect these SharePoint lists in Studio
 
