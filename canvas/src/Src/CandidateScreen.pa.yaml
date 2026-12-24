@@ -1358,6 +1358,7 @@ Screens:
                                     )
                                 )
             # UX-33 AC2: SetupStep_CandPage holds stage 6.
+            # AB#UX-14, criteria 1-3: section buttons at the top; this release fills Account and Payroll. Every save reloads ctxCandPage and ctxCandStage as OnVisible does. No email is typed: the candidate is SelectedCaseId.
             - SetupStep_CandPage:
                 Control: GroupContainer@1.5.0
                 Variant: ManualLayout
@@ -1369,19 +1370,696 @@ Screens:
                   Width: |-
                     =742
                   Height: |-
-                    =424
+                    =620
                   Visible: |-
                     =ctxCandStage = 6
                   DropShadow: |-
                     =DropShadow.None
                 Children:
+                  # Section buttons. One section is shown at a time. ctxCandSetupSection holds the choice; blank means Account.
+                  - SetupSectionAccountButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Account section"
+                        Text: |-
+                          ="Account"
+                        Appearance: |-
+                          =If(Coalesce(ctxCandSetupSection, "Account") = "Account", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: |-
+                          =UiTeal
+                        OnSelect: |-
+                          =UpdateContext({ctxCandSetupSection: "Account"})
+                  - SetupSectionPayrollButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        X: |-
+                          =111
+                        Y: |-
+                          =0
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Payroll section"
+                        Text: |-
+                          ="Payroll"
+                        Appearance: |-
+                          =If(Coalesce(ctxCandSetupSection, "Account") = "Payroll", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: |-
+                          =UiTeal
+                        OnSelect: |-
+                          =UpdateContext({ctxCandSetupSection: "Payroll"})
+                  - SetupSectionLaptopButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        X: |-
+                          =222
+                        Y: |-
+                          =0
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Laptop section"
+                        Text: |-
+                          ="Laptop"
+                        Appearance: |-
+                          =If(Coalesce(ctxCandSetupSection, "Account") = "Laptop", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: |-
+                          =UiTeal
+                        OnSelect: |-
+                          =UpdateContext({ctxCandSetupSection: "Laptop"})
+                  - SetupSectionBenefitsButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        X: |-
+                          =326
+                        Y: |-
+                          =0
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Benefits section"
+                        Text: |-
+                          ="Benefits"
+                        Appearance: |-
+                          =If(Coalesce(ctxCandSetupSection, "Account") = "Benefits", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: |-
+                          =UiTeal
+                        OnSelect: |-
+                          =UpdateContext({ctxCandSetupSection: "Benefits"})
+                  - SetupSectionChecklistButton_CandPage:
+                      Control: ModernButton
+                      Properties:
+                        X: |-
+                          =446
+                        Y: |-
+                          =0
+                        Width: |-
+                          =Max(96, 40 + 9 * Len(Self.Text))
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Checklist section"
+                        Text: |-
+                          ="Checklist"
+                        Appearance: |-
+                          =If(Coalesce(ctxCandSetupSection, "Account") = "Checklist", ButtonAppearance.Primary, ButtonAppearance.Outline)
+                        BasePaletteColor: |-
+                          =UiTeal
+                        OnSelect: |-
+                          =UpdateContext({ctxCandSetupSection: "Checklist"})
+                  # Account section (AB#UX-14, criterion 1): licence, company account, sign-in and timesheet record, all for SelectedCaseId.
+                  - SetupAccountSection_CandPage:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =56
+                        Width: |-
+                          =742
+                        Height: |-
+                          =564
+                        Visible: |-
+                          =Coalesce(ctxCandSetupSection, "Account") = "Account"
+                        DropShadow: |-
+                          =DropShadow.None
+                      Children:
+                        - SetupAccountTitle_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =742
+                              Height: |-
+                                =28
+                              AccessibleLabel: |-
+                                ="Company account"
+                              Text: |-
+                                ="Company account"
+                              Size: |-
+                                =18
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Color: |-
+                                =UiInk
+                              Wrap: |-
+                                =true
+                        - SetupAccountStatus_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =36
+                              Width: |-
+                                =742
+                              Height: |-
+                                =44
+                              AccessibleLabel: |-
+                                ="Account status"
+                              Text: |-
+                                ="Account: " & If(IsBlank(ctxCandPage.CorporateUPN), "not created", ctxCandPage.CorporateUPN) & ". Sign-in: " & If(ctxCandPage.AccountSignInEnabled = true, "enabled", "not enabled") & ". Status: " & Coalesce(ctxCandPage.AccountStatus, "none")
+                              Size: |-
+                                =14
+                              Color: |-
+                                =UiInk
+                              Wrap: |-
+                                =true
+                        # AC1: the licence is saved to LicenseAssigned, then the page reloads.
+                        - SetupLicenceCheckbox_CandPage:
+                            Control: ModernCheckbox
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =88
+                              Width: |-
+                                =300
+                              Height: |-
+                                =28
+                              AccessibleLabel: |-
+                                ="Licence assigned"
+                              Label: |-
+                                ="Licence assigned"
+                              Default: |-
+                                =ctxCandPage.LicenseAssigned = true
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              OnCheck: |-
+                                =If(
+                                    !CanUseHrScreens,
+                                    Notify("Only HR can record the licence.", NotificationType.Error),
+                                    With(
+                                        {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                        Patch(Candidates, c, {LicenseAssigned: true});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Licence assigned.", NotificationType.Success), Notify("The licence could not be saved.", NotificationType.Error))
+                                    )
+                                )
+                              OnUncheck: |-
+                                =If(
+                                    !CanUseHrScreens,
+                                    Notify("Only HR can record the licence.", NotificationType.Error),
+                                    With(
+                                        {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                        Patch(Candidates, c, {LicenseAssigned: false});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Licence cleared.", NotificationType.Success), Notify("The licence could not be saved.", NotificationType.Error))
+                                    )
+                                )
+                        # AC1 and CorporateAccountScreen rule: the account is firstname.lastname at the NeevSys domain, from the legal name. The folder check and collision check run before anything is written.
+                        - SetupCreateAccountButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =124
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Create company account"
+                              Text: |-
+                                ="Create company account"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              OnSelect: |-
+                                =With(
+                                    {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                    If(!CanUseHrScreens || IsBlank(c),
+                                    Notify("Only HR can create the company account.", NotificationType.Error),
+                                    If(c.AccountStatus = "Account created",
+                                    Notify("An account is already recorded for this candidate.", NotificationType.Error),
+                                    // AB#UX-14, criterion 1: a staged account from the corporate account screen is completed here; sign-in relies on the completed account status.
+                                    If(!IsBlank(c.CorporateUPN),
+                                    Patch(Candidates, c, {AccountStatus: "Account created"});
+                                    UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                    UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                    If(IsEmpty(Errors(Candidates)), Notify("Company account " & c.CorporateUPN & " is complete.", NotificationType.Success), Notify("The account could not be completed.", NotificationType.Error)),
+                                    If(IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderName) || IsBlank(LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderPath) || LookUp(Candidates, EmployeeCaseId = c.ID).EmployeeFolderVerified <> true,
+                                    Notify("The employee folder must exist before identity setup. Create and verify the employee folder first.", NotificationType.Error),
+                                    If(CountRows(Split(Trim(c.LegalName), " ")) < 2,
+                                    Notify("The candidate legal name needs a first and last name.", NotificationType.Error),
+                                    With(
+                                        {upn: Lower(First(Split(Trim(c.LegalName), " ")).Value) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Value) & "@" & CorporateEmailDomain},
+                                        With(
+                                            {taken: !IsBlank(LookUp(Candidates, CorporateUPN = upn)) || !IsBlank(LookUp(Candidates, Email = upn))},
+                                            If(taken,
+                                            Patch(Candidates, c, {NotificationLog: c.NotificationLog & Char(10) & "ST-073 collision on " & Text(Today(), "yyyy-mm-dd") & ": " & upn & " already exists. Resolution by administrator " & HrUserEmail & " is required.", AccountStatus: "Collision pending administrator resolution"}),
+                                            Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Account created"})
+                                            );
+                                            UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                            UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                            If(!IsEmpty(Errors(Candidates)), Notify("The account could not be recorded.", NotificationType.Error),
+                                            taken, Notify("That corporate email already exists. No account was staged. HR must resolve it on the corporate account screen.", NotificationType.Error),
+                                            Notify("Corporate email " & upn & " recorded with sign-in disabled.", NotificationType.Success)
+                                        )
+                                    )
+                                    )
+                                    )
+                                    )
+                                    )
+                                    ))
+                                )
+                        - SetupCreateAccountHelp_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =172
+                              Width: |-
+                                =742
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Account name rule"
+                              Text: |-
+                                ="The account is built from the legal name as firstname.lastname@" & CorporateEmailDomain & ". A name collision is logged for HR to resolve."
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiMuted
+                              Wrap: |-
+                                =true
+                        # AC1: sign-in is enabled only when the licence, the company account and the start date are in place.
+                        - SetupSignInButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =228
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Enable sign-in"
+                              Text: |-
+                                ="Enable sign-in"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              OnSelect: |-
+                                =With(
+                                    {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                    If(!CanUseHrScreens || IsBlank(c),
+                                    Notify("Only HR can enable sign-in.", NotificationType.Error),
+                                    With(
+                                        {failure: If(c.LicenseAssigned <> true, "no licence is assigned", c.AccountStatus <> "Account created", "no completed company account is recorded", IsBlank(c.StartDate), "the start date is missing", "")},
+                                        If(failure = "",
+                                        Patch(Candidates, c, {AccountSignInEnabled: true, AccountStatus: "Sign-in enabled on start date"});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Sign-in enabled for " & c.LegalName & ".", NotificationType.Success), Notify("Sign-in could not be enabled.", NotificationType.Error)),
+                                        Notify("Sign-in not enabled: " & failure & ".", NotificationType.Error)
+                                        )
+                                    )
+                                    )
+                                )
+                        - SetupSignInHelp_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =276
+                              Width: |-
+                                =742
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Sign-in rule"
+                              Text: |-
+                                ="Sign-in needs the licence, the company account and a start date."
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiMuted
+                              Wrap: |-
+                                =true
+                        # AC1 and CorporateAccountScreen rule: the timesheet username is the NeevSys email; one record per username.
+                        - SetupTimesheetButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =332
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Create timesheet record"
+                              Text: |-
+                                ="Create timesheet record"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              DisplayMode: |-
+                                =If(CanUseHrScreens, DisplayMode.Edit, DisplayMode.Disabled)
+                              OnSelect: |-
+                                =With(
+                                    {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                    If(!CanUseHrScreens || IsBlank(c),
+                                    Notify("Only HR can create the timesheet record.", NotificationType.Error),
+                                    If(IsBlank(c.CorporateUPN),
+                                    Notify("No NeevSys email is assigned. Create the company account first.", NotificationType.Error),
+                                    If(!IsBlank(LookUp(Candidates, TimesheetUsername = c.CorporateUPN)),
+                                    Notify("A timesheet record already exists for " & c.CorporateUPN & ". No record was created.", NotificationType.Error),
+                                    Patch(Candidates, c, {TimesheetUsername: c.CorporateUPN, TimesheetStatus: "Record created"});
+                                    UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                    UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                    If(IsEmpty(Errors(Candidates)), Notify("Timesheet record created for " & c.CorporateUPN & ".", NotificationType.Success), Notify("The timesheet record could not be created.", NotificationType.Error))
+                                    )
+                                    )
+                                    )
+                                )
+                        - SetupTimesheetHelp_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =380
+                              Width: |-
+                                =742
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Timesheet rule"
+                              Text: |-
+                                ="The timesheet username is the NeevSys email."
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiMuted
+                              Wrap: |-
+                                =true
+                  # Payroll section (AB#UX-14, criterion 2): HR requests the payroll setup; Accounts sees the pay details and confirms, or flags what is missing.
+                  - SetupPayrollSection_CandPage:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =56
+                        Width: |-
+                          =742
+                        Height: |-
+                          =564
+                        Visible: |-
+                          =Coalesce(ctxCandSetupSection, "Account") = "Payroll"
+                        DropShadow: |-
+                          =DropShadow.None
+                      Children:
+                        - SetupPayrollTitle_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =742
+                              Height: |-
+                                =28
+                              AccessibleLabel: |-
+                                ="Payroll setup"
+                              Text: |-
+                                ="Payroll setup"
+                              Size: |-
+                                =18
+                              FontWeight: |-
+                                =FontWeight.Bold
+                              Color: |-
+                                =UiInk
+                              Wrap: |-
+                                =true
+                        - SetupPayrollHelp_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =32
+                              Width: |-
+                                =742
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Payroll rule"
+                              Text: |-
+                                ="The payroll task is complete only when Accounts confirms the payroll setup. Sending the request is not enough."
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiMuted
+                              Wrap: |-
+                                =true
+                        - SetupPayrollStatus_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =76
+                              Width: |-
+                                =742
+                              Height: |-
+                                =24
+                              AccessibleLabel: |-
+                                ="Payroll status"
+                              Text: |-
+                                ="Payroll status: " & Coalesce(ctxCandPage.PayrollStatus, "Not requested")
+                              Size: |-
+                                =14
+                              Color: |-
+                                =UiInk
+                              Wrap: |-
+                                =true
+                        # Pay details. Compensation is shown to HR, DOO, MD and Accounts only.
+                        - SetupPayDetails_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =104
+                              Width: |-
+                                =742
+                              Height: |-
+                                =150
+                              AccessibleLabel: |-
+                                ="Pay details"
+                              Text: |-
+                                ="Name: " & Coalesce(ctxCandPage.LegalName, "") & Char(10) & "Start date: " & If(IsBlank(ctxCandPage.StartDate), "not set", Text(ctxCandPage.StartDate, "yyyy-mm-dd")) & Char(10) & "Employment type: " & Coalesce(ctxCandPage.EmploymentType, "not set") & Char(10) & "Pay basis: " & Coalesce(ctxCandPage.PayBasis, "not set") & Char(10) & "Work location: " & Coalesce(ctxCandPage.WorkLocation, "not set") & Char(10) & "Department: " & Coalesce(ctxCandPage.Department, "not set") & If(CanViewCompensation || CanUseAccountsPayroll, Char(10) & "Compensation: " & If(IsBlank(ctxCandPage.Compensation), "not set", Text(ctxCandPage.Compensation) & " " & Coalesce(ctxCandPage.Currency, "")), "")
+                              Size: |-
+                                =14
+                              Color: |-
+                                =UiInk
+                              Wrap: |-
+                                =true
+                        # HR: requests the ADP payroll setup. Same rule and save as CorporateAccountScreen.
+                        - SetupPayrollRequestButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =262
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Request payroll setup"
+                              Text: |-
+                                ="Request payroll setup"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Visible: |-
+                                =CanUseHrScreens
+                              OnSelect: |-
+                                =With(
+                                    {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                    If(!CanUseHrScreens || IsBlank(c),
+                                    Notify("Only HR can request payroll setup.", NotificationType.Error),
+                                    With(
+                                        {payrollLine: "ST-044 ADP payroll setup request to " & PayrollAccountsEmail & " on " & Text(Today(), "yyyy-mm-dd") & ": Name " & c.LegalName & "; Start date " & Text(c.StartDate, "yyyy-mm-dd") & "; Employment type " & c.EmploymentType & "; Pay basis " & c.PayBasis & "; Compensation " & Text(c.Compensation) & " " & c.Currency & "; Work location " & c.WorkLocation & "; Department " & c.Department},
+                                        Patch(Candidates, c, {NotificationLog: c.NotificationLog & Char(10) & payrollLine, PayrollStatus: "Awaiting Accounts confirmation"});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("ADP payroll setup request recorded for " & PayrollAccountsEmail & ". It has not been sent: no mail connection is set up in this app.", NotificationType.Warning), Notify("The payroll setup request could not be recorded.", NotificationType.Error))
+                                    )
+                                    )
+                                )
+                        # Accounts: flags missing information. The text is required before a flag is saved.
+                        - SetupMissingInfoLabel_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =318
+                              Width: |-
+                                =742
+                              Height: |-
+                                =24
+                              AccessibleLabel: |-
+                                ="Missing payroll information label"
+                              Text: |-
+                                ="Missing payroll information (required to flag)"
+                              Size: |-
+                                =14
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                              Color: |-
+                                =UiInk
+                              Visible: |-
+                                =CanUseAccountsPayroll
+                              Wrap: |-
+                                =true
+                        - SetupMissingInfoInput_CandPage:
+                            Control: ModernTextInput
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =346
+                              Width: |-
+                                =400
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Missing payroll information"
+                              Visible: |-
+                                =CanUseAccountsPayroll
+                        # Accounts: confirms the payroll setup. Same rule and save as PayrollConfirmScreen.
+                        - SetupPayrollConfirmButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =402
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Confirm payroll setup"
+                              Text: |-
+                                ="Confirm payroll setup"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Visible: |-
+                                =CanUseAccountsPayroll
+                              OnSelect: |-
+                                =With(
+                                    {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                    If(!CanUseAccountsPayroll || IsBlank(c),
+                                    Notify("Only Accounts can confirm payroll setup.", NotificationType.Error),
+                                    If(c.PayrollStatus <> "Awaiting Accounts confirmation",
+                                    Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
+                                    With(
+                                        {logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup confirmed by Accounts on " & Text(Today(), "yyyy-mm-dd") & ". HR notification queued for " & HrUserEmail & "."},
+                                        Patch(Candidates, c, {PayrollStatus: "Confirmed", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup confirmed " & Text(Today(), "yyyy-mm-dd")});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Payroll setup confirmed for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Success), Notify("The payroll confirmation could not be recorded.", NotificationType.Error))
+                                    )
+                                    )
+                                    )
+                                )
+                        # Accounts: flags the missing information. The task is not complete.
+                        - SetupPayrollFlagButton_CandPage:
+                            Control: ModernButton
+                            Properties:
+                              X: |-
+                                =250
+                              Y: |-
+                                =402
+                              Width: |-
+                                =Max(96, 40 + 9 * Len(Self.Text))
+                              Height: |-
+                                =40
+                              AccessibleLabel: |-
+                                ="Flag missing payroll information"
+                              Text: |-
+                                ="Flag missing information"
+                              Appearance: |-
+                                =ButtonAppearance.Primary
+                              BasePaletteColor: |-
+                                =UiTeal
+                              Visible: |-
+                                =CanUseAccountsPayroll
+                              OnSelect: |-
+                                =With(
+                                    {c: LookUp(Candidates, ID = SelectedCaseId)},
+                                    If(!CanUseAccountsPayroll || IsBlank(c),
+                                    Notify("Only Accounts can flag payroll setup.", NotificationType.Error),
+                                    If(c.PayrollStatus <> "Awaiting Accounts confirmation",
+                                    Notify("No payroll setup request is awaiting confirmation for this candidate.", NotificationType.Error),
+                                    If(IsBlank(Trim(SetupMissingInfoInput_CandPage.Text)),
+                                    Notify("Enter the missing payroll information before flagging.", NotificationType.Error),
+                                    With(
+                                        {logLine: c.NotificationLog & Char(10) & "ST-045 payroll setup flagged by Accounts on " & Text(Today(), "yyyy-mm-dd") & ": missing information - " & Trim(SetupMissingInfoInput_CandPage.Text) & ". HR notification queued for " & HrUserEmail & "."},
+                                        Patch(Candidates, c, {PayrollStatus: "Missing information", NotificationLog: logLine, HrNotificationStatus: "Pending - payroll setup flagged " & Text(Today(), "yyyy-mm-dd")});
+                                        UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
+                                        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0)});
+                                        If(IsEmpty(Errors(Candidates)), Notify("Payroll setup flagged for " & c.LegalName & ". HR notification recorded for " & HrUserEmail & ".", NotificationType.Warning), Notify("The payroll flag could not be recorded.", NotificationType.Error))
+                                    )
+                                    )
+                                    )
+                                    )
+                                )
+                  # Checklist section: the existing setup checklist text.
                   - SetupText_CandPage:
                       Control: ModernText
                       Properties:
                         X: |-
                           =0
                         Y: |-
-                          =0
+                          =56
                         Width: |-
                           =742
                         Height: |-
@@ -1398,6 +2076,32 @@ Screens:
                           =UiInk
                         Wrap: |-
                           =true
+                        Visible: |-
+                          =Coalesce(ctxCandSetupSection, "Account") = "Checklist"
+                  # Laptop and Benefits are not filled by this story.
+                  - SetupOtherSectionText_CandPage:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =56
+                        Width: |-
+                          =742
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Section not set up yet"
+                        Text: |-
+                          ="This section is not set up yet."
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                        Wrap: |-
+                          =true
+                        Visible: |-
+                          =Coalesce(ctxCandSetupSection, "Account") in ["Laptop", "Benefits"]
       # UX-33 AC3: right column. Pay shows only when CanViewCompensation is true.
       - RightColumn_CandPage:
           Control: GroupContainer@1.5.0
