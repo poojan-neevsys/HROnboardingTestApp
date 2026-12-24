@@ -9,7 +9,7 @@ Screens:
         =UpdateContext({ctxCandPage: LookUp(CandidateCases, ID = SelectedCaseId)});
         // UX-08 AC1: stage number of the case; each stage is done (before it), current or later.
         // UX-08 History: DecisionHistory and NotificationLog are appended oldest first, so the lines are reversed to show the newest first.
-        UpdateContext({ctxCandStage: Coalesce(ctxCandPage.StageNo, 0), ctxCandDecisions: If(IsBlank(ctxCandPage.DecisionHistory), "No decisions yet.", With({lines: Split(ctxCandPage.DecisionHistory, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10)))), ctxCandNotifications: If(IsBlank(ctxCandPage.NotificationLog), "No notifications yet.", With({lines: Split(ctxCandPage.NotificationLog, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10))))})
+        UpdateContext({ctxCandTab: "Overview", ctxCandStage: Coalesce(ctxCandPage.StageNo, 0),ctxCandDecisions: If(IsBlank(ctxCandPage.DecisionHistory), "No decisions yet.", With({lines: Split(ctxCandPage.DecisionHistory, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10)))), ctxCandNotifications: If(IsBlank(ctxCandPage.NotificationLog), "No notifications yet.", With({lines: Split(ctxCandPage.NotificationLog, Char(10))}, Concat(ForAll(Sequence(CountRows(lines)), Index(lines, CountRows(lines) + 1 - Value).Value), Value, Char(10))))})
     Children:
       # UX-20: sidebar and top bar, same as TasksScreen. The page container sits to the right of the sidebar and below the top bar.
       - Sidebar_CandPage:
@@ -95,7 +95,6 @@ Screens:
                               ThisItem.Target,
                               "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
                               "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
-                              "CaseTrackerScreen", Navigate(CaseTrackerScreen, ScreenTransition.None),
                               "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
                               "ConfigurationScreen", Navigate(ConfigurationScreen, ScreenTransition.None),
                               "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
@@ -604,12 +603,18 @@ Screens:
                           =!IsBlank(LookUp(TasksCases, ID = SelectedCaseId))
                         Width: |-
                           =Max(96, 40 + 9 * Len(Self.Text))
+                        # UX-22 AC1: stage 1 opens the candidate form; stages 2-4 open the Offer tab, 5 Documents, 6 Setup.
+                        # AC2: this button never opens the DOO, MD, payroll or case tracker screens.
                         OnSelect: |-
-                          =If(
-                              UserRole = "DOO", Navigate(DooReviewScreen, ScreenTransition.None),
-                              UserRole = "MD", Navigate(MdReviewScreen, ScreenTransition.None),
-                              UserRole = "Accounts", Navigate(PayrollConfirmScreen, ScreenTransition.None),
-                              Navigate(CaseTrackerScreen, ScreenTransition.None)
+                          =Switch(
+                              ctxCandStage,
+                              1, Navigate(CandidateFormScreen, ScreenTransition.None),
+                              2, UpdateContext({ctxCandTab: "Offer"}),
+                              3, UpdateContext({ctxCandTab: "Offer"}),
+                              4, UpdateContext({ctxCandTab: "Offer"}),
+                              5, UpdateContext({ctxCandTab: "Documents"}),
+                              6, UpdateContext({ctxCandTab: "Setup"}),
+                              UpdateContext({ctxCandTab: "Overview"})
                           )
             # UX-08: tabs. Accounts sees only Overview and Setup.
             - CandidateTabList_CandPage:
@@ -619,8 +624,9 @@ Screens:
                     ="Candidate sections"
                   AlignInContainer: |-
                     =AlignInContainer.Stretch
+                  # UX-22: the tab follows ctxCandTab, which the next-step button sets.
                   Default: |-
-                    ={Value: "Overview"}
+                    ={Value: Coalesce(ctxCandTab, "Overview")}
                   ItemDisplayText: |-
                     =ThisItem.Value
                   Items: |-

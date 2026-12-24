@@ -6,9 +6,7 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Leave each required field empty in turn and select Save and continue: no save should occur; fill them all and confirm the saved candidate is no longer a draft.
-- Open a candidate with CorrectionStatus Open and confirm its job and pay controls are editable.
-- Inspect the rendered form at the intended screen width and confirm the three white cards and side-by-side field rows appear as intended.
+- For a non-Accounts user, click Open next step at stages 1–6 and confirm stage 1 opens CandidateFormScreen, stages 2–4 select Offer, stage 5 selects Documents, and stage 6 selects Setup.
 
 ## Connect these SharePoint lists in Studio
 
