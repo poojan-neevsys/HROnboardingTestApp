@@ -6,7 +6,8 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Save and continue for a candidate and confirm the candidate page shows the created letter and Submit for approval, with only the applicable W-9 or W-4 form.
+- Select Accepted, attach the signed offer, and save the reply when RequiredDocuments is empty; confirm the standard document list appears.
+- Select Accepted, attach the signed offer, and save the reply; confirm Signed offer letter appears as Verified in the document list.
 
 ## Connect these SharePoint lists in Studio
 
