@@ -6,8 +6,9 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- As HR, open Offer documents, set up the row, add and remove an attachment, save, leave the page and return; confirm the saved attachment state persists.
-- As a non-HR user, open Settings and confirm the tabs are not visible; as HR, confirm Offer documents is available.
+- Open a candidate at the Send the offer step: confirm the Default row's files appear in OfferFiles_CandPage and can be removed or added before sending.
+- Remove a file in OfferFiles_CandPage, leave the send pane, and check Settings: the Default row's attachment remains unchanged.
+- Simulate an email-send failure: confirm the error notification appears and the candidate's OfferMessageId and OfferAttachments remain unchanged.
 
 ## Connect these SharePoint lists in Studio
 

@@ -127,7 +127,8 @@
         { "name": "FlowMonitorLog", "type": "note" },
         { "name": "FlowReconciledOn", "type": "dateTime" },
         { "name": "FlowReconciledBy", "type": "text" },
-        { "name": "ProjectManager", "type": "text" }
+        { "name": "ProjectManager", "type": "text" },
+        { "name": "OfferAttachments", "type": "note" }
       ]
     },
     {

@@ -5,7 +5,7 @@ Screens:
         =UiPage
       OnVisible: |-
         =// The page reads the candidate live, so every step shows its result at once.
-        UpdateContext({ctxBusy: false, ctxReply: "", ctxSend: false, ctxMore: false, ctxAct: "", ctxDocFix: "", ctxSetup: Switch(UserRole, "Accounts", "Payroll", "MD", "Checklist", "Account")})
+        UpdateContext({ctxBusy: false, ctxReply: "", ctxMore: false, ctxAct: "", ctxDocFix: "", ctxSetup: Switch(UserRole, "Accounts", "Payroll", "MD", "Checklist", "Account")})
     Children:
       # Same sidebar as TasksScreen.
       - Sidebar_CandPage:
@@ -1498,7 +1498,7 @@ Screens:
                         Y: |-
                           =36
                         Width: |-
-                          =726
+                          =440
                         Height: |-
                           =330
                         Fill: |-
@@ -1547,7 +1547,7 @@ Screens:
                               Y: |-
                                 =44
                               Width: |-
-                                =686
+                                =400
                               Height: |-
                                 =270
                               AutoHeight: |-
@@ -1560,94 +1560,98 @@ Screens:
                                 =15
                               Color: |-
                                 =UiInk
-                  - SendOfferButton_CandPage:
+                  # AB#40, criterion 1: the files of the "Default" row of OfferDocuments are all attached from the start. The form is never submitted; removing a file here only changes OfferFiles_CandPage.
+                  - OfferFilesForm_CandPage:
+                      Control: Form
+                      Variant: Modern
+                      Layout: Vertical
+                      Properties:
+                        X: |-
+                          =480
+                        Y: |-
+                          =36
+                        Width: |-
+                          =270
+                        Height: |-
+                          =330
+                        DataSource: |-
+                          =OfferDocuments
+                        Item: |-
+                          =LookUp(OfferDocuments, Title = "Default")
+                        DefaultMode: |-
+                          =FormMode.Edit
+                        Visible: |-
+                          =!IsBlank(LookUp(OfferDocuments, Title = "Default"))
+                      Children:
+                        - OfferFilesCard_CandPage:
+                            Control: TypedDataCard
+                            Variant: ModernAttachmentsEdit
+                            Properties:
+                              DataField: |-
+                                ="Attachments"
+                              DisplayName: |-
+                                ="Files sent with the letter"
+                              Width: |-
+                                =270
+                              Height: |-
+                                =330
+                              Update: |-
+                                =OfferFiles_CandPage.Attachments
+                            Children:
+                              - OfferFilesLabel_CandPage:
+                                  Control: ModernText
+                                  Properties:
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =0
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =20
+                                    AutoHeight: |-
+                                      =true
+                                    AccessibleLabel: |-
+                                      =Parent.DisplayName
+                                    Text: |-
+                                      =Parent.DisplayName
+                                    Size: |-
+                                      =12
+                                    Color: |-
+                                      =UiInk
+                                    FontWeight: |-
+                                      =FontWeight.Semibold
+                              - OfferFiles_CandPage:
+                                  Control: ModernAttachments
+                                  Properties:
+                                    X: |-
+                                      =0
+                                    Y: |-
+                                      =26
+                                    Width: |-
+                                      =Parent.Width
+                                    Height: |-
+                                      =304
+                                    AccessibleLabel: |-
+                                      ="Files sent with the letter"
+                                    Items: |-
+                                      =Parent.Default
+                  # AB#40, criteria 2-4: one button sends the letter with the files left in OfferFiles_CandPage and saves their names in OfferAttachments. Nothing is saved if the email fails.
+                  - SendButton_CandPage:
                       Control: ModernButton
                       Properties:
                         X: |-
-                          =590
+                          =Parent.Width - 24 - Self.Width
                         Y: |-
                           =390
                         Width: |-
-                          =160
+                          =Max(96, 40 + 9 * Len(Self.Text))
                         Height: |-
                           =44
                         AccessibleLabel: |-
-                          ="Send offer"
+                          ="Send to " & LookUp(CandidateCases, ID = SelectedCaseId).Email
                         Text: |-
-                          ="Send offer"
-                        Appearance: |-
-                          =ButtonAppearance.Primary
-                        BasePaletteColor: |-
-                          =UiTeal
-                        Color: |-
-                          =ThemeCard
-                        OnSelect: |-
-                          =UpdateContext({ctxSend: true})
-                        Visible: |-
-                          =!ctxSend
-                  - SendAsk_CandPage:
-                      Control: ModernText
-                      Properties:
-                        X: |-
-                          =24
-                        Y: |-
-                          =400
-                        Width: |-
-                          =400
-                        Height: |-
-                          =24
-                        AutoHeight: |-
-                          =true
-                        AccessibleLabel: |-
-                          ="Send this letter to " & LookUp(CandidateCases, ID = SelectedCaseId).Email & "?"
-                        Text: |-
-                          ="Send this letter to " & LookUp(CandidateCases, ID = SelectedCaseId).Email & "?"
-                        Size: |-
-                          =14
-                        Color: |-
-                          =UiInk
-                        Visible: |-
-                          =ctxSend
-                  - SendNoButton_CandPage:
-                      Control: ModernButton
-                      Properties:
-                        X: |-
-                          =470
-                        Y: |-
-                          =390
-                        Width: |-
-                          =100
-                        Height: |-
-                          =44
-                        AccessibleLabel: |-
-                          ="Cancel"
-                        Text: |-
-                          ="Cancel"
-                        Appearance: |-
-                          =ButtonAppearance.Outline
-                        BasePaletteColor: |-
-                          =UiTeal
-                        Color: |-
-                          =UiTeal
-                        OnSelect: |-
-                          =UpdateContext({ctxSend: false})
-                        Visible: |-
-                          =ctxSend
-                  - SendYesButton_CandPage:
-                      Control: ModernButton
-                      Properties:
-                        X: |-
-                          =590
-                        Y: |-
-                          =390
-                        Width: |-
-                          =160
-                        Height: |-
-                          =44
-                        AccessibleLabel: |-
-                          ="Yes, send it"
-                        Text: |-
-                          ="Yes, send it"
+                          ="Send to " & LookUp(CandidateCases, ID = SelectedCaseId).Email
                         Appearance: |-
                           =ButtonAppearance.Primary
                         BasePaletteColor: |-
@@ -1657,25 +1661,22 @@ Screens:
                         OnSelect: |-
                           =// ctxBusy: shows at once that the click worked and blocks a second one.
                           UpdateContext({ctxBusy: true});
-                          // Emails the approved letter only. Nothing is saved if the email fails.
+                          // Emails the approved letter and the files left in OfferFiles_CandPage. Nothing is saved if the email fails.
                           Refresh(Candidates);
-                          With({c: LookUp(Candidates, ID = SelectedCaseId)},
+                          With({c: LookUp(Candidates, ID = SelectedCaseId), files: Concat(OfferFiles_CandPage.Attachments, Name, Char(10))},
                           If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || IsBlank(c.OfferDocumentVersion) || c.DooApprovalStatus <> "Approved" || c.MdApprovalStatus <> "Approved" || c.DooApprovalVersion <> c.OfferDocumentVersion || c.MdApprovalVersion <> c.OfferDocumentVersion || IsBlank(c.PacketDocuments) || !IsBlank(c.OfferMessageId),
                           Notify("The offer can't be sent. The DOO and the MD must approve this version first.", NotificationType.Error),
-                          If(PendingOfferMessage.Email <> c.Email || PendingOfferMessage.Version <> c.OfferDocumentVersion || PendingOfferMessage.Packet <> c.PacketDocuments || IsBlank(PendingOfferMessage.Id),
-                          Set(SentMessageId, IfError(Office365Outlook.SendEmailV2(c.Email, "Your offer letter", Substitute(c.OfferLetterBody, Char(10), "<br>") & "<br><br>Reply to this email if you have questions.", {IsHtml: true}); "sent-" & Text(GUID()), ""));
-                          Set(PendingOfferMessage, {Email: c.Email, Version: c.OfferDocumentVersion, Packet: c.PacketDocuments, Id: SentMessageId}));
+                          If(PendingOfferMessage.Email <> c.Email || PendingOfferMessage.Version <> c.OfferDocumentVersion || PendingOfferMessage.Packet <> c.PacketDocuments || PendingOfferMessage.Files <> files || IsBlank(PendingOfferMessage.Id),
+                          Set(SentMessageId, IfError(Office365Outlook.SendEmailV2(c.Email, "Your offer letter", Substitute(c.OfferLetterBody, Char(10), "<br>") & "<br><br>Reply to this email if you have questions.", {IsHtml: true, Attachments: ForAll(OfferFiles_CandPage.Attachments, {Name: Name, ContentBytes: Value})}); "sent-" & Text(GUID()), ""));
+                          Set(PendingOfferMessage, {Email: c.Email, Version: c.OfferDocumentVersion, Packet: c.PacketDocuments, Files: files, Id: SentMessageId}));
                           If(IsBlank(PendingOfferMessage.Id),
                           Notify("The email could not be sent. Nothing was saved.", NotificationType.Error),
-                          Patch(Candidates, c, {OfferMessageId: PendingOfferMessage.Id, ReleaseTaskStatus: "Released"});
+                          Patch(Candidates, c, {OfferMessageId: PendingOfferMessage.Id, ReleaseTaskStatus: "Released", OfferAttachments: PendingOfferMessage.Files});
                           If(IsEmpty(Errors(Candidates)),
-                          Set(PendingOfferMessage, {Email: "", Version: "", Packet: "", Id: ""});
+                          Set(PendingOfferMessage, {Email: "", Version: "", Packet: "", Files: "", Id: ""});
                           Notify("Offer sent to " & c.Email & ".", NotificationType.Success),
                           Notify("The email was sent, but it could not be recorded. Select Send again to retry saving.", NotificationType.Error)))));
-                          UpdateContext({ctxSend: false});
                           UpdateContext({ctxBusy: false})
-                        Visible: |-
-                          =ctxSend
                         DisplayMode: |-
                           =If(ctxBusy = true, DisplayMode.Disabled, DisplayMode.Edit)
             - ReplyPane_CandPage:
