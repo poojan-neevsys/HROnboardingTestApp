@@ -3440,6 +3440,29 @@ Screens:
                           If(IsEmpty(Errors(Candidates)), Patch(Candidates, emp, {EmployeeFolderDocuments: Coalesce(c.DocumentTracking, ""), EmployeeFolderFiled: true}));
                           If(IsEmpty(Errors(Candidates)), Notify("Verified documents filed in the employee folder.", NotificationType.Success), Notify("The documents could not be filed.", NotificationType.Error)))))
                           );
+                          // AB#UX-44, criterion 1: after the folder, the company email is created with the same checks as the Account section (SetAcc0Btn_CandPage).
+                          // AB#UX-44, criterion 2: each setup step is its own statement, so a failed step does not undo the others. Its old button stays visible (Visible rules of the buttons).
+                          Refresh(Candidates);
+                          If(!IsBlank(LookUp(Candidates, EmployeeCaseId = SelectedCaseId).ID) && IsBlank(LookUp(Candidates, ID = SelectedCaseId).CorporateUPN) && LookUp(Candidates, ID = SelectedCaseId).AccountStatus <> "Collision pending administrator resolution",
+                          With({c: LookUp(Candidates, ID = SelectedCaseId)},
+                          With({upn: Lower(First(Split(Trim(c.LegalName), " ")).Value) & "." & Lower(Last(Split(Trim(c.LegalName), " ")).Value) & "@" & CorporateEmailDomain},
+                          If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || LookUp(Candidates, EmployeeCaseId = SelectedCaseId).EmployeeFolderVerified <> true || CountRows(Split(Trim(c.LegalName), " ")) < 2,
+                          Notify("The company email can't be created now. It needs the employee folder and a first and last name.", NotificationType.Error),
+                          !IsBlank(LookUp(Candidates, CorporateUPN = upn)) || !IsBlank(LookUp(Candidates, Email = upn)),
+                          Patch(Candidates, c, {NotificationLog: Coalesce(c.NotificationLog, "") & Char(10) & "ST-073 collision on " & Text(Today(), "yyyy-mm-dd") & ": " & upn & " already exists. Resolution by administrator " & HrUserEmail & " is required.", AccountStatus: "Collision pending administrator resolution"});
+                          Notify(upn & " is already taken. Enter another address.", NotificationType.Warning),
+                          Patch(Candidates, c, {CorporateUPN: upn, AccountSignInEnabled: false, AccountStatus: "Staging pending identity boundary"});
+                          If(IsEmpty(Errors(Candidates)), Notify("Company email saved: " & upn, NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+                          ))));
+                          // AB#UX-44, criterion 1: after the company email, the timesheet record is created with the same checks as SetTim0Btn_CandPage. Only when the company email was created.
+                          Refresh(Candidates);
+                          If(!IsBlank(LookUp(Candidates, EmployeeCaseId = SelectedCaseId).ID) && IsBlank(LookUp(Candidates, ID = SelectedCaseId).TimesheetUsername) && !IsBlank(LookUp(Candidates, ID = SelectedCaseId).CorporateUPN),
+                          With({c: LookUp(Candidates, ID = SelectedCaseId)},
+                          If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || !IsBlank(LookUp(Candidates, TimesheetUsername = c.CorporateUPN)),
+                          Notify("The record can't be created. It needs a company email that has no record yet.", NotificationType.Error),
+                          Patch(Candidates, c, {TimesheetUsername: c.CorporateUPN, TimesheetStatus: "Record created"});
+                          If(IsEmpty(Errors(Candidates)), Notify("Timesheet record created.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
+                          )));
                           UpdateContext({ctxBusy: false})
                         Visible: |-
                           =IsBlank(ctxDocFix) && !IsBlank(Trim(Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).RequiredDocuments, ""))) && IsEmpty(Filter(ForAll(

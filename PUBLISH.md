@@ -6,8 +6,8 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- On CandidateScreen, click Received and checked for an unverified document; confirm its status becomes Verified and the button disappears.
-- Verify the last unverified required document; confirm DocumentsStatus becomes Resolved and Convert to employee shows.
+- Convert a candidate with verified documents and a verified folder: confirm the company email and then the timesheet record are recorded.
+- Exercise an email collision and a timesheet save failure: confirm other completed steps remain saved and the relevant existing resolution or retry control is shown.
 
 ## Connect these SharePoint lists in Studio
 
