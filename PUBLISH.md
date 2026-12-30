@@ -6,9 +6,7 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Open a candidate at the Send the offer step: confirm the Default row's files appear in OfferFiles_CandPage and can be removed or added before sending.
-- Remove a file in OfferFiles_CandPage, leave the send pane, and check Settings: the Default row's attachment remains unchanged.
-- Simulate an email-send failure: confirm the error notification appears and the candidate's OfferMessageId and OfferAttachments remain unchanged.
+- Save and continue for a candidate and confirm the candidate page shows the created letter and Submit for approval, with only the applicable W-9 or W-4 form.
 
 ## Connect these SharePoint lists in Studio
 
