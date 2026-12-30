@@ -2,13 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- Open a candidate as HR with different combinations of unfinished sections and confirm the first unfinished section opens; confirm Checklist opens when the earlier sections are finished, and that Accounts and MD still open Payroll and Checklist respectively.
-- Complete each section’s required data in turn and confirm its button text and accessible label show “(done)”, including Checklist only when all five tasks are done.
-
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
@@ -20,6 +13,7 @@ This change uses lists the app is not connected to. After importing the app, ope
 - Requisitions
 - OfferLetterTemplates
 - OfferDocuments
+- PayrollDocuments
 
 ## Publish the canvas app
 

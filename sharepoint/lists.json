@@ -195,6 +195,12 @@
       "columns": [
         { "name": "IsActive", "type": "boolean" }
       ]
+    },
+    {
+      "name": "PayrollDocuments",
+      "columns": [
+        { "name": "CandidateId", "type": "number" }
+      ]
     }
   ]
 }
