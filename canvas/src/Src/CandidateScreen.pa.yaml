@@ -1859,7 +1859,7 @@ Screens:
                           If(c.IsInactive = true || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || c.OfferDocumentVersion <> AcceptSubmitVersion || !IsBlank(c.ConditionsStatus),
                           Notify("Not recorded. An acceptance already exists, or the offer changed.", NotificationType.Error),
                           // AB#UX-42, criterion 1: when no documents are listed yet, the standard documents are added in the same save (same list as AddStandardDocsButton_CandPage).
-                          // AB#UX-42, criterion 2: the signed offer letter is recorded as Verified in the DocumentTracking format of VerifyButton_CandPage.
+                          // AB#UX-42, criterion 2: the signed offer letter is recorded as Verified in the DocumentTracking format of ReceivedCheckedButton_CandPage.
                           Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: AcceptSubmitVersion, AcceptanceEvidence: First(ReplyFile_CandPage.Attachments).Name, RequiredDocuments: With({docs: If(IsBlank(Trim(Coalesce(c.RequiredDocuments, ""))), Concat(Filter(Table({Value: "Signed offer letter"}, {Value: "I-9"}, {Value: Coalesce(c.PacketTaxForm, "")}, {Value: "Photo ID"}, {Value: "Direct deposit form"}), !IsBlank(Value)), Value, ";"), c.RequiredDocuments)}, If(IsEmpty(Filter(Split(docs, ";"), Value = "Signed offer letter")), docs & ";Signed offer letter", docs)), DocumentTracking: "Signed offer letter|Verified|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(User().FullName, "|", "/") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
                           If(IsEmpty(Errors(Candidates)), Notify("Acceptance recorded. Documents are next.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
                           UpdateContext({ctxReply: ""})
@@ -2909,7 +2909,7 @@ Screens:
                         Width: |-
                           =772
                         Height: |-
-                          =232
+                          =252
                         AccessibleLabel: |-
                           ="Documents"
                         Items: |-
@@ -2918,7 +2918,7 @@ Screens:
                               With({n: Name}, {Name: n, Status: IfError(Index(Split(Coalesce(First(Filter(Split(Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).DocumentTracking, ""), Char(10)), StartsWith(Value, n & "|"))).Value, ""), "|"), 2).Value, "")})
                           )
                         TemplateSize: |-
-                          =46
+                          =84
                         TemplatePadding: |-
                           =0
                         Visible: |-
@@ -2972,55 +2972,22 @@ Screens:
                                 =If(ThisItem.Status = "Verified", UiTealDark, ThisItem.Status = "Correction requested", UiRed, UiMuted)
                               Wrap: |-
                                 =false
-                        - MarkReceivedButton_CandPage:
+                        # AB#UX-43, criterion 1: one click verifies the document (same save as the old Verify button). After a correction the same button says "Replacement checked".
+                        - ReceivedCheckedButton_CandPage:
                             Control: ModernButton
                             Properties:
                               X: |-
-                                =590
+                                =24
                               Y: |-
-                                =4
+                                =40
                               Width: |-
-                                =160
+                                =Max(96, 40 + 9 * Len(Self.Text))
                               Height: |-
-                                =38
+                                =36
                               AccessibleLabel: |-
-                                ="Mark received: " & ThisItem.Name
+                                =Self.Text & ": " & ThisItem.Name
                               Text: |-
-                                ="Mark received"
-                              Appearance: |-
-                                =ButtonAppearance.Outline
-                              BasePaletteColor: |-
-                                =UiTeal
-                              Color: |-
-                                =UiTeal
-                              OnSelect: |-
-                                =// ctxBusy: shows at once that the click worked and blocks a second one.
-                                UpdateContext({ctxBusy: true});
-                                With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen",
-                                Notify("The document can't be saved now.", NotificationType.Error),
-                                Patch(Candidates, c, {DocumentTracking: ThisItem.Name & "|Received|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|" & "" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
-                                If(IsEmpty(Errors(Candidates)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
-                                UpdateContext({ctxBusy: false})
-                              Visible: |-
-                                =!(ThisItem.Status in ["Received", "Replacement received", "Re-review required", "Correction requested", "Verified"])
-                              DisplayMode: |-
-                                =If(ctxBusy = true, DisplayMode.Disabled, DisplayMode.Edit)
-                        - VerifyButton_CandPage:
-                            Control: ModernButton
-                            Properties:
-                              X: |-
-                                =480
-                              Y: |-
-                                =4
-                              Width: |-
-                                =100
-                              Height: |-
-                                =38
-                              AccessibleLabel: |-
-                                ="Verify " & ThisItem.Name
-                              Text: |-
-                                ="Verify"
+                                =If(ThisItem.Status in ["Correction requested", "Re-review required", "Replacement received"], "Replacement checked", "Received and checked")
                               Appearance: |-
                                 =ButtonAppearance.Primary
                               BasePaletteColor: |-
@@ -3050,20 +3017,20 @@ Screens:
                                 );
                                 UpdateContext({ctxBusy: false})
                               Visible: |-
-                                =ThisItem.Status in ["Received", "Replacement received", "Re-review required"]
+                                =ThisItem.Status <> "Verified"
                               DisplayMode: |-
                                 =If(ctxBusy = true, DisplayMode.Disabled, DisplayMode.Edit)
                         - AskCorrectionButton_CandPage:
                             Control: ModernButton
                             Properties:
                               X: |-
-                                =590
+                                =256
                               Y: |-
-                                =4
+                                =40
                               Width: |-
-                                =160
+                                =Max(96, 40 + 9 * Len(Self.Text))
                               Height: |-
-                                =38
+                                =36
                               AccessibleLabel: |-
                                 ="Ask for a correction: " & ThisItem.Name
                               Text: |-
@@ -3077,41 +3044,7 @@ Screens:
                               OnSelect: |-
                                 =UpdateContext({ctxDocFix: ThisItem.Name})
                               Visible: |-
-                                =ThisItem.Status in ["Received", "Replacement received", "Re-review required"]
-                        - ReplacementButton_CandPage:
-                            Control: ModernButton
-                            Properties:
-                              X: |-
-                                =570
-                              Y: |-
-                                =4
-                              Width: |-
-                                =180
-                              Height: |-
-                                =38
-                              AccessibleLabel: |-
-                                ="Replacement received: " & ThisItem.Name
-                              Text: |-
-                                ="Replacement received"
-                              Appearance: |-
-                                =ButtonAppearance.Outline
-                              BasePaletteColor: |-
-                                =UiTeal
-                              Color: |-
-                                =UiTeal
-                              OnSelect: |-
-                                =// ctxBusy: shows at once that the click worked and blocks a second one.
-                                UpdateContext({ctxBusy: true});
-                                With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen",
-                                Notify("The document can't be saved now.", NotificationType.Error),
-                                Patch(Candidates, c, {DocumentTracking: ThisItem.Name & "|Re-review required|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(Substitute(User().FullName, "|", "/"), Char(10), " ") & "|" & "Replacement received" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
-                                If(IsEmpty(Errors(Candidates)), Notify("Saved. Check the replacement.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
-                                UpdateContext({ctxBusy: false})
-                              Visible: |-
-                                =ThisItem.Status = "Correction requested"
-                              DisplayMode: |-
-                                =If(ctxBusy = true, DisplayMode.Disabled, DisplayMode.Edit)
+                                =ThisItem.Status <> "Verified"
                         - DocLine_CandPage:
                             Control: GroupContainer@1.5.0
                             Variant: ManualLayout
@@ -3119,7 +3052,7 @@ Screens:
                               X: |-
                                 =24
                               Y: |-
-                                =45
+                                =82
                               Width: |-
                                 =726
                               Height: |-
@@ -3134,7 +3067,7 @@ Screens:
                         X: |-
                           =24
                         Y: |-
-                          =292
+                          =300
                         Width: |-
                           =726
                         Height: |-
@@ -3159,11 +3092,11 @@ Screens:
                         X: |-
                           =24
                         Y: |-
-                          =320
+                          =326
                         Width: |-
                           =726
                         Height: |-
-                          =70
+                          =60
                         AccessibleLabel: |-
                           ="Correction reason"
                         Type: |-
@@ -3176,7 +3109,7 @@ Screens:
                         X: |-
                           =490
                         Y: |-
-                          =404
+                          =398
                         Width: |-
                           =100
                         Height: |-
@@ -3201,7 +3134,7 @@ Screens:
                         X: |-
                           =606
                         Y: |-
-                          =404
+                          =398
                         Width: |-
                           =144
                         Height: |-

@@ -6,8 +6,8 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Select Accepted, attach the signed offer, and save the reply when RequiredDocuments is empty; confirm the standard document list appears.
-- Select Accepted, attach the signed offer, and save the reply; confirm Signed offer letter appears as Verified in the document list.
+- On CandidateScreen, click Received and checked for an unverified document; confirm its status becomes Verified and the button disappears.
+- Verify the last unverified required document; confirm DocumentsStatus becomes Resolved and Convert to employee shows.
 
 ## Connect these SharePoint lists in Studio
 
