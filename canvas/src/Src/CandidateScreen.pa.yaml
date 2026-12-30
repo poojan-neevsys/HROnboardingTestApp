@@ -5415,7 +5415,7 @@ Screens:
                               AccessibleLabel: |-
                                 ="Setup tasks"
                               Items: |-
-                                =AddColumns(SetupTaskRows, IsDone, !IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).SetupTasksDone, "") & Char(10))))
+                                =AddColumns(SetupTaskRows, IsDone, !IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10))))
                               TemplateSize: |-
                                 =43
                               TemplatePadding: |-
@@ -5506,51 +5506,15 @@ Screens:
                                     AutoHeight: |-
                                       =true
                                     AccessibleLabel: |-
-                                      ="Done"
+                                      =ThisItem.Task & ": " & If(ThisItem.IsDone, "Done", "Open")
                                     Text: |-
-                                      ="Done"
+                                      =If(ThisItem.IsDone, "Done", "Open")
                                     Size: |-
                                       =14
                                     Color: |-
-                                      =UiTealDark
+                                      =If(ThisItem.IsDone, UiTealDark, UiMuted)
                                     Wrap: |-
                                       =false
-                                    Visible: |-
-                                      =ThisItem.IsDone
-                              - SetTaskBtn_CandPage:
-                                  Control: ModernButton
-                                  Properties:
-                                    X: |-
-                                      =620
-                                    Y: |-
-                                      =3
-                                    Width: |-
-                                      =130
-                                    Height: |-
-                                      =36
-                                    AccessibleLabel: |-
-                                      ="Mark done: " & ThisItem.Task
-                                    Text: |-
-                                      ="Mark done"
-                                    Appearance: |-
-                                      =ButtonAppearance.Outline
-                                    BasePaletteColor: |-
-                                      =UiTeal
-                                    Color: |-
-                                      =UiTeal
-                                    OnSelect: |-
-                                      =// ctxBusy: shows at once that the click worked and blocks a second one.
-                                      UpdateContext({ctxBusy: true});
-                                      With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                      If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || IsBlank(Trim(SetNote_CandPage.Text)) || !IsBlank(Find(Char(10) & ThisItem.Task & Char(10), Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10))) || (ThisItem.Task <> "Confirm offer accepted" && !(!IsBlank(Find(Char(10) & "Confirm offer accepted" & Char(10), Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10))))),
-                                      Notify("Write a note first. Confirm offer accepted must be done before the others.", NotificationType.Error),
-                                      Patch(Candidates, c, {SetupTasksDone: If(IsBlank(c.SetupTasksDone), ThisItem.Task, c.SetupTasksDone & Char(10) & ThisItem.Task), SetupChecklist: Coalesce(c.SetupChecklist, SetupChecklistText), SetupChecklistCreatedOn: Coalesce(c.SetupChecklistCreatedOn, Now()), SetupEvidence: Coalesce(c.SetupEvidence, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " | Task " & ThisItem.Task & " | Confirmed by " & User().Email & " | Evidence " & Trim(SetNote_CandPage.Text) & Char(10), DecisionHistory: Coalesce(c.DecisionHistory, "") & Text(Now(), "yyyy-mm-dd hh:mm") & " | SETUP | " & ThisItem.Task & " done | " & Lower(User().Email) & " | " & Trim(SetNote_CandPage.Text) & Char(10)});
-                                      If(IsEmpty(Errors(Candidates)), Reset(SetNote_CandPage); Notify("Task done.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
-                                      UpdateContext({ctxBusy: false})
-                                    Visible: |-
-                                      =!ThisItem.IsDone && UserRole = "HR"
-                                    DisplayMode: |-
-                                      =If(ctxBusy = true, DisplayMode.Disabled, DisplayMode.Edit)
                               - SetTaskLine_CandPage:
                                   Control: GroupContainer@1.5.0
                                   Variant: ManualLayout
@@ -5581,9 +5545,9 @@ Screens:
                               AutoHeight: |-
                                 =true
                               AccessibleLabel: |-
-                                ="Note (needed to mark a task done or to ask for early closing)"
+                                ="Reason for closing early (needed to ask the MD to close anyway)"
                               Text: |-
-                                ="Note (needed to mark a task done or to ask for early closing)"
+                                ="Reason for closing early (needed to ask the MD to close anyway)"
                               Size: |-
                                 =12
                               Color: |-
@@ -5604,7 +5568,7 @@ Screens:
                               Height: |-
                                 =40
                               AccessibleLabel: |-
-                                ="Note"
+                                ="Reason for closing early"
                               Visible: |-
                                 =UserRole = "HR"
                         - SetCloseTxt_CandPage:
@@ -5623,7 +5587,7 @@ Screens:
                               AccessibleLabel: |-
                                 ="Closing"
                               Text: |-
-                                =If(LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus = "Exception pending approval", "HR asks to close with open tasks. Reason: " & LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureReason, LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus = "Exception approved", "The MD approved closing with open tasks.", !IsEmpty(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).SetupTasksDone, "") & Char(10))))), "Open: " & Concat(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).SetupTasksDone, "") & Char(10)))), Task, ", ") & ".", "All tasks are done. You can close the case.")
+                                =If(LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus = "Exception pending approval", "HR asks to close with open tasks. Reason: " & LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureReason, LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus = "Exception approved", "The MD approved closing with open tasks.", !IsEmpty(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10))))), "Open: " & Concat(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10)))), Task, ", ") & ".", "All tasks are done. You can close the case.")
                               Size: |-
                                 =14
                               Color: |-
@@ -5653,13 +5617,14 @@ Screens:
                                 =// ctxBusy: shows at once that the click worked and blocks a second one.
                                 UpdateContext({ctxBusy: true});
                                 With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || !!(c.CaseClosureStatus in ["Closed", "Closed by exception"]) || (CountRows(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10))))) > 0 && c.CaseClosureStatus <> "Exception approved"),
+                                // AB#UX-46, criterion 2: closing needs all five tasks done (SetupDoneNow) or the MD's approval of closing early. The finished tasks are saved in SetupTasksDone.
+                                If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || !!(c.CaseClosureStatus in ["Closed", "Closed by exception"]) || (CountRows(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10))))) > 0 && c.CaseClosureStatus <> "Exception approved"),
                                 Notify("The case still has open tasks.", NotificationType.Error),
-                                Patch(Candidates, c, {CaseClosureStatus: If(CountRows(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10))))) > 0, "Closed by exception", "Closed"), CaseClosedOn: Now()});
+                                Patch(Candidates, c, {SetupTasksDone: SetupDoneNow, CaseClosureStatus: If(CountRows(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10))))) > 0, "Closed by exception", "Closed"), CaseClosedOn: Now()});
                                 If(IsEmpty(Errors(Candidates)), Notify("Case closed.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
                                 UpdateContext({ctxBusy: false})
                               Visible: |-
-                                =UserRole = "HR" && (!(!IsEmpty(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).SetupTasksDone, "") & Char(10)))))) || LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus = "Exception approved")
+                                =UserRole = "HR" && (!(!IsEmpty(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10)))))) || LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus = "Exception approved")
                               DisplayMode: |-
                                 =If(ctxBusy = true, DisplayMode.Disabled, DisplayMode.Edit)
                         - SetAsk_CandPage:
@@ -5687,13 +5652,13 @@ Screens:
                                 =// ctxBusy: shows at once that the click worked and blocks a second one.
                                 UpdateContext({ctxBusy: true});
                                 With({c: LookUp(Candidates, ID = SelectedCaseId)},
-                                If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || !!(c.CaseClosureStatus in ["Closed", "Closed by exception"]) || CountRows(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(c.SetupTasksDone, "") & Char(10))))) = 0 || IsBlank(Trim(SetNote_CandPage.Text)),
+                                If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || !!(c.CaseClosureStatus in ["Closed", "Closed by exception"]) || CountRows(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10))))) = 0 || IsBlank(Trim(SetNote_CandPage.Text)),
                                 Notify("Write the reason in the note first.", NotificationType.Error),
                                 Patch(Candidates, c, {CaseClosureStatus: "Exception pending approval", CaseClosureReason: Trim(SetNote_CandPage.Text), CaseClosureRequestedBy: User().Email, MdAssignee: Coalesce(c.MdAssignee, MdUserEmail)});
                                 If(IsEmpty(Errors(Candidates)), Reset(SetNote_CandPage); Notify("Sent to the MD.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
                                 UpdateContext({ctxBusy: false})
                               Visible: |-
-                                =UserRole = "HR" && !IsEmpty(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).SetupTasksDone, "") & Char(10))))) && !(LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus in ["Exception pending approval", "Exception approved"])
+                                =UserRole = "HR" && !IsEmpty(Filter(SetupTaskRows, IsBlank(Find(Char(10) & Task & Char(10), Char(10) & SetupDoneNow & Char(10))))) && !(LookUp(CandidateCases, ID = SelectedCaseId).CaseClosureStatus in ["Exception pending approval", "Exception approved"])
                               DisplayMode: |-
                                 =If(ctxBusy = true, DisplayMode.Disabled, DisplayMode.Edit)
                         - SetApprove_CandPage:
