@@ -1429,7 +1429,28 @@ Screens:
                   Or(IsBlank(Trim(FirstNameInput_CF.Text)), IsBlank(Trim(LastNameInput_CF.Text)), IsBlank(Trim(EmailInput_CF.Text)), !("@" in Trim(EmailInput_CF.Text)), !IsEmpty(Filter(Candidates, Email = Lower(Trim(EmailInput_CF.Text)), ID <> Coalesce(SelectedCaseId, -1))), IsBlank(Trim(PhoneInput_CF.Text)), IsBlank(PositionDropdown_CF.Selected.Value), IsBlank(DepartmentDropdown_CF.Selected.Value), IsBlank(EmploymentTypeDropdown_CF.Selected.Value), IsBlank(LocationDropdown_CF.Selected.Value), IsBlank(StartDatePicker_CF.SelectedDate), IsBlank(ManagerDropdown_CF.Selected.Value), IsBlank(AmountInput_CF.Value), IsBlank(PayBasisDropdown_CF.Selected.Value), IsBlank(CurrencyDropdown_CF.Selected.Value)),
                   Notify("Fill in every required field before saving.", NotificationType.Error),
                   Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, ProjectManager: ProjectManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: false}).ID);
-                  If(IsEmpty(Errors(Candidates)), Notify("Saved.", NotificationType.Success); Navigate(CandidateScreen, ScreenTransition.None), Notify("Not saved. Try again.", NotificationType.Error))
+                  If(IsEmpty(Errors(Candidates)),
+                      With({c: LookUp(Candidates, ID = SelectedCaseId), t: Last(Filter(LetterTemplateChoices, Name = OfferTemplateDropdown_CF.Selected.Value))},
+                      With({locked: (c.OfferLocked = true || !IsBlank(c.SubmittedOfferVersion)) && c.CorrectionStatus <> "Open"},
+                      If(locked,
+                          Notify("Saved.", NotificationType.Success),
+                          With({canMake: !IsBlank(t.Body) && c.IsInactive <> true && c.FreezeStatus <> "Frozen" && (!IsBlank(c.ProjectManager) || IsBlank(Find("{ProjectManager}", t.Body)))},
+                          If(canMake,
+                              With({nm: Coalesce(c.PreferredName, c.LegalName), tax: If(c.EmploymentType = "Contract", PacketFormW9, PacketFormW4), next: Text(Coalesce(Value(c.OfferDocumentVersion), 0) + 1)},
+                              With({letter: Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(t.Body, "{Name}", nm), "{Role}", c.Role), "{Department}", c.Department), "{StartDate}", Text(c.StartDate, "mmmm d, yyyy")), "{Manager}", c.ReportingManager), "{ProjectManager}", c.ProjectManager), "{Salary}", Text(c.Compensation, "#,##0")), "{Currency}", c.Currency), "{PayBasis}", c.PayBasis), "{EmploymentType}", c.EmploymentType), "{Location}", c.WorkLocation), "{ExtraTerms}", Coalesce(c.ApprovedTerms, ""))},
+                              Patch(Candidates, c, {OfferTemplateName: t.Name, OfferTemplateVersion: t.Version, OfferFileName: "Offer-" & c.Email & "-" & t.Version & ".txt", OfferDocumentVersion: next, OfferLetterBody: letter, SupersededVersions: Coalesce(c.SupersededVersions, "") & If(IsBlank(c.SubmittedOfferVersion) || c.SubmittedOfferVersion <> c.OfferDocumentVersion, "", "v" & c.OfferDocumentVersion & " superseded by v" & next & " on " & Text(Today(), "yyyy-mm-dd") & Char(10)), PacketTaxForm: tax.Value, PacketOtherForms: "", PacketDocuments: "1. Offer letter | " & t.Name & " | " & t.Version & Char(10) & letter & Char(10) & "2. " & PacketFormNda.Value & " | " & PacketFormNda.Template & " | " & PacketFormNda.Version & Char(10) & Substitute(PacketFormNda.Body, "{Name}", nm) & Char(10) & "3. " & PacketFormAdp.Value & " | " & PacketFormAdp.Template & " | " & PacketFormAdp.Version & Char(10) & Substitute(PacketFormAdp.Body, "{Name}", nm) & Char(10) & "4. " & tax.Value & " | " & tax.Template & " | " & tax.Version & Char(10) & Substitute(tax.Body, "{Name}", nm) & Char(10) & "5. " & PacketFormI9.Value & " | " & PacketFormI9.Template & " | " & PacketFormI9.Version & Char(10) & Substitute(PacketFormI9.Body, "{Name}", nm)});
+                              If(IsEmpty(Errors(Candidates)), Notify("Saved. Letter created. Check it, then submit it.", NotificationType.Success), Notify("Saved. The letter was not created. Try again on the candidate page.", NotificationType.Error))
+                              )
+                          ),
+                          Notify("Saved. The letter was not created. Check the template and the candidate, then create it on the candidate page.", NotificationType.Warning)
+                          )
+                          )
+                      )
+                      )
+                      );
+                      Navigate(CandidateScreen, ScreenTransition.None),
+                      Notify("Not saved. Try again.", NotificationType.Error)
+                  )
               );
               UpdateContext({ctxBusy: false})
             Visible: |-
