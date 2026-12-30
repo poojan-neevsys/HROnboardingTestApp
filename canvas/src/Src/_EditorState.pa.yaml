@@ -8,25 +8,7 @@
 # ************************************************************************************************
 EditorState:
   ScreensOrder:
-    - HomeScreen
     - TasksScreen
-    - Screen1
-    - OfferScreen
-    - ResumeScreen
-    - PacketScreen
-    - DooReviewScreen
-    - MdReviewScreen
-    - HrReleaseScreen
-    - AcceptanceReviewScreen
-    - DocumentTrackingScreen
-    - CaseTrackerScreen
-    - DashboardScreen
-    - ConfigurationScreen
-    - CorporateAccountScreen
-    - PayrollConfirmScreen
-    - Ascensus401kScreen
-    - EmployeeNavigatorScreen
-    - LaptopRequestScreen
     - FlowMonitorScreen
     - AuditLogScreen
     - SettingsScreen

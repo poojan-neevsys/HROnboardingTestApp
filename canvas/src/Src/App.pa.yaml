@@ -45,7 +45,7 @@ App:
       OfferTemplates = Table(
           {Value: "Standard offer letter", Version: "1.0", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the role of {Role} in {Department}, starting on {StartDate}." & Char(10) & "Reporting manager: {Manager}"},
           {Value: "Standard offer letter", Version: "1.1", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager}." & Char(10) & "Please confirm your acceptance in writing."},
-          {Value: "Standard offer letter", Version: "1.2", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. You will report to {Manager} and work on the {ProjectManager} project." & Char(10) & "Compensation: {Salary} {Currency} per year, paid {PayBasis}. Employment type: {EmploymentType}. Location: {Location}." & Char(10) & "{ExtraTerms}" & Char(10) & "Please confirm your acceptance in writing."}
+          {Value: "Standard offer letter", Version: "1.2", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager} and your project manager will be {ProjectManager}." & Char(10) & "Compensation: {Currency} {Salary}, {PayBasis}. Employment type: {EmploymentType}. Location: {Location}." & Char(10) & "{ExtraTerms}" & Char(10) & "Please confirm your acceptance in writing."}
       );
       // ST-009: HR-approved packet documents with template, version and the document text included in the packet. Edit to the real approved content.
       PacketFormNda = {Value: "NDA", Template: "Standard NDA", Version: "1.0", Body: "Non-disclosure agreement for {Name}. Standard NDA template, version 1.0."};
@@ -173,7 +173,7 @@ App:
       // UX-04 AC1: the sidebar menu for every page. Target is the screen to open; until the new pages exist, the closest old screen is used. Settings is HR only.
       AppMenu = Filter(
           Table({Value: "My tasks", Target: "TasksScreen", HrOnly: false}, {Value: "Candidates", Target: "CandidatesScreen", HrOnly: false}, {Value: "Reports", Target: "ReportsScreen", HrOnly: false}, {Value: "Settings", Target: "SettingsScreen", HrOnly: true}),
-          HrOnly = false || CanUseHrScreens
+          (HrOnly = false || CanUseHrScreens) && (UserRole <> "Accounts" || Target = "TasksScreen")
       );
       // UX-04 AC3: the roles this user holds in AppRoles, for the role dropdown on TasksScreen. The dropdown is shown only when there is more than one.
       // AppRoles holds one row per person and role, so each row is one choice. Table shape {Value} matches the dropdown's Items and Default.
@@ -212,6 +212,14 @@ App:
       FormProjectManagerChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "ProjectManager", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormPayBasisChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "PayBasis", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormCurrencyChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Currency", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      // Work authorization choices for the candidate page.
+      WorkAuthChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "WorkAuthorization", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      // Letter templates for the candidate page. Uses the built-in ones until HR adds templates in Settings.
+      LetterTemplateChoices = If(
+          IsEmpty(Filter(OfferLetterTemplates, IsActive = true)),
+          ForAll(OfferTemplates, {Value: Value & ", version " & Version, Name: Value, Version: Version, Body: Body}),
+          ForAll(Filter(OfferLetterTemplates, IsActive = true), {Value: Title & ", version " & Version, Name: Title, Version: Version, Body: Body})
+      );
       FormOfferTemplateChoices = ForAll(Filter(OfferLetterTemplates, IsActive = true), {Value: Title});
       // UX-07: the requisition dropdown lists requisitions by Title (for example REQ-1).
       // UX-21 AC3: only requisitions with Status "Open" are offered.

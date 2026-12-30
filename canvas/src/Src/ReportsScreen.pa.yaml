@@ -1,12 +1,10 @@
-# UX-18: Reports page for HR, DOO and MD. Built in the TasksScreen design: same sidebar, colours and text sizes, ManualLayout containers only (1366 x 768).
-# Every number and list comes from CandidateCases (App.pa.yaml, UX-18 named formulas). The current page (ReportsScreen) is marked in the menu the same way as TasksScreen.
 Screens:
   ReportsScreen:
     Properties:
       Fill: |-
         =UiPage
     Children:
-      # Sidebar: same as TasksScreen. The current page (ReportsScreen) is marked with the teal tint.
+      # Same sidebar as TasksScreen.
       - Sidebar_Reports:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
@@ -21,12 +19,12 @@ Screens:
               =Parent.Height
             Fill: |-
               =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
             BorderColor: |-
               =UiLine
             BorderThickness: |-
               =1
-            DropShadow: |-
-              =DropShadow.None
           Children:
             - AppTitle_Reports:
                 Control: ModernText
@@ -62,7 +60,7 @@ Screens:
                   Width: |-
                     =184
                   Height: |-
-                    =CountRows(AppMenu) * 48
+                    =200
                   AccessibleLabel: |-
                     ="Main menu"
                   Items: |-
@@ -178,7 +176,7 @@ Screens:
                   X: |-
                     =24
                   Y: |-
-                    =Parent.Height - 64
+                    =Parent.Height - 60
                   Width: |-
                     =160
                   Height: |-
@@ -200,7 +198,54 @@ Screens:
                         Patch(AppUserSettings, If(IsBlank(LookUp(AppUserSettings, Title = Lower(User().Email))), Defaults(AppUserSettings), LookUp(AppUserSettings, Title = Lower(User().Email))), {Title: Lower(User().Email), ActiveRole: RoleDropdown_Reports.Selected.Value});
                         If(!IsEmpty(Errors(AppUserSettings)), Notify("Role not saved. Try again.", NotificationType.Error))
                     )
-      # Page title and the no-access message (shown instead of the page to any role other than HR, DOO and MD).
+      - NoAccessLabel_Reports:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =40
+            Width: |-
+              =500
+            Height: |-
+              =28
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="You don't have access to this page."
+            Text: |-
+              ="You don't have access to this page."
+            Size: |-
+              =16
+            Color: |-
+              =UiInk
+            Visible: |-
+              =!(UserRole in ["HR", "DOO", "MD"])
+      - NoAccessButton_Reports:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =84
+            Width: |-
+              =160
+            Height: |-
+              =44
+            AccessibleLabel: |-
+              ="Go to My tasks"
+            Text: |-
+              ="Go to My tasks"
+            Appearance: |-
+              =ButtonAppearance.Primary
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =ThemeCard
+            OnSelect: |-
+              =Navigate(TasksScreen, ScreenTransition.None)
+            Visible: |-
+              =!(UserRole in ["HR", "DOO", "MD"])
       - PageTitle_Reports:
           Control: ModernText
           Properties:
@@ -209,7 +254,7 @@ Screens:
             Y: |-
               =32
             Width: |-
-              =700
+              =500
             Height: |-
               =38
             AutoHeight: |-
@@ -224,50 +269,9 @@ Screens:
               =UiInk
             FontWeight: |-
               =FontWeight.Semibold
-      - NoAccessLabel_Reports:
-          Control: ModernText
-          Properties:
-            X: |-
-              =248
-            Y: |-
-              =88
-            Width: |-
-              =700
-            Height: |-
-              =24
-            AutoHeight: |-
-              =true
-            AccessibleLabel: |-
-              ="No access message"
-            Text: |-
-              ="You don't have access to this screen."
-            Color: |-
-              =UiInk
-            Size: |-
-              =14
             Visible: |-
-              =Not(CanAccessRestrictedRecords)
-      - NoAccessHomeButton_Reports:
-          Control: ModernButton
-          Properties:
-            X: |-
-              =248
-            Y: |-
-              =124
-            Width: |-
-              =Max(96, 40 + 9 * Len(Self.Text))
-            Height: |-
-              =44
-            AccessibleLabel: |-
-              ="Go to Home"
-            Text: |-
-              ="Home"
-            OnSelect: |-
-              =Navigate(HomeScreen, ScreenTransition.None)
-            Visible: |-
-              =Not(CanAccessRestrictedRecords)
-      # Four summary boxes: Y 92, 254 wide, 96 high, 16 apart.
-      - ReportBoxActive_Reports:
+              =UserRole in ["HR", "DOO", "MD"]
+      - CardActive_Reports:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
@@ -276,98 +280,137 @@ Screens:
             Y: |-
               =92
             Width: |-
-              =254
+              =256
             Height: |-
               =96
             Fill: |-
               =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
             BorderColor: |-
               =UiLine
             BorderThickness: |-
               =1
-            DropShadow: |-
-              =DropShadow.None
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
             Visible: |-
-              =CanAccessRestrictedRecords
+              =UserRole in ["HR", "DOO", "MD"]
           Children:
-            - ReportBoxActiveLabel_Reports:
+            - CardActiveNum_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
-                  Y: |-
-                    =14
-                  Width: |-
-                    =222
-                  Height: |-
                     =20
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Active"
-                  Text: |-
-                    ="Active"
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - ReportBoxActiveValue_Reports:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =16
                   Y: |-
-                    =40
+                    =12
                   Width: |-
-                    =222
+                    =216
                   Height: |-
                     =40
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Active cases: " & Text(CountRows(ReportActiveCases))
+                    ="Active candidates"
                   Text: |-
-                    =Text(CountRows(ReportActiveCases))
+                    =Text(CountRows(Filter(CandidateCases, StageNo < 7 && IsBlank(DeclineDate))))
                   Size: |-
-                    =26
+                    =28
                   Color: |-
                     =UiInk
                   FontWeight: |-
                     =FontWeight.Semibold
-      - ReportBoxWaiting_Reports:
+            - CardActiveLbl_Reports:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =20
+                  Y: |-
+                    =58
+                  Width: |-
+                    =216
+                  Height: |-
+                    =22
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Active candidates"
+                  Text: |-
+                    ="Active candidates"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiMuted
+      - CardAppr_Reports:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
             X: |-
-              =518
+              =522
             Y: |-
               =92
             Width: |-
-              =254
+              =256
             Height: |-
               =96
             Fill: |-
               =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
             BorderColor: |-
               =UiLine
             BorderThickness: |-
               =1
-            DropShadow: |-
-              =DropShadow.None
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
             Visible: |-
-              =CanAccessRestrictedRecords
+              =UserRole in ["HR", "DOO", "MD"]
           Children:
-            - ReportBoxWaitingLabel_Reports:
+            - CardApprNum_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
-                  Y: |-
-                    =14
-                  Width: |-
-                    =222
-                  Height: |-
                     =20
+                  Y: |-
+                    =12
+                  Width: |-
+                    =216
+                  Height: |-
+                    =40
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Waiting for approval"
+                  Text: |-
+                    =Text(CountRows(Filter(CandidateCases, WaitingFor in ["DOO", "MD"])))
+                  Size: |-
+                    =28
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - CardApprLbl_Reports:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =20
+                  Y: |-
+                    =58
+                  Width: |-
+                    =216
+                  Height: |-
+                    =22
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
@@ -375,66 +418,74 @@ Screens:
                   Text: |-
                     ="Waiting for approval"
                   Size: |-
-                    =12
+                    =14
                   Color: |-
                     =UiMuted
-            - ReportBoxWaitingValue_Reports:
+      - CardSoon_Reports:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =796
+            Y: |-
+              =92
+            Width: |-
+              =256
+            Height: |-
+              =96
+            Fill: |-
+              =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
+            Visible: |-
+              =UserRole in ["HR", "DOO", "MD"]
+          Children:
+            - CardSoonNum_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
+                    =20
                   Y: |-
-                    =40
+                    =12
                   Width: |-
-                    =222
+                    =216
                   Height: |-
                     =40
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Waiting for approval: " & Text(CountRows(ReportWaitingCases))
+                    ="Starting in 14 days"
                   Text: |-
-                    =Text(CountRows(ReportWaitingCases))
+                    =Text(CountRows(Filter(CandidateCases, StageNo < 7 && IsBlank(DeclineDate) && StartDate >= Today() && StartDate <= DateAdd(Today(), 14, TimeUnit.Days))))
                   Size: |-
-                    =26
+                    =28
                   Color: |-
                     =UiInk
                   FontWeight: |-
                     =FontWeight.Semibold
-      - ReportBoxStarting_Reports:
-          Control: GroupContainer@1.5.0
-          Variant: ManualLayout
-          Properties:
-            X: |-
-              =788
-            Y: |-
-              =92
-            Width: |-
-              =254
-            Height: |-
-              =96
-            Fill: |-
-              =ThemeCard
-            BorderColor: |-
-              =UiLine
-            BorderThickness: |-
-              =1
-            DropShadow: |-
-              =DropShadow.None
-            Visible: |-
-              =CanAccessRestrictedRecords
-          Children:
-            - ReportBoxStartingLabel_Reports:
+            - CardSoonLbl_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
-                  Y: |-
-                    =14
-                  Width: |-
-                    =222
-                  Height: |-
                     =20
+                  Y: |-
+                    =58
+                  Width: |-
+                    =216
+                  Height: |-
+                    =22
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
@@ -442,101 +493,85 @@ Screens:
                   Text: |-
                     ="Starting in 14 days"
                   Size: |-
-                    =12
+                    =14
                   Color: |-
                     =UiMuted
-            - ReportBoxStartingValue_Reports:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =16
-                  Y: |-
-                    =40
-                  Width: |-
-                    =222
-                  Height: |-
-                    =40
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Starting in 14 days: " & Text(CountRows(ReportStartingCases))
-                  Text: |-
-                    =Text(CountRows(ReportStartingCases))
-                  Size: |-
-                    =26
-                  Color: |-
-                    =UiInk
-                  FontWeight: |-
-                    =FontWeight.Semibold
-      - ReportBoxOverdue_Reports:
+      - CardLate_Reports:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
             X: |-
-              =1058
+              =1070
             Y: |-
               =92
             Width: |-
-              =254
+              =256
             Height: |-
               =96
             Fill: |-
               =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
             BorderColor: |-
               =UiLine
             BorderThickness: |-
               =1
-            DropShadow: |-
-              =DropShadow.None
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
             Visible: |-
-              =CanAccessRestrictedRecords
+              =UserRole in ["HR", "DOO", "MD"]
           Children:
-            - ReportBoxOverdueLabel_Reports:
+            - CardLateNum_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
-                  Y: |-
-                    =14
-                  Width: |-
-                    =222
-                  Height: |-
                     =20
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Overdue"
-                  Text: |-
-                    ="Overdue"
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - ReportBoxOverdueValue_Reports:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =16
                   Y: |-
-                    =40
+                    =12
                   Width: |-
-                    =222
+                    =216
                   Height: |-
                     =40
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Overdue: " & Text(CountRows(ReportOverdueCases))
+                    ="Start date passed"
                   Text: |-
-                    =Text(CountRows(ReportOverdueCases))
+                    =Text(CountRows(Filter(CandidateCases, StageNo < 7 && IsBlank(DeclineDate) && ConvertedToEmployee <> true && !IsBlank(StartDate) && StartDate < Today())))
                   Size: |-
-                    =26
+                    =28
                   Color: |-
                     =UiRed
                   FontWeight: |-
                     =FontWeight.Semibold
-      # Candidates by stage: one row per stage. Bar width is the share of the largest stage.
-      - ReportStageCard_Reports:
+            - CardLateLbl_Reports:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =20
+                  Y: |-
+                    =58
+                  Width: |-
+                    =216
+                  Height: |-
+                    =22
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Start date passed"
+                  Text: |-
+                    ="Start date passed"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiMuted
+      - StageBox_Reports:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
@@ -545,31 +580,39 @@ Screens:
             Y: |-
               =212
             Width: |-
-              =1070
+              =420
             Height: |-
-              =248
+              =516
             Fill: |-
               =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
             BorderColor: |-
               =UiLine
             BorderThickness: |-
               =1
-            DropShadow: |-
-              =DropShadow.None
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
             Visible: |-
-              =CanAccessRestrictedRecords
+              =UserRole in ["HR", "DOO", "MD"]
           Children:
-            - ReportStageTitle_Reports:
+            - StageTitle_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
-                  Y: |-
-                    =12
-                  Width: |-
-                    =600
-                  Height: |-
                     =24
+                  Y: |-
+                    =16
+                  Width: |-
+                    =370
+                  Height: |-
+                    =26
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
@@ -582,124 +625,150 @@ Screens:
                     =UiInk
                   FontWeight: |-
                     =FontWeight.Semibold
-            - ReportStageGallery_Reports:
+            - StageGallery_Reports:
                 Control: Gallery
                 Variant: Vertical
                 Properties:
                   X: |-
-                    =16
+                    =1
                   Y: |-
-                    =44
+                    =60
                   Width: |-
-                    =1038
+                    =418
                   Height: |-
-                    =196
+                    =440
                   AccessibleLabel: |-
                     ="Candidates by stage"
                   Items: |-
-                    =ReportStageRows
+                    =Table({Value: "Details"}, {Value: "Offer"}, {Value: "Approval"}, {Value: "Acceptance"}, {Value: "Documents"}, {Value: "Setup"}, {Value: "Closed"})
                   TemplateSize: |-
-                    =28
+                    =60
                   TemplatePadding: |-
                     =0
-                  ShowScrollbar: |-
-                    =false
                 Children:
-                  - ReportStageName_Reports:
+                  - StageName_Reports:
                       Control: ModernText
                       Properties:
                         X: |-
-                          =0
+                          =23
                         Y: |-
                           =4
                         Width: |-
-                          =160
+                          =200
                         Height: |-
-                          =20
+                          =24
                         AutoHeight: |-
                           =true
                         AccessibleLabel: |-
-                          =ThisItem.StageLabel
+                          =ThisItem.Value
                         Text: |-
-                          =ThisItem.StageLabel
+                          =ThisItem.Value
                         Size: |-
                           =14
                         Color: |-
                           =UiInk
-                  - ReportStageBar_Reports:
+                        Wrap: |-
+                          =false
+                  - StageCount_Reports:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =330
+                        Y: |-
+                          =4
+                        Width: |-
+                          =64
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          =ThisItem.Value & " count"
+                        Text: |-
+                          =Text(CountRows(Filter(CandidateCases, StageName = ThisItem.Value)))
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiInk
+                        Wrap: |-
+                          =false
+                        Align: |-
+                          =Align.Right
+                  - StageTrack_Reports:
                       Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
                         X: |-
-                          =170
+                          =23
                         Y: |-
-                          =6
+                          =32
                         Width: |-
-                          =640 * ThisItem.StageTotal / ReportStageMax
+                          =372
                         Height: |-
-                          =16
+                          =10
                         Fill: |-
-                          =UiTeal
+                          =UiRowLine
                         DropShadow: |-
                           =DropShadow.None
-                  - ReportStageCount_Reports:
-                      Control: ModernText
-                      Properties:
-                        X: |-
-                          =830
-                        Y: |-
-                          =4
-                        Width: |-
-                          =80
-                        Height: |-
-                          =20
-                        AutoHeight: |-
-                          =true
-                        AccessibleLabel: |-
-                          =ThisItem.StageLabel & ": " & Text(ThisItem.StageTotal)
-                        Text: |-
-                          =Text(ThisItem.StageTotal)
-                        Align: |-
-                          =Align.Right
-                        Size: |-
-                          =14
-                        Color: |-
-                          =UiInk
-      # Needs attention: department dropdown above the list. Overdue cases first, then earliest start date.
-      - ReportAttentionCard_Reports:
+                      Children:
+                        - StageFill_Reports:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =372 * CountRows(Filter(CandidateCases, StageName = ThisItem.Value)) / Max(1, CountRows(CandidateCases))
+                              Height: |-
+                                =10
+                              Fill: |-
+                                =UiTeal
+                              DropShadow: |-
+                                =DropShadow.None
+      - AttentionBox_Reports:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
           Properties:
             X: |-
-              =248
+              =692
             Y: |-
-              =480
+              =212
             Width: |-
-              =1070
+              =634
             Height: |-
-              =272
+              =516
             Fill: |-
               =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
             BorderColor: |-
               =UiLine
             BorderThickness: |-
               =1
-            DropShadow: |-
-              =DropShadow.None
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
             Visible: |-
-              =CanAccessRestrictedRecords
+              =UserRole in ["HR", "DOO", "MD"]
           Children:
-            - ReportAttentionTitle_Reports:
+            - AttentionTitle_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
-                  Y: |-
-                    =12
-                  Width: |-
-                    =600
-                  Height: |-
                     =24
+                  Y: |-
+                    =16
+                  Width: |-
+                    =340
+                  Height: |-
+                    =26
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
@@ -712,164 +781,82 @@ Screens:
                     =UiInk
                   FontWeight: |-
                     =FontWeight.Semibold
-            - ReportDepartmentLabel_Reports:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =16
-                  Y: |-
-                    =44
-                  Width: |-
-                    =240
-                  Height: |-
-                    =20
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Department"
-                  Text: |-
-                    ="Department"
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - ReportDepartmentDropdown_Reports:
+            - DeptDropdown_Reports:
                 Control: ModernDropdown
                 Properties:
                   X: |-
-                    =16
+                    =400
                   Y: |-
-                    =66
+                    =12
                   Width: |-
-                    =240
+                    =210
                   Height: |-
                     =36
                   AccessibleLabel: |-
                     ="Department"
                   Items: |-
-                    =ReportDepartmentChoices
+                    =ForAll(Sequence(CountRows(FormDepartmentChoices) + 1), {Value: If(Value = 1, "All", Index(FormDepartmentChoices, Value - 1).Value)})
                   ItemDisplayText: |-
                     =ThisItem.Value
-            - ReportAttentionHeadName_Reports:
+                  Default: |-
+                    ={Value: "All"}
+            - AttentionNone_Reports:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
+                    =24
                   Y: |-
-                    =112
+                    =60
                   Width: |-
-                    =260
-                  Height: |-
-                    =20
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Name"
-                  Text: |-
-                    ="Name"
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - ReportAttentionHeadStage_Reports:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =286
-                  Y: |-
-                    =112
-                  Width: |-
-                    =140
-                  Height: |-
-                    =20
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Stage"
-                  Text: |-
-                    ="Stage"
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - ReportAttentionHeadNext_Reports:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =436
-                  Y: |-
-                    =112
-                  Width: |-
-                    =480
-                  Height: |-
-                    =20
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Next step"
-                  Text: |-
-                    ="Next step"
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - ReportAttentionEmpty_Reports:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =16
-                  Y: |-
-                    =136
-                  Width: |-
-                    =1038
+                    =580
                   Height: |-
                     =24
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Nothing needs attention right now"
+                    ="Nothing needs attention."
                   Text: |-
-                    ="Nothing needs attention right now"
+                    ="Nothing needs attention."
                   Size: |-
                     =14
                   Color: |-
-                    =UiInk
+                    =UiMuted
                   Visible: |-
-                    =IsEmpty(ReportAttentionAll)
-            - ReportAttentionGallery_Reports:
+                    =IsEmpty(Filter(CandidateCases, StageNo < 7 && IsBlank(DeclineDate) && ((ConvertedToEmployee <> true && !IsBlank(StartDate) && StartDate < Today()) || FreezeStatus = "Frozen" || CorrectionStatus = "Open") && (Coalesce(DeptDropdown_Reports.Selected.Value, "All") = "All" || Department = DeptDropdown_Reports.Selected.Value)))
+            - AttentionGallery_Reports:
                 Control: Gallery
                 Variant: Vertical
                 Properties:
                   X: |-
-                    =16
+                    =1
                   Y: |-
-                    =136
+                    =60
                   Width: |-
-                    =1038
+                    =632
                   Height: |-
-                    =120
+                    =448
                   AccessibleLabel: |-
-                    ="Cases that need attention"
+                    ="Needs attention"
                   Items: |-
-                    =Filter(ReportAttentionAll, IsBlank(ReportDepartmentDropdown_Reports.Selected.Value) || Department = ReportDepartmentDropdown_Reports.Selected.Value)
+                    =SortByColumns(Filter(CandidateCases, StageNo < 7 && IsBlank(DeclineDate) && ((ConvertedToEmployee <> true && !IsBlank(StartDate) && StartDate < Today()) || FreezeStatus = "Frozen" || CorrectionStatus = "Open") && (Coalesce(DeptDropdown_Reports.Selected.Value, "All") = "All" || Department = DeptDropdown_Reports.Selected.Value)), "StartDate", SortOrder.Ascending)
                   TemplateSize: |-
-                    =48
+                    =64
                   TemplatePadding: |-
                     =0
-                  ShowScrollbar: |-
-                    =true
+                  Visible: |-
+                    =!IsEmpty(Filter(CandidateCases, StageNo < 7 && IsBlank(DeclineDate) && ((ConvertedToEmployee <> true && !IsBlank(StartDate) && StartDate < Today()) || FreezeStatus = "Frozen" || CorrectionStatus = "Open") && (Coalesce(DeptDropdown_Reports.Selected.Value, "All") = "All" || Department = DeptDropdown_Reports.Selected.Value)))
                 Children:
-                  - ReportAttentionName_Reports:
+                  - AttName_Reports:
                       Control: ModernText
                       Properties:
                         X: |-
-                          =0
+                          =23
                         Y: |-
-                          =6
+                          =10
                         Width: |-
-                          =260
+                          =230
                         Height: |-
-                          =20
+                          =24
                         AutoHeight: |-
                           =true
                         AccessibleLabel: |-
@@ -877,43 +864,47 @@ Screens:
                         Text: |-
                           =ThisItem.DisplayName
                         Size: |-
-                          =14
+                          =15
                         Color: |-
                           =UiInk
                         FontWeight: |-
                           =FontWeight.Semibold
-                  - ReportAttentionStage_Reports:
+                        Wrap: |-
+                          =false
+                  - AttWhy_Reports:
                       Control: ModernText
                       Properties:
                         X: |-
-                          =270
+                          =23
                         Y: |-
-                          =6
+                          =34
                         Width: |-
-                          =140
+                          =230
                         Height: |-
-                          =20
+                          =24
                         AutoHeight: |-
                           =true
                         AccessibleLabel: |-
-                          =ThisItem.StageName
+                          =If(ThisItem.FreezeStatus = "Frozen", "On hold", ThisItem.CorrectionStatus = "Open", "Offer returned", "Start date passed")
                         Text: |-
-                          =ThisItem.StageName
+                          =If(ThisItem.FreezeStatus = "Frozen", "On hold", ThisItem.CorrectionStatus = "Open", "Offer returned", "Start date passed")
                         Size: |-
-                          =14
+                          =12
                         Color: |-
-                          =UiInk
-                  - ReportAttentionNext_Reports:
+                          =UiRed
+                        Wrap: |-
+                          =false
+                  - AttNext_Reports:
                       Control: ModernText
                       Properties:
                         X: |-
-                          =420
+                          =262
                         Y: |-
-                          =6
+                          =10
                         Width: |-
-                          =480
+                          =250
                         Height: |-
-                          =20
+                          =24
                         AutoHeight: |-
                           =true
                         AccessibleLabel: |-
@@ -924,25 +915,68 @@ Screens:
                           =14
                         Color: |-
                           =UiInk
-                  - ReportOpenButton_Reports:
+                        Wrap: |-
+                          =false
+                  - AttDate_Reports:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =262
+                        Y: |-
+                          =34
+                        Width: |-
+                          =250
+                        Height: |-
+                          =24
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          =If(IsBlank(ThisItem.StartDate), "No start date", "Starts " & Text(ThisItem.StartDate, "mmm d, yyyy"))
+                        Text: |-
+                          =If(IsBlank(ThisItem.StartDate), "No start date", "Starts " & Text(ThisItem.StartDate, "mmm d, yyyy"))
+                        Size: |-
+                          =12
+                        Color: |-
+                          =UiMuted
+                        Wrap: |-
+                          =false
+                  - AttOpen_Reports:
                       Control: ModernButton
                       Properties:
                         X: |-
-                          =934
+                          =530
                         Y: |-
-                          =6
+                          =12
                         Width: |-
-                          =Max(96, 40 + 9 * Len(Self.Text))
+                          =76
                         Height: |-
-                          =36
+                          =40
                         AccessibleLabel: |-
                           ="Open " & ThisItem.DisplayName
                         Text: |-
                           ="Open"
                         Appearance: |-
-                          =ButtonAppearance.Primary
+                          =ButtonAppearance.Outline
                         BasePaletteColor: |-
+                          =UiTeal
+                        Color: |-
                           =UiTeal
                         OnSelect: |-
                           =Set(SelectedCaseId, ThisItem.ID);
                           Navigate(CandidateScreen, ScreenTransition.None)
+                  - AttLine_Reports:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        X: |-
+                          =23
+                        Y: |-
+                          =63
+                        Width: |-
+                          =585
+                        Height: |-
+                          =1
+                        Fill: |-
+                          =UiRowLine
+                        DropShadow: |-
+                          =DropShadow.None

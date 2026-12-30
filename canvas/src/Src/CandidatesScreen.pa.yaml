@@ -1,54 +1,10 @@
-# UX-31: candidates list in the TasksScreen design (1366 x 768). Sidebar, colours and text sizes match TasksScreen.
-# Rows come from CandidateCases (App.pa.yaml). No salary (Compensation) is shown. Search and filter formulas are unchanged.
 Screens:
   CandidatesScreen:
     Properties:
       Fill: |-
         =UiPage
     Children:
-      - NoAccessLabel_Candidates:
-          Control: ModernText
-          Properties:
-            X: |-
-              =248
-            Y: |-
-              =88
-            Width: |-
-              =320
-            Height: |-
-              =24
-            AutoHeight: |-
-              =true
-            AccessibleLabel: |-
-              ="No access message"
-            Text: |-
-              ="You don't have access to this screen."
-            Color: |-
-              =UiInk
-            Size: |-
-              =14
-            Visible: |-
-              =Not(CanUseHrScreens)
-      - NoAccessHomeButton_Candidates:
-          Control: ModernButton
-          Properties:
-            X: |-
-              =580
-            Y: |-
-              =84
-            Width: |-
-              =Max(96, 40 + 9 * Len(Self.Text))
-            Height: |-
-              =44
-            AccessibleLabel: |-
-              ="Go to Home"
-            Text: |-
-              ="Home"
-            OnSelect: |-
-              =Navigate(HomeScreen, ScreenTransition.None)
-            Visible: |-
-              =Not(CanUseHrScreens)
-      # Sidebar. Same as TasksScreen, with Candidates marked as the current page.
+      # Same sidebar as TasksScreen.
       - Sidebar_Candidates:
           Control: GroupContainer@1.5.0
           Variant: ManualLayout
@@ -63,12 +19,12 @@ Screens:
               =Parent.Height
             Fill: |-
               =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
             BorderColor: |-
               =UiLine
             BorderThickness: |-
               =1
-            DropShadow: |-
-              =DropShadow.None
           Children:
             - AppTitle_Candidates:
                 Control: ModernText
@@ -153,7 +109,7 @@ Screens:
                               AccessibleLabel: |-
                                 =ThisItem.Value
                               Text: |-
-                                =ThisItem.Value
+                                =ThisItem.Value & If(ThisItem.Target = "TasksScreen" && CountRows(TasksCases) > 0, " (" & CountRows(TasksCases) & ")", "")
                               Align: |-
                                 =Align.Left
                               Appearance: |-
@@ -166,8 +122,8 @@ Screens:
                                 =Switch(
                                     ThisItem.Target,
                                     "TasksScreen", Navigate(TasksScreen, ScreenTransition.None),
-                                    "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None), "ReportsScreen", Navigate(ReportsScreen, ScreenTransition.None),
-                                    "DashboardScreen", Navigate(DashboardScreen, ScreenTransition.None),
+                                    "CandidatesScreen", Navigate(CandidatesScreen, ScreenTransition.None),
+                                    "ReportsScreen", Navigate(ReportsScreen, ScreenTransition.None),
                                     "SettingsScreen", Navigate(SettingsScreen, ScreenTransition.None)
                                 )
             - UserName_Candidates:
@@ -220,7 +176,7 @@ Screens:
                   X: |-
                     =24
                   Y: |-
-                    =Parent.Height - 64
+                    =Parent.Height - 60
                   Width: |-
                     =160
                   Height: |-
@@ -242,7 +198,54 @@ Screens:
                         Patch(AppUserSettings, If(IsBlank(LookUp(AppUserSettings, Title = Lower(User().Email))), Defaults(AppUserSettings), LookUp(AppUserSettings, Title = Lower(User().Email))), {Title: Lower(User().Email), ActiveRole: RoleDropdown_Candidates.Selected.Value});
                         If(!IsEmpty(Errors(AppUserSettings)), Notify("Role not saved. Try again.", NotificationType.Error))
                     )
-      # Page title and the New candidate button, as on TasksScreen.
+      - NoAccessLabel_Candidates:
+          Control: ModernText
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =40
+            Width: |-
+              =500
+            Height: |-
+              =28
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="You don't have access to this page."
+            Text: |-
+              ="You don't have access to this page."
+            Size: |-
+              =16
+            Color: |-
+              =UiInk
+            Visible: |-
+              =!(UserRole in ["HR", "DOO", "MD"])
+      - NoAccessButton_Candidates:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =84
+            Width: |-
+              =160
+            Height: |-
+              =44
+            AccessibleLabel: |-
+              ="Go to My tasks"
+            Text: |-
+              ="Go to My tasks"
+            Appearance: |-
+              =ButtonAppearance.Primary
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =ThemeCard
+            OnSelect: |-
+              =Navigate(TasksScreen, ScreenTransition.None)
+            Visible: |-
+              =!(UserRole in ["HR", "DOO", "MD"])
       - PageTitle_Candidates:
           Control: ModernText
           Properties:
@@ -251,13 +254,13 @@ Screens:
             Y: |-
               =32
             Width: |-
-              =700
+              =500
             Height: |-
               =38
             AutoHeight: |-
               =true
             AccessibleLabel: |-
-              ="Page title: Candidates"
+              ="Candidates"
             Text: |-
               ="Candidates"
             Size: |-
@@ -266,15 +269,17 @@ Screens:
               =UiInk
             FontWeight: |-
               =FontWeight.Semibold
+            Visible: |-
+              =UserRole in ["HR", "DOO", "MD"]
       - NewCandidateButton_Candidates:
           Control: ModernButton
           Properties:
             X: |-
-              =1169
+              =1176
             Y: |-
-              =44
+              =32
             Width: |-
-              =Max(96, 40 + 9 * Len(Self.Text))
+              =150
             Height: |-
               =44
             AccessibleLabel: |-
@@ -292,84 +297,36 @@ Screens:
               Navigate(CandidateFormScreen, ScreenTransition.None)
             Visible: |-
               =CanUseHrScreens
-      # Row at Y 92: search 340, stage 180, status 160 (starts on Active), then the count.
-      # Labels sit right above each field (Y 72).
-      - SearchLabel_Candidates:
-          Control: ModernText
-          Properties:
-            X: |-
-              =248
-            Y: |-
-              =72
-            Width: |-
-              =340
-            Height: |-
-              =18
-            AutoHeight: |-
-              =true
-            AccessibleLabel: |-
-              ="Search label"
-            Text: |-
-              ="Search"
-            Size: |-
-              =12
-            Color: |-
-              =UiMuted
-            Visible: |-
-              =CanUseHrScreens
       - SearchInput_Candidates:
           Control: ModernTextInput
           Properties:
             X: |-
               =248
             Y: |-
-              =92
+              =96
             Width: |-
               =340
             Height: |-
-              =44
+              =40
             AccessibleLabel: |-
               ="Search candidates"
             Placeholder: |-
-              ="Name, email, position or department"
+              ="Search by name, email, position or department"
             Visible: |-
-              =CanUseHrScreens
-      - StageLabel_Candidates:
-          Control: ModernText
-          Properties:
-            X: |-
-              =600
-            Y: |-
-              =72
-            Width: |-
-              =180
-            Height: |-
-              =18
-            AutoHeight: |-
-              =true
-            AccessibleLabel: |-
-              ="Stage label"
-            Text: |-
-              ="Stage"
-            Size: |-
-              =12
-            Color: |-
-              =UiMuted
-            Visible: |-
-              =CanUseHrScreens
+              =UserRole in ["HR", "DOO", "MD"]
       - StageDropdown_Candidates:
           Control: ModernDropdown
           Properties:
             X: |-
-              =600
+              =604
             Y: |-
-              =92
+              =96
             Width: |-
-              =180
+              =170
             Height: |-
-              =44
+              =40
             AccessibleLabel: |-
-              ="Filter by stage"
+              ="Stage"
             ItemDisplayText: |-
               =ThisItem.Value
             Items: |-
@@ -377,43 +334,20 @@ Screens:
             Default: |-
               =LookUp(Table({Value: "All"}, {Value: "Details"}, {Value: "Offer"}, {Value: "Approval"}, {Value: "Acceptance"}, {Value: "Documents"}, {Value: "Setup"}, {Value: "Closed"}), Value = "All")
             Visible: |-
-              =CanUseHrScreens
-      - StatusLabel_Candidates:
-          Control: ModernText
-          Properties:
-            X: |-
-              =792
-            Y: |-
-              =72
-            Width: |-
-              =160
-            Height: |-
-              =18
-            AutoHeight: |-
-              =true
-            AccessibleLabel: |-
-              ="Status label"
-            Text: |-
-              ="Status"
-            Size: |-
-              =12
-            Color: |-
-              =UiMuted
-            Visible: |-
-              =CanUseHrScreens
+              =UserRole in ["HR", "DOO", "MD"]
       - StatusDropdown_Candidates:
           Control: ModernDropdown
           Properties:
             X: |-
-              =792
+              =790
             Y: |-
-              =92
+              =96
             Width: |-
-              =160
+              =150
             Height: |-
-              =44
+              =40
             AccessibleLabel: |-
-              ="Filter by status"
+              ="Status"
             ItemDisplayText: |-
               =ThisItem.Value
             Items: |-
@@ -421,66 +355,141 @@ Screens:
             Default: |-
               =LookUp(Table({Value: "All"}, {Value: "Active"}, {Value: "On hold"}, {Value: "Declined"}), Value = "Active")
             Visible: |-
-              =CanUseHrScreens
-      - CandidateCountText_Candidates:
-          Control: ModernText
+              =UserRole in ["HR", "DOO", "MD"]
+      - RefreshButton_Candidates:
+          Control: ModernButton
           Properties:
             X: |-
-              =964
+              =1226
             Y: |-
-              =92
+              =96
             Width: |-
-              =200
+              =100
             Height: |-
-              =44
-            AutoHeight: |-
-              =true
+              =40
             AccessibleLabel: |-
-              ="Number of candidates shown"
+              ="Refresh"
             Text: |-
-              =With(
-                  {n: CountRows(CandidatesGallery_Candidates.AllItems)},
-                  If(n = 1, "1 candidate", n & " candidates")
-              )
-            VerticalAlign: |-
-              =VerticalAlign.Middle
-            Size: |-
-              =14
+              ="Refresh"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            BasePaletteColor: |-
+              =UiTeal
             Color: |-
-              =UiInk
+              =UiTeal
+            OnSelect: |-
+              =Refresh(Candidates)
             Visible: |-
-              =CanUseHrScreens
-      # Header row at Y 152. Text 13, UiMuted. Columns line up with the rows below.
+              =UserRole in ["HR", "DOO", "MD"]
+      - ClearFiltersButton_Candidates:
+          Control: ModernButton
+          Properties:
+            X: |-
+              =956
+            Y: |-
+              =96
+            Width: |-
+              =130
+            Height: |-
+              =40
+            AccessibleLabel: |-
+              ="Clear filters"
+            Text: |-
+              ="Clear filters"
+            Appearance: |-
+              =ButtonAppearance.Outline
+            BasePaletteColor: |-
+              =UiTeal
+            Color: |-
+              =UiTeal
+            OnSelect: |-
+              =Reset(SearchInput_Candidates);
+              Reset(StageDropdown_Candidates);
+              Reset(StatusDropdown_Candidates)
+            Visible: |-
+              =UserRole in ["HR", "DOO", "MD"]
       - HeaderName_Candidates:
           Control: ModernText
           Properties:
             X: |-
-              =264
+              =268
             Y: |-
-              =152
+              =156
             Width: |-
-              =240
+              =250
             Height: |-
               =20
             AutoHeight: |-
               =true
             AccessibleLabel: |-
-              ="Name column"
+              ="Name"
             Text: |-
               ="Name"
             Size: |-
-              =13
+              =12
             Color: |-
               =UiMuted
+            FontWeight: |-
+              =FontWeight.Semibold
             Visible: |-
-              =CanUseHrScreens
+              =UserRole in ["HR", "DOO", "MD"]
       - HeaderPosition_Candidates:
           Control: ModernText
           Properties:
             X: |-
-              =516
+              =534
             Y: |-
-              =152
+              =156
+            Width: |-
+              =200
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Position"
+            Text: |-
+              ="Position"
+            Size: |-
+              =12
+            Color: |-
+              =UiMuted
+            FontWeight: |-
+              =FontWeight.Semibold
+            Visible: |-
+              =UserRole in ["HR", "DOO", "MD"]
+      - HeaderStage_Candidates:
+          Control: ModernText
+          Properties:
+            X: |-
+              =750
+            Y: |-
+              =156
+            Width: |-
+              =150
+            Height: |-
+              =20
+            AutoHeight: |-
+              =true
+            AccessibleLabel: |-
+              ="Stage"
+            Text: |-
+              ="Stage"
+            Size: |-
+              =12
+            Color: |-
+              =UiMuted
+            FontWeight: |-
+              =FontWeight.Semibold
+            Visible: |-
+              =UserRole in ["HR", "DOO", "MD"]
+      - HeaderNext_Candidates:
+          Control: ModernText
+          Properties:
+            X: |-
+              =916
+            Y: |-
+              =156
             Width: |-
               =210
             Height: |-
@@ -488,85 +497,42 @@ Screens:
             AutoHeight: |-
               =true
             AccessibleLabel: |-
-              ="Position column"
-            Text: |-
-              ="Position"
-            Size: |-
-              =13
-            Color: |-
-              =UiMuted
-            Visible: |-
-              =CanUseHrScreens
-      - HeaderStage_Candidates:
-          Control: ModernText
-          Properties:
-            X: |-
-              =738
-            Y: |-
-              =152
-            Width: |-
-              =110
-            Height: |-
-              =20
-            AutoHeight: |-
-              =true
-            AccessibleLabel: |-
-              ="Stage column"
-            Text: |-
-              ="Stage"
-            Size: |-
-              =13
-            Color: |-
-              =UiMuted
-            Visible: |-
-              =CanUseHrScreens
-      - HeaderNextStep_Candidates:
-          Control: ModernText
-          Properties:
-            X: |-
-              =860
-            Y: |-
-              =152
-            Width: |-
-              =200
-            Height: |-
-              =20
-            AutoHeight: |-
-              =true
-            AccessibleLabel: |-
-              ="Next step column"
+              ="Next step"
             Text: |-
               ="Next step"
             Size: |-
-              =13
+              =12
             Color: |-
               =UiMuted
+            FontWeight: |-
+              =FontWeight.Semibold
             Visible: |-
-              =CanUseHrScreens
-      - HeaderStarts_Candidates:
+              =UserRole in ["HR", "DOO", "MD"]
+      - HeaderStart_Candidates:
           Control: ModernText
           Properties:
             X: |-
-              =1072
+              =1142
             Y: |-
-              =152
+              =156
             Width: |-
-              =110
+              =90
             Height: |-
               =20
             AutoHeight: |-
               =true
             AccessibleLabel: |-
-              ="Starts column"
+              ="Starts"
             Text: |-
               ="Starts"
             Size: |-
-              =13
+              =12
             Color: |-
               =UiMuted
+            FontWeight: |-
+              =FontWeight.Semibold
             Visible: |-
-              =CanUseHrScreens
-      # List at Y 184, rows 64 high. Each row: name and email, position and department, stage, next step and waiting for, start date, Open button.
+              =UserRole in ["HR", "DOO", "MD"]
       - CandidatesGallery_Candidates:
           Control: Gallery
           Variant: Vertical
@@ -578,9 +544,20 @@ Screens:
             Width: |-
               =1078
             Height: |-
-              =Parent.Height - 200
+              =Min(Max(CountRows(Filter(
+                  CandidateCases,
+                  (IsBlank(Trim(SearchInput_Candidates.Text)) || (Trim(SearchInput_Candidates.Text) in DisplayName) || (Trim(SearchInput_Candidates.Text) in Email) || (Trim(SearchInput_Candidates.Text) in Role) || (Trim(SearchInput_Candidates.Text) in Department)) &&
+                  (IsBlank(StageDropdown_Candidates.Selected.Value) || StageDropdown_Candidates.Selected.Value = "All" || StageName = StageDropdown_Candidates.Selected.Value) &&
+                  (
+                      IsBlank(StatusDropdown_Candidates.Selected.Value) ||
+                      StatusDropdown_Candidates.Selected.Value = "All" ||
+                      (StatusDropdown_Candidates.Selected.Value = "Declined" && !IsBlank(DeclineDate) && StageName <> "Closed") ||
+                      (StatusDropdown_Candidates.Selected.Value = "On hold" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus = "Frozen") ||
+                      (StatusDropdown_Candidates.Selected.Value = "Active" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus <> "Frozen")
+                  )
+              )), 1) * 64, 552)
             AccessibleLabel: |-
-              ="Candidates list"
+              ="Candidates"
             Items: |-
               =Filter(
                   CandidateCases,
@@ -605,191 +582,251 @@ Screens:
             BorderThickness: |-
               =1
             Visible: |-
-              =CanUseHrScreens
+              =UserRole in ["HR", "DOO", "MD"] && !IsEmpty(Filter(
+                  CandidateCases,
+                  (IsBlank(Trim(SearchInput_Candidates.Text)) || (Trim(SearchInput_Candidates.Text) in DisplayName) || (Trim(SearchInput_Candidates.Text) in Email) || (Trim(SearchInput_Candidates.Text) in Role) || (Trim(SearchInput_Candidates.Text) in Department)) &&
+                  (IsBlank(StageDropdown_Candidates.Selected.Value) || StageDropdown_Candidates.Selected.Value = "All" || StageName = StageDropdown_Candidates.Selected.Value) &&
+                  (
+                      IsBlank(StatusDropdown_Candidates.Selected.Value) ||
+                      StatusDropdown_Candidates.Selected.Value = "All" ||
+                      (StatusDropdown_Candidates.Selected.Value = "Declined" && !IsBlank(DeclineDate) && StageName <> "Closed") ||
+                      (StatusDropdown_Candidates.Selected.Value = "On hold" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus = "Frozen") ||
+                      (StatusDropdown_Candidates.Selected.Value = "Active" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus <> "Frozen")
+                  )
+              ))
           Children:
-            - CandidateNameText_Candidates:
+            - RowName_Candidates:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
-                  Y: |-
-                    =12
-                  Width: |-
-                    =240
-                  Height: |-
                     =20
+                  Y: |-
+                    =10
+                  Width: |-
+                    =254
+                  Height: |-
+                    =24
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Name: " & ThisItem.DisplayName
+                    =ThisItem.DisplayName
                   Text: |-
                     =ThisItem.DisplayName
                   Size: |-
-                    =14
+                    =15
                   Color: |-
                     =UiInk
                   FontWeight: |-
                     =FontWeight.Semibold
-            - CandidateEmailText_Candidates:
+                  Wrap: |-
+                    =false
+            - RowEmail_Candidates:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =16
+                    =20
                   Y: |-
                     =34
                   Width: |-
-                    =240
+                    =254
                   Height: |-
-                    =18
+                    =24
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Email: " & ThisItem.DisplayName
+                    =ThisItem.Email
                   Text: |-
                     =ThisItem.Email
                   Size: |-
                     =12
                   Color: |-
                     =UiMuted
-            - CandidatePositionText_Candidates:
+                  Wrap: |-
+                    =false
+            - RowPosition_Candidates:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =268
+                    =286
                   Y: |-
-                    =12
+                    =10
                   Width: |-
-                    =210
-                  Height: |-
-                    =20
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Position: " & ThisItem.DisplayName
-                  Text: |-
-                    =If(IsBlank(ThisItem.Role), "No position yet", ThisItem.Role)
-                  Size: |-
-                    =14
-                  Color: |-
-                    =UiInk
-            - CandidateDepartmentText_Candidates:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =268
-                  Y: |-
-                    =34
-                  Width: |-
-                    =210
-                  Height: |-
-                    =18
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Department: " & ThisItem.DisplayName
-                  Text: |-
-                    =ThisItem.Department
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - CandidateStageText_Candidates:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =490
-                  Y: |-
-                    =20
-                  Width: |-
-                    =110
+                    =204
                   Height: |-
                     =24
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Stage: " & ThisItem.DisplayName
+                    =Coalesce(ThisItem.Role, "No position yet")
                   Text: |-
-                    =ThisItem.StageName
+                    =Coalesce(ThisItem.Role, "No position yet")
                   Size: |-
                     =14
                   Color: |-
                     =UiInk
-            - CandidateNextStepText_Candidates:
+                  Wrap: |-
+                    =false
+            - RowDept_Candidates:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =612
+                    =286
                   Y: |-
-                    =12
+                    =34
                   Width: |-
-                    =200
+                    =204
                   Height: |-
-                    =20
+                    =24
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Next step: " & ThisItem.DisplayName
+                    =Coalesce(ThisItem.Department, " ")
+                  Text: |-
+                    =Coalesce(ThisItem.Department, " ")
+                  Size: |-
+                    =12
+                  Color: |-
+                    =UiMuted
+                  Wrap: |-
+                    =false
+            - RowStage_Candidates:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =502
+                  Y: |-
+                    =10
+                  Width: |-
+                    =150
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    =If(ThisItem.NextStep = "On hold", "On hold", ThisItem.NextStep = "Candidate declined", "Declined", ThisItem.StageName)
+                  Text: |-
+                    =If(ThisItem.NextStep = "On hold", "On hold", ThisItem.NextStep = "Candidate declined", "Declined", ThisItem.StageName)
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Wrap: |-
+                    =false
+            - RowBar_Candidates:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  X: |-
+                    =502
+                  Y: |-
+                    =40
+                  Width: |-
+                    =126
+                  Height: |-
+                    =5
+                  Fill: |-
+                    =UiLine
+                  DropShadow: |-
+                    =DropShadow.None
+                Children:
+                  - RowBarDone_Candidates:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =ThisItem.StageNo * 18
+                        Height: |-
+                          =5
+                        Fill: |-
+                          =UiTeal
+                        DropShadow: |-
+                          =DropShadow.None
+            - RowNext_Candidates:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =668
+                  Y: |-
+                    =10
+                  Width: |-
+                    =214
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    =ThisItem.NextStep
                   Text: |-
                     =ThisItem.NextStep
                   Size: |-
                     =14
                   Color: |-
                     =UiInk
-            - CandidateWaitingForText_Candidates:
+                  Wrap: |-
+                    =false
+            - RowWaiting_Candidates:
                 Control: ModernText
                 Properties:
                   X: |-
-                    =612
+                    =668
                   Y: |-
                     =34
                   Width: |-
-                    =200
-                  Height: |-
-                    =18
-                  AutoHeight: |-
-                    =true
-                  AccessibleLabel: |-
-                    ="Waiting for: " & ThisItem.DisplayName
-                  Text: |-
-                    =If(IsBlank(ThisItem.WaitingFor), "No one waiting", "Waiting for " & ThisItem.WaitingFor)
-                  Size: |-
-                    =12
-                  Color: |-
-                    =UiMuted
-            - CandidateStartText_Candidates:
-                Control: ModernText
-                Properties:
-                  X: |-
-                    =824
-                  Y: |-
-                    =20
-                  Width: |-
-                    =110
+                    =214
                   Height: |-
                     =24
                   AutoHeight: |-
                     =true
                   AccessibleLabel: |-
-                    ="Start date: " & ThisItem.DisplayName
+                    =If(IsBlank(ThisItem.WaitingFor), " ", ThisItem.WaitingFor = UserRole, "Waiting for you", "Waiting for " & ThisItem.WaitingFor)
                   Text: |-
-                    =If(IsBlank(ThisItem.StartDate), "", Text(ThisItem.StartDate, "dd mmm yyyy"))
+                    =If(IsBlank(ThisItem.WaitingFor), " ", ThisItem.WaitingFor = UserRole, "Waiting for you", "Waiting for " & ThisItem.WaitingFor)
+                  Size: |-
+                    =12
+                  Color: |-
+                    =UiMuted
+                  Wrap: |-
+                    =false
+            - RowStart_Candidates:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =894
+                  Y: |-
+                    =20
+                  Width: |-
+                    =96
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    =If(IsBlank(ThisItem.StartDate), "No date", Text(ThisItem.StartDate, "mmm d, yyyy"))
+                  Text: |-
+                    =If(IsBlank(ThisItem.StartDate), "No date", Text(ThisItem.StartDate, "mmm d, yyyy"))
                   Size: |-
                     =14
                   Color: |-
                     =UiInk
+                  Wrap: |-
+                    =false
             - OpenCandidateButton_Candidates:
                 Control: ModernButton
                 Properties:
                   X: |-
-                    =966
+                    =986
                   Y: |-
-                    =14
+                    =12
                   Width: |-
-                    =Max(96, 40 + 9 * Len(Self.Text))
+                    =76
                   Height: |-
-                    =36
+                    =40
                   AccessibleLabel: |-
-                    ="Open candidate " & ThisItem.DisplayName
+                    ="Open " & ThisItem.DisplayName
                   Text: |-
                     ="Open"
                   Appearance: |-
@@ -801,7 +838,7 @@ Screens:
                   OnSelect: |-
                     =Set(SelectedCaseId, ThisItem.ID);
                     Navigate(CandidateScreen, ScreenTransition.None)
-            - CandidateRowLine_Candidates:
+            - RowLine_Candidates:
                 Control: GroupContainer@1.5.0
                 Variant: ManualLayout
                 Properties:
@@ -817,27 +854,37 @@ Screens:
                     =UiRowLine
                   DropShadow: |-
                     =DropShadow.None
-      # Shown in place of the list when no row matches.
       - EmptyText_Candidates:
           Control: ModernText
           Properties:
             X: |-
               =248
             Y: |-
-              =184
+              =196
             Width: |-
-              =1078
+              =600
             Height: |-
               =24
             AutoHeight: |-
               =true
             AccessibleLabel: |-
-              ="No results"
+              ="No candidates match. Clear the filters to see everyone."
             Text: |-
-              ="No candidates match."
+              ="No candidates match. Clear the filters to see everyone."
             Size: |-
               =14
             Color: |-
               =UiMuted
             Visible: |-
-              =CanUseHrScreens && IsEmpty(CandidatesGallery_Candidates.AllItems)
+              =UserRole in ["HR", "DOO", "MD"] && IsEmpty(Filter(
+                  CandidateCases,
+                  (IsBlank(Trim(SearchInput_Candidates.Text)) || (Trim(SearchInput_Candidates.Text) in DisplayName) || (Trim(SearchInput_Candidates.Text) in Email) || (Trim(SearchInput_Candidates.Text) in Role) || (Trim(SearchInput_Candidates.Text) in Department)) &&
+                  (IsBlank(StageDropdown_Candidates.Selected.Value) || StageDropdown_Candidates.Selected.Value = "All" || StageName = StageDropdown_Candidates.Selected.Value) &&
+                  (
+                      IsBlank(StatusDropdown_Candidates.Selected.Value) ||
+                      StatusDropdown_Candidates.Selected.Value = "All" ||
+                      (StatusDropdown_Candidates.Selected.Value = "Declined" && !IsBlank(DeclineDate) && StageName <> "Closed") ||
+                      (StatusDropdown_Candidates.Selected.Value = "On hold" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus = "Frozen") ||
+                      (StatusDropdown_Candidates.Selected.Value = "Active" && IsBlank(DeclineDate) && StageName <> "Closed" && FreezeStatus <> "Frozen")
+                  )
+              ))
