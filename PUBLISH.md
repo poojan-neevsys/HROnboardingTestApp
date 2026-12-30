@@ -2,13 +2,6 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
-## Verify in Studio
-
-Play the app in Power Apps Studio and check each of these:
-
-- Convert a candidate with verified documents and a verified folder: confirm the company email and then the timesheet record are recorded.
-- Exercise an email collision and a timesheet save failure: confirm other completed steps remain saved and the relevant existing resolution or retry control is shown.
-
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
