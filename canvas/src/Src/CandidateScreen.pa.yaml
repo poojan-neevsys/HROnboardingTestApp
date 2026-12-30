@@ -5,7 +5,8 @@ Screens:
         =UiPage
       OnVisible: |-
         =// The page reads the candidate live, so every step shows its result at once.
-        UpdateContext({ctxBusy: false, ctxReply: "", ctxMore: false, ctxAct: "", ctxDocFix: "", ctxSetup: Switch(UserRole, "Accounts", "Payroll", "MD", "Checklist", "Account")})
+        // AB#UX-47, criterion 1: HR lands on the first open section; Accounts still opens Payroll and the MD still opens Checklist.
+        UpdateContext({ctxBusy: false, ctxReply: "", ctxMore: false, ctxAct: "", ctxDocFix: "", ctxSetup: Switch(UserRole, "Accounts", "Payroll", "MD", "Checklist", SetupFirstOpenSection)})
     Children:
       # Same sidebar as TasksScreen.
       - Sidebar_CandPage:
@@ -3499,7 +3500,7 @@ Screens:
                         Y: |-
                           =0
                         Width: |-
-                          =122
+                          =138
                         Height: |-
                           =36
                         Fill: |-
@@ -3525,13 +3526,13 @@ Screens:
                               Y: |-
                                 =0
                               Width: |-
-                                =122
+                                =138
                               Height: |-
                                 =36
                               AccessibleLabel: |-
-                                ="Account"
+                                =If(SetupAccountDone, "Account (done)", "Account")
                               Text: |-
-                                ="Account"
+                                =If(SetupAccountDone, "Account (done)", "Account")
                               Appearance: |-
                                 =ButtonAppearance.Transparent
                               BasePaletteColor: |-
@@ -3545,11 +3546,11 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         X: |-
-                          =154
+                          =170
                         Y: |-
                           =0
                         Width: |-
-                          =122
+                          =138
                         Height: |-
                           =36
                         Fill: |-
@@ -3575,13 +3576,13 @@ Screens:
                               Y: |-
                                 =0
                               Width: |-
-                                =122
+                                =138
                               Height: |-
                                 =36
                               AccessibleLabel: |-
-                                ="Payroll"
+                                =If(SetupPayrollDone, "Payroll (done)", "Payroll")
                               Text: |-
-                                ="Payroll"
+                                =If(SetupPayrollDone, "Payroll (done)", "Payroll")
                               Appearance: |-
                                 =ButtonAppearance.Transparent
                               BasePaletteColor: |-
@@ -3595,11 +3596,11 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         X: |-
-                          =284
+                          =316
                         Y: |-
                           =0
                         Width: |-
-                          =122
+                          =138
                         Height: |-
                           =36
                         Fill: |-
@@ -3625,13 +3626,13 @@ Screens:
                               Y: |-
                                 =0
                               Width: |-
-                                =122
+                                =138
                               Height: |-
                                 =36
                               AccessibleLabel: |-
-                                ="Laptop"
+                                =If(SetupLaptopDone, "Laptop (done)", "Laptop")
                               Text: |-
-                                ="Laptop"
+                                =If(SetupLaptopDone, "Laptop (done)", "Laptop")
                               Appearance: |-
                                 =ButtonAppearance.Transparent
                               BasePaletteColor: |-
@@ -3645,11 +3646,11 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         X: |-
-                          =414
+                          =462
                         Y: |-
                           =0
                         Width: |-
-                          =122
+                          =138
                         Height: |-
                           =36
                         Fill: |-
@@ -3675,13 +3676,13 @@ Screens:
                               Y: |-
                                 =0
                               Width: |-
-                                =122
+                                =138
                               Height: |-
                                 =36
                               AccessibleLabel: |-
-                                ="Benefits"
+                                =If(SetupBenefitsDone, "Benefits (done)", "Benefits")
                               Text: |-
-                                ="Benefits"
+                                =If(SetupBenefitsDone, "Benefits (done)", "Benefits")
                               Appearance: |-
                                 =ButtonAppearance.Transparent
                               BasePaletteColor: |-
@@ -3695,11 +3696,11 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         X: |-
-                          =544
+                          =608
                         Y: |-
                           =0
                         Width: |-
-                          =122
+                          =138
                         Height: |-
                           =36
                         Fill: |-
@@ -3725,13 +3726,13 @@ Screens:
                               Y: |-
                                 =0
                               Width: |-
-                                =122
+                                =138
                               Height: |-
                                 =36
                               AccessibleLabel: |-
-                                ="Checklist"
+                                =If(SetupChecklistDone, "Checklist (done)", "Checklist")
                               Text: |-
-                                ="Checklist"
+                                =If(SetupChecklistDone, "Checklist (done)", "Checklist")
                               Appearance: |-
                                 =ButtonAppearance.Transparent
                               BasePaletteColor: |-
