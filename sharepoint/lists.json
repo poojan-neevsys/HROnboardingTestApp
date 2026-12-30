@@ -126,7 +126,8 @@
         { "name": "CaseClosedOn", "type": "dateTime" },
         { "name": "FlowMonitorLog", "type": "note" },
         { "name": "FlowReconciledOn", "type": "dateTime" },
-        { "name": "FlowReconciledBy", "type": "text" }
+        { "name": "FlowReconciledBy", "type": "text" },
+        { "name": "ProjectManager", "type": "text" }
       ]
     },
     {
@@ -175,7 +176,8 @@
         { "name": "PayBasis", "type": "text" },
         { "name": "Currency", "type": "text" },
         { "name": "OfferTemplateName", "type": "text" },
-        { "name": "Status", "type": "text" }
+        { "name": "Status", "type": "text" },
+        { "name": "ProjectManager", "type": "text" }
       ]
     },
     {

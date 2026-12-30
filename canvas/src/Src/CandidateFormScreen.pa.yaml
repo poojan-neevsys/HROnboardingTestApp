@@ -433,15 +433,39 @@ Screens:
                           =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
                         OnChange: |-
                           =UpdateContext({ctxJob: LookUp(Requisitions, Title = RequisitionDropdown_CF.Selected.Value)})
+                  # AB#UX-37, criterion 2 layout: the requisition notes sit at X 508 (260 wide, Y 30), so the project manager at X 776 does not overlap them.
+                  - RequisitionNone_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =508
+                        Y: |-
+                          =30
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AutoHeight: |-
+                          =true
+                        AccessibleLabel: |-
+                          ="No open requisitions"
+                        Text: |-
+                          ="No open requisitions."
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                        Visible: |-
+                          =IsEmpty(FormRequisitionChoices)
                   - RequisitionFilledText_CF:
                       Control: ModernText
                       Properties:
                         X: |-
                           =508
                         Y: |-
-                          =44
+                          =30
                         Width: |-
-                          =520
+                          =260
                         Height: |-
                           =40
                         AutoHeight: |-
@@ -456,6 +480,47 @@ Screens:
                           =UiMuted
                         Visible: |-
                           =!IsBlank(RequisitionDropdown_CF.Selected.Value)
+                  # AB#UX-37, criterion 1 and 2: optional project manager. Picking a requisition fills it in (ctxJob); saved by both save buttons.
+                  - ProjectManagerLabel_CF:
+                      Control: ModernText
+                      Properties:
+                        X: |-
+                          =776
+                        Y: |-
+                          =12
+                        Width: |-
+                          =260
+                        Height: |-
+                          =20
+                        AutoHeight: |-
+                          =true
+                        Text: |-
+                          ="Project manager"
+                        Size: |-
+                          =14
+                        Color: |-
+                          =UiMuted
+                  - ProjectManagerDropdown_CF:
+                      Control: ModernDropdown
+                      Properties:
+                        X: |-
+                          =776
+                        Y: |-
+                          =36
+                        Width: |-
+                          =260
+                        Height: |-
+                          =40
+                        AccessibleLabel: |-
+                          ="Project manager"
+                        ItemDisplayText: |-
+                          =ThisItem.Value
+                        Items: |-
+                          =FormProjectManagerChoices
+                        Default: |-
+                          ={Value: Coalesce(ctxJob.ProjectManager, ctxCand.ProjectManager)}
+                        DisplayMode: |-
+                          =If(ctxLocked, DisplayMode.View, DisplayMode.Edit)
                   - Divider1_CF:
                       Control: GroupContainer@1.5.0
                       Variant: ManualLayout
@@ -1284,7 +1349,7 @@ Screens:
                   Notify("Only HR can save candidates.", NotificationType.Error),
                   !IsBlank(ctxMissing),
                   Notify("Fill in every required field before saving.", NotificationType.Error),
-                  Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: false}).ID);
+                  Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, ProjectManager: ProjectManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: false}).ID);
                   If(IsEmpty(Errors(Candidates)), Notify("Saved.", NotificationType.Success); Navigate(CandidateScreen, ScreenTransition.None), Notify("Not saved. Try again.", NotificationType.Error))
               )
       - SaveDraftButton_CF:
@@ -1313,7 +1378,7 @@ Screens:
                   Notify("Only HR can save candidates.", NotificationType.Error),
                   !IsBlank(ctxMissing),
                   Notify("Fix the highlighted fields before saving.", NotificationType.Error),
-                  Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: true}).ID);
+                  Set(SelectedCaseId, Patch(Candidates, If(IsBlank(SelectedCaseId), Defaults(Candidates), LookUp(Candidates, ID = SelectedCaseId)), {Title: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), LegalName: Trim(FirstNameInput_CF.Text & " " & LastNameInput_CF.Text), PreferredName: Trim(PreferredNameInput_CF.Text), Email: Lower(Trim(EmailInput_CF.Text)), Phone: Trim(PhoneInput_CF.Text), PhoneDigits: Substitute(Substitute(Substitute(Substitute(Trim(PhoneInput_CF.Text), " ", ""), "-", ""), "(", ""), ")", ""), Role: PositionDropdown_CF.Selected.Value, Department: DepartmentDropdown_CF.Selected.Value, EmploymentType: EmploymentTypeDropdown_CF.Selected.Value, WorkLocation: LocationDropdown_CF.Selected.Value, RequisitionRef: RequisitionDropdown_CF.Selected.Value, StartDate: StartDatePicker_CF.SelectedDate, ReportingManager: ManagerDropdown_CF.Selected.Value, ProjectManager: ProjectManagerDropdown_CF.Selected.Value, PayBasis: PayBasisDropdown_CF.Selected.Value, Currency: CurrencyDropdown_CF.Selected.Value, Compensation: AmountInput_CF.Value, ApprovedTerms: ExtraTermsInput_CF.Text, OfferTemplateName: OfferTemplateDropdown_CF.Selected.Value, IsDraft: true}).ID);
                   If(IsEmpty(Errors(Candidates)), Notify("Saved as draft.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
               )
       - CancelButton_CF:
