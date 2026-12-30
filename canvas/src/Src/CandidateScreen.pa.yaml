@@ -1858,7 +1858,9 @@ Screens:
                           =With({c: LookUp(Candidates, ID = SelectedCaseId)},
                           If(c.IsInactive = true || !IsBlank(c.AcceptanceDate) || IsBlank(c.OfferDocumentVersion) || c.OfferDocumentVersion <> AcceptSubmitVersion || !IsBlank(c.ConditionsStatus),
                           Notify("Not recorded. An acceptance already exists, or the offer changed.", NotificationType.Error),
-                          Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: AcceptSubmitVersion, AcceptanceEvidence: First(ReplyFile_CandPage.Attachments).Name});
+                          // AB#UX-42, criterion 1: when no documents are listed yet, the standard documents are added in the same save (same list as AddStandardDocsButton_CandPage).
+                          // AB#UX-42, criterion 2: the signed offer letter is recorded as Verified in the DocumentTracking format of VerifyButton_CandPage.
+                          Patch(Candidates, c, {AcceptanceDate: Today(), AcceptanceVersion: AcceptSubmitVersion, AcceptanceEvidence: First(ReplyFile_CandPage.Attachments).Name, RequiredDocuments: With({docs: If(IsBlank(Trim(Coalesce(c.RequiredDocuments, ""))), Concat(Filter(Table({Value: "Signed offer letter"}, {Value: "I-9"}, {Value: Coalesce(c.PacketTaxForm, "")}, {Value: "Photo ID"}, {Value: "Direct deposit form"}), !IsBlank(Value)), Value, ";"), c.RequiredDocuments)}, If(IsEmpty(Filter(Split(docs, ";"), Value = "Signed offer letter")), docs & ";Signed offer letter", docs)), DocumentTracking: "Signed offer letter|Verified|" & Text(Today(), "yyyy-mm-dd") & "|" & Substitute(User().FullName, "|", "/") & "|" & If(IsBlank(c.DocumentTracking), "", Char(10) & c.DocumentTracking)});
                           If(IsEmpty(Errors(Candidates)), Notify("Acceptance recorded. Documents are next.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
                           UpdateContext({ctxReply: ""})
                         OnFailure: |-
