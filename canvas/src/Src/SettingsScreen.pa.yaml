@@ -4,7 +4,7 @@ Screens:
       Fill: |-
         =UiPage
       OnVisible: |-
-        =If(CanUseHrScreens, Refresh(AppChoices); Refresh(AppRoles); Refresh(OfferLetterTemplates); Refresh(Requisitions));
+        =If(CanUseHrScreens, Refresh(AppChoices); Refresh(AppRoles); Refresh(OfferLetterTemplates); Refresh(Requisitions); Refresh(OfferDocuments));
         If(CanUseHrScreens,
         With({c: LookUp(Candidates, Email = WorkflowConfigKey)},
         ClearCollect(ConfigCurrent,
@@ -340,7 +340,7 @@ Screens:
             Y: |-
               =84
             Width: |-
-              =700
+              =800
             Height: |-
               =44
             AccessibleLabel: |-
@@ -350,7 +350,7 @@ Screens:
             ItemDisplayText: |-
               =ThisItem.Value
             Items: |-
-              =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Roles"}, {Value: "Workflow"})
+              =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Offer documents"}, {Value: "Roles"}, {Value: "Workflow"})
             Visible: |-
               =CanUseHrScreens
       - ChoiceListBox_Settings:
@@ -2599,3 +2599,246 @@ Screens:
                     =13
                   Color: |-
                     =UiMuted
+      # AB#39, offer documents tab: one row in OfferDocuments (Title "Default") whose attachments are the files sent with every offer. HR only.
+      - OfferDocsBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =140
+            Width: |-
+              =1078
+            Height: |-
+              =588
+            Fill: |-
+              =ThemeCard
+            DropShadow: |-
+              =DropShadow.None
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            RadiusTopLeft: |-
+              =8
+            RadiusTopRight: |-
+              =8
+            RadiusBottomLeft: |-
+              =8
+            RadiusBottomRight: |-
+              =8
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Offer documents"
+          Children:
+            - DocsTitle_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =16
+                  Width: |-
+                    =600
+                  Height: |-
+                    =26
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="Offer documents"
+                  Text: |-
+                    ="Offer documents"
+                  Size: |-
+                    =16
+                  Color: |-
+                    =UiInk
+                  FontWeight: |-
+                    =FontWeight.Semibold
+            - DocsHint_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =46
+                  Width: |-
+                    =900
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="These files go out with every offer. Up to 10 files."
+                  Text: |-
+                    ="These files go out with every offer. Up to 10 files."
+                  Size: |-
+                    =13
+                  Color: |-
+                    =UiMuted
+            - DocsNoRowLabel_Settings:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =84
+                  Width: |-
+                    =900
+                  Height: |-
+                    =24
+                  AutoHeight: |-
+                    =true
+                  AccessibleLabel: |-
+                    ="The offer documents are not set up yet. Select Set up to create them."
+                  Text: |-
+                    ="The offer documents are not set up yet. Select Set up to create them."
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Visible: |-
+                    =IsBlank(LookUp(OfferDocuments, Title = "Default"))
+            - DocsSetupButton_Settings:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =120
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =44
+                  AccessibleLabel: |-
+                    ="Set up"
+                  Text: |-
+                    ="Set up"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  BasePaletteColor: |-
+                    =UiTeal
+                  Color: |-
+                    =ThemeCard
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || !IsBlank(LookUp(OfferDocuments, Title = "Default")),
+                        Notify("Only HR can set this up, and only when it is missing.", NotificationType.Error),
+                        Patch(OfferDocuments, Defaults(OfferDocuments), {Title: "Default", IsActive: true});
+                        If(IsEmpty(Errors(OfferDocuments)), Notify("Set up.", NotificationType.Success), Notify("Not set up. Try again.", NotificationType.Error))
+                    )
+                  Visible: |-
+                    =IsBlank(LookUp(OfferDocuments, Title = "Default"))
+            - OfferDocsForm:
+                Control: Form
+                Variant: Modern
+                Layout: Vertical
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =84
+                  Width: |-
+                    =600
+                  Height: |-
+                    =300
+                  DataSource: |-
+                    =OfferDocuments
+                  Item: |-
+                    =LookUp(OfferDocuments, Title = "Default")
+                  DefaultMode: |-
+                    =FormMode.Edit
+                  OnSuccess: |-
+                    =Notify("Saved.", NotificationType.Success)
+                  OnFailure: |-
+                    =Notify("The files could not be saved. Nothing was changed.", NotificationType.Error)
+                  Visible: |-
+                    =!IsBlank(LookUp(OfferDocuments, Title = "Default"))
+                Children:
+                  - DocsCard_Settings:
+                      Control: TypedDataCard
+                      Variant: ModernAttachmentsEdit
+                      Properties:
+                        DataField: |-
+                          ="Attachments"
+                        DisplayName: |-
+                          ="Attachments"
+                        Height: |-
+                          =300
+                        Update: |-
+                          =DocsAttach.Attachments
+                        WidthFit: |-
+                          =true
+                      Children:
+                        - DocsCardLabel_Settings:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =0
+                              Width: |-
+                                =Parent.Width
+                              Height: |-
+                                =20
+                              AutoHeight: |-
+                                =true
+                              AccessibleLabel: |-
+                                =Parent.DisplayName
+                              Text: |-
+                                =Parent.DisplayName
+                              Size: |-
+                                =12
+                              Color: |-
+                                =UiInk
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                        - DocsAttach:
+                            Control: ModernAttachments
+                            Properties:
+                              X: |-
+                                =0
+                              Y: |-
+                                =26
+                              Width: |-
+                                =Parent.Width
+                              Height: |-
+                                =270
+                              AccessibleLabel: |-
+                                ="Offer documents, up to 10 files"
+                              Items: |-
+                                =Parent.Default
+                              MaxAttachments: |-
+                                =10
+                              MaxAttachmentsText: |-
+                                ="Up to 10 files"
+            - DocsSaveButton_Settings:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =24
+                  Y: |-
+                    =408
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =44
+                  AccessibleLabel: |-
+                    ="Save"
+                  Text: |-
+                    ="Save"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  BasePaletteColor: |-
+                    =UiTeal
+                  Color: |-
+                    =ThemeCard
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(LookUp(OfferDocuments, Title = "Default")),
+                        Notify("Only HR can save the offer documents.", NotificationType.Error),
+                        CountRows(DocsAttach.Attachments) > 10,
+                        Notify("Attach up to 10 files.", NotificationType.Error),
+                        SubmitForm(OfferDocsForm)
+                    )
+                  Visible: |-
+                    =!IsBlank(LookUp(OfferDocuments, Title = "Default"))

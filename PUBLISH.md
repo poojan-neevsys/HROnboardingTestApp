@@ -2,6 +2,13 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- As HR, open Offer documents, set up the row, add and remove an attachment, save, leave the page and return; confirm the saved attachment state persists.
+- As a non-HR user, open Settings and confirm the tabs are not visible; as HR, confirm Offer documents is available.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
@@ -12,6 +19,7 @@ This change uses lists the app is not connected to. After importing the app, ope
 - AppChoices
 - Requisitions
 - OfferLetterTemplates
+- OfferDocuments
 
 ## Publish the canvas app
 
