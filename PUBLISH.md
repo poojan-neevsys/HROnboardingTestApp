@@ -2,6 +2,13 @@
 
 Written by nCode for this change. Every step names the Microsoft page it follows.
 
+## Verify in Studio
+
+Play the app in Power Apps Studio and check each of these:
+
+- Change the underlying offer, employee-folder, account/license, laptop, and payroll fields and confirm the checklist and close-case text update; try closing with open tasks and confirm it is blocked until MD approval, then confirm the finished task names are saved on close.
+- With open tasks, confirm the early-close reason is required to ask the MD; with all tasks done, confirm closing does not require a note.
+
 ## Connect these SharePoint lists in Studio
 
 This change uses lists the app is not connected to. After importing the app, open Data > Add data > SharePoint, choose the site and add each one. Until then the formulas that use them show errors:
