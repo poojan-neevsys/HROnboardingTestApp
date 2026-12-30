@@ -125,11 +125,26 @@ App:
               "Confirm offer accepted", !IsBlank(SetupCaseNow.AcceptanceDate),
               "Prepare employee folder", SetupEmployeeNow.EmployeeFolderFiled = true,
               "Create corporate account", !IsBlank(SetupCaseNow.CorporateUPN) && SetupCaseNow.LicenseAssigned = true,
-              "Order laptop", (SetupCaseNow.LaptopNeed = "No") || (SetupCaseNow.LaptopStatus in ["Delivered", "Waiver approved"]),
-              "Set up payroll", SetupCaseNow.PayrollStatus = "Confirmed",
+              "Order laptop", SetupLaptopDone,
+              "Set up payroll", SetupPayrollDone,
               false)),
           Task,
           Char(10)
+      );
+      // AB#UX-47, criterion 2: a setup section is finished when its data says so (same rules as the tasks above). Account: licence, company email and timesheet record. Benefits: Employee Navigator invitation completed and a 401(k) entry (reference or does-not-apply reason).
+      SetupAccountDone = And(SetupCaseNow.LicenseAssigned = true, !IsBlank(SetupCaseNow.CorporateUPN), !IsBlank(SetupCaseNow.TimesheetUsername));
+      SetupPayrollDone = SetupCaseNow.PayrollStatus = "Confirmed";
+      SetupLaptopDone = Or(SetupCaseNow.LaptopNeed = "No", SetupCaseNow.LaptopStatus = "Delivered", SetupCaseNow.LaptopStatus = "Waiver approved");
+      SetupBenefitsDone = And(SetupCaseNow.EmployeeNavigatorStatus = "Invitation completed", Or(!IsBlank(SetupCaseNow.Ascensus401kReference), !IsBlank(SetupCaseNow.Ascensus401kNotApplicableReason)));
+      // AB#UX-47, criterion 2: the Checklist is finished when all five tasks are done.
+      SetupChecklistDone = CountRows(Filter(Split(SetupDoneNow, Char(10)), !IsBlank(Value))) = CountRows(SetupTaskRows);
+      // AB#UX-47, criterion 1: HR lands on the first section that is not finished; when all are finished, Checklist.
+      SetupFirstOpenSection = If(
+          !SetupAccountDone, "Account",
+          !SetupPayrollDone, "Payroll",
+          !SetupLaptopDone, "Laptop",
+          !SetupBenefitsDone, "Benefits",
+          "Checklist"
       );
       // UX-03 (one formula for stage and next step). CandidateCases = Candidates without employee copies (EmployeeCaseId blank), not the WorkflowConfigKey row, and not removed from active.
       // CaseRuleNo is the first matching rule, in story order. Rule 3 (Frozen) is not a stage rule here: a frozen case keeps the stage of the rule it would otherwise match, and its NextStep and WaitingFor are "On hold" and HR.

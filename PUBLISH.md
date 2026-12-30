@@ -6,8 +6,8 @@ Written by nCode for this change. Every step names the Microsoft page it follows
 
 Play the app in Power Apps Studio and check each of these:
 
-- Change the underlying offer, employee-folder, account/license, laptop, and payroll fields and confirm the checklist and close-case text update; try closing with open tasks and confirm it is blocked until MD approval, then confirm the finished task names are saved on close.
-- With open tasks, confirm the early-close reason is required to ask the MD; with all tasks done, confirm closing does not require a note.
+- Open a candidate as HR with different combinations of unfinished sections and confirm the first unfinished section opens; confirm Checklist opens when the earlier sections are finished, and that Accounts and MD still open Payroll and Checklist respectively.
+- Complete each section’s required data in turn and confirm its button text and accessible label show “(done)”, including Checklist only when all five tasks are done.
 
 ## Connect these SharePoint lists in Studio
 
