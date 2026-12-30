@@ -4471,6 +4471,97 @@ Screens:
                                 =14
                               Color: |-
                                 =UiInk
+                        # AB#UX-48, criteria 1-3: HR attaches the payroll and benefits files on the candidate's PayrollDocuments row. Accounts sees the same files in view mode and can open them.
+                        - PayDocsForm_CandPage:
+                            Control: Form
+                            Variant: Modern
+                            Layout: Vertical
+                            Properties:
+                              X: |-
+                                =24
+                              Y: |-
+                                =204
+                              Width: |-
+                                =520
+                              Height: |-
+                                =200
+                              DataSource: |-
+                                =PayrollDocuments
+                              Item: |-
+                                =LookUp(PayrollDocuments, CandidateId = SelectedCaseId)
+                              DefaultMode: |-
+                                =If(UserRole = "HR" && !(LookUp(CandidateCases, ID = SelectedCaseId).PayrollStatus in ["Awaiting Accounts confirmation", "Confirmed"]), FormMode.Edit, FormMode.View)
+                              OnSuccess: |-
+                                =// AB#UX-48, criterion 3: this runs only after the files are saved, so the request is never sent when a file could not be saved.
+                                With({c: LookUp(Candidates, ID = SelectedCaseId)},
+                                If(UserRole <> "HR" || c.IsInactive = true || c.FreezeStatus = "Frozen" || c.PayrollStatus in ["Awaiting Accounts confirmation", "Confirmed"],
+                                Notify("The request can't be saved now.", NotificationType.Error),
+                                Patch(Candidates, c, {NotificationLog: Coalesce(c.NotificationLog, "") & Char(10) & "ST-044 ADP payroll setup request to " & PayrollAccountsEmail & " on " & Text(Today(), "yyyy-mm-dd") & ": Name " & c.LegalName & "; Start date " & Text(c.StartDate, "yyyy-mm-dd") & "; Employment type " & c.EmploymentType & "; Pay basis " & c.PayBasis & "; Compensation " & Text(c.Compensation) & " " & c.Currency & "; Work location " & c.WorkLocation & "; Department " & c.Department, PayrollStatus: "Awaiting Accounts confirmation"});
+                                If(IsEmpty(Errors(Candidates)), Notify("Saved. Accounts sees it in My tasks.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))));
+                                UpdateContext({ctxBusy: false})
+                              OnFailure: |-
+                                =Notify("The files could not be saved. Nothing was sent.", NotificationType.Error)
+                            Children:
+                              - PayDocsCard_CandPage:
+                                  Control: TypedDataCard
+                                  Variant: ModernAttachmentsEdit
+                                  Properties:
+                                    DataField: |-
+                                      ="Attachments"
+                                    DisplayName: |-
+                                      ="Benefits form, tax form, direct deposit form and anything else Accounts needs"
+                                    DisplayMode: |-
+                                      =If(UserRole = "HR" && !(LookUp(CandidateCases, ID = SelectedCaseId).PayrollStatus in ["Awaiting Accounts confirmation", "Confirmed"]), DisplayMode.Edit, DisplayMode.View)
+                                    Width: |-
+                                      =520
+                                    Height: |-
+                                      =200
+                                    Update: |-
+                                      =PayDocsFiles_CandPage.Attachments
+                                  Children:
+                                    - PayDocsLabel_CandPage:
+                                        Control: ModernText
+                                        Properties:
+                                          X: |-
+                                            =0
+                                          Y: |-
+                                            =0
+                                          Width: |-
+                                            =Parent.Width
+                                          Height: |-
+                                            =36
+                                          Wrap: |-
+                                            =true
+                                          AccessibleLabel: |-
+                                            =Parent.DisplayName
+                                          Text: |-
+                                            =Parent.DisplayName
+                                          Size: |-
+                                            =12
+                                          Color: |-
+                                            =UiInk
+                                          FontWeight: |-
+                                            =FontWeight.Semibold
+                                    - PayDocsFiles_CandPage:
+                                        Control: ModernAttachments
+                                        Properties:
+                                          X: |-
+                                            =0
+                                          Y: |-
+                                            =40
+                                          Width: |-
+                                            =Parent.Width
+                                          Height: |-
+                                            =160
+                                          AccessibleLabel: |-
+                                            ="Payroll and benefits files"
+                                          Items: |-
+                                            =Parent.Default
+                                          MaxAttachments: |-
+                                            =10
+                                          DisplayMode: |-
+                                            =If(UserRole = "HR" && !(LookUp(CandidateCases, ID = SelectedCaseId).PayrollStatus in ["Awaiting Accounts confirmation", "Confirmed"]), DisplayMode.Edit, DisplayMode.View)
+                        # AB#UX-48, criteria 1 and 3: one button saves the files first. The request is sent by PayDocsForm_CandPage.OnSuccess only if the save works.
                         - SetPayReq_CandPage:
                             Control: ModernButton
                             Properties:
@@ -4479,7 +4570,7 @@ Screens:
                               Y: |-
                                 =212
                               Width: |-
-                                =190
+                                =Max(96, 40 + 9 * Len(Self.Text))
                               Height: |-
                                 =44
                               AccessibleLabel: |-
