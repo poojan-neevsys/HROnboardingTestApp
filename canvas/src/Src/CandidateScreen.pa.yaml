@@ -4450,25 +4450,255 @@ Screens:
                                 =UiInk
                               FontWeight: |-
                                 =FontWeight.Semibold
-                        - SetPayInfo_CandPage:
+                        # AB#UX-49, criteria 1-2: Pay and Job details in two columns above the files. An empty value shows "Not provided".
+                        - SetPayPayHdr_CandPage:
                             Control: ModernText
                             Properties:
                               X: |-
                                 =24
                               Y: |-
-                                =44
+                                =40
                               Width: |-
-                                =726
+                                =340
                               Height: |-
-                                =150
-                              AutoHeight: |-
-                                =true
+                                =20
                               AccessibleLabel: |-
-                                ="Payroll details"
+                                ="Pay"
                               Text: |-
-                                ="Name: " & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).LegalName, "") & Char(10) & "Start date: " & If(IsBlank(LookUp(CandidateCases, ID = SelectedCaseId).StartDate), "not set", Text(LookUp(CandidateCases, ID = SelectedCaseId).StartDate, "yyyy-mm-dd")) & Char(10) & "Employment type: " & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).EmploymentType, "not set") & Char(10) & "Pay basis: " & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).PayBasis, "not set") & Char(10) & "Work location: " & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).WorkLocation, "not set") & Char(10) & "Department: " & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).Department, "not set") & If(CanViewCompensation || CanUseAccountsPayroll, Char(10) & "Compensation: " & If(IsBlank(LookUp(CandidateCases, ID = SelectedCaseId).Compensation), "not set", Text(LookUp(CandidateCases, ID = SelectedCaseId).Compensation) & " " & Coalesce(LookUp(CandidateCases, ID = SelectedCaseId).Currency, "")), "")
+                                ="Pay"
                               Size: |-
-                                =14
+                                =13
+                              Color: |-
+                                =UiInk
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                        - SetPaySalary_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =24
+                              Y: |-
+                                =62
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Salary: " & If(IsBlank(r.Compensation), "Not provided", Text(r.Compensation, "#,##0")))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                              Visible: |-
+                                =CanViewCompensation || CanUseAccountsPayroll
+                        - SetPayCur_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =24
+                              Y: |-
+                                =84
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Currency: " & Coalesce(r.Currency, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                              Visible: |-
+                                =CanViewCompensation || CanUseAccountsPayroll
+                        - SetPayBasis_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =24
+                              Y: |-
+                                =106
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Pay basis: " & Coalesce(r.PayBasis, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetPayType_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =24
+                              Y: |-
+                                =128
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Employment type: " & Coalesce(r.EmploymentType, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetPayStart_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =24
+                              Y: |-
+                                =150
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Start date: " & If(IsBlank(r.StartDate), "Not provided", Text(r.StartDate, "yyyy-mm-dd")))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetPayTax_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =24
+                              Y: |-
+                                =172
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Tax form (W-4 or W-9): " & Coalesce(r.PacketTaxForm, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetJobHdr_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =40
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              AccessibleLabel: |-
+                                ="Job"
+                              Text: |-
+                                ="Job"
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                              FontWeight: |-
+                                =FontWeight.Semibold
+                        - SetJobName_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =62
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Name: " & Coalesce(r.LegalName, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetJobRole_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =84
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Position: " & Coalesce(r.Role, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetJobDept_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =106
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Department: " & Coalesce(r.Department, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetJobLoc_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =128
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Location: " & Coalesce(r.WorkLocation, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetJobMgr_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =150
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Manager: " & Coalesce(r.ReportingManager, "Not provided"))
+                              Size: |-
+                                =13
+                              Color: |-
+                                =UiInk
+                        - SetJobPm_CandPage:
+                            Control: ModernText
+                            Properties:
+                              X: |-
+                                =400
+                              Y: |-
+                                =172
+                              Width: |-
+                                =340
+                              Height: |-
+                                =20
+                              Text: |-
+                                =With({r: LookUp(CandidateCases, ID = SelectedCaseId)}, "Project manager: " & Coalesce(r.ProjectManager, "Not provided"))
+                              Size: |-
+                                =13
                               Color: |-
                                 =UiInk
                         # AB#UX-48, criteria 1-3: HR attaches the payroll and benefits files on the candidate's PayrollDocuments row. Accounts sees the same files in view mode and can open them.
@@ -4482,7 +4712,7 @@ Screens:
                               Y: |-
                                 =204
                               Width: |-
-                                =520
+                                =480
                               Height: |-
                                 =200
                               DataSource: |-
@@ -4513,7 +4743,7 @@ Screens:
                                     DisplayMode: |-
                                       =If(UserRole = "HR" && !(LookUp(CandidateCases, ID = SelectedCaseId).PayrollStatus in ["Awaiting Accounts confirmation", "Confirmed"]), DisplayMode.Edit, DisplayMode.View)
                                     Width: |-
-                                      =520
+                                      =480
                                     Height: |-
                                       =200
                                     Update: |-
@@ -4566,9 +4796,9 @@ Screens:
                             Control: ModernButton
                             Properties:
                               X: |-
-                                =560
+                                =520
                               Y: |-
-                                =212
+                                =204
                               Width: |-
                                 =Max(96, 40 + 9 * Len(Self.Text))
                               Height: |-
@@ -4600,11 +4830,11 @@ Screens:
                             Control: ModernButton
                             Properties:
                               X: |-
-                                =560
+                                =520
                               Y: |-
-                                =212
+                                =204
                               Width: |-
-                                =190
+                                =230
                               Height: |-
                                 =44
                               AccessibleLabel: |-
@@ -4634,13 +4864,15 @@ Screens:
                             Control: ModernText
                             Properties:
                               X: |-
-                                =24
+                                =520
                               Y: |-
-                                =276
+                                =252
                               Width: |-
-                                =500
+                                =230
                               Height: |-
-                                =22
+                                =44
+                              Wrap: |-
+                                =true
                               AutoHeight: |-
                                 =true
                               AccessibleLabel: |-
@@ -4659,13 +4891,13 @@ Screens:
                             Control: ModernTextInput
                             Properties:
                               X: |-
-                                =24
-                              Y: |-
-                                =304
-                              Width: |-
                                 =520
+                              Y: |-
+                                =300
+                              Width: |-
+                                =230
                               Height: |-
-                                =80
+                                =52
                               AccessibleLabel: |-
                                 ="Missing payroll information"
                               Type: |-
@@ -4676,13 +4908,13 @@ Screens:
                             Control: ModernButton
                             Properties:
                               X: |-
-                                =560
+                                =520
                               Y: |-
-                                =340
+                                =360
                               Width: |-
-                                =190
+                                =230
                               Height: |-
-                                =44
+                                =40
                               AccessibleLabel: |-
                                 ="Send back to HR"
                               Text: |-
@@ -4710,13 +4942,15 @@ Screens:
                             Control: ModernText
                             Properties:
                               X: |-
-                                =24
-                              Y: |-
-                                =220
-                              Width: |-
                                 =520
+                              Y: |-
+                                =252
+                              Width: |-
+                                =230
                               Height: |-
-                                =40
+                                =140
+                              Wrap: |-
+                                =true
                               AutoHeight: |-
                                 =true
                               AccessibleLabel: |-
