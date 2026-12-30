@@ -206,6 +206,8 @@ App:
       FormEmploymentTypeChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "EmploymentType", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormLocationChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Location", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormManagerChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Manager", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
+      // AB#UX-37, criterion 3: project manager choices for the candidate and requisition forms (active AppChoices rows in Category ProjectManager).
+      FormProjectManagerChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "ProjectManager", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormPayBasisChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "PayBasis", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormCurrencyChoices = ForAll(SortByColumns(Filter(AppChoices, Category = "Currency", IsActive = true), "SortOrder", SortOrder.Ascending), {Value: Title});
       FormOfferTemplateChoices = ForAll(Filter(OfferLetterTemplates, IsActive = true), {Value: Title});

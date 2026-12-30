@@ -513,7 +513,7 @@ Screens:
                   ItemDisplayText: |-
                     =ThisItem.Value
                   Items: |-
-                    =Table({Value: "Department"}, {Value: "Position"}, {Value: "EmploymentType"}, {Value: "Location"}, {Value: "Manager"}, {Value: "Currency"}, {Value: "PayBasis"}, {Value: "Status"}, {Value: "DocumentType"}, {Value: "WorkAuthorization"})
+                    =Table({Value: "Department"}, {Value: "Position"}, {Value: "EmploymentType"}, {Value: "Location"}, {Value: "Manager"}, {Value: "ProjectManager"}, {Value: "Currency"}, {Value: "PayBasis"}, {Value: "Status"}, {Value: "DocumentType"}, {Value: "WorkAuthorization"})
                   Required: |-
                     =true
             - ChoiceValueLabel:
@@ -1171,6 +1171,45 @@ Screens:
                     =ThisItem.Value
                   Items: |-
                     =ForAll(Filter(AppChoices, Category = "Status"), {Value: Title})
+            # UX-37, criterion 3: optional project manager, from the ProjectManager choices. Row at Y 416 (label) and 440 (dropdown).
+            - ReqProjectManagerLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =416
+                  Width: |-
+                    =290
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Project manager"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+            - ReqProjectManagerDropdown:
+                Control: ModernDropdown
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =440
+                  Width: |-
+                    =290
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Project manager"
+                  Default: |-
+                    ={Value: SettingsEditReq.ProjectManager}
+                  ItemDisplayText: |-
+                    =ThisItem.Value
+                  Items: |-
+                    =ForAll(Filter(AppChoices, Category = "ProjectManager", IsActive = true), {Value: Title})
             - ReqSaveButton:
                 Control: ModernButton
                 Properties:
@@ -1193,7 +1232,7 @@ Screens:
                         !CanUseHrScreens || IsBlank(Trim(ReqRefInput.Text)),
                         Notify("Enter a reference. Only HR can save changes.", NotificationType.Error),
                         With(
-                            {rec: {Title: Trim(ReqRefInput.Text), Position: ReqPositionDropdown.Selected.Value, Department: ReqDepartmentDropdown.Selected.Value, EmploymentType: ReqEmploymentTypeDropdown.Selected.Value, WorkLocation: ReqLocationDropdown.Selected.Value, ReportingManager: ReqManagerDropdown.Selected.Value, PayBasis: ReqPayBasisDropdown.Selected.Value, Currency: ReqCurrencyDropdown.Selected.Value, OfferTemplateName: ReqOfferTemplateDropdown.Selected.Value, Status: ReqStatusDropdown.Selected.Value}},
+                            {rec: {Title: Trim(ReqRefInput.Text), Position: ReqPositionDropdown.Selected.Value, Department: ReqDepartmentDropdown.Selected.Value, EmploymentType: ReqEmploymentTypeDropdown.Selected.Value, WorkLocation: ReqLocationDropdown.Selected.Value, ReportingManager: ReqManagerDropdown.Selected.Value, PayBasis: ReqPayBasisDropdown.Selected.Value, Currency: ReqCurrencyDropdown.Selected.Value, OfferTemplateName: ReqOfferTemplateDropdown.Selected.Value, Status: ReqStatusDropdown.Selected.Value, ProjectManager: ReqProjectManagerDropdown.Selected.Value}},
                             UpdateContext({SettingsEditReq: If(IsBlank(SettingsEditReq), Patch(Requisitions, Defaults(Requisitions), rec), Patch(Requisitions, SettingsEditReq, rec))});
                             If(IsEmpty(Errors(Requisitions)), Notify("Saved.", NotificationType.Success), Notify("Not saved. Try again.", NotificationType.Error))
                         )
@@ -1226,7 +1265,8 @@ Screens:
                     Reset(ReqPayBasisDropdown);
                     Reset(ReqCurrencyDropdown);
                     Reset(ReqOfferTemplateDropdown);
-                    Reset(ReqStatusDropdown)
+                    Reset(ReqStatusDropdown);
+                    Reset(ReqProjectManagerDropdown)
             - ReqDeleteButton:
                 Control: ModernButton
                 Properties:

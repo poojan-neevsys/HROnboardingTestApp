@@ -730,7 +730,7 @@ Screens:
                         AccessibleLabel: |-
                           ="Offer details"
                         Text: |-
-                          ="Position: " & Coalesce(ctxCandPage.Role, "") & Char(10) & "Department: " & Coalesce(ctxCandPage.Department, "") & If(CanViewCompensation, Char(10) & "Pay: " & Text(ctxCandPage.Compensation) & " " & Coalesce(ctxCandPage.Currency, "") & " " & Coalesce(ctxCandPage.PayBasis, ""), "") & Char(10) & "Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy") & Char(10) & "Manager: " & Coalesce(ctxCandPage.ReportingManager, "") & Char(10) & "Type: " & Coalesce(ctxCandPage.EmploymentType, "") & Char(10) & Char(10) & "Offer letter, version " & Coalesce(ctxCandPage.OfferDocumentVersion, "") & Char(10) & Coalesce(ctxCandPage.OfferLetterBody, "")
+                          ="Position: " & Coalesce(ctxCandPage.Role, "") & Char(10) & "Department: " & Coalesce(ctxCandPage.Department, "") & If(CanViewCompensation, Char(10) & "Pay: " & Text(ctxCandPage.Compensation) & " " & Coalesce(ctxCandPage.Currency, "") & " " & Coalesce(ctxCandPage.PayBasis, ""), "") & Char(10) & "Start date: " & Text(ctxCandPage.StartDate, "dd mmm yyyy") & Char(10) & "Manager: " & Coalesce(ctxCandPage.ReportingManager, "") & Char(10) & "Project manager: " & Coalesce(ctxCandPage.ProjectManager, "") & Char(10) & "Type: " & Coalesce(ctxCandPage.EmploymentType, "") & Char(10) & Char(10) & "Offer letter, version " & Coalesce(ctxCandPage.OfferDocumentVersion, "") & Char(10) & Coalesce(ctxCandPage.OfferLetterBody, "")
                         Size: |-
                           =14
                         Color: |-
