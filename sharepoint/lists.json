@@ -188,6 +188,12 @@
         { "name": "Body", "type": "note" },
         { "name": "IsActive", "type": "boolean" }
       ]
+    },
+    {
+      "name": "OfferDocuments",
+      "columns": [
+        { "name": "IsActive", "type": "boolean" }
+      ]
     }
   ]
 }
