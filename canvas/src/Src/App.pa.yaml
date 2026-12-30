@@ -230,6 +230,8 @@ App:
       // Candidates by stage: one row per stage name used by CandidateCases.StageName.
       ReportStageRows = ForAll(Table({StageLabel: "Details"}, {StageLabel: "Offer"}, {StageLabel: "Approval"}, {StageLabel: "Acceptance"}, {StageLabel: "Documents"}, {StageLabel: "Setup"}, {StageLabel: "Closed"}), {StageLabel: StageLabel, StageTotal: CountRows(Filter(CandidateCases, StageName = StageLabel))});
       ReportStageMax = Max(1, Max(ReportStageRows, StageTotal));
+      // UX-39: the Default row of OfferDocuments holds the files sent with every offer. Blank until HR clicks Set up on SettingsScreen.
+      OfferDocDefault = LookUp(OfferDocuments, Title = "Default");
     OnStart: |-
       =Set(SelectedCaseId, Blank())
     StartScreen: |-

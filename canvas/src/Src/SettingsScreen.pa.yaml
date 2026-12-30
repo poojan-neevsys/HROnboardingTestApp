@@ -6,7 +6,7 @@ Screens:
       # UX-36: the Workflow tab loads ConfigCurrent the same way ConfigurationScreen does.
       OnVisible: |-
         =If(CanUseHrScreens,
-        Refresh(AppChoices); Refresh(AppRoles); Refresh(OfferLetterTemplates); Refresh(Requisitions);
+        Refresh(AppChoices); Refresh(AppRoles); Refresh(OfferLetterTemplates); Refresh(Requisitions); Refresh(OfferDocuments); UpdateContext({SettingsOfferDoc: LookUp(OfferDocuments, Title = "Default")});
         With({c: LookUp(Candidates, Email = WorkflowConfigKey)},
         ClearCollect(ConfigCurrent,
         {Title: "Approvers", SettingValue: Coalesce(c.WfApprovers, "")},
@@ -338,7 +338,7 @@ Screens:
             ItemDisplayText: |-
               =ThisItem.Value
             Items: |-
-              =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Roles"}, {Value: "Workflow"})
+              =Table({Value: "Choices"}, {Value: "Requisitions"}, {Value: "Offer templates"}, {Value: "Offer documents"}, {Value: "Roles"}, {Value: "Workflow"})
             Visible: |-
               =CanUseHrScreens
       # ---------- Choices tab (AppChoices) ----------
@@ -2149,4 +2149,208 @@ Screens:
                         ), OldValue <> NewValue));
                         Patch(Candidates, rec, {WfApprovers: Trim(WfApproversInput_Settings.Text), WfTemplates: Trim(WfTemplatesInput_Settings.Text), WfTaskApplicability: Trim(WfTaskApplicabilityInput_Settings.Text), WfDueDateOffsets: Trim(WfDueDateOffsetsInput_Settings.Text), WfBusinessTimeZone: Trim(WfBusinessTimeZoneInput_Settings.Text), WfContacts: Trim(WfContactsInput_Settings.Text), DecisionHistory: Coalesce(rec.DecisionHistory, "") & If(IsEmpty(ConfigChanges), Text(Now(), DateTimeFormat.UTC) & " | CONFIG | Save | " & Lower(User().Email) & " | no changes" & Char(10), Concat(ConfigChanges, Text(Now(), DateTimeFormat.UTC) & " | CONFIG | " & Setting & " | " & Lower(User().Email) & " | from " & OldValue & " to " & NewValue & Char(10)))}));
                         If(IsEmpty(Errors(Candidates)), Notify("Workflow configuration saved and audited.", NotificationType.Success), Notify("The configuration could not be saved.", NotificationType.Error))
+                    )
+      # ---------- Offer documents tab (OfferDocuments row "Default"; its attachments are the offer files) ----------
+      # UX-39: HR only. Set up creates the row when it is missing. Save submits the edit form, which writes the row's attachments: removed files are removed and kept files stay after leaving the page.
+      - OfferDocBox_Settings:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            X: |-
+              =248
+            Y: |-
+              =140
+            Width: |-
+              =700
+            Height: |-
+              =580
+            Fill: |-
+              =ThemeCard
+            BorderColor: |-
+              =UiLine
+            BorderThickness: |-
+              =1
+            DropShadow: |-
+              =DropShadow.None
+            Visible: |-
+              =CanUseHrScreens && SettingsTabs.Selected.Value = "Offer documents"
+          Children:
+            - OfferDocSetupLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =668
+                  Height: |-
+                    =40
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="The offer documents are not set up yet. Choose Set up to create them."
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Visible: |-
+                    =IsBlank(SettingsOfferDoc)
+            - OfferDocSetupButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =64
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Set up"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Set up"
+                  Visible: |-
+                    =IsBlank(SettingsOfferDoc)
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens,
+                        Notify("Only HR can set up the offer documents.", NotificationType.Error),
+                        If(IsBlank(LookUp(OfferDocuments, Title = "Default")), Patch(OfferDocuments, Defaults(OfferDocuments), {Title: "Default", IsActive: true}));
+                        Refresh(OfferDocuments);
+                        UpdateContext({SettingsOfferDoc: LookUp(OfferDocuments, Title = "Default")});
+                        If(IsBlank(SettingsOfferDoc), Notify("Not set up. Try again.", NotificationType.Error), Notify("Offer documents set up.", NotificationType.Success))
+                    )
+            - OfferDocFilesLabel:
+                Control: ModernText
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =668
+                  Height: |-
+                    =20
+                  AutoHeight: |-
+                    =true
+                  Text: |-
+                    ="Files (up to 10)"
+                  Size: |-
+                    =14
+                  Color: |-
+                    =UiInk
+                  Visible: |-
+                    =!IsBlank(SettingsOfferDoc)
+            # AB#UX-39 criterion 1: the files are the row's own attachments, edited in an edit form and saved with SubmitForm.
+            - OfferDocForm:
+                Control: Form
+                Variant: Modern
+                Layout: Vertical
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =16
+                  Width: |-
+                    =668
+                  Height: |-
+                    =500
+                  DataSource: |-
+                    =OfferDocuments
+                  Item: |-
+                    =SettingsOfferDoc
+                  DefaultMode: |-
+                    =FormMode.Edit
+                  OnSuccess: |-
+                    =Refresh(OfferDocuments);
+                    UpdateContext({SettingsOfferDoc: LookUp(OfferDocuments, Title = "Default")});
+                    Notify("Saved.", NotificationType.Success)
+                  OnFailure: |-
+                    =Notify("Not saved. Try again.", NotificationType.Error)
+                  Visible: |-
+                    =!IsBlank(SettingsOfferDoc)
+                Children:
+                  - OfferFilesCard:
+                      Control: TypedDataCard
+                      Variant: ModernAttachmentsEdit
+                      Properties:
+                        X: |-
+                          =0
+                        Y: |-
+                          =0
+                        Width: |-
+                          =668
+                        Height: |-
+                          =480
+                        DataField: |-
+                          ="Attachments"
+                        DisplayName: |-
+                          ="Files (up to 10)"
+                        Update: |-
+                          =OfferFilesInput.Attachments
+                        Children:
+                          - OfferFilesLabel:
+                              Control: ModernText
+                              Properties:
+                                X: |-
+                                  =0
+                                Y: |-
+                                  =0
+                                Width: |-
+                                  =Parent.Width
+                                Height: |-
+                                  =20
+                                AutoHeight: |-
+                                  =true
+                                Text: |-
+                                  =Parent.DisplayName
+                                Size: |-
+                                  =14
+                                Color: |-
+                                  =UiInk
+                          - OfferFilesInput:
+                              Control: ModernAttachments
+                              Properties:
+                                X: |-
+                                  =0
+                                Y: |-
+                                  =28
+                                Width: |-
+                                  =Parent.Width
+                                Height: |-
+                                  =440
+                                AccessibleLabel: |-
+                                  =Parent.DisplayName
+                                MaxAttachments: |-
+                                  =10
+                                Visible: |-
+                                  =true
+            - OfferDocSaveButton:
+                Control: ModernButton
+                Properties:
+                  X: |-
+                    =16
+                  Y: |-
+                    =524
+                  Width: |-
+                    =Max(96, 40 + 9 * Len(Self.Text))
+                  Height: |-
+                    =40
+                  AccessibleLabel: |-
+                    ="Save"
+                  Appearance: |-
+                    =ButtonAppearance.Primary
+                  Text: |-
+                    ="Save"
+                  Visible: |-
+                    =!IsBlank(SettingsOfferDoc)
+                  OnSelect: |-
+                    =If(
+                        !CanUseHrScreens || IsBlank(SettingsOfferDoc),
+                        Notify("Set up the offer documents first. Only HR can save changes.", NotificationType.Error),
+                        SubmitForm(OfferDocForm)
                     )
