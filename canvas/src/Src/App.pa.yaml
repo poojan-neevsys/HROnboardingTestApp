@@ -40,10 +40,12 @@ App:
       DashOverdueWorkItems = Filter(Candidates, StartDate < Today() && ConvertedToEmployee <> true && RemovedFromActive <> true && DeclineDate = Blank());
       DashExceptionItems = Filter(Candidates, CorrectionStatus = "Open" || ConditionsStatus = "Pending" || DocumentsStatus = "Returned");
       DashCompletedCaseItems = Filter(Candidates, ConvertedToEmployee = true);
-      // ST-005: versioned offer templates. Body holds the letter text; {Name}, {Role}, {Department}, {StartDate} and {Manager} are filled in from the candidate.
+      // ST-005: versioned offer templates. Body holds the letter text; {Name}, {Role}, {Department}, {StartDate}, {Manager}, {ProjectManager}, {Salary}, {Currency}, {PayBasis}, {EmploymentType}, {Location} and {ExtraTerms} are filled in from the candidate.
+      // UX-38 AC1: version 1.2 uses every candidate value. A letter is not created while one of them (except ExtraTerms) is missing.
       OfferTemplates = Table(
           {Value: "Standard offer letter", Version: "1.0", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the role of {Role} in {Department}, starting on {StartDate}." & Char(10) & "Reporting manager: {Manager}"},
-          {Value: "Standard offer letter", Version: "1.1", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager}." & Char(10) & "Please confirm your acceptance in writing."}
+          {Value: "Standard offer letter", Version: "1.1", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. Your reporting manager will be {Manager}." & Char(10) & "Please confirm your acceptance in writing."},
+          {Value: "Standard offer letter", Version: "1.2", Body: "Dear {Name}," & Char(10) & "We are pleased to offer you the position of {Role} in {Department}, starting on {StartDate}. You will report to {Manager} and work on the {ProjectManager} project." & Char(10) & "Compensation: {Salary} {Currency} per year, paid {PayBasis}. Employment type: {EmploymentType}. Location: {Location}." & Char(10) & "{ExtraTerms}" & Char(10) & "Please confirm your acceptance in writing."}
       );
       // ST-009: HR-approved packet documents with template, version and the document text included in the packet. Edit to the real approved content.
       PacketFormNda = {Value: "NDA", Template: "Standard NDA", Version: "1.0", Body: "Non-disclosure agreement for {Name}. Standard NDA template, version 1.0."};
